@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android's own backup (if it is on for your phone) keeps the journal: everything in the app's Journal folder -->
+<full-backup-content>
+    <include domain="file" path="Journal/" />
+</full-backup-content>

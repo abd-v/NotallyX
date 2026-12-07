@@ -1,0 +1,11 @@
+# The same versions as your NotallyX fork (abd-v/NotallyX), so Android Studio already has them
+[versions]
+compileSdk = "36"
+minSdk = "24"
+targetSdk = "36"
+agp = "9.4.1"
+kotlin = "2.4.20"
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }

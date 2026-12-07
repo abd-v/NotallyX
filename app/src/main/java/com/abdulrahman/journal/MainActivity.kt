@@ -1,0 +1,353 @@
+package com.abdulrahman.journal
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.content.pm.ApplicationInfo
+import android.graphics.Color
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.provider.OpenableColumns
+import android.util.Base64
+import android.view.View
+import android.view.ViewGroup
+import android.view.WindowInsets
+import android.view.WindowInsetsController
+import android.webkit.JavascriptInterface
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.FrameLayout
+import android.window.OnBackInvokedDispatcher
+import org.json.JSONObject
+import java.io.File
+import java.io.FileInputStream
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.concurrent.Executors
+
+/**
+ * Journal for Android: the desktop Journal's own page (the same editor, entries, calendar, files, outliner and
+ * canvas) in a WebView. The page is served from inside the app at https://journal.local, and it reads and writes
+ * the journal through [Bridge]; the files live in the app (see [Vault]). Back closes what is open on the page first.
+ */
+class MainActivity : Activity() {
+    private lateinit var web: WebView
+    private lateinit var vault: Vault
+    private var pickCallback: ValueCallback<Array<Uri>>? = null
+    private val io = Executors.newSingleThreadExecutor()
+
+    companion object {
+        const val HOST = "journal.local"
+        const val ORIGIN = "https://$HOST/"
+        private const val PICK = 1
+        private const val EXPORT = 2
+        private const val IMPORT = 3
+        private val BAR = Color.rgb(0x26, 0x26, 0x26)
+        private val MIME = mapOf(
+            "html" to "text/html", "js" to "text/javascript", "css" to "text/css", "json" to "application/json",
+            "woff2" to "font/woff2", "woff" to "font/woff", "ttf" to "font/ttf", "otf" to "font/otf",
+            "png" to "image/png", "jpg" to "image/jpeg", "jpeg" to "image/jpeg", "gif" to "image/gif",
+            "webp" to "image/webp", "svg" to "image/svg+xml", "bmp" to "image/bmp", "md" to "text/markdown",
+            "canvas" to "application/json",
+        )
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        vault = Vault(File(filesDir, "Journal"))
+        if ((applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true)
+
+        val root = FrameLayout(this)
+        root.setBackgroundColor(BAR)
+        web = WebView(this)
+        web.setBackgroundColor(Color.rgb(0x1e, 0x1e, 0x1e))
+        root.addView(web, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        setContentView(root)
+        fitBars(root)
+
+        web.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true // the page keeps its small settings (tabs, fonts chosen, folds) here
+            allowFileAccess = false
+            allowContentAccess = false
+            setSupportZoom(false) // the page zooms itself (Settings)
+            builtInZoomControls = false
+            displayZoomControls = false
+            textZoom = 100
+            setSupportMultipleWindows(false)
+        }
+        web.isVerticalScrollBarEnabled = false
+        web.overScrollMode = View.OVER_SCROLL_NEVER
+        web.addJavascriptInterface(Bridge(), "JournalAndroid")
+        web.webViewClient = Pages()
+        web.webChromeClient = Picker()
+        web.loadUrl(ORIGIN + "index.html")
+
+        if (Build.VERSION.SDK_INT >= 33) {
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) { back() }
+        }
+    }
+
+    /** The page between the status bar and the navigation bar, and above the keyboard while it is up. */
+    @Suppress("DEPRECATION")
+    private fun fitBars(root: View) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            window.setDecorFitsSystemWindows(false)
+            if (Build.VERSION.SDK_INT < 35) {
+                window.statusBarColor = Color.TRANSPARENT
+                window.navigationBarColor = Color.TRANSPARENT
+            }
+            window.insetsController?.setSystemBarsAppearance(
+                0,
+                WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+            )
+            root.setOnApplyWindowInsetsListener { v, insets ->
+                val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+                val ime = insets.getInsets(WindowInsets.Type.ime())
+                v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+                WindowInsets.CONSUMED
+            }
+        } else {
+            window.statusBarColor = BAR
+            window.navigationBarColor = BAR
+            root.fitsSystemWindows = true // with adjustResize: the keyboard pushes the page up
+        }
+    }
+
+    /** Back: the page closes what is open (a menu, the sections, a zoomed-in item, a note); else Journal steps back. */
+    private fun back() {
+        web.evaluateJavascript("(window.jBack&&window.jBack())?'1':'0'") { r -> if (r != "\"1\"") moveTaskToBack(true) }
+    }
+
+    @Deprecated("Android 12 and older; newer ones use the callback registered in onCreate")
+    @Suppress("DEPRECATION")
+    override fun onBackPressed() {
+        back()
+    }
+
+    override fun onPause() {
+        // what is written is saved before Journal leaves the screen
+        web.evaluateJavascript("window.saveAll&&saveAll()", null)
+        web.onPause()
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        web.onResume()
+        web.evaluateJavascript("window.jShown&&jShown()", null)
+    }
+
+    override fun onDestroy() {
+        io.shutdown()
+        web.destroy()
+        super.onDestroy()
+    }
+
+    /** The page and its files, served from inside the app; any other link opens in the phone's browser. */
+    private inner class Pages : WebViewClient() {
+        override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+            val url = request.url
+            if (url.host != HOST) return null
+            val path = (url.path ?: "/").trimStart('/').ifEmpty { "index.html" }
+            return try {
+                if (path.startsWith("vault/")) {
+                    val f = vault.file(path.removePrefix("vault/"))
+                    WebResourceResponse(mimeOf(f.name), null, FileInputStream(f))
+                } else {
+                    require(!path.split('/').contains("..")) { "bad path" }
+                    val text = path.endsWith(".html") || path.endsWith(".js") || path.endsWith(".css")
+                    WebResourceResponse(mimeOf(path), if (text) "utf-8" else null, assets.open("web/$path"))
+                }
+            } catch (e: Exception) {
+                WebResourceResponse("text/plain", "utf-8", 404, "Not found", emptyMap(), "".byteInputStream())
+            }
+        }
+
+        override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+            if (request.url.host == HOST) return false
+            open(request.url)
+            return true
+        }
+    }
+
+    private fun mimeOf(name: String) = MIME[name.substringAfterLast('.').lowercase()] ?: "application/octet-stream"
+
+    private fun open(uri: Uri) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, uri))
+        } catch (e: ActivityNotFoundException) {
+            say("Nothing on this phone opens that link")
+        }
+    }
+
+    /** The page's toast: a word shown at the bottom, as in the app itself. */
+    private fun say(msg: String) {
+        runOnUiThread { web.evaluateJavascript("window.toast&&toast(${JSONObject.quote(msg)})", null) }
+    }
+
+    /** Pictures and fonts picked on the page (the system's file picker). */
+    private inner class Picker : WebChromeClient() {
+        override fun onShowFileChooser(view: WebView, callback: ValueCallback<Array<Uri>>, params: FileChooserParams): Boolean {
+            pickCallback?.onReceiveValue(null)
+            pickCallback = callback
+            val types = params.acceptTypes.filter { it.isNotBlank() }
+            val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = if (types.size == 1 && types[0].contains('/')) types[0] else "*/*"
+                putExtra(Intent.EXTRA_ALLOW_MULTIPLE, params.mode == FileChooserParams.MODE_OPEN_MULTIPLE)
+            }
+            return try {
+                startActivityForResult(Intent.createChooser(intent, null), PICK)
+                true
+            } catch (e: ActivityNotFoundException) {
+                pickCallback = null
+                false
+            }
+        }
+    }
+
+    private fun startExport() {
+        web.evaluateJavascript("window.saveAll&&saveAll()", null)
+        val name = "Journal ${SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())}.zip"
+        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "application/zip"
+            putExtra(Intent.EXTRA_TITLE, name)
+        }
+        try {
+            startActivityForResult(intent, EXPORT)
+        } catch (e: ActivityNotFoundException) {
+            say("This phone has no place to save files to")
+        }
+    }
+
+    private fun startImport() {
+        web.evaluateJavascript("window.saveAll&&saveAll()", null)
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "*/*"
+            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/zip", "application/x-zip-compressed", "text/markdown", "text/plain", "application/octet-stream"))
+        }
+        try {
+            startActivityForResult(intent, IMPORT)
+        } catch (e: ActivityNotFoundException) {
+            say("This phone has no file picker")
+        }
+    }
+
+    private fun nameOf(uri: Uri): String {
+        contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+            if (c.moveToFirst()) {
+                val i = c.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                if (i >= 0) c.getString(i)?.let { return it }
+            }
+        }
+        return uri.lastPathSegment?.substringAfterLast('/') ?: "Brought in.md"
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        when (requestCode) {
+            PICK -> {
+                val cb = pickCallback ?: return
+                pickCallback = null
+                if (resultCode != RESULT_OK || data == null) {
+                    cb.onReceiveValue(null)
+                    return
+                }
+                val clip = data.clipData
+                val uris = if (clip != null) Array(clip.itemCount) { clip.getItemAt(it).uri } else data.data?.let { arrayOf(it) }
+                cb.onReceiveValue(uris)
+            }
+            EXPORT -> {
+                val uri = data?.data ?: return
+                if (resultCode != RESULT_OK) return
+                io.execute {
+                    try {
+                        Thread.sleep(400) // the page's last save lands first
+                        contentResolver.openOutputStream(uri)?.use { vault.zipTo(it) }
+                        say("A copy of everything is saved")
+                    } catch (e: Exception) {
+                        say("The copy could not be saved: ${e.message}")
+                    }
+                }
+            }
+            IMPORT -> {
+                val uri = data?.data ?: return
+                if (resultCode != RESULT_OK) return
+                io.execute {
+                    try {
+                        Thread.sleep(400)
+                        val name = nameOf(uri)
+                        val done = contentResolver.openInputStream(uri)?.use { vault.bringIn(name, it) } ?: "Nothing was read"
+                        runOnUiThread {
+                            web.reload()
+                            web.postDelayed({ say(done) }, 1200)
+                        }
+                    } catch (e: Exception) {
+                        say("It could not be brought in: ${e.message}")
+                    }
+                }
+            }
+        }
+    }
+
+    /** What the page may ask of the phone (public: the WebView finds these methods by reflection).
+     *  Each answer is JSON: {"ok":true,"v":…} or {"ok":false,"e":"…"}. */
+    inner class Bridge {
+        private fun answer(f: () -> Any?): String = try {
+            val v = f()
+            JSONObject().put("ok", true).put("v", if (v == null || v == Unit) JSONObject.NULL else v).toString()
+        } catch (e: Throwable) {
+            vault.log("bridge: $e")
+            JSONObject().put("ok", false).put("e", e.message ?: e.toString()).toString()
+        }
+
+        @JavascriptInterface
+        fun load(): String = answer {
+            JSONObject().put("path", vault.journal.path).put("dir", "vault").put("text", vault.readJournal()).put("canvas", vault.readCanvas())
+        }
+
+        @JavascriptInterface fun save(text: String): String = answer { vault.saveJournal(text) }
+
+        @JavascriptInterface fun saveCanvas(text: String): String = answer { vault.saveCanvas(text) }
+
+        @JavascriptInterface fun list(): String = answer { vault.list() }
+
+        @JavascriptInterface fun read(path: String): String = answer { vault.readText(path) }
+
+        @JavascriptInterface fun write(path: String, text: String): String = answer { vault.writeText(path, text) }
+
+        @JavascriptInterface fun readBytes(path: String): String = answer { Base64.encodeToString(vault.readBytes(path), Base64.NO_WRAP) }
+
+        @JavascriptInterface fun mkdir(path: String): String = answer { vault.mkdir(path) }
+
+        @JavascriptInterface fun rename(from: String, to: String): String = answer { vault.rename(from, to) }
+
+        @JavascriptInterface fun trash(path: String): String = answer { vault.trash(path) }
+
+        @JavascriptInterface fun attach(name: String, b64: String): String = answer { vault.attach(name, Base64.decode(b64, Base64.DEFAULT)) }
+
+        @JavascriptInterface fun addFont(name: String, b64: String): String = answer { vault.addFont(name, Base64.decode(b64, Base64.DEFAULT)) }
+
+        @JavascriptInterface
+        fun openUrl(url: String) {
+            if (url.startsWith("https://") || url.startsWith("http://")) runOnUiThread { open(Uri.parse(url)) }
+        }
+
+        @JavascriptInterface fun exportZip() = runOnUiThread { startExport() }
+
+        @JavascriptInterface fun importFile() = runOnUiThread { startImport() }
+
+        @JavascriptInterface fun log(msg: String) = vault.log(msg)
+    }
+}

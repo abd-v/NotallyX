@@ -1,0 +1,34 @@
+# Journal for Android: built by GitHub on each push to this branch; the APK is kept in apk/ on the branch
+name: Journal APK
+on:
+  push:
+    branches: [journal-android]
+    paths-ignore: ['apk/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build the APK
+        run: chmod +x gradlew && ./gradlew --no-daemon --stacktrace assembleRelease
+      - name: Keep it on this branch
+        run: |
+          mkdir -p apk
+          cp app/build/outputs/apk/release/*.apk apk/Journal-1.3.0.apk
+          git config user.name "Journal build"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apk
+          git commit -m "Journal 1.3.0 APK, built by GitHub" || exit 0
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Journal-apk
+          path: apk/*.apk

@@ -1,0 +1,26 @@
+# Journal for Android
+
+The desktop Journal's own page (the same editor, entries, calendar, files, outliner and canvas) in an Android app.
+It is built the way your NotallyX fork (abd-v/NotallyX) is: Gradle 9.6, AGP 9.4.1, Kotlin 2.4.20, SDK 36, so
+Android Studio already has what it needs.
+
+## Build and install
+
+1. Unzip this folder into `StudioProjects` (e.g. `StudioProjects\JournalAndroid`).
+2. Android Studio: **File › Open…** this folder; let it sync.
+3. Plug in the phone and press **Run** (or **Build › Generate APKs** and install the APK).
+
+It installs beside NotallyX as its own app, **Journal** (`com.abdulrahman.journal`).
+Every build is signed with the project’s own key (`journal.keystore`), so a new one always installs over the last.
+
+## Where the journal is kept
+
+Inside the app (`files/Journal`), laid out as on the PC: `Journal.md`, your notes and folders, canvases,
+`attachments`, `.fonts`, `.trash`, `.backups` (a copy of the journal each day, the last 30 kept).
+Android's own backup keeps it if backup is on for the phone. **Settings › Your journal**: save a copy of everything
+(a .zip) where you choose, or bring one in (a .zip, or a Journal.md from the PC).
+
+## Changing the page
+
+The page is `app/src/main/assets/web` (copied from the desktop Journal by `build_web.sh` beside this folder).
+`MainActivity.kt` shows it and answers its questions (`Bridge`); `Vault.kt` keeps the files.

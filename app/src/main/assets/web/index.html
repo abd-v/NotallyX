@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Journal</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(fonts/plex-mono-400.woff2) format("woff2")}
+/* Obsidian's own look (its default dark theme): the same font, size, line height, colours and widths */
+:root{--bg:#1e1e1e;--bg2:#262626;--bg3:#2a2a2a;--ink:#dadada;--muted:#a3a3a3;--faint:#666;--line:#363636;--accent:#a882ff;--accent-s:rgba(168,130,255,.25);
+  --sel:rgba(168,130,255,.33);--hl:rgba(255,208,0,.4);--fs:16px;--lw:700px;--font:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Inter",sans-serif;--mono:ui-monospace,"Cascadia Mono","Consolas","IBM Plex Mono",monospace;
+  --c-r:#fb464c;--c-o:#e9973f;--c-y:#e0de71;--c-g:#44cf6e;--c-c:#53dfdd;--c-b:#5aa9ff;--c-p:#a882ff;--c-k:#fa99cd;--c-n:#c48a5a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 var(--font)}
+#app{display:flex;height:100%}
+#main{flex:1;min-width:0;position:relative}
+#col{position:absolute;inset:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#444 transparent;cursor:text}
+/* the top: today, like a note's title */
+#top{width:min(var(--lw),calc(100% - 112px));margin:0 auto;padding:44px 0 16px;cursor:text;user-select:none}
+#top .tw{font:600 12px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+#top .td{font:700 2.1em/1.2 var(--font);margin-top:6px;color:var(--ink)}
+#top .th{font-size:12.5px;color:var(--faint);margin-top:7px;transition:color .15s}
+#top:hover .th{color:var(--muted)}#top kbd{font:11px var(--mono);padding:0 4px;border:1px solid #444;border-radius:4px}
+/* the writing, as Obsidian draws it; it fills the whole column so the text cursor and a selection start anywhere in it */
+.ed .cm-editor{outline:0;min-height:calc(100% - 140px)}.ed .cm-editor.cm-focused{outline:0}
+.ed .cm-scroller{font:var(--fs)/1.5 var(--font);overflow:visible;cursor:text}
+.ed .cm-content{caret-color:var(--ink);padding:8px max(56px,calc((100% - var(--lw))/2)) 45vh;cursor:text}
+.ed .cm-line,.cn .cm-line{padding:0}
+/* a selection is drawn only over the text itself (not over empty space), in Obsidian's colour */
+.ed .cm-content ::selection,.cn .cm-content ::selection{background:var(--sel)}
+.ed .cm-content::selection,.cn .cm-content::selection{background:var(--sel)}
+.md .we-h1{font-size:1.802em;font-weight:700;line-height:1.2;padding-top:.5em!important;padding-bottom:.1em!important}.md .we-h2{font-size:1.602em;font-weight:600;line-height:1.2;padding-top:.45em!important}
+.md .we-h3{font-size:1.424em;font-weight:600;line-height:1.3;padding-top:.4em!important}.md .we-h4{font-size:1.266em;font-weight:600;padding-top:.3em!important}.md .we-h5,.md .we-h6{font-size:1.125em;font-weight:600}
+.md .we-b{font-weight:700}.md .we-i{font-style:italic}.md .we-s{text-decoration:line-through}
+.md .we-mk{color:var(--faint)}
+.md .we-hl{background:var(--hl);color:inherit}
+.md .we-code{font:.875em var(--mono);background:var(--bg2);border-radius:4px;padding:.1em .25em;color:#e0e0e0}
+.md .we-pre{font:.875em/1.5 var(--mono);background:var(--bg2)}
+.md .we-a{color:var(--accent);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent);cursor:pointer}
+.md .we-wl{color:var(--accent);cursor:pointer}
+.md .we-tag{background:var(--accent-s);color:var(--accent);border-radius:2em;padding:.05em .6em;font-size:.875em;cursor:pointer}
+.md .we-bq{border-left:2px solid var(--accent);padding-left:18px!important;margin-left:2px}
+.md .we-co{background:color-mix(in srgb,var(--co) 10%,transparent);padding-left:16px!important;padding-right:12px!important}
+.md .we-co-t{color:var(--co);font-weight:600;padding-top:10px!important;border-radius:4px 4px 0 0}.md .we-co-e{padding-bottom:10px!important;border-radius:0 0 4px 4px}
+.md .we-coi{font-weight:600}
+.md .we-col{color:var(--cc)}
+.md .we-bul{display:inline-block;width:1.1em;color:var(--faint);font-size:1.1em;line-height:1;text-align:left}
+.md .we-ind{display:inline-block;height:1.5em;vertical-align:top;background:linear-gradient(90deg,transparent .3em,#ffffff1c .3em,#ffffff1c calc(.3em + 1px),transparent calc(.3em + 1px))}
+.md .we-task{appearance:none;-webkit-appearance:none;width:15px;height:15px;margin:0 7px 0 1px;vertical-align:-2px;border:1px solid #777;border-radius:4px;cursor:pointer;background:transparent;position:relative}
+.md .we-task:checked{background:var(--accent);border-color:var(--accent)}
+.md .we-task:checked::after{content:"";position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid #1e1e1e;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.md .we-done{color:var(--faint);text-decoration:line-through;text-decoration-color:var(--faint)}
+.md .we-hrw{display:inline-block;width:100%;height:0;border-top:2px solid var(--line);vertical-align:middle}
+.md .we-img img{display:block;max-width:100%;max-height:70vh;margin:4px 0;border-radius:4px}
+.md .we-im .katex{font-size:1.05em}.md .we-dm{text-align:center;padding:4px 0}.md .we-dm .katex-display{margin:.3em 0}
+.md .we-msrc{font-family:var(--mono);font-size:.9em;color:#c9a0ff}
+.md .jq{background:#5aa9ff45;border-radius:2px}
+/* an entry: its date small and quiet, but clearly a new part; room after each */
+.ed .jh{padding-top:38px!important;line-height:1.25;padding-bottom:10px!important}
+.ed .jh.jfirst{padding-top:18px!important}
+.ed .jh-raw{font-family:var(--mono);font-size:.85em;color:var(--muted)}
+.ed .jdate{display:inline-flex;flex-wrap:wrap;row-gap:3px;align-items:baseline;gap:10px;width:100%;padding-bottom:7px;border-bottom:1px solid var(--line);user-select:none;vertical-align:bottom}
+.ed .jdate .jdw{font:600 11.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--jc,var(--faint))}
+.ed .jdate .jdd{font:600 15px/1.2 var(--font);color:var(--jc,#cfcfcf)}
+.ed .jdate .jdt{font:12px var(--mono);color:var(--faint)}
+.ed .jdate .jdti{font:600 15px/1.2 var(--font);color:var(--ink)}
+.ed .jdate .jdn{margin-left:auto;font-size:11px;color:var(--faint);opacity:0;transition:opacity .15s}
+.ed .jdate .jdots{display:flex;gap:5px;opacity:0;transition:opacity .15s;align-self:center;cursor:default}
+.ed .jdate:hover .jdots,.ed .jdate:hover .jdn{opacity:1}
+.ed .jdots i{width:11px;height:11px;border-radius:50%;background:var(--dc);cursor:pointer;box-shadow:0 0 0 1px #00000060}.ed .jdots i:hover{transform:scale(1.25)}
+.ed .jdots i.x{background:transparent;box-shadow:inset 0 0 0 1px #555}.ed .jdots i.on{box-shadow:0 0 0 2px #fff8}
+.ed .jend{padding-bottom:30px!important}
+.ed .jhid{display:block;padding:10px 0;font:12px var(--mono);color:var(--faint);user-select:none}
+.ed .jdate .jdf{margin-left:-20px;width:14px;color:var(--faint);font-size:12px;cursor:pointer;opacity:0;transition:opacity .15s,transform .15s}.ed .jdate:hover .jdf{opacity:1}.ed .jdate .jdf.on{opacity:1;transform:rotate(-90deg)}
+.ed .jfold{display:block;padding:6px 0 24px;font:12px var(--mono);color:var(--faint);cursor:pointer;user-select:none}.ed .jfold:hover{color:var(--muted)}
+/* the side: search, colours, tags, the dates by month */
+#side{flex:none;width:250px;border-left:1px solid var(--line);display:flex;flex-direction:column;background:var(--bg2);min-height:0}
+body.noside #side,body.cvon #side{display:none}
+#side .sq{margin:14px 12px 6px;padding:5px 10px;border:1px solid #3a3a3a;border-radius:6px;background:var(--bg);color:var(--ink);font:13px var(--font);outline:0}
+#side .sq:focus{border-color:var(--accent)}
+#side .scols{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 6px}
+#side .scols button{width:16px;height:16px;padding:0;border:0;border-radius:50%;background:var(--dc);cursor:pointer;opacity:.3}
+#side .scols button.used{opacity:.85}#side .scols button.on{opacity:1;box-shadow:0 0 0 2px #fff}
+#side .stags{display:flex;flex-wrap:wrap;gap:4px;padding:2px 12px 6px}#side .stags:empty{display:none}
+#side .stags button{border:0;border-radius:2em;padding:1px 8px;background:var(--accent-s);color:var(--accent);font:11.5px var(--font);cursor:pointer;opacity:.8}#side .stags button:hover,#side .stags button.on{opacity:1}#side .stags button.on{box-shadow:0 0 0 1px var(--accent)}
+#side .sh{display:flex;align-items:center;padding:10px 14px 4px;font:600 10px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+#side .sh button{margin-left:auto;border:0;background:transparent;color:var(--faint);font:11px var(--font);cursor:pointer;letter-spacing:0;text-transform:none;padding:2px 5px;border-radius:4px}#side .sh button:hover{color:var(--ink);background:#ffffff10}
+#side .stl{flex:1;overflow-y:auto;padding:0 6px 10px;scrollbar-width:thin;scrollbar-color:#444 transparent}
+#side .sm{padding:10px 8px 3px;font:600 11px var(--font);color:var(--faint)}
+#side .se{display:flex;align-items:baseline;gap:7px;width:100%;padding:3px 8px;border:0;border-radius:5px;background:transparent;color:var(--muted);font:12.5px var(--font);text-align:left;cursor:pointer}
+#side .se:hover{background:#ffffff0c;color:var(--ink)}#side .se.cur{background:#ffffff14;color:var(--ink)}
+#side .se .sd{flex:none;width:7px;height:7px;border-radius:50%;background:var(--dc,#4a4a4a);align-self:center}
+#side .se .sn{flex:none;min-width:44px;color:var(--faint);font:12px var(--mono)}#side .se .stt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#side .sf{border-top:1px solid var(--line);padding:8px 10px;display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--faint)}
+#side .sf button{border:0;background:transparent;color:var(--muted);font:11.5px var(--font);cursor:pointer;padding:2px 5px;border-radius:4px}#side .sf button:hover{color:var(--ink);background:#ffffff10}
+#side .sf .ss,#side .sf .snf{margin-left:auto;text-align:right;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* the search panel (Ctrl+F) */
+.cm-panels{background:var(--bg2)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.cm-panel.cm-search{padding:6px 8px;font:13px var(--font)}.cm-panel.cm-search input,.cm-panel.cm-search button{font:12.5px var(--font);background:var(--bg);color:var(--ink);border:1px solid #444;border-radius:5px;padding:2px 6px;background-image:none}
+.cm-panel.cm-search label{font-size:12px;color:var(--muted)}.cm-searchMatch{background:#e0de7140!important;outline:1px solid #e0de7166}.cm-searchMatch-selected{background:#e0de7188!important}
+/* ---------- the canvas (Ctrl+G) ---------- */
+#cv{position:absolute;inset:0;overflow:hidden;background-color:var(--bg);background-image:radial-gradient(circle,#ffffff1a 1px,transparent 1.2px);display:none;outline:0;cursor:default;touch-action:none}
+body.cvon #cv{display:block}body.cvon #col{visibility:hidden}
+#cv.pan,#cv.space{cursor:grab}#cv.panning{cursor:grabbing}
+#cvw{position:absolute;left:0;top:0;transform-origin:0 0}
+#cvs{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:1}
+#cvs path.ce{fill:none;stroke:#8b8b8b;stroke-width:2;vector-effect:non-scaling-stroke}
+#cvs path.ch{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke;cursor:pointer;vector-effect:non-scaling-stroke}
+#cvs g.on path.ce{stroke:var(--accent)}#cvs g.tmp path.ce{stroke:var(--accent);stroke-dasharray:5 4}
+.cn{position:absolute;border-radius:8px;background:var(--bg2);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--nc,#555) 70%,#444),0 6px 18px -10px #000;cursor:default}
+.cn.text{padding:10px 16px;min-height:44px}
+.cn.text .cm-editor{outline:0}.cn.text .cm-scroller{font:15px/1.5 var(--font);overflow:visible}.cn.text .cm-content{padding:0;caret-color:var(--ink);min-height:1.5em}
+.cn.text.reading .cm-content{cursor:default}.cn.text.editing{cursor:text}.cn.text.editing .cm-content{cursor:text}
+.cn[style*="--nc"].text{background:color-mix(in srgb,var(--nc) 9%,var(--bg2))}
+.cn.file{padding:0;background:transparent;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--nc,#444) 60%,#3a3a3a)}.cn.file img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px;pointer-events:none;user-select:none}
+.cn.group{background:color-mix(in srgb,var(--nc,#888) 7%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--nc,#666) 55%,transparent);border-radius:12px;z-index:0}
+.cn.group .cgl{position:absolute;left:4px;top:-30px;max-width:100%;padding:3px 10px;border-radius:7px;background:color-mix(in srgb,var(--nc,#777) 22%,var(--bg2));color:var(--ink);font:600 14px/1.4 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:grab}
+.cn.group .cgl input{font:inherit;color:inherit;background:transparent;border:0;outline:0;width:16em;padding:0}
+.cn:not(.group){z-index:2}
+.cn.sel{box-shadow:0 0 0 2px var(--accent),0 6px 18px -10px #000}.cn.group.sel{box-shadow:inset 0 0 0 2px var(--accent)}
+.cn .crz{position:absolute;right:-5px;bottom:-5px;width:14px;height:14px;cursor:nwse-resize;opacity:0}
+.cn .cs{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px var(--accent);opacity:0;cursor:crosshair;z-index:3;transition:opacity .1s}
+.cn:hover>.cs,.cn.sel>.cs{opacity:.85}.cn .cs:hover{opacity:1;background:var(--accent)}
+.cn.editing>.cs,.cn.group:not(.sel)>.cs{opacity:0;pointer-events:none}
+.cn .cs[data-s=top]{left:50%;top:0}.cn .cs[data-s=bottom]{left:50%;top:100%}.cn .cs[data-s=left]{left:0;top:50%}.cn .cs[data-s=right]{left:100%;top:50%}
+#cvm{position:absolute;border:1px solid var(--accent);background:var(--accent-s);pointer-events:none;display:none}
+#cvbar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px;border-radius:10px;background:var(--bg2);box-shadow:0 0 0 1px var(--line),0 8px 20px -8px #000;z-index:5}
+#cvbar button{min-width:30px;height:28px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:13px var(--font);cursor:pointer}#cvbar button:hover{background:#ffffff12;color:var(--ink)}
+#cvbar .z{min-width:46px;color:var(--faint);font:12px var(--mono)}
+#cvbar svg{display:block}
+#cvmenu{position:fixed;z-index:60;min-width:170px;padding:4px;border-radius:8px;background:var(--bg3);box-shadow:0 0 0 1px #444,0 10px 26px #000a;display:none}
+#cvmenu button{display:flex;width:100%;align-items:center;gap:8px;padding:5px 9px;border:0;border-radius:5px;background:transparent;color:var(--ink);font:13px var(--font);text-align:left;cursor:pointer}#cvmenu button:hover{background:#ffffff14}
+#cvmenu .cols{display:flex;gap:5px;padding:6px 9px}#cvmenu .cols i{width:14px;height:14px;border-radius:50%;background:var(--dc);cursor:pointer}#cvmenu .cols i.x{background:transparent;box-shadow:inset 0 0 0 1px #777}
+#cvmenu hr{border:0;border-top:1px solid #3c3c3c;margin:4px 2px}
+#toast{position:fixed;left:50%;bottom:66px;transform:translateX(-50%) translateY(10px);opacity:0;pointer-events:none;padding:7px 12px;border-radius:8px;background:var(--bg3);color:var(--ink);font-size:12.5px;box-shadow:0 8px 20px #0008;transition:opacity .2s,transform .2s;z-index:70}
+#toast.on{opacity:1;transform:translateX(-50%)}
+/* ==================== 1.2: the vault (left), tabs, notes, outliner, settings, zoom ==================== */
+#main{display:flex;flex-direction:column}
+#panes{flex:1;min-height:0;position:relative}
+body:not(.k-journal) #col{visibility:hidden}
+/* tabs, as in Obsidian: the one in view joins the page */
+#tabs{flex:none;display:flex;align-items:flex-end;height:40px;padding:0 6px;gap:4px;background:var(--bg2);border-bottom:1px solid var(--line);user-select:none}
+#tabs .tb{flex:none;width:30px;height:30px;margin-bottom:5px;border:0;border-radius:6px;background:transparent;color:var(--faint);cursor:pointer;display:grid;place-items:center}
+#tabs .tb:hover{background:#ffffff10;color:var(--ink)}#tabs .tb svg{display:block}
+body:not(.nonav) #tabs .tl,body:not(.noside):not(.cvon):not(.k-image) #tabs .tr{color:var(--muted)}
+#tabs .tlist{flex:1;min-width:0;display:flex;align-items:flex-end;gap:1px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;height:100%}
+.tab{flex:0 1 210px;min-width:64px;height:33px;margin-bottom:-1px;display:flex;align-items:center;gap:7px;padding:0 5px 0 11px;border-radius:8px 8px 0 0;color:var(--muted);font:13px var(--font);position:relative;cursor:default;border:1px solid transparent;border-bottom:0}
+.tab:hover{background:#ffffff08;color:var(--ink)}
+.tab.on{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.tab .ti{flex:none;display:grid;color:var(--faint)}.tab.on .ti{color:var(--muted)}
+.tab .tn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab .tx{flex:none;width:20px;height:20px;border-radius:5px;display:grid;place-items:center;color:var(--faint);opacity:0}
+.tab:hover .tx,.tab.on .tx{opacity:1}.tab .tx:hover{background:#ffffff1a;color:var(--ink)}
+.tab.pin{flex:0 0 auto;padding-right:13px}
+.tab.dl::before,.tab.dr::after{content:"";position:absolute;top:7px;bottom:7px;width:2px;border-radius:1px;background:var(--accent)}.tab.dl::before{left:-2px}.tab.dr::after{right:-2px}
+/* the vault: files and folders (Ctrl+X) */
+#nav{flex:none;width:var(--navw,250px);display:flex;flex-direction:column;background:var(--bg2);border-right:1px solid var(--line);min-height:0;min-width:0}
+body.nonav #nav,body.nonav #nrz{display:none}
+#nav .nh{flex:none;display:flex;align-items:center;justify-content:center;gap:2px;height:40px;padding:0 6px;border-bottom:1px solid var(--line)}
+#nav .nh button,#nav .nf button{width:30px;height:28px;border:0;border-radius:6px;background:transparent;color:var(--faint);cursor:pointer;display:grid;place-items:center}
+#nav .nh button:hover,#nav .nf button:hover{background:#ffffff10;color:var(--ink)}
+#nav .ntree{flex:1;min-height:0;overflow:auto;padding:6px 6px 40px;outline:0;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.nr{display:flex;align-items:center;gap:5px;height:27px;padding:0 6px 0 calc(4px + var(--d)*17px);border-radius:5px;color:var(--muted);font:13.5px var(--font);white-space:nowrap;cursor:default;position:relative}
+.nr:hover{background:#ffffff0a;color:var(--ink)}
+.nr.act{background:#ffffff14;color:var(--ink)}
+.ntree:focus .nr.foc{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 70%,transparent)}
+.nr .nc{flex:none;width:12px;display:grid;place-items:center;color:var(--faint);transition:transform .12s}
+.nr.open .nc{transform:rotate(90deg)}
+.nr .ni{flex:none;width:14px;display:grid;place-items:center;color:var(--faint)}
+.nr.journal .ni{color:var(--accent)}
+.nr .nn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nr .nx{flex:none;font:600 9.5px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);border:1px solid #444;border-radius:3px;padding:0 3px}
+.nr.dir{color:var(--ink)}
+.nr.din{background:var(--accent-s);box-shadow:inset 0 0 0 1px var(--accent)}
+.nr input{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--accent);border-radius:4px;padding:1px 5px;outline:0}
+.ntree.din{box-shadow:inset 0 0 0 1px var(--accent)}
+.nempty{padding:14px 10px;color:var(--faint);font-size:12.5px;line-height:1.6}
+#nav .nf{flex:none;display:flex;align-items:center;gap:2px;padding:5px 6px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+#nav .nf .nvn{flex:1;min-width:0;padding-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.rz{flex:none;width:7px;margin:0 -3px;cursor:col-resize;z-index:5;position:relative}
+.rz::after{content:"";position:absolute;left:3px;top:0;bottom:0;width:1px;transition:background .15s}
+.rz:hover::after,.rz.on::after{background:var(--accent)}
+#side{width:var(--sidew,250px)}
+body.noside #srz,body.cvon #srz,body.k-image #side,body.k-image #srz{display:none}
+#side .sj,#side .snt{flex:1;display:flex;flex-direction:column;min-height:0}
+#side .sj .sq{flex:none;margin:6px 10px 6px;height:28px}#side .sj .sq+.scols{border-top:1px solid var(--line);padding-top:10px;margin-top:0}
+#side .shd{flex:none;height:40px;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid var(--line);font:600 10px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+body.k-note #side .sj,body:not(.k-note) #side .snt{display:none}
+#side .sscroll{flex:1;min-height:0;overflow-y:auto;padding:4px 6px 12px;scrollbar-width:thin;scrollbar-color:#444 transparent}
+#side .so{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--muted);font:12.5px/1.35 var(--font);padding:3px 8px 3px calc(8px + var(--l)*12px);border-radius:5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#side .so:hover{background:#ffffff0c;color:var(--ink)}#side .so.cur{color:var(--ink);background:#ffffff10}
+#side .sbl{display:block;width:100%;text-align:left;border:0;background:transparent;padding:5px 8px;border-radius:5px;cursor:pointer;color:var(--muted);font:12.5px var(--font)}
+#side .sbl:hover{background:#ffffff0c;color:var(--ink)}#side .sbl b{display:block;font-weight:600;color:var(--ink);font-size:12.5px}
+#side .sbl span{display:block;color:var(--faint);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#side .snone{padding:4px 8px 8px;color:var(--faint);font-size:12px}
+/* a note: its name as its title, then the writing */
+#notes{position:absolute;inset:0;display:none}body.k-note #notes{display:block}
+#notes .pane{position:absolute;inset:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#444 transparent;cursor:text;background:var(--bg);visibility:hidden}
+#notes .pane.on{visibility:visible}
+.pane .nhd{width:min(var(--lw),calc(100% - 112px));margin:0 auto;padding:36px 0 6px;cursor:text}
+.pane .npath{font:12px var(--font);color:var(--faint);min-height:17px;user-select:none}
+.pane .ntitle{display:block;width:100%;margin:4px 0 0;padding:0;border:0;outline:0;background:transparent;color:var(--ink);font:700 calc(var(--fs)*1.8)/1.25 var(--hfont,var(--font));caret-color:var(--ink)}
+.pane .ntitle::placeholder{color:var(--faint)}
+.ed .cm-editor{min-height:calc(100% - 140px)}
+.crumbs{display:none;width:min(var(--lw),calc(100% - 112px));margin:0 auto;padding:6px 0 0;font:12.5px var(--font);color:var(--faint);user-select:none;align-items:center;flex-wrap:wrap;gap:2px}
+.crumbs.on{display:flex}
+.crumbs button{border:0;background:transparent;color:var(--muted);font:inherit;cursor:pointer;padding:2px 5px;border-radius:4px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-flex;align-items:center}
+.crumbs button:hover{background:#ffffff12;color:var(--ink)}.crumbs b{font-weight:600;color:var(--ink);padding:2px 5px;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#col .crumbs{position:sticky;top:0;z-index:3;background:var(--bg);padding-bottom:6px}
+#notes .crumbs{position:sticky;top:0;z-index:3;background:var(--bg);padding-bottom:6px}
+/* a picture opened as a tab */
+#imgp{position:absolute;inset:0;display:none;background:var(--bg);overflow:auto;place-items:center;padding:20px}
+body.k-image #imgp{display:grid}
+#imgp img{max-width:100%;max-height:calc(100vh - 100px);border-radius:4px;box-shadow:0 10px 34px #0009;cursor:zoom-in}
+#imgp.full img{max-width:none;max-height:none;cursor:zoom-out}
+/* the outliner: fold arrows beside headings and list items, folded bullets ringed, a line where a dragged item goes */
+.md .fa{position:relative;display:inline-block;width:0;height:1em;vertical-align:baseline}
+.md .fa b{position:absolute;right:5px;bottom:-.15em;width:18px;height:18px;border-radius:4px;display:grid;place-items:center;color:var(--faint);opacity:0;cursor:pointer;transition:opacity .12s,transform .12s;user-select:none}
+.md .cm-line:hover .fa b{opacity:1}.md .fa b:hover{background:#ffffff14;color:var(--ink)}
+.md .fa.f b{opacity:1;transform:rotate(-90deg)}
+.md .we-h1 .fa b,.md .we-h2 .fa b{bottom:-.05em}
+.md .we-fph{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;color:var(--faint);background:#ffffff0c;font-size:.85em;line-height:1.3;cursor:pointer;vertical-align:.05em}
+.md .we-fph:hover{color:var(--ink);background:#ffffff18}
+.cm-foldPlaceholder{background:transparent;border:0;color:var(--faint)}
+.md .we-bul{display:inline-block;width:1.1em;height:1em;vertical-align:-.12em;position:relative;cursor:pointer}
+.md .we-bul::after{content:"";position:absolute;left:.18em;top:calc(50% - 2.5px);width:5px;height:5px;border-radius:50%;background:var(--muted);transition:box-shadow .12s}
+.md .we-bul:hover::after{box-shadow:0 0 0 4px #ffffff1c}
+.md .we-bul.f::after{background:var(--ink);box-shadow:0 0 0 4px #ffffff2a}
+.cn .md .we-bul,.cn.reading .we-bul{cursor:inherit}
+#bdrop{position:fixed;z-index:60;height:2px;border-radius:1px;background:var(--accent);pointer-events:none;display:none}
+#bdrop::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+body.bdrag,body.bdrag *{cursor:grabbing!important}
+/* headings in their own font, if one is chosen */
+.md .we-h1,.md .we-h2,.md .we-h3,.md .we-h4,.md .we-h5,.md .we-h6,#top .td{font-family:var(--hfont,var(--font))}
+/* menus, the quick switcher, settings */
+#menu{position:fixed;z-index:90;min-width:200px;padding:4px;border-radius:8px;background:var(--bg3);box-shadow:0 0 0 1px #444,0 10px 26px #000a;display:none}
+#menu button{display:flex;width:100%;align-items:center;gap:10px;padding:5px 9px;border:0;border-radius:5px;background:transparent;color:var(--ink);font:13px var(--font);cursor:pointer;text-align:left}
+#menu button:hover,#menu button.on{background:#ffffff14}#menu button.danger{color:#ff8a8f}
+#menu kbd{margin-left:auto;font:11px var(--mono);color:var(--faint)}#menu hr{border:0;border-top:1px solid #3c3c3c;margin:4px 2px}
+.modal{position:fixed;inset:0;z-index:85;display:none;background:#0008;align-items:flex-start;justify-content:center;padding-top:11vh}
+.modal.on{display:flex}
+#qs .box{width:min(660px,92vw);background:var(--bg3);border-radius:11px;box-shadow:0 0 0 1px #474747,0 24px 60px #000d;overflow:hidden;display:flex;flex-direction:column;max-height:76vh}
+#qs input{flex:none;width:100%;padding:14px 18px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:15.5px var(--font);outline:0}
+#qs .ql{flex:1;min-height:0;overflow:auto;padding:5px;scrollbar-width:thin;scrollbar-color:#444 transparent}
+#qs .qi{display:flex;align-items:center;gap:9px;padding:7px 11px;border-radius:7px;color:var(--muted);font:14px var(--font);cursor:pointer}
+#qs .qi.on{background:#ffffff16;color:var(--ink)}
+#qs .qi .qn{flex:none;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+#qs .qi .qp{flex:1;min-width:0;text-align:right;font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qs .qi .qt{flex:1;min-width:0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qs .qi mark{background:var(--hl);color:inherit;border-radius:2px}
+#qs .qi .ni{display:grid;color:var(--faint)}
+#qs .qh{padding:9px 11px 3px;font:600 10px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+#qs .qf{flex:none;display:flex;gap:16px;padding:7px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint)}
+#qs .qf kbd,#set kbd{font:11px var(--mono);padding:0 4px;border:1px solid #444;border-radius:4px;color:var(--muted)}
+#set .box{width:min(640px,94vw);max-height:80vh;overflow:auto;background:var(--bg2);border-radius:11px;box-shadow:0 0 0 1px #444,0 24px 60px #000d;padding:4px 24px 22px;scrollbar-width:thin;scrollbar-color:#444 transparent}
+#set .sth{position:sticky;top:0;display:flex;align-items:center;padding:16px 0 8px;background:var(--bg2);z-index:1;font:600 16px var(--font)}
+#set .sth button{margin-left:auto;width:28px;height:28px;border:0;border-radius:6px;background:transparent;color:var(--faint);cursor:pointer;display:grid;place-items:center}#set .sth button:hover{background:#ffffff12;color:var(--ink)}
+#set h3{font:600 10.5px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:18px 0 4px}
+#set .row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff0b}
+#set .row .lab{flex:1;min-width:0;font-size:13.5px;color:var(--ink)}#set .row .lab small{display:block;color:var(--faint);font-size:12px;margin-top:1px}
+#set input.ft{width:230px;padding:5px 9px;border:1px solid #3d3d3d;border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px;outline:0}
+#set input.ft:focus{border-color:var(--accent)}
+#set select.ft{padding:5px 8px;border:1px solid #3d3d3d;border-radius:6px;background:var(--bg);color:var(--ink);font:13.5px var(--font);outline:0}
+#set button.b{min-width:30px;height:28px;padding:0 9px;border:1px solid #3d3d3d;border-radius:6px;background:var(--bg3);color:var(--ink);font:12.5px var(--font);cursor:pointer}
+#set button.b:hover{border-color:#555;background:#333}
+#set .zv{min-width:58px;font:12px var(--mono)}#set .v{min-width:48px;text-align:center;font:12px var(--mono);color:var(--muted)}
+#set input[type=range]{width:200px;accent-color:var(--accent)}#set input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
+#set .fams{display:flex;flex-direction:column;gap:2px;margin:6px 0}
+#set .fam{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:7px;background:#ffffff06}
+#set .fam .fp{flex:1;min-width:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#set .fam small{color:var(--faint);font-size:11.5px}
+#set .fam button{border:0;background:transparent;color:var(--faint);cursor:pointer;border-radius:5px;width:24px;height:24px}#set .fam button:hover{background:#ffffff14;color:#ff8a8f}
+#set .drop{margin-top:8px;border:1.5px dashed #4a4a4a;border-radius:9px;padding:14px;text-align:center;color:var(--muted);font-size:13px;cursor:pointer;line-height:1.5}
+#set .drop:hover,#set .drop.on{border-color:var(--accent);color:var(--ink);background:var(--accent-s)}
+#set .keys{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:12.5px;color:var(--muted);padding:6px 0}
+#set .keys kbd{justify-self:start;white-space:nowrap}
+#rip{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+#zm{position:fixed;top:50px;left:50%;transform:translateX(-50%);z-index:70;padding:4px 12px;border-radius:7px;background:var(--bg3);box-shadow:0 0 0 1px #444,0 8px 20px #0008;font:12.5px var(--mono);color:var(--ink);opacity:0;transition:opacity .18s;pointer-events:none}
+#zm.on{opacity:1;pointer-events:auto;cursor:pointer}
+#toast button{margin-left:12px;border:0;border-radius:5px;padding:2px 9px;background:var(--accent);color:#1e1e1e;font:600 12px var(--font);cursor:pointer}
+#toast.act{pointer-events:auto}
+body.fdrop::after{content:"";position:fixed;inset:6px;border:2px dashed var(--accent);border-radius:12px;pointer-events:none;z-index:95}
+/* the calendar */
+.ed .jdate>span{flex:none;white-space:nowrap}.ed .jdate>.jdti{flex:0 1 auto;white-space:normal;min-width:0}
+body.phone .ed .jdate{gap:4px 8px}body.phone .ed .jdate .jdots,body.phone .ed .jdate .jdn{display:none}
+#side .cal{flex:none;padding:4px 10px 8px;outline:0;user-select:none;border-bottom:1px solid var(--line)}
+#side .cal .ch{display:flex;align-items:center;gap:1px;padding:2px 0 4px}
+#side .cal .ch button{flex:none;width:24px;height:24px;border:0;border-radius:5px;background:transparent;color:var(--faint);font:16px/1 var(--font);cursor:pointer;display:grid;place-items:center}
+#side .cal .ch .ct{flex:1;width:auto;display:block;text-align:left;padding:0 6px;font:600 12.5px var(--font);color:var(--ink)}
+#side .cal .ch button:hover{background:#ffffff10;color:var(--ink)}
+#side .cal .ch .cx{transition:transform .12s}#side .cal.off .ch .cx{transform:rotate(-90deg)}
+#side .cal .cw,#side .cal .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+#side .cal .cw span{text-align:center;font:600 9.5px var(--font);letter-spacing:.04em;color:var(--faint);padding:2px 0 3px}
+#side .cal .cd{height:31px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:12px/1 var(--font);cursor:pointer;padding:5px 0 0;display:flex;flex-direction:column;align-items:center;gap:3px}
+#side .cal .cd:hover{background:#ffffff0e;color:var(--ink)}
+#side .cal .cd.o{color:#5a5a5a}#side .cal .cd.has{color:var(--ink)}
+#side .cal .cd.t span{color:var(--accent);font-weight:700}
+#side .cal .cd.s{background:#ffffff14}
+#side .cal .cd.flash{animation:calf .9s ease}@keyframes calf{0%,40%{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-s)}}
+.ed .jdate .jdd{cursor:pointer}.ed .jdate .jdd:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+#side .cal:focus .cd.k{box-shadow:inset 0 0 0 1.5px var(--accent)}
+#side .cal .cd b{display:flex;gap:2px;height:4px}#side .cal .cd b i{width:4px;height:4px;border-radius:50%;background:var(--dc)}
+#side .cal .cd.o b i{opacity:.5}
+#side .cal .cf{font-size:11px;color:var(--faint);padding:6px 4px 0}
+/* ==================== on a phone (Journal for Android): the sections slide over, a bar of writing tools above the keyboard ==================== */
+body.phone #nrz,body.phone #srz{display:none}
+body.phone #nav,body.phone #side{position:fixed;top:0;bottom:0;z-index:45;width:min(86vw,340px);display:flex;box-shadow:0 0 44px #000d;transition:transform .2s ease,visibility .2s}
+body.phone #nav{left:0}body.phone #side{right:0}
+body.phone.nonav #nav{transform:translateX(-104%);visibility:hidden}
+body.phone.noside #side,body.phone.cvon #side,body.phone.k-image #side{display:flex;transform:translateX(104%);visibility:hidden}
+#scrim{position:fixed;inset:0;z-index:44;background:#0009;display:none}
+body.phone:not(.nonav) #scrim,body.phone:not(.noside):not(.cvon):not(.k-image) #scrim{display:block}
+body.phone #tabs{height:48px;padding:0 4px}body.phone #tabs .tb{width:40px;height:40px;margin-bottom:4px}
+body.phone .tab{height:38px;min-width:86px;font-size:14px}body.phone .tab .tx{opacity:1;width:26px;height:26px}
+body.phone .ed .cm-content{padding:8px 16px 55vh 30px}
+body.phone #top,body.phone .pane .nhd,body.phone .crumbs{width:auto;margin-left:30px;margin-right:16px}
+body.phone #top{padding-top:22px}body.phone .pane .nhd{padding-top:22px}
+body.phone .nr{height:40px;font-size:15px}body.phone #nav .nh{height:48px}body.phone #nav .nh button{width:40px;height:40px}
+body.phone #side .se{padding:7px 8px}body.phone #side .cal .cd{height:40px}
+body.phone .md .fa b{width:26px;height:26px;right:2px;opacity:.55}
+body.phone #menu button{padding:10px 12px;font-size:15px}
+body.phone #cv{touch-action:none}body.phone #cvbar button{min-width:40px;height:38px}
+body.phone.k-journal #main,body.phone.k-note #main{padding-bottom:48px}
+#kb{position:fixed;left:0;right:0;bottom:0;z-index:30;height:48px;display:none;align-items:center;gap:0;padding:0 4px;background:var(--bg2);border-top:1px solid var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;user-select:none}
+body.phone.k-journal #kb,body.phone.k-note #kb{display:flex}
+#kb button{flex:none;min-width:42px;height:42px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:600 15px var(--font);display:grid;place-items:center;padding:0 6px}
+#kb button:active{background:#ffffff18;color:var(--ink)}#kb i{flex:none;width:1px;height:22px;background:var(--line);margin:0 3px}
+body.phone.k-note #kb [data-k=entry],body.phone.k-note #kb [data-k=col]{display:none}
+@media (hover:none){.tab .tx{opacity:1}}
+</style>
+</head>
+<body>
+<div id="app">
+  <nav id="nav" aria-label="Files"><div class="nh"><button type="button" data-a="note" title="New note (Ctrl+N)"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5H4a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 4 13.5h8a1.5 1.5 0 0 0 1.5-1.5V6.5"/><path d="M11.8 1.9l2.3 2.3-5.6 5.6-2.9.6.6-2.9z"/></svg></button><button type="button" data-a="folder" title="New folder"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 4.2a1 1 0 0 1 1-1h3.3l1.5 1.6h5.6a1 1 0 0 1 1 1v6.9a1 1 0 0 1-1 1H2.8a1 1 0 0 1-1-1z"/><path d="M8 7.3v4M6 9.3h4"/></svg></button><button type="button" data-a="canvas" title="New canvas"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="2.4" width="5.4" height="4.4" rx="1"/><rect x="8.8" y="9.2" width="5.4" height="4.4" rx="1"/><path d="M7.2 4.6h2.3a1.6 1.6 0 0 1 1.6 1.6v3"/></svg></button><button type="button" data-a="find" title="Open a file by its name (Ctrl+O)"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.3"/><path d="M10.2 10.2l3.6 3.6"/></svg></button><button type="button" data-a="fold" title="Fold every folder"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5L8 6l3.5-3.5M4.5 13.5L8 10l3.5 3.5"/></svg></button></div><div class="ntree" tabindex="0" role="tree" aria-label="Files and folders"></div><div class="nf"><button type="button" data-a="set" title="Settings (Ctrl+,)"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h7.2M12.2 4.5H14M2 11.5h1.8M6.8 11.5H14"/><circle cx="10.7" cy="4.5" r="1.5"/><circle cx="5.3" cy="11.5" r="1.5"/></svg></button><span class="nvn" title="Documents › Journal">Journal</span><button type="button" data-a="reveal" title="Show the folder (Documents › Journal)"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 12.5V4.2a1 1 0 0 1 1-1h3.3l1.5 1.6h5.1a1 1 0 0 1 1 1v1.4"/><path d="M1.8 12.5l2-5.2a1 1 0 0 1 .9-.6h9.2a.8.8 0 0 1 .8 1.1l-1.7 4.7a1 1 0 0 1-.9.6H2.8"/></svg></button></div></nav><div id="nrz" class="rz" title="Drag: wider or narrower · double-click: as it was"></div>
+  <div id="main">
+    <div id="tabs"><button type="button" class="tb tl" title="The files (Ctrl+X)"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M6.3 2.5v11"/></svg></button><div class="tlist"></div><button type="button" class="tb tr" title="The right section (Ctrl+S)"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M9.7 2.5v11"/></svg></button></div>
+    <div id="panes">
+    <main id="col"><header id="top" title="A click: today’s entry (or a new one) · Shift+→ on an empty line: a new entry, dated now"><div class="tw"></div><div class="td"></div><div class="th"></div></header><div class="crumbs"></div><div id="ed" class="ed md"></div></main>
+    <div id="cv" tabindex="-1"><div id="cvw"><svg id="cvs"><defs><marker id="cva" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L10 5L0 9z" fill="#8b8b8b"/></marker></defs></svg></div><div id="cvm"></div>
+      <div id="cvbar"><button type="button" data-a="card" title="A text card (double-click the canvas)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="3" width="11" height="10" rx="2"/><path d="M5 6.5h6M5 9.5h4" stroke-linecap="round"/></svg></button><button type="button" data-a="group" title="A group round what is picked (G)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.2 1.8"><rect x="1.8" y="2.3" width="12.4" height="11.4" rx="2.4"/></svg></button><button type="button" data-a="pic" title="A picture (or paste one: Ctrl+V)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><circle cx="6" cy="6.5" r="1.2"/><path d="M2.5 12l3.5-3.5 2.5 2.5 2-2 3 3"/></svg></button><button type="button" data-a="fit" title="Everything in view (Ctrl+0)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button><button type="button" class="z" data-a="z100" title="Zoom (Ctrl+wheel) · a click: 100%">100%</button><button type="button" data-a="back" title="Back to the journal (Ctrl+G)">Journal</button></div></div>
+      <div id="notes"></div>
+      <div id="imgp" title="A click: full size"><img alt=""></div>
+    </div>
+  </div>
+  <div id="srz" class="rz" title="Drag: wider or narrower · double-click: as it was"></div>
+  <aside id="side"><div class="sj"><input class="sq" type="search" placeholder="Search entries  (Ctrl+Shift+F)" spellcheck="false" aria-label="Search entries"><div class="scols" title="Show only the entries of a colour (again: all)"></div><div class="stags"></div><div class="cal" tabindex="0" aria-label="Calendar"></div>
+    <div class="sh">Entries<button type="button" class="ssort" title="Put the entries in order of their dates, newest at the top">Sort</button></div><div class="stl"></div>
+    <div class="sf"><button type="button" class="scv" title="The journal’s canvas: cards, pictures, groups (Ctrl+G)"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" style="display:block"><rect x="1.8" y="2.4" width="5.4" height="4.4" rx="1"/><rect x="8.8" y="9.2" width="5.4" height="4.4" rx="1"/><path d="M7.2 4.6h2.3a1.6 1.6 0 0 1 1.6 1.6v3"/></svg></button><button type="button" class="szm" data-d="-1" title="Smaller text">A−</button><button type="button" class="szm" data-d="1" title="Larger text">A+</button><button type="button" class="sfold" title="Show the journal’s folder"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M1.8 12.5V4.2a1 1 0 0 1 1-1h3.3l1.5 1.6h5.1a1 1 0 0 1 1 1v1.4"/><path d="M1.8 12.5l2-5.2a1 1 0 0 1 .9-.6h9.2a.8.8 0 0 1 .8 1.1l-1.7 4.7a1 1 0 0 1-.9.6H2.8"/></svg></button><span class="ss"></span></div></div><div class="snt"><div class="shd">Outline</div><div class="sscroll"><div class="sol"></div><div class="sh">Linked here</div><div class="sbls"></div><div class="sh stgh">Tags</div><div class="sntg stags"></div></div><div class="sf"><span class="snf"></span></div></div></aside>
+</div>
+<div id="cvmenu"></div>
+<div id="menu" role="menu"></div>
+<div id="toast"></div>
+<div id="qs" class="modal"><div class="box"><input type="text" spellcheck="false" autocomplete="off" aria-label="Open or search"><div class="ql"></div><div class="qf"><span><kbd>↑↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Ctrl+Enter</kbd> a new tab</span><span><kbd>Shift+Enter</kbd> a new note</span></div></div></div>
+<div id="set" class="modal"><div class="box" tabindex="-1" role="dialog" aria-label="Settings"></div></div>
+<div id="zm"></div><div id="bdrop"></div>
+<script src="jhost-android.js"></script>
+<script src="katex/katex.min.js"></script>
+<script src="cm.js"></script>
+<script>
+'use strict';
+const {undo,redo,EditorSelection,RangeSetBuilder,ViewPlugin,codeFolding,foldEffect,unfoldEffect,foldedRanges,foldService,foldable,EditorState,Prec,StateField,StateEffect,Facet,Compartment,EditorView,Decoration,WidgetType,keymap,placeholder,history,historyKeymap,defaultKeymap,indentMore,indentLess,insertNewline,markdown,markdownLanguage,markdownKeymap,syntaxTree,ensureSyntaxTree,indentUnit,Strikethrough,TaskList,search,searchKeymap,highlightSelectionMatches,closeBrackets,closeBracketsKeymap}=CM;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastT=0;function toast(m,act){const t=$('#toast');t.textContent=m;t.classList.toggle('act',!!act);if(act){const b=document.createElement('button');b.type='button';b.textContent=act.t;b.onclick=()=>{t.classList.remove('on','act');act.fn()};t.append(b)}t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on','act'),act?7000:2600)}
+const COL={r:'Red',o:'Orange',y:'Yellow',g:'Green',c:'Cyan',b:'Blue',p:'Purple',k:'Pink',n:'Brown'},CK=Object.keys(COL),cvar=k=>`var(--c-${k})`;
+const chex=k=>getComputedStyle(document.documentElement).getPropertyValue('--c-'+k).trim();
+// an entry starts with its date: ## 2026-12-07 03:12, then its colour {b} and a title, if it has them
+const HEAD=/^## (\d{4}-\d{2}-\d{2})(?:[ T](\d{1,2}:\d{2}))?(?:\s+\{([a-z])\})?(?:\s+(.*?))?\s*$/;
+const J={host:window.jHost||null,dir:'',filter:{c:null,q:'',tag:null},t:0,saved:'',view:null,fold:new Set()};
+try{J.fold=new Set(JSON.parse(localStorage.getItem('journal.fold')||'[]'))}catch(x){}
+const JMD='Journal.md',JCV='Journal.canvas';   // the journal and its canvas, in the vault
+const ekey=e=>e.date+' '+e.time;
+const pad=n=>String(n).padStart(2,'0'),dayOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,timeOf=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const dateObj=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const longDate=s=>{const d=dateObj(s);return `${d.getDate()} ${MO[d.getMonth()]} ${d.getFullYear()}`};
+const TAGRE=/(^|[\s(])#([\p{L}\p{N}_\/-]*[\p{L}_\/-][\p{L}\p{N}_\/-]*)/gu;
+/* ---------- the entries: read from the text (each from its date line to the next) ---------- */
+function entries(D){const out=[];for(let i=1;i<=D.lines;i++){const L=D.line(i);if(!L.text.startsWith('## '))continue;const m=HEAD.exec(L.text);if(m)out.push({line:i,from:L.from,hto:L.to,date:m[1],time:m[2]||'',c:COL[m[3]]?m[3]:'',title:(m[4]||'').trim()})}
+  for(let k=0;k<out.length;k++){const e=out[k],nx=out[k+1];e.to=nx?nx.from-1:D.length;e.body=e.hto<e.to?D.sliceString(e.hto+1,e.to):'';e.words=(e.body.match(/[\p{L}\p{N}'’]+/gu)||[]).length;e.tags=[...new Set([...e.body.matchAll(TAGRE)].map(m=>m[2].toLowerCase()))]}
+  return out}
+const entryAt=(D,pos)=>{let r=null;for(const e of entries(D)){if(e.from<=pos)r=e;else break}return r};
+const shown=e=>(!J.filter.c||e.c===J.filter.c)&&(!J.filter.tag||e.tags.includes(J.filter.tag))&&(!J.filter.q||(e.date+' '+e.title+' '+e.body).toLowerCase().includes(J.filter.q.toLowerCase()));
+/* ---------- drawing Markdown as Obsidian does: what it means shows; its marks show (faint) only where the cursor is ---------- */
+const MAINF=Facet.define({combine:v=>v.some(Boolean)}),READF=Facet.define({combine:v=>v.some(Boolean)});
+class JW extends WidgetType{constructor(k,o){super();this.k=k;this.o=o||{};this.s=JSON.stringify(this.o)}eq(x){return x.k===this.k&&x.s===this.s}
+  toDOM(view){const k=this.k,o=this.o;let e;
+    if(k==='date'){e=document.createElement('span');e.className='jdate';if(o.c)e.style.setProperty('--jc',cvar(o.c));const wd=WD[dateObj(o.date).getDay()];
+      e.innerHTML=`<span class="jdf${o.f?' on':''}" title="${o.f?'Show it':'Fold it away'}">▾</span><span class="jdw">${wd}</span><span class="jdd" title="Show it on the calendar">${esc(longDate(o.date))}</span>${o.time?`<span class="jdt">${esc(o.time)}</span>`:''}${o.title?`<span class="jdti">${esc(o.title)}</span>`:''}<span class="jdots">${CK.map((c,i)=>`<i data-c="${c}" style="--dc:${cvar(c)}" class="${o.c===c?'on':''}" title="${COL[c]} (Alt+${i+1})"></i>`).join('')}<i class="x" data-c="" title="No colour (Alt+0)"></i></span><span class="jdn">${o.words} word${o.words===1?'':'s'}</span>`;
+      e.addEventListener('mousedown',ev=>{const f=ev.target.closest('.jdf');if(f){ev.preventDefault();ev.stopPropagation();foldEntry(o.k);return}if(ev.target.closest('.jdd')){ev.preventDefault();ev.stopPropagation();calShow(o.date);return}const d=ev.target.closest('.jdots i');if(!d)return;ev.preventDefault();ev.stopPropagation();setColour(o.pos,d.dataset.c)})}
+    else if(k==='m'||k==='md'){e=document.createElement(k==='md'?'div':'span');e.className=k==='md'?'we-dm':'we-im';try{katex.render(o.t,e,{displayMode:k==='md',throwOnError:false})}catch(x){e.textContent=o.t}}
+    else if(k==='img'){e=document.createElement('span');e.className='we-img';const i=document.createElement('img');i.src=imgSrc(o.src);i.alt=o.alt||'';i.draggable=false;e.append(i)}
+    else if(k==='bul'){e=document.createElement('span');e.className='we-bul'+(o.f?' f':'')}
+    else if(k==='hr'){e=document.createElement('span');e.className='we-hrw'}
+    else if(k==='coi'){e=document.createElement('span');e.className='we-coi';e.textContent=o.t}
+    else if(k==='hid'){e=document.createElement('div');e.className='jhid';e.textContent=`⋯ ${o.n} entr${o.n===1?'y':'ies'} not shown`}
+    else if(k==='fold'){e=document.createElement('div');e.className='jfold';e.textContent=`⋯ ${o.n} word${o.n===1?'':'s'}`;e.title='Folded · a click shows it';e.addEventListener('mousedown',ev=>{ev.preventDefault();ev.stopPropagation();foldEntry(o.k)})}
+    else if(k==='task'){e=document.createElement('input');e.type='checkbox';e.className='we-task';e.checked=o.x;e.addEventListener('mousedown',ev=>{ev.preventDefault();ev.stopPropagation();if(!view.state.facet(EditorView.editable))return;const t=view.state.doc.sliceString(o.pos,o.pos+3);view.dispatch({changes:{from:o.pos,to:o.pos+3,insert:t==='[ ]'?'[x]':'[ ]'}})})}
+    return e}
+  ignoreEvent(ev){return this.k==='task'||this.k==='fold'||this.k==='date'&&!!(ev.target&&ev.target.closest&&ev.target.closest('.jdots,.jdf,.jdd'))}}
+const wid=(k,o,block)=>Decoration.replace({widget:new JW(k,o),...(block?{block:true}:{})});
+const imgSrc=s=>/^(data:|https?:|blob:)/.test(s)?s:J.host&&J.dir?J.host.fileSrc(J.dir.replace(/[\\/]$/,'')+'/'+dec(s)):s;
+const colMatches=t=>{const out=[];for(const m of t.matchAll(/\*([a-z]):((?:[^*\n])+?)\*/g))if(COL[m[1]])out.push({a:m.index,b:m.index+m[0].length,c:m[1]});return out};
+const CALLOUT={note:'#5aa9ff',info:'#5aa9ff',todo:'#5aa9ff',abstract:'#53dfdd',summary:'#53dfdd',tip:'#53dfdd',hint:'#53dfdd',important:'#53dfdd',success:'#44cf6e',check:'#44cf6e',done:'#44cf6e',question:'#e9973f',help:'#e9973f',faq:'#e9973f',warning:'#e9973f',caution:'#e9973f',attention:'#e9973f',failure:'#fb464c',fail:'#fb464c',missing:'#fb464c',danger:'#fb464c',error:'#fb464c',bug:'#fb464c',example:'#a882ff',quote:'#9e9e9e',cite:'#9e9e9e'};
+function decos(st){const D=st.doc,main=st.facet(MAINF),reading=st.facet(READF),tree=ensureSyntaxTree(st,D.length,300)||syntaxTree(st),out=[],R=reading?[]:st.selection.ranges,code=[];
+  const on=(a,b)=>R.some(r=>r.from<=b&&r.to>=a),curL=new Set();for(const r of R){const a=D.lineAt(r.from).number,b=D.lineAt(r.to).number;for(let i=a;i<=b;i++)curL.add(i)}
+  const mark=(a,b,c,at)=>{if(b>a)out.push(Decoration.mark({class:c,...(at?{attributes:at}:{})}).range(a,b))},line=(p,c,at)=>out.push(Decoration.line({class:c,...(at?{attributes:at}:{})}).range(D.lineAt(p).from));
+  // a mark: hidden, or (the cursor at it) shown faint
+  const mk=(a,b,show)=>{if(b<=a)return;if(show)mark(a,b,'we-mk');else out.push(Decoration.replace({}).range(a,b))};
+  const E=main?entries(D):[],EH=new Set(E.map(e=>e.line)),co=new Set(),fd=new Set();foldedRanges(st).between(0,D.length,a=>{fd.add(a)});
+  tree.iterate({enter:n=>{const nm=n.name;let m;
+    if((m=/^ATXHeading(\d)$/.exec(nm))){const ln=D.lineAt(n.from);if(EH.has(ln.number))return false;line(n.from,'we-h'+m[1]);const h=n.node.getChild('HeaderMark');if(h)mk(h.from,Math.min(h.to+1,ln.to),curL.has(ln.number));return}
+    if(nm==='FencedCode'||nm==='CodeBlock'){for(let p=n.from;p<=n.to;){const L=D.lineAt(p);line(L.from,'we-pre');p=L.to+1}code.push([n.from,n.to]);return false}
+    if(nm==='InlineCode'){code.push([n.from,n.to]);const sh=on(n.from,n.to);const cm=n.node.getChildren('CodeMark');mark(cm.length?cm[0].to:n.from,cm.length>1?cm[cm.length-1].from:n.to,'we-code');for(const c of cm)mk(c.from,c.to,sh);return false}
+    if(nm==='StrongEmphasis'||nm==='Emphasis'||nm==='Strikethrough'){const t=D.sliceString(n.from,n.to);if(nm==='Emphasis'&&/^\*[a-z]:/.test(t))return;
+      mark(n.from,n.to,nm==='StrongEmphasis'?'we-b':nm==='Emphasis'?'we-i':'we-s');const sh=on(n.from,n.to);for(const c of n.node.getChildren(nm==='Strikethrough'?'StrikethroughMark':'EmphasisMark'))mk(c.from,c.to,sh);return}
+    if(nm==='Image'){const t=D.sliceString(n.from,n.to),q=/^!\[([^\]]*)\]\(([^)\s]+)/.exec(t);if(q&&!on(n.from,n.to))out.push(wid('img',{src:q[2],alt:q[1]}).range(n.from,n.to));return false}
+    if(nm==='Link'){const ms=n.node.getChildren('LinkMark');if(ms.length>=2){mark(ms[0].to,ms[1].from,'we-a');const sh=on(n.from,n.to);mk(ms[0].from,ms[0].to,sh);mk(ms[1].from,n.to,sh)}return false}
+    if(nm==='Blockquote'){const L0=D.lineAt(n.from),c=/^>\s*\[!([A-Za-z-]+)\][+-]?\s*(.*)$/.exec(L0.text);
+      if(c){const col=CALLOUT[c[1].toLowerCase()]||'#5aa9ff';let last=L0;for(let p=n.from;p<=n.to;){const L=D.lineAt(p);last=L;co.add(L.number);line(L.from,'we-co'+(L===L0||L.from===L0.from?' we-co-t':''),{style:`--co:${col}`});p=L.to+1}
+        out.push(Decoration.line({class:'we-co-e'}).range(last.from));
+        if(!curL.has(L0.number)){const pre=/^>\s*\[![A-Za-z-]+\][+-]?\s*/.exec(L0.text)[0];if(c[2])out.push(Decoration.replace({}).range(L0.from,L0.from+pre.length));else out.push(wid('coi',{t:c[1][0].toUpperCase()+c[1].slice(1).toLowerCase()}).range(L0.from,L0.from+pre.length))}return}
+      for(let p=n.from;p<=n.to;){const L=D.lineAt(p);line(L.from,'we-bq');p=L.to+1}return}
+    if(nm==='QuoteMark'){const L=D.lineAt(n.from);if(co.has(L.number)&&L.from===D.lineAt(n.from).from&&/^>\s*\[!/.test(L.text))return;mk(n.from,Math.min(n.to+1,L.to),curL.has(L.number));return}
+    if(nm==='HorizontalRule'){if(!curL.has(D.lineAt(n.from).number))out.push(wid('hr').range(n.from,n.to));return}
+    if(nm==='ListMark'){const t=D.sliceString(n.from,n.to),L=D.lineAt(n.from),task=/^\s*[-*+]\s+\[[ xX]\]/.test(L.text);
+      const ind=/^[ \t]*/.exec(L.text)[0];for(let i=0,u=0;i<ind.length;){const s=ind[i]==='\t'?1:Math.min(4,ind.length-i);mark(L.from+i,L.from+i+s,'we-ind');i+=s;u++}
+      if(/^[-*+]$/.test(t)&&!task&&!on(n.from,n.to+1))out.push(wid('bul',fd.has(L.to)?{f:1}:null).range(n.from,n.to));if(task&&!on(n.from,n.to+5))out.push(Decoration.replace({}).range(n.from,Math.min(n.to+1,L.to)));return}
+    if(nm==='TaskMarker'){const t=D.sliceString(n.from,n.to);if(!on(n.from,n.to))out.push(wid('task',{x:/x/i.test(t),pos:n.from}).range(n.from,n.to));if(/x/i.test(t)){const L=D.lineAt(n.from);mark(Math.min(n.to+1,L.to),L.to,'we-done')}return}}});
+  const inCode=(a,b)=>code.some(([x,y])=>a<y&&b>x),all=D.toString(),DM=[];
+  for(const q of all.matchAll(/\$\$([\s\S]+?)\$\$/g)){const a=q.index,b=a+q[0].length;if(inCode(a,b))continue;DM.push([a,b]);if(on(a,b)){mark(a,b,'we-msrc');continue}const La=D.lineAt(a),Lb=D.lineAt(b);out.push(wid('md',{t:q[1].trim()},La.from===a&&Lb.to===b&&La.number!==Lb.number).range(a,b))}
+  const inDM=(a,b)=>DM.some(([x,y])=>a<y&&b>x),q=main?J.filter.q.trim().toLowerCase():'';
+  for(let i=1;i<=D.lines;i++){const L=D.line(i),t=L.text;if(!t||EH.has(i))continue;
+    for(const m of t.matchAll(/(?<![\\$])\$(?!\$)((?:\\.|[^$\\\n])+?)\$(?!\$)/g)){const a=L.from+m.index,b=a+m[0].length;if(inCode(a,b)||inDM(a,b)||!m[1].trim())continue;if(on(a,b))mark(a,b,'we-msrc');else out.push(wid('m',{t:m[1]}).range(a,b))}
+    // ==highlight==: highlighted as soon as there is something in it; its marks faint while the cursor is at it, else hidden
+    for(const m of t.matchAll(/==([^=\n]+?)==/g)){const a=L.from+m.index,b=a+m[0].length;if(inCode(a,b)||inDM(a,b))continue;mark(a+2,b-2,'we-hl');const sh=on(a,b);mk(a,a+2,sh);mk(b-2,b,sh)}
+    for(const m of colMatches(t)){const a=L.from+m.a,b=L.from+m.b;if(inCode(a,b))continue;mark(a+3,b-1,'we-col',{style:`--cc:${cvar(m.c)}`});const sh=on(a,b);mk(a,a+3,sh);mk(b-1,b,sh)}
+    for(const m of t.matchAll(/\[\[([^\[\]\n|]+)(?:\|([^\[\]\n]+))?\]\]/g)){const a=L.from+m.index,b=a+m[0].length;if(inCode(a,b))continue;const sh=on(a,b);if(m[2]){mark(a+3+m[1].length,b-2,'we-wl');mk(a,a+3+m[1].length,sh)}else{mark(a+2,b-2,'we-wl');mk(a,a+2,sh)}mk(b-2,b,sh)}
+    if(!/^#{1,6}\s/.test(t))for(const m of t.matchAll(TAGRE)){const a=L.from+m.index+m[1].length,b=a+1+m[2].length;if(!inCode(a,b))mark(a,b,'we-tag',{'data-tag':m[2].toLowerCase()})}
+    if(q)for(let x=t.toLowerCase().indexOf(q);x>=0;x=t.toLowerCase().indexOf(q,x+q.length))mark(L.from+x,L.from+x+q.length,'jq')}
+  // the entries: each date drawn (its line as written while the cursor is on it), room after each; those filtered out folded away
+  const hidR=[],folded=[];let run=null;
+  E.forEach((e,k)=>{if(!shown(e)){if(run&&run.to===e.from-1){run.to=e.to;run.n++}else{run={from:e.from,to:e.to,n:1};hidR.push(run)}return}
+    const f=J.fold.has(ekey(e))&&e.to>e.hto+1&&!R.some(r=>r.from>e.hto&&r.from<=e.to);
+    line(e.from,'jh'+(k===0?' jfirst':'')+(curL.has(e.line)?' jh-raw':''));if(!curL.has(e.line))out.push(wid('date',{date:e.date,time:e.time,c:e.c,title:e.title,words:e.words,pos:e.from,k:ekey(e),f}).range(e.from,e.hto));
+    if(f){out.push(wid('fold',{n:e.words,k:ekey(e)},true).range(e.hto+1,e.to));folded.push([e.hto+1,e.to])}else if(e.to>e.hto)line(e.to,'jend');else line(e.from,'jend')});
+  for(const h of hidR)out.push(wid('hid',{n:h.n},true).range(h.from,h.to));
+  const keepW=d=>d.value.widget&&(d.value.widget.k==='hid'||d.value.widget.k==='fold');
+  const kept=hidR.length||folded.length?out.filter(d=>keepW(d)||!hidR.some(h=>d.from<=h.to&&d.to>=h.from)&&!folded.some(([a,b])=>d.from>=a&&d.from<=b)):out;
+  try{return Decoration.set(kept,true)}catch(x){console.warn('decos',x);return Decoration.none}}
+const REDRAW=StateEffect.define();
+const live=StateField.define({create:s=>decos(s),update:(v,tr)=>tr.docChanged||tr.selection||tr.reconfigured||tr.effects.some(e=>e.is(REDRAW))||isFoldFx(tr)?decos(tr.state):v,provide:f=>EditorView.decorations.from(f)});
+const redraw=()=>J.view&&J.view.dispatch({effects:REDRAW.of(null)});
+/* ---------- writing as in Obsidian: a mark with nothing selected takes the word the cursor is in (or opens an empty pair
+   to type into, drawn as it is typed); again on it takes it off; * _ = ~ ` $ typed over a selection put it round it, one at
+   a time (== is = twice); brackets close themselves; a link pasted over words makes them a link; Ctrl+L a task ---------- */
+const wordAt=(s,p)=>{const L=s.doc.lineAt(p),t=L.text,i=p-L.from;let a=i,b=i;while(a>0&&/[\p{L}\p{N}_'’-]/u.test(t[a-1]))a--;while(b<t.length&&/[\p{L}\p{N}_'’-]/u.test(t[b]))b++;return a<b?{from:L.from+a,to:L.from+b}:null};
+function fmt(m){return v=>{const s=v.state,n=m.length;let r=s.selection.main;
+  if(r.empty){const L=s.doc.lineAt(r.head),t=L.text;
+    const re=new RegExp(m.replace(/[*=~`$]/g,'\\$&')+'(.+?)'+m.replace(/[*=~`$]/g,'\\$&'),'g');for(const q of t.matchAll(re)){const a=L.from+q.index,b=a+q[0].length;if(r.head>=a&&r.head<=b&&!(m==='*'&&(t[q.index-1]==='*'||t[q.index+q[0].length]==='*'))){v.dispatch({changes:[{from:a,to:a+n,insert:''},{from:b-n,to:b,insert:''}],selection:{anchor:Math.max(a,Math.min(b-2*n,r.head-n))}});return true}}
+    const w=wordAt(s,r.head);if(w){v.dispatch({changes:[{from:w.from,insert:m},{from:w.to,insert:m}],selection:{anchor:r.head+n}});return true}
+    v.dispatch({changes:{from:r.head,insert:m+m},selection:{anchor:r.head+n}});return true}
+  const before=s.doc.sliceString(Math.max(0,r.from-n),r.from),after=s.doc.sliceString(r.to,r.to+n),inner=s.doc.sliceString(r.from,r.to);
+  if(before===m&&after===m){v.dispatch({changes:[{from:r.from-n,to:r.from,insert:''},{from:r.to,to:r.to+n,insert:''}],selection:{anchor:r.from-n,head:r.to-n}});return true}
+  if(inner.startsWith(m)&&inner.endsWith(m)&&inner.length>=2*n){v.dispatch({changes:{from:r.from,to:r.to,insert:inner.slice(n,-n)},selection:{anchor:r.from,head:r.to-2*n}});return true}
+  v.dispatch({changes:[{from:r.from,insert:m},{from:r.to,insert:m}],selection:{anchor:r.from+n,head:r.to+n}});return true}}
+function head(lv){return v=>{const s=v.state,L=s.doc.lineAt(s.selection.main.head);if(HEAD.test(L.text)&&v.state.facet(MAINF))return true;const h='#'.repeat(lv)+' ',x=L.text.replace(/^#{1,6}\s+/,''),nt=L.text.startsWith(h)?x:h+x;v.dispatch({changes:{from:L.from,to:L.to,insert:nt},selection:{anchor:L.from+nt.length}});return true}}
+function list(num){return v=>{const s=v.state,a=s.doc.lineAt(s.selection.main.from),b=s.doc.lineAt(s.selection.main.to),ch=[];let n=0;const re=num?/^(\s*)\d+[.)]\s+/:/^(\s*)[-*+]\s+(?!\[)/,has=[];
+  for(let i=a.number;i<=b.number;i++)has.push(re.test(s.doc.line(i).text));const off=has.every(Boolean);
+  for(let i=a.number;i<=b.number;i++){const L=s.doc.line(i),x=L.text.replace(/^(\s*)(?:[-*+]|\d+[.)])\s+/,'$1');ch.push({from:L.from,to:L.to,insert:off?x:x.replace(/^(\s*)/,`$1${num?(++n)+'. ':'- '}`)})}v.dispatch({changes:ch});return true}}
+function task(v){const s=v.state,ch=[];const a=s.doc.lineAt(s.selection.main.from).number,b=s.doc.lineAt(s.selection.main.to).number;
+  for(let i=a;i<=b;i++){const L=s.doc.line(i),t=L.text;let m;if((m=/^(\s*[-*+]\s+)\[([ xX])\]/.exec(t)))ch.push({from:L.from+m[1].length,to:L.from+m[1].length+3,insert:m[2]===' '?'[x]':'[ ]'});else if((m=/^(\s*)(?:[-*+]\s+)?/.exec(t)))ch.push({from:L.from,to:L.from+m[0].length,insert:m[1]+'- [ ] '})}
+  if(ch.length)v.dispatch({changes:ch});return true}
+function link(v){const s=v.state,r=s.selection.main,t=s.doc.sliceString(r.from,r.to);v.dispatch({changes:{from:r.from,to:r.to,insert:`[${t}]()`},selection:{anchor:r.from+t.length+3}});return true}
+const WRAP={'*':'*','_':'_','=':'=','~':'~','`':'`','$':'$'};
+const wrapInput=EditorView.inputHandler.of((v,from,to,text)=>{if(text.length!==1||from===to)return false;const m=WRAP[text];if(!m)return false;const s=v.state;if(s.doc.sliceString(from,to).includes('\n')&&m!=='$')return false;
+  v.dispatch({changes:[{from,insert:m},{from:to,insert:m}],selection:{anchor:from+m.length,head:to+m.length}});return true});
+// typing on the line above the first entry (with nothing there yet): today's entry is begun for it
+const leadInput=EditorView.inputHandler.of((v,from,to,text)=>{const s=v.state;if(from===to&&text!=='\n'&&s.doc.lineAt(from).number===1&&!s.doc.line(1).text.trim()&&s.selection.ranges.length===1){newEntry(text);return true}return false});
+// ;r … ;n: write in a colour from here (as in Gridnotes)
+const colInput=EditorView.inputHandler.of((v,from,to,text)=>{if(!COL[text])return false;const s=v.state;if(from<1||s.doc.sliceString(from-1,from)!==';'||(from>=2&&s.doc.sliceString(from-2,from-1)===';'))return false;
+  v.dispatch({changes:{from:from-1,to,insert:`*${text}:*`},selection:{anchor:from+2}});return true});
+const mdEvents=EditorView.domEventHandlers({paste(e,v){const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();e.stopPropagation();imgRef(f).then(ref=>{if(ref)insertImg(v,ref)});return true}
+    const t=(e.clipboardData&&e.clipboardData.getData('text/plain')||'').trim(),r=v.state.selection.main;if(!r.empty&&/^https?:\/\/\S+$/.test(t)){e.preventDefault();const w=v.state.doc.sliceString(r.from,r.to);v.dispatch({changes:{from:r.from,to:r.to,insert:`[${w}](${t})`}});return true}return false},
+  // a link drawn as a link (its marks hidden): a click follows it, as in Obsidian; with the marks showing, a click writes in it
+  mousedown(e,v){if(e.button!==0)return false;
+    const wl=e.target.closest&&e.target.closest('.we-wl');if(wl&&!v.state.facet(READF)){const p=v.posAtDOM(wl),L=v.state.doc.lineAt(p),i=p-L.from;let m=null;for(const q of L.text.matchAll(/\[\[([^\[\]\n|]+)(?:\|([^\[\]\n]+))?\]\]/g))if(q.index<=i&&i<=q.index+q[0].length)m=q;
+      if(m){const shown=v.state.selection.ranges.some(r=>r.from<=L.from+m.index+m[0].length&&r.to>=L.from+m.index);if(e.ctrlKey||e.metaKey||!shown){e.preventDefault();linkOpen(m[1]);return true}}}
+    const a=e.target.closest&&e.target.closest('.we-a');if(a){const p=v.posAtDOM(a),L=v.state.doc.lineAt(p),i=p-L.from,t=L.text,o=t.lastIndexOf('[',i),m=/^\[[^\]]*\]\((\S+?)\)/.exec(t.slice(o));
+      const shown=m&&v.state.selection.ranges.some(r=>r.from<=L.from+o+m[0].length&&r.to>=L.from+o);if(m&&(e.ctrlKey||e.metaKey||!shown)&&/^https?:/.test(m[1])&&v.state.facet(EditorView.editable)){e.preventDefault();openUrl(m[1]);return true}return false}
+    const bu=e.target.closest&&e.target.closest('.we-bul');if(bu&&(v.state.facet(MAINF)||v.state.facet(NOTEF))&&!v.state.facet(READF)){e.preventDefault();bulDown(e,v,bu);return true}
+    const tg=e.target.closest&&e.target.closest('.we-tag');if(tg&&v.state.facet(MAINF)){e.preventDefault();tagFilter(tg.dataset.tag);return true}if(tg&&v.state.facet(NOTEF)){e.preventDefault();qsOpen('name','#'+tg.dataset.tag);return true}return false}});
+function openUrl(u){if(J.host&&J.host.openUrl)J.host.openUrl(u);else window.open(u,'_blank','noopener')}
+// a picture: kept beside the journal (in the desktop app), else in the text itself
+async function imgRef(f){try{const buf=new Uint8Array(await f.arrayBuffer());const ext=(f.type.split('/')[1]||'png').replace('jpeg','jpg').replace(/[^a-z0-9]/g,'').slice(0,5)||'png';
+    if(J.host){let h=0;for(let i=0;i<buf.length;i+=Math.max(1,buf.length>>12))h=(h*31+buf[i])>>>0;return await J.host.attach(`img-${Date.now().toString(36)}-${h.toString(36)}.${ext}`,buf)}
+    return await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f)})}catch(x){toast('The picture could not be added: '+(x.message||x));return ''}}
+function insertImg(v,ref){const s=v.state,p=s.selection.main.head,L=s.doc.lineAt(p),ins=(L.text.trim()?'\n':'')+`![](${ref})`+'\n';v.dispatch({changes:{from:L.to,insert:ins},selection:{anchor:L.to+ins.length}});v.focus()}
+// what writing has, in the journal and in a card alike
+function mdExt(extra){return [history(),EditorView.lineWrapping,markdown({base:markdownLanguage,extensions:[Strikethrough,TaskList]}),live,
+  EditorState.languageData.of(()=>[{closeBrackets:{brackets:['(','[','{','"']}}]),closeBrackets(),highlightSelectionMatches(),wrapInput,colInput,mdEvents,indentUnit.of('    '),
+  Prec.high(keymap.of([...(extra||[]),{key:'Mod-b',run:fmt('**')},{key:'Mod-i',run:fmt('*')},{key:'Mod-Shift-h',run:fmt('==')},{key:'Mod-e',run:fmt('`')},{key:'Mod-m',run:fmt('$')},{key:'Mod-Shift-x',run:fmt('~~')},
+    {key:'Mod-1',run:head(1)},{key:'Mod-2',run:head(2)},{key:'Mod-3',run:head(3)},{key:'Mod-4',run:head(4)},{key:'Mod-Shift-8',run:list(false)},{key:'Mod-Shift-7',run:list(true)},{key:'Mod-l',run:task},{key:'Mod-k',run:link},
+    {key:'Shift-Enter',run:insertNewline},{key:'Tab',run:indentMore},{key:'Shift-Tab',run:indentLess}])),
+  keymap.of([...closeBracketsKeymap,...markdownKeymap,...searchKeymap,...historyKeymap,...defaultKeymap]),EditorView.contentAttributes.of({spellcheck:'true'})]}
+/* ---------- entries: Shift+→ on an empty line (or a click on today at the top) begins one, dated now, at the top; Alt+1–9
+   its colour (Alt+0 none); newest first ---------- */
+function newEntry(first){const v=J.view,s=v.state,now=new Date(),h=`## ${dayOf(now)} ${timeOf(now)}`;
+  const f=first||'',lead=s.doc.line(1).text.trim()==='',at=lead?s.doc.line(1).to:0,insert=lead?'\n'+h+'\n'+f:'\n'+h+'\n'+f+'\n',cur=at+1+h.length+1+f.length;
+  if(J.filter.c||J.filter.q||J.filter.tag){J.filter={c:null,q:'',tag:null};$('#side .sq').value=''}
+  v.dispatch({changes:{from:at,insert},selection:{anchor:cur},effects:EditorView.scrollIntoView(cur,{y:'center'})});v.focus();sideDraw();return true}
+function foldEntry(k){if(J.fold.has(k))J.fold.delete(k);else J.fold.add(k);try{localStorage.setItem('journal.fold',JSON.stringify([...J.fold].slice(-500)))}catch(x){}redraw()}
+function setColour(pos,c){const v=J.view,L=v.state.doc.lineAt(pos),m=HEAD.exec(L.text);if(!m)return;const nt=`## ${m[1]}${m[2]?' '+m[2]:''}${c?` {${c}}`:''}${m[4]?' '+m[4]:''}`;v.dispatch({changes:{from:L.from,to:L.to,insert:nt}});toast(c?`${COL[c]} entry`:'No colour')}
+function colourHere(c){return v=>{const e=entryAt(v.state.doc,v.state.selection.main.head);if(!e){toast('Begin an entry first: Shift+→ on an empty line');return true}setColour(e.from,c);return true}}
+function shiftRight(v){const s=v.state,r=s.selection.main;if(!r.empty||s.selection.ranges.length>1)return false;if(s.doc.lineAt(r.head).text.trim()!=='')return false;return newEntry()}
+function sortEntries(){const v=J.view,D=v.state.doc,E=entries(D);if(E.length<2){toast('Already in order');return}const pre=D.sliceString(0,E[0].from);
+  const parts=E.map((e,i)=>({e,i,t:D.sliceString(e.from,e.to).replace(/\n*$/,'')})).sort((a,b)=>(b.e.date+' '+(b.e.time||'99:99')).localeCompare(a.e.date+' '+(a.e.time||'99:99'))||a.i-b.i);
+  const txt=pre+parts.map(p=>p.t).join('\n')+'\n';if(txt===D.toString()){toast('Already in order: newest at the top');return}v.dispatch({changes:{from:0,to:D.length,insert:txt}});toast('In order: newest at the top · Ctrl+Z: as it was')}
+/* ---------- the side: search, colours, tags, the entries by month ---------- */
+let sideT=0;const sideSoon=()=>{clearTimeout(sideT);sideT=setTimeout(sideDraw,160)};
+function tagFilter(t){J.filter.tag=J.filter.tag===t?null:t;redraw();sideDraw();if(J.filter.tag)toast('#'+t+' · its entries only (again: all)')}
+function sideDraw(){if(T.cur&&T.cur.kind==='note'){noteSide(T.cur);return}if(T.cur&&T.cur.kind!=='journal')return;const v=J.view;if(!v)return;const D=v.state.doc,E=entries(D),cur=entryAt(D,v.state.selection.main.head),used=new Map(),tags=new Map();for(const e of E){if(e.c)used.set(e.c,(used.get(e.c)||0)+1);for(const t of e.tags)tags.set(t,(tags.get(t)||0)+1)}
+  $('#side .scols').innerHTML=CK.map(c=>`<button type="button" data-c="${c}" style="--dc:${cvar(c)}" class="${used.has(c)?'used':''}${J.filter.c===c?' on':''}" title="${COL[c]}${used.has(c)?': '+used.get(c):''}"></button>`).join('');
+  $('#side .stags').innerHTML=[...tags].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,30).map(([t,n])=>`<button type="button" data-t="${esc(t)}" class="${J.filter.tag===t?'on':''}" title="${n} entr${n===1?'y':'ies'}">#${esc(t)}</button>`).join('');
+  let h='',mo='';for(const e of E){if(!shown(e))continue;const d=dateObj(e.date),m=MO[d.getMonth()]+' '+d.getFullYear();if(m!==mo){mo=m;h+=`<div class="sm">${m}</div>`}
+    const first=(e.title||e.body.replace(/[#*=_~`>$\[\]()!-]/g,'').trim().split('\n').find(x=>x.trim())||'').trim();
+    h+=`<button type="button" class="se${cur===e?' cur':''}" data-p="${e.from}" style="${e.c?'--dc:'+cvar(e.c):''}" title="${esc(longDate(e.date)+(e.time?' · '+e.time:'')+' · '+e.words+' words')}"><span class="sd"></span><span class="sn">${WD[d.getDay()].slice(0,3)} ${d.getDate()}</span><span class="stt">${esc(first.slice(0,80))||'<i style="color:#555">empty</i>'}</span></button>`}
+  $('#side .stl').innerHTML=h||`<div class="sm" style="font-weight:400">${E.length?'None shown':'No entries yet · Shift+→ begins one'}</div>`;
+  const tw=E.reduce((s,e)=>s+e.words,0);$('#side .ss').textContent=`${E.length} entr${E.length===1?'y':'ies'} · ${tw} words`;topDraw(E);calDraw(E)}
+$('#side .scols').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;J.filter.c=J.filter.c===b.dataset.c?null:b.dataset.c;redraw();sideDraw()});
+$('#side .stags').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tagFilter(b.dataset.t)});
+$('#side .stl').addEventListener('click',e=>{const b=e.target.closest('.se');if(!b)return;if(T.cur!==T.list[0])tabAct(T.list[0],{focus:false});const v=J.view,p=+b.dataset.p,L=v.state.doc.lineAt(p),nx=L.to<v.state.doc.length?v.state.doc.lineAt(L.to+1):L;v.dispatch({selection:{anchor:nx.to},effects:EditorView.scrollIntoView(p,{y:'start',yMargin:60})});v.focus()});
+$('#side .sq').addEventListener('input',e=>{J.filter.q=e.target.value;redraw();sideDraw()});
+$('#side .sq').addEventListener('keydown',e=>{if(e.key==='Escape'){e.target.value='';J.filter.q='';redraw();sideDraw();J.view.focus()}else if(e.key==='Enter'){J.view.focus()}});
+$('#side .ssort').addEventListener('click',sortEntries);
+$('#side .sfold').addEventListener('click',()=>vReveal(JMD));
+$('#side .scv').addEventListener('click',()=>cvOpen());
+for(const b of document.querySelectorAll('#side .szm'))b.addEventListener('click',()=>zoomText(+b.dataset.d));
+// the top: today, like a title
+function topDraw(E){const now=new Date(),d=dayOf(now),T=(E||entries(J.view.state.doc)).filter(e=>e.date===d);$('#top .tw').textContent=WD[now.getDay()];$('#top .td').textContent=longDate(d);
+  $('#top .th').innerHTML=PHONE?(T.length?`Today: ${T.length} entr${T.length===1?'y':'ies'} · a tap goes there`:`Start typing, or tap here, to begin today’s entry`):T.length?`Today: ${T.length} entr${T.length===1?'y':'ies'} · a click goes there · <kbd>Shift+→</kbd> on an empty line: another`:`Start typing, or <kbd>Shift+→</kbd> on an empty line, to begin today’s entry`}
+$('#top').addEventListener('mousedown',e=>{e.preventDefault();const v=J.view,T=entries(v.state.doc).find(x=>x.date===dayOf(new Date()));if(!T){newEntry();return}
+  v.dispatch({selection:{anchor:T.to},effects:EditorView.scrollIntoView(T.to,{y:'center'})});v.focus()});
+function zoomText(d){const f=Math.max(12,Math.min(26,(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||16)+d));document.documentElement.style.setProperty('--fs',f+'px');try{localStorage.setItem('journal.fs',f)}catch(x){}}
+/* ---------- kept: the journal file a moment after each change (and when the window closes) ---------- */
+function saveSoon(){clearTimeout(J.t);J.t=setTimeout(saveNow,500)}
+async function saveNow(){clearTimeout(J.t);const t=J.view.state.doc.toString();if(t===J.saved)return true;try{if(J.host)await J.host.save(t);else localStorage.setItem('journal.text',t);J.saved=t;return true}catch(x){toast('Not saved: '+(x.message||x));return false}}
+addEventListener('beforeunload',()=>{if(J.host)return;try{for(const t of T.list)if(t.kind==='note')noteSaveNow(t);if(J.view)localStorage.setItem('journal.text',J.view.state.doc.toString());if(CV.loaded)localStorage.setItem('journal.canvas',JSON.stringify(CV.data))}catch(x){}});
+function mainState(text){return EditorState.create({doc:text,selection:{anchor:0},extensions:[MAINF.of(true),rippleExt,leadInput,search({top:true}),outl(),...mdExt([...OUTK,{key:'Shift-ArrowRight',run:shiftRight},...CK.map((c,i)=>({key:'Alt-'+(i+1),run:colourHere(c)})),{key:'Alt-0',run:colourHere('')}]),
+  EditorView.updateListener.of(u=>{if(u.docChanged){saveSoon();sideSoon()}else if(u.selectionSet)sideSoon()}),EditorView.contentAttributes.of({'aria-label':'Journal'})]})}
+/* ==================== the canvas (Ctrl+G): Obsidian's JSON Canvas, kept as Journal.canvas beside the journal ====================
+   Text cards (written with the same editor: double-click or Enter), pictures (paste, drop, or the picture button), groups (G
+   round what is picked; a group carries what is in it), connectors (drag from a card's side; let go on empty canvas: a new
+   card there). Shift+arrow on a card: a new card that way, joined to it (brainstorming). Alt+1–9 colours, Delete, Ctrl+Z.
+   The wheel moves around (Ctrl+wheel: zoom), a drag on empty canvas picks what it covers (Space or the middle button: moves). */
+const CV={path:JCV,on:false,loaded:false,data:{nodes:[],edges:[]},z:1,px:0,py:0,sel:new Set(),esel:null,ed:null,views:new Map(),undo:[],redo:[],t:0,saved:'',space:false};
+const CVP={'1':'#fb464c','2':'#e9973f','3':'#e0de71','4':'#44cf6e','5':'#53dfdd','6':'#a882ff'};
+const ncol=c=>!c?'':CVP[c]||c,nid=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
+const N=id=>CV.data.nodes.find(n=>n.id===id),cv=$('#cv'),cvw=$('#cvw'),cvs=$('#cvs');
+const editC=new Compartment(),readOnly=[READF.of(true),EditorView.editable.of(false)];
+function cvNorm(d){const o={nodes:[],edges:[]};if(!d||typeof d!=='object')return o;for(const n of Array.isArray(d.nodes)?d.nodes:[]){if(!n||typeof n.id!=='string'||!['text','file','group','link'].includes(n.type))continue;
+    const x={...n,x:+n.x||0,y:+n.y||0,width:Math.max(40,+n.width||250),height:Math.max(30,+n.height||60)};if(x.type==='text')x.text=String(n.text||'');o.nodes.push(x)}
+  const ids=new Set(o.nodes.map(n=>n.id));for(const e of Array.isArray(d.edges)?d.edges:[])if(e&&ids.has(e.fromNode)&&ids.has(e.toNode))o.edges.push({...e,id:e.id||nid()});return o}
+function cvSnap(){CV.undo.push(JSON.stringify(CV.data));if(CV.undo.length>200)CV.undo.shift();CV.redo=[]}
+function cvRestore(s){CV.data=cvNorm(JSON.parse(s));CV.sel=new Set([...CV.sel].filter(N));CV.esel=null;cvStopEdit(true);cvDraw();cvSaveSoon()}
+function cvUndo(){if(!CV.undo.length){toast('Nothing to undo');return}CV.redo.push(JSON.stringify(CV.data));cvRestore(CV.undo.pop())}
+function cvRedo(){if(!CV.redo.length)return;CV.undo.push(JSON.stringify(CV.data));cvRestore(CV.redo.pop())}
+function cvSaveSoon(){clearTimeout(CV.t);CV.t=setTimeout(cvSaveNow,500)}
+async function cvSaveNow(){clearTimeout(CV.t);if(!CV.loaded||!CV.path)return true;const path=CV.path,t=JSON.stringify({nodes:CV.data.nodes.map(n=>{const o={...n};for(const k of ['x','y','width','height'])o[k]=Math.round(o[k]);return o}),edges:CV.data.edges},null,'\t');if(t===CV.saved)return true;
+  try{if(path===JCV&&H('saveCanvas'))await J.host.saveCanvas(t);else await vfs.write(path,t);if(CV.path===path)CV.saved=t;else{const o=CVS.get(path);if(o)o.saved=t}return true}catch(x){toast('The canvas was not saved: '+(x.message||x));return false}}
+// the view: world → screen
+const cvApply=()=>{cvw.style.transform=`translate(${CV.px}px,${CV.py}px) scale(${CV.z})`;const g=24*CV.z;cv.style.backgroundSize=`${g}px ${g}px`;cv.style.backgroundPosition=`${CV.px}px ${CV.py}px`;$('#cvbar .z').textContent=Math.round(CV.z*100)+'%'};
+const toWorld=(cx,cy)=>{const r=cv.getBoundingClientRect();return [(cx-r.left-CV.px)/CV.z,(cy-r.top-CV.py)/CV.z]};
+function cvZoomAt(f,cx,cy){const r=cv.getBoundingClientRect(),z=Math.max(.1,Math.min(3,CV.z*f)),ax=cx-r.left,ay=cy-r.top;CV.px=ax-(ax-CV.px)*z/CV.z;CV.py=ay-(ay-CV.py)*z/CV.z;CV.z=z;cvApply()}
+function cvFit(){const L=CV.data.nodes;if(!L.length){CV.z=1;CV.px=cv.clientWidth/2;CV.py=cv.clientHeight/2;cvApply();return}let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const n of L){a=Math.min(a,n.x);b=Math.min(b,n.y-34);c=Math.max(c,n.x+n.width);d=Math.max(d,n.y+n.height)}
+  const W=cv.clientWidth-120,H=cv.clientHeight-140,z=Math.max(.1,Math.min(1,W/(c-a||1),H/(d-b||1)));CV.z=z;CV.px=(cv.clientWidth-(c-a)*z)/2-a*z;CV.py=(cv.clientHeight-40-(d-b)*z)/2-b*z;cvApply()}
+// the cards on screen: made once, kept up to date
+function cvDraw(){const keep=new Set();for(const n of CV.data.nodes){keep.add(n.id);let el=cvw.querySelector(`.cn[data-id="${n.id}"]`);
+    if(!el||el.dataset.t!==n.type){if(el)el.remove();el=document.createElement('div');el.className='cn '+n.type;el.dataset.id=n.id;el.dataset.t=n.type;
+      el.innerHTML=(n.type==='group'?'<div class="cgl"></div>':n.type==='file'?'<img alt="" draggable="false">':n.type==='text'?'<div class="cnb md"></div>':'')+'<i class="crz"></i>'+['top','right','bottom','left'].map(s=>`<i class="cs" data-s="${s}"></i>`).join('');
+      if(n.type==='group')cvw.insertBefore(el,cvs.nextSibling);else cvw.append(el);
+      if(n.type==='text'){const v=new EditorView({state:EditorState.create({doc:n.text,extensions:[editC.of(readOnly),placeholder('Write here'),...mdExt([{key:'Escape',run:()=>{cvStopEdit();return true}}]),
+          EditorView.updateListener.of(u=>{if(u.docChanged){const m=N(n.id);if(m){m.text=u.state.doc.toString();cvSaveSoon()}}if(u.geometryChanged||u.docChanged)cvMeasure(n.id)})]}),parent:el.querySelector('.cnb')});CV.views.set(n.id,v)}}
+    el.style.left=n.x+'px';el.style.top=n.y+'px';el.style.width=n.width+'px';
+    if(n.type==='text'){el.style.minHeight=n.height+'px';el.style.height='';const v=CV.views.get(n.id);if(v&&v.state.doc.toString()!==n.text)v.dispatch({changes:{from:0,to:v.state.doc.length,insert:n.text}})}else el.style.height=n.height+'px';
+    if(n.color)el.style.setProperty('--nc',ncol(n.color));else el.style.removeProperty('--nc');
+    if(n.type==='group'){const l=el.querySelector('.cgl');if(!l.querySelector('input'))l.textContent=n.label||'Group'}
+    if(n.type==='file'){const i=el.querySelector('img'),s=imgSrc(n.file||'');if(i.getAttribute('src')!==s)i.setAttribute('src',s)}
+    el.classList.toggle('sel',CV.sel.has(n.id));el.classList.toggle('editing',CV.ed===n.id);el.classList.toggle('reading',CV.ed!==n.id)}
+  for(const el of [...cvw.querySelectorAll('.cn')])if(!keep.has(el.dataset.id)){const v=CV.views.get(el.dataset.id);if(v){v.destroy();CV.views.delete(el.dataset.id)}el.remove()}
+  requestAnimationFrame(()=>{for(const n of CV.data.nodes)if(n.type==='text')cvMeasure(n.id,true);cvEdges()})}
+// a text card is as tall as what is written in it (at least its own height)
+function cvMeasure(id,quiet){const n=N(id),el=n&&cvw.querySelector(`.cn[data-id="${id}"]`);if(!n||!el)return;const h=el.offsetHeight;if(h&&Math.abs(h-n.height)>1){n.height=h;if(!quiet)cvSaveSoon()}cvEdges()}
+const SIDE={top:[0,-1],bottom:[0,1],left:[-1,0],right:[1,0]};
+const sidePt=(n,s)=>s==='top'?[n.x+n.width/2,n.y]:s==='bottom'?[n.x+n.width/2,n.y+n.height]:s==='left'?[n.x,n.y+n.height/2]:[n.x+n.width,n.y+n.height/2];
+// the sides that face each other, for a connector with none given
+function facing(a,b){const dx=(b.x+b.width/2)-(a.x+a.width/2),dy=(b.y+b.height/2)-(a.y+a.height/2);if(Math.abs(dx)/((a.width+b.width)/2)>=Math.abs(dy)/((a.height+b.height)/2))return dx>=0?['right','left']:['left','right'];return dy>=0?['bottom','top']:['top','bottom']}
+function edgePath(p,ds,q,dt){const d=Math.hypot(q[0]-p[0],q[1]-p[1]),k=Math.max(30,Math.min(160,d*.5));const t=[q[0]+(dt?dt[0]*3:0),q[1]+(dt?dt[1]*3:0)];
+  return `M${p[0]} ${p[1]}C${p[0]+ds[0]*k} ${p[1]+ds[1]*k} ${dt?t[0]+dt[0]*k:t[0]} ${dt?t[1]+dt[1]*k:t[1]} ${t[0]} ${t[1]}`}
+function cvEdges(){const keep=new Set();for(const e of CV.data.edges){const a=N(e.fromNode),b=N(e.toNode);if(!a||!b)continue;const f=facing(a,b),fs=e.fromSide||f[0],ts=e.toSide||f[1];keep.add(e.id);
+    let g=cvs.querySelector(`g[data-id="${e.id}"]`);if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.dataset.id=e.id;g.innerHTML='<path class="ch"/><path class="ce"/>';cvs.append(g)}
+    const d=edgePath(sidePt(a,fs),SIDE[fs],sidePt(b,ts),SIDE[ts]);for(const p of g.children)p.setAttribute('d',d);const ce=g.querySelector('.ce');if(e.toEnd==='none')ce.removeAttribute('marker-end');else ce.setAttribute('marker-end','url(#cva)');
+    ce.style.stroke=e.color?ncol(e.color):'';g.classList.toggle('on',CV.esel===e.id)}
+  for(const g of [...cvs.querySelectorAll('g[data-id]')])if(!keep.has(g.dataset.id))g.remove()}
+function cvPick(ids,add){if(!add)CV.sel.clear();for(const i of ids)CV.sel.add(i);CV.esel=null;cvDraw()}
+// a text card written in (it takes the keys); a click away, Esc: done
+function cvEdit(id){const n=N(id),v=CV.views.get(id);if(!n||n.type!=='text'||!v)return;if(CV.ed&&CV.ed!==id)cvStopEdit(true);cvSnap();CV.ed=id;CV.sel=new Set([id]);CV.esel=null;v.dispatch({effects:editC.reconfigure([])});cvDraw();
+  requestAnimationFrame(()=>{v.focus();v.dispatch({selection:{anchor:v.state.doc.length}})})}
+function cvStopEdit(quiet){const id=CV.ed;if(!id)return;CV.ed=null;const v=CV.views.get(id);if(v){v.dispatch({effects:editC.reconfigure(readOnly)});v.contentDOM.blur()}const n=N(id);
+  if(n&&n.type==='text'&&!n.text.trim()&&!quiet&&!CV.data.edges.some(e=>e.fromNode===id||e.toNode===id)){CV.data.nodes=CV.data.nodes.filter(x=>x!==n);CV.sel.delete(id)}   // an empty card left alone: gone
+  if(CV.grown&&CV.grown.id===id&&n){const G=CV.grown;CV.grown=null;cvPlace(n,G.from,G.dir,true)}
+  cvDraw();cvSaveSoon();if(!quiet)cv.focus({preventScroll:true})}
+function cvNew(type,x,y,o){cvSnap();const n={id:nid(),type,x:Math.round(x),y:Math.round(y),width:type==='group'?400:250,height:type==='group'?300:60,...(type==='text'?{text:''}:{}),...(o||{})};if(type==='group')CV.data.nodes.unshift(n);else CV.data.nodes.push(n);cvSaveSoon();return n}
+// a new card that way from a card, joined to it, clear of the other cards and connectors
+function cvPlace(n,fromId,dir,again){const A=N(fromId);if(!A)return;const gap=70,w=n.width,h=n.height,others=CV.data.nodes.filter(m=>m!==n&&m.type!=='group');
+  const segs=CV.data.edges.filter(e=>e.fromNode!==n.id&&e.toNode!==n.id).map(e=>{const a=N(e.fromNode),b=N(e.toNode);if(!a||!b)return null;const f=facing(a,b);return [sidePt(a,e.fromSide||f[0]),sidePt(b,e.toSide||f[1])]}).filter(Boolean);
+  const hit=(x,y)=>others.some(m=>x<m.x+m.width+16&&x+w>m.x-16&&y<m.y+m.height+12&&y+h>m.y-12)||segs.some(([p,q])=>{for(let i=1;i<12;i++){const u=i/12,X=p[0]+(q[0]-p[0])*u,Y=p[1]+(q[1]-p[1])*u;if(X>x-6&&X<x+w+6&&Y>y-6&&Y<y+h+6)return true}return false});
+  let x=0,y=0;for(let i=0;i<30;i++){const s=i?Math.ceil(i/2)*(i%2?1:-1):0;
+    if(dir==='right'||dir==='left'){x=dir==='right'?A.x+A.width+gap:A.x-gap-w;y=A.y+A.height/2-h/2+s*(h+24)}else{y=dir==='bottom'?A.y+A.height+gap:A.y-gap-h;x=A.x+A.width/2-w/2+s*(w+30)}if(!hit(x,y))break}
+  n.x=Math.round(x);n.y=Math.round(y)}
+function cvGrow(dir){const [id]=CV.sel;const A=N(id);if(!A||CV.sel.size!==1||A.type==='group'){toast('Pick one card, then Shift+arrow');return}
+  const n=cvNew('text',0,0,{width:A.type==='text'?A.width:250});const opp={right:'left',left:'right',top:'bottom',bottom:'top'};cvPlace(n,id,dir);
+  CV.data.edges.push({id:nid(),fromNode:id,fromSide:dir,toNode:n.id,toSide:opp[dir]});CV.grown={id:n.id,from:id,dir};cvDraw();cvKeepInView(n);requestAnimationFrame(()=>cvEdit(n.id))}
+function cvKeepInView(n){const W=cv.clientWidth,H=cv.clientHeight,sx=n.x*CV.z+CV.px,sy=n.y*CV.z+CV.py,sw=n.width*CV.z,sh=n.height*CV.z;let dx=0,dy=0;if(sx<40)dx=40-sx;else if(sx+sw>W-40)dx=W-40-sx-sw;if(sy<40)dy=40-sy;else if(sy+sh>H-80)dy=H-80-sy-sh;if(dx||dy){CV.px+=dx;CV.py+=dy;cvApply()}}
+function cvGroup(){const L=[...CV.sel].map(N).filter(n=>n&&n.type!=='group');if(!L.length){toast('Pick the cards to group first (a drag on the canvas picks them)');return}
+  let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const n of L){a=Math.min(a,n.x);b=Math.min(b,n.y);c=Math.max(c,n.x+n.width);d=Math.max(d,n.y+n.height)}const g=cvNew('group',a-30,b-30,{width:c-a+60,height:d-b+60,label:'Group'});CV.sel=new Set([g.id]);cvDraw();cvLabel(g.id)}
+function cvLabel(id){const el=cvw.querySelector(`.cn[data-id="${id}"] .cgl`),n=N(id);if(!el||!n)return;el.innerHTML=`<input value="${esc(n.label||'Group')}" spellcheck="false">`;const i=el.querySelector('input');i.focus();i.select();
+  let done=false;const end=k=>{if(done)return;done=true;if(k){cvSnap();n.label=i.value.trim()||'Group';cvSaveSoon()}el.textContent=n.label||'Group';cv.focus({preventScroll:true})};
+  i.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')end(true);if(e.key==='Escape')end(false)});i.addEventListener('blur',()=>end(true));i.addEventListener('pointerdown',e=>e.stopPropagation())}
+function cvDelete(){if(CV.esel){cvSnap();CV.data.edges=CV.data.edges.filter(e=>e.id!==CV.esel);CV.esel=null;cvDraw();cvSaveSoon();return}if(!CV.sel.size)return;cvSnap();const S=CV.sel;
+  CV.data.nodes=CV.data.nodes.filter(n=>!S.has(n.id));CV.data.edges=CV.data.edges.filter(e=>!S.has(e.fromNode)&&!S.has(e.toNode));const k=S.size;CV.sel=new Set();cvDraw();cvSaveSoon();toast(`${k} deleted · Ctrl+Z brings ${k>1?'them':'it'} back`)}
+function cvColour(c){const L=[...CV.sel].map(N).filter(Boolean);if(!L.length&&!CV.esel)return;cvSnap();for(const n of L){if(c)n.color=chex(c);else delete n.color}if(CV.esel){const e=CV.data.edges.find(x=>x.id===CV.esel);if(e){if(c)e.color=chex(c);else delete e.color}}cvDraw();cvSaveSoon()}
+async function cvAddImages(files,x,y){let i=0;for(const f of files){const ref=await imgRef(f);if(!ref)continue;const im=new Image();im.src=imgSrc(ref);await new Promise(r=>{im.onload=r;im.onerror=r;setTimeout(r,1500)});
+    const w=Math.min(420,im.naturalWidth||320),h=Math.round(w*((im.naturalHeight||240)/(im.naturalWidth||320)));const n=cvNew('file',x-w/2+i*24,y-h/2+i*24,{file:ref,width:w,height:h});CV.sel=new Set([n.id]);i++}cvDraw()}
+// what is inside a group, carried with it
+const inside=(g,n)=>n!==g&&n.x>=g.x-1&&n.y>=g.y-1&&n.x+n.width<=g.x+g.width+1&&n.y+n.height<=g.y+g.height+1;
+function cvOpen(){if(CV.on&&CV.path===JCV)return;tabOpen(JCV,{newTab:true})}
+const CVS=new Map();const CVK=['data','undo','redo','z','px','py','saved','fitted','loaded','broken'];
+function cvStash(){if(!CV.path)return;const o={};for(const k of CVK)o[k]=CV[k];CVS.set(CV.path,o)}
+function cvClear(){cvStopEdit(true);for(const v of CV.views.values())v.destroy();CV.views.clear();for(const el of [...cvw.querySelectorAll('.cn')])el.remove();for(const g of [...cvs.querySelectorAll('g[data-id]')])g.remove();CV.sel=new Set();CV.esel=null}
+// a canvas tab in view: its cards (each canvas keeps its own place, zoom and undo while Journal runs)
+function cvShow(path){if(CV.path!==path){cvSaveNow();cvStash();cvClear();CV.path=path;const o=CVS.get(path);
+    if(o)for(const k of CVK)CV[k]=o[k];else{Object.assign(CV,{data:{nodes:[],edges:[]},undo:[],redo:[],z:1,px:0,py:0,saved:'',fitted:false,loaded:false,broken:false});
+      vfs.read(path).then(t=>{if(CV.path!==path)return;try{CV.data=cvNorm(t.trim()?JSON.parse(t):null);CV.saved=t;CV.loaded=true}catch(x){CV.broken=true;toast('This canvas could not be read; it is kept as it was')}CV.fitted=false;if(CV.on){CV.fitted=true;cvFit();cvDraw()}}).catch(x=>toast('It could not be opened: '+(x.message||x)))}}
+  CV.on=true;document.body.classList.add('cvon');cvApply();if(!CV.fitted&&(CV.loaded||CV.broken)){CV.fitted=true;requestAnimationFrame(cvFit)}cvDraw();}
+function cvHide(){if(!CV.on)return;cvStopEdit(true);CV.on=false;document.body.classList.remove('cvon');cvMenuOff();cvSaveNow()}
+function cvClose(){if(!CV.on)return;const b=T.prev&&T.list.includes(T.prev)&&T.prev.kind!=='canvas'?T.prev:T.list[0];tabAct(b)}
+// the pointer on the canvas
+let P=null;
+cv.addEventListener('pointerdown',e=>{cvMenuOff();if(e.target.closest('#cvbar'))return;const t=e.target,el=t.closest('.cn'),id=el&&el.dataset.id,n=id&&N(id);
+  if(CV.ed&&el&&id===CV.ed&&!t.closest('.cs,.crz'))return;   // writing in the card: the editor has it
+  if(CV.ed)cvStopEdit();
+  const [wx,wy]=toWorld(e.clientX,e.clientY);
+  if(e.button===1||e.button===0&&CV.space){e.preventDefault();P={k:'pan',x:e.clientX,y:e.clientY,px:CV.px,py:CV.py};cv.classList.add('panning');cv.setPointerCapture(e.pointerId);return}
+  if(e.button!==0)return;e.preventDefault();cv.focus({preventScroll:true});
+  const g=t.closest('#cvs g[data-id]');if(g&&!el){CV.esel=g.dataset.id;CV.sel.clear();cvDraw();return}
+  if(t.classList.contains('cs')&&n){P={k:'link',from:id,side:t.dataset.s,x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);return}
+  if(t.classList.contains('crz')&&n){cvSnap();P={k:'size',id,w:n.width,h:n.height,x:e.clientX,y:e.clientY,r:n.type==='file'?n.height/n.width:0};cv.setPointerCapture(e.pointerId);return}
+  if(n){if(e.shiftKey){if(CV.sel.has(id))CV.sel.delete(id);else CV.sel.add(id);CV.esel=null;cvDraw();return}if(!CV.sel.has(id))cvPick([id]);
+    const moving=new Set(CV.sel);for(const s of [...moving]){const G=N(s);if(G&&G.type==='group')for(const m of CV.data.nodes)if(inside(G,m))moving.add(m.id)}
+    P={k:'move',ids:[...moving].map(N).filter(Boolean).map(m=>({n:m,x:m.x,y:m.y})),x:e.clientX,y:e.clientY,moved:false,snap:JSON.stringify(CV.data)};cv.setPointerCapture(e.pointerId);return}
+  CV.esel=null;P={k:'box',x0:wx,y0:wy,cx:e.clientX,cy:e.clientY,add:e.shiftKey,base:e.shiftKey?new Set(CV.sel):new Set()};if(!e.shiftKey&&CV.sel.size){CV.sel.clear();cvDraw()}cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!P)return;const dx=(e.clientX-P.x)/CV.z,dy=(e.clientY-P.y)/CV.z;
+  if(P.k==='pan'){CV.px=P.px+e.clientX-P.x;CV.py=P.py+e.clientY-P.y;cvApply();return}
+  if(P.k==='move'){if(!P.moved&&Math.hypot(e.clientX-P.x,e.clientY-P.y)<3)return;P.moved=true;for(const m of P.ids){m.n.x=Math.round(m.x+dx);m.n.y=Math.round(m.y+dy);const el=cvw.querySelector(`.cn[data-id="${m.n.id}"]`);if(el){el.style.left=m.n.x+'px';el.style.top=m.n.y+'px'}}cvEdges();return}
+  if(P.k==='size'){const n=N(P.id);if(!n)return;n.width=Math.max(n.type==='group'?120:80,Math.round(P.w+dx));n.height=P.r?Math.round(n.width*P.r):Math.max(n.type==='text'?40:60,Math.round(P.h+dy));const el=cvw.querySelector(`.cn[data-id="${n.id}"]`);el.style.width=n.width+'px';if(n.type==='text')el.style.minHeight=n.height+'px';else el.style.height=n.height+'px';cvMeasure(n.id,true);return}
+  if(P.k==='link'){const a=N(P.from),[wx,wy]=toWorld(e.clientX,e.clientY);let g=cvs.querySelector('g.tmp');if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','tmp');g.innerHTML='<path class="ce" marker-end="url(#cva)"/>';cvs.append(g)}
+    g.firstChild.setAttribute('d',edgePath(sidePt(a,P.side),SIDE[P.side],[wx,wy],null));return}
+  if(P.k==='box'){const [wx,wy]=toWorld(e.clientX,e.clientY),m=$('#cvm'),r=cv.getBoundingClientRect();const x1=Math.min(P.cx,e.clientX)-r.left,y1=Math.min(P.cy,e.clientY)-r.top;Object.assign(m.style,{display:'block',left:x1+'px',top:y1+'px',width:Math.abs(e.clientX-P.cx)+'px',height:Math.abs(e.clientY-P.cy)+'px'});
+    const a=Math.min(P.x0,wx),b=Math.min(P.y0,wy),c=Math.max(P.x0,wx),d=Math.max(P.y0,wy);CV.sel=new Set(P.base);for(const n of CV.data.nodes)if(n.x<c&&n.x+n.width>a&&n.y<d&&n.y+n.height>b&&!(n.type==='group'&&!(n.x>=a&&n.y>=b&&n.x+n.width<=c&&n.y+n.height<=d)))CV.sel.add(n.id);
+    for(const el of cvw.querySelectorAll('.cn'))el.classList.toggle('sel',CV.sel.has(el.dataset.id))}});
+cv.addEventListener('pointerup',e=>{if(!P)return;const p=P;P=null;cv.classList.remove('panning');$('#cvm').style.display='none';
+  if(p.k==='move'){if(p.moved){CV.undo.push(p.snap);CV.redo=[];cvSaveSoon()}return}
+  if(p.k==='size'){cvDraw();cvSaveSoon();return}
+  if(p.k==='link'){const tmp=cvs.querySelector('g.tmp');if(tmp)tmp.remove();const tg=document.elementFromPoint(e.clientX,e.clientY),el=tg&&tg.closest&&tg.closest('.cn'),[wx,wy]=toWorld(e.clientX,e.clientY);
+    if(el&&el.dataset.id!==p.from){const b=N(el.dataset.id),opp=[['top',sidePt(b,'top')],['bottom',sidePt(b,'bottom')],['left',sidePt(b,'left')],['right',sidePt(b,'right')]].sort((u,v)=>Math.hypot(u[1][0]-wx,u[1][1]-wy)-Math.hypot(v[1][0]-wx,v[1][1]-wy))[0][0];
+      cvSnap();CV.data.edges.push({id:nid(),fromNode:p.from,fromSide:p.side,toNode:b.id,toSide:opp});cvDraw();cvSaveSoon();return}
+    if(!el&&Math.hypot(e.clientX-p.x,e.clientY-p.y)>24){const opp={right:'left',left:'right',top:'bottom',bottom:'top'}[p.side],w=250,h=60,x=p.side==='left'?wx-w:p.side==='right'?wx:wx-w/2,y=p.side==='top'?wy-h:p.side==='bottom'?wy:wy-h/2;
+      const n=cvNew('text',x,y,{width:w});CV.data.edges.push({id:nid(),fromNode:p.from,fromSide:p.side,toNode:n.id,toSide:opp});cvDraw();requestAnimationFrame(()=>cvEdit(n.id))}return}
+  if(p.k==='box')cvDraw()});
+cv.addEventListener('dblclick',e=>{const el=e.target.closest('.cn'),id=el&&el.dataset.id,n=id&&N(id);if(e.target.closest('#cvbar'))return;
+  if(n&&n.type==='text'){cvEdit(id);return}if(n&&n.type==='group'&&e.target.closest('.cgl')){cvLabel(id);return}
+  if(!n||n.type==='group'){const [x,y]=toWorld(e.clientX,e.clientY),c=cvNew('text',x-125,y-22);cvDraw();requestAnimationFrame(()=>cvEdit(c.id))}});
+cv.addEventListener('wheel',e=>{if(e.target.closest('#cvbar'))return;e.preventDefault();if(e.ctrlKey||e.metaKey){cvZoomAt(Math.exp(-e.deltaY*.0018),e.clientX,e.clientY);return}CV.px-=e.shiftKey&&!e.deltaX?e.deltaY:e.deltaX;CV.py-=e.shiftKey&&!e.deltaX?0:e.deltaY;cvApply()},{passive:false});
+cv.addEventListener('dragover',e=>{if([...(e.dataTransfer&&e.dataTransfer.items||[])].some(i=>i.kind==='file'))e.preventDefault()});
+cv.addEventListener('drop',e=>{const fs=[...(e.dataTransfer&&e.dataTransfer.files||[])].filter(x=>/^image\//.test(x.type));if(!fs.length)return;e.preventDefault();const [x,y]=toWorld(e.clientX,e.clientY);cvAddImages(fs,x,y)});
+cv.addEventListener('contextmenu',e=>{e.preventDefault();const el=e.target.closest('.cn'),id=el&&el.dataset.id;if(id&&!CV.sel.has(id))cvPick([id]);const [x,y]=toWorld(e.clientX,e.clientY);cvMenu(e.clientX,e.clientY,x,y)});
+$('#cvbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,[x,y]=toWorld(cv.getBoundingClientRect().left+cv.clientWidth/2,cv.getBoundingClientRect().top+cv.clientHeight/2);
+  if(a==='card'){const n=cvNew('text',x-125,y-30);cvDraw();requestAnimationFrame(()=>cvEdit(n.id))}else if(a==='group'){if(CV.sel.size)cvGroup();else{const g=cvNew('group',x-200,y-150,{label:'Group'});CV.sel=new Set([g.id]);cvDraw();cvLabel(g.id)}}
+  else if(a==='pic')cvPickImage(x,y);else if(a==='fit')cvFit();else if(a==='z100')cvZoomAt(1/CV.z,cv.getBoundingClientRect().left+cv.clientWidth/2,cv.getBoundingClientRect().top+cv.clientHeight/2);else if(a==='back')tabAct(T.list[0])});
+function cvPickImage(x,y){const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.addEventListener('change',()=>{if(i.files.length)cvAddImages([...i.files],x,y)});i.click()}
+// right-click: what can be done there
+function cvMenuOff(){$('#cvmenu').style.display='none'}
+function cvMenu(cx,cy,x,y){const m=$('#cvmenu'),has=CV.sel.size>0,one=CV.sel.size===1?N([...CV.sel][0]):null;
+  m.innerHTML=(one&&one.type==='text'?'<button data-a="edit">Write in it<span style="margin-left:auto;color:#777">Enter</span></button>':'')+(one&&one.type==='group'?'<button data-a="label">Rename the group</button>':'')+
+    (has?`<div class="cols">${CK.map((c,i)=>`<i data-c="${c}" style="--dc:${cvar(c)}" title="${COL[c]} (Alt+${i+1})"></i>`).join('')}<i class="x" data-c="" title="No colour (Alt+0)"></i></div>`:'')+
+    (has?'<button data-a="group">Group them<span style="margin-left:auto;color:#777">G</span></button><button data-a="del">Delete<span style="margin-left:auto;color:#777">Del</span></button><hr>':'')+
+    '<button data-a="card">A text card here</button><button data-a="pic">A picture here</button><button data-a="fit">Everything in view<span style="margin-left:auto;color:#777">Ctrl+0</span></button>';
+  Object.assign(m.style,{display:'block',left:Math.min(cx,innerWidth-190)+'px',top:Math.min(cy,innerHeight-m.offsetHeight-10)+'px'});
+  m.onmousedown=e=>{e.preventDefault();const c=e.target.closest('[data-c]'),b=e.target.closest('button');cvMenuOff();if(c){cvColour(c.dataset.c);return}if(!b)return;const a=b.dataset.a;
+    if(a==='edit')cvEdit(one.id);else if(a==='label')cvLabel(one.id);else if(a==='group')cvGroup();else if(a==='del')cvDelete();else if(a==='card'){const n=cvNew('text',x,y);cvDraw();requestAnimationFrame(()=>cvEdit(n.id))}else if(a==='pic')cvPickImage(x,y);else if(a==='fit')cvFit()}}
+addEventListener('mousedown',e=>{if(!e.target.closest('#cvmenu'))cvMenuOff()},true);
+// the canvas's keys (not while writing in a card: the card has them)
+function cvKey(e){const mod=e.ctrlKey||e.metaKey,k=e.key;const inCard=CV.ed&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.cn');if(document.activeElement&&document.activeElement.matches&&document.activeElement.matches('input'))return;
+  if(k===' '&&!inCard){CV.space=true;cv.classList.add('space');e.preventDefault();return}
+  if(inCard)return;
+  const stop=()=>{e.preventDefault();e.stopPropagation()},one=CV.sel.size===1?N([...CV.sel][0]):null;
+  if(k==='Escape'){stop();if(CV.sel.size||CV.esel){CV.sel.clear();CV.esel=null;cvDraw()}else cvClose();return}
+  if(k==='Enter'&&one&&one.type==='text'){stop();cvEdit(one.id);return}
+  if(k==='Enter'&&one&&one.type==='group'){stop();cvLabel(one.id);return}
+  if(k==='Delete'||k==='Backspace'){stop();cvDelete();return}
+  if(mod&&!e.shiftKey&&k.toLowerCase()==='z'){stop();cvUndo();return}if(mod&&(k.toLowerCase()==='y'||e.shiftKey&&k.toLowerCase()==='z')){stop();cvRedo();return}
+  if(mod&&k.toLowerCase()==='a'){stop();cvPick(CV.data.nodes.map(n=>n.id));return}
+  if(mod&&k==='0'){stop();cvFit();return}if(mod&&(k==='='||k==='+')){stop();cvZoomAt(1.2,cv.getBoundingClientRect().left+cv.clientWidth/2,cv.getBoundingClientRect().top+cv.clientHeight/2);return}if(mod&&k==='-'){stop();cvZoomAt(1/1.2,cv.getBoundingClientRect().left+cv.clientWidth/2,cv.getBoundingClientRect().top+cv.clientHeight/2);return}
+  if(!mod&&!e.altKey&&k.toLowerCase()==='g'&&CV.sel.size){stop();cvGroup();return}
+  if(e.altKey&&/^[0-9]$/.test(k)){stop();cvColour(k==='0'?'':CK[+k-1]);return}
+  if(e.shiftKey&&!mod&&/^Arrow/.test(k)){stop();cvGrow({ArrowRight:'right',ArrowLeft:'left',ArrowUp:'top',ArrowDown:'bottom'}[k]);return}
+  if(!mod&&/^Arrow/.test(k)){stop();const d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];if(CV.sel.size){cvSnap();const st=e.altKey?1:10;for(const id of CV.sel){const n=N(id);if(n){n.x+=d[0]*st;n.y+=d[1]*st}}cvDraw();cvSaveSoon()}else{CV.px-=d[0]*60;CV.py-=d[1]*60;cvApply()}return}}
+addEventListener('keyup',e=>{if(e.key===' '){CV.space=false;cv.classList.remove('space')}});
+// Ctrl+V on the canvas: a picture as a picture card, words as a text card
+addEventListener('paste',e=>{if(!CV.on||CV.ed||document.activeElement&&document.activeElement.matches&&document.activeElement.matches('input,textarea'))return;const dt=e.clipboardData;const fs=[...(dt&&dt.files||[])].filter(x=>/^image\//.test(x.type));
+  const r=cv.getBoundingClientRect(),[x,y]=toWorld(CV.mx!=null?CV.mx:r.left+r.width/2,CV.my!=null?CV.my:r.top+r.height/2);
+  if(fs.length){e.preventDefault();cvAddImages(fs,x,y);return}const t=(dt&&dt.getData('text/plain')||'').trim();if(t){e.preventDefault();const n=cvNew('text',x-125,y-30,{text:t});CV.sel=new Set([n.id]);cvDraw()}});
+cv.addEventListener('pointermove',e=>{CV.mx=e.clientX;CV.my=e.clientY},{passive:true});
+/* ==================== 1.2: the vault (Ctrl+X), tabs, notes, the outliner, fonts, zoom ====================
+   The folder Journal keeps is a vault, as in Obsidian: the journal, notes and folders of your own, canvases, pictures.
+   Each opens as a tab; [[links]] open (or make) a note; a list or a heading folds, moves, nests and can be zoomed into. */
+const NOTEF=Facet.define({combine:v=>v.some(Boolean)});
+const V={files:[],fonts:[],rows:[],text:new Map(),open:new Set(),cur:null,ver:0};
+try{V.open=new Set(JSON.parse(localStorage.getItem('journal.open')||'[]'))}catch(x){}
+const extOf=p=>{const m=/\.([^./]+)$/.exec(p);return m?m[1].toLowerCase():''},baseOf=p=>p.split('/').pop(),dirOf=p=>p.includes('/')?p.slice(0,p.lastIndexOf('/')):'';
+const stemOf=p=>baseOf(p).replace(/\.(md|canvas)$/i,''),IMGX=/^(png|jpe?g|gif|webp|svg|bmp)$/;
+const kindOf=p=>p===JMD?'journal':extOf(p)==='md'?'note':extOf(p)==='canvas'?'canvas':IMGX.test(extOf(p))?'image':null;
+const BADNAME=/[\\/:*?"<>|]/;
+const svg=(d,w)=>`<svg width="${w||14}" height="${w||14}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC={journal:svg('<rect x="2.3" y="3" width="11.4" height="10.7" rx="1.8"/><path d="M2.3 6.6h11.4M5.4 1.6v2.8M10.6 1.6v2.8"/>'),note:svg('<path d="M4 1.9h5.1l3 3v9.2H4z"/><path d="M9 1.9V5h3.1"/>'),
+  canvas:svg('<rect x="1.8" y="2.4" width="5.4" height="4.4" rx="1"/><rect x="8.8" y="9.2" width="5.4" height="4.4" rx="1"/><path d="M7.2 4.6h2.3a1.6 1.6 0 0 1 1.6 1.6v3"/>'),
+  image:svg('<rect x="2" y="3" width="12" height="10" rx="2"/><circle cx="6" cy="6.5" r="1.1"/><path d="M2.6 12l3.4-3.4 2.5 2.5 2-2 3 3"/>'),
+  dir:'',chev:'<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 2l3 3-3 3"/></svg>',
+  x:svg('<path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>',13),home:svg('<path d="M2.5 7.5L8 3l5.5 4.5M4 6.5v6.5h8V6.5"/>',13),
+  down:'<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg>'};
+const enc=p=>p.replace(/ /g,'%20'),dec=s=>{try{return decodeURI(s)}catch(x){return s}};
+
+/* ---------- the files: through the desktop app, or (in a plain browser) kept in this browser ---------- */
+const SHIM={get(){try{return JSON.parse(localStorage.getItem('journal.vfs')||'{}')}catch(x){return {}}},set(o){try{localStorage.setItem('journal.vfs',JSON.stringify(o))}catch(x){toast('Not kept: this browser’s storage is full')}}};
+const H=n=>J.host&&J.host[n];
+const vfs={
+  async list(){if(H('list'))return J.host.list();const o=SHIM.get(),files=[{p:JMD,d:false,m:0}],seen=new Set();if(localStorage.getItem('journal.canvas'))files.push({p:JCV,d:false,m:0});
+    const dirs=p=>{for(let d=dirOf(p);d&&!seen.has(d);d=dirOf(d)){seen.add(d);files.push({p:d,d:true,m:0})}};
+    for(const [p,v] of Object.entries(o)){if(p.startsWith('.'))continue;dirs(p);if(v.dir){if(!seen.has(p)){seen.add(p);files.push({p,d:true,m:0})}}else files.push({p,d:false,m:v.m||0})}
+    return {files,fonts:Object.keys(o).filter(p=>p.startsWith('.fonts/')).map(p=>p.slice(7))}},
+  async read(p){if(p===JMD)return J.view.state.doc.toString();if(H('read'))return J.host.read(p);if(p===JCV)return localStorage.getItem('journal.canvas')||'';const v=SHIM.get()[p];if(!v||v.dir)throw new Error('it is not there');return v.t||''},
+  async write(p,t){if(H('write'))return J.host.write(p,t);if(p===JCV){localStorage.setItem('journal.canvas',t);return}const o=SHIM.get();o[p]={t,m:Date.now()};SHIM.set(o)},
+  async mkdir(p){if(H('mkdir'))return J.host.mkdir(p);const o=SHIM.get();o[p]={dir:true};SHIM.set(o)},
+  async rename(a,b){if(H('rename'))return J.host.rename(a,b);const o=SHIM.get();if(o[b]&&a.toLowerCase()!==b.toLowerCase())throw new Error('there is one with that name already');let n=0;
+    for(const k of Object.keys(o))if(k===a||k.startsWith(a+'/')){const v=o[k];delete o[k];o[b+k.slice(a.length)]=v;n++}if(!n)throw new Error('it is not there any more');SHIM.set(o)},
+  async trash(p){if(H('trash'))return J.host.trash(p);const t='.trash/'+baseOf(p)+' '+Date.now().toString(36);await vfs.rename(p,t);return t},
+  async bytes(p){if(H('readBytes'))return J.host.readBytes(p);const v=SHIM.get()[p];if(!v||!v.b64)throw new Error('it is not there');const s=atob(v.b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer},
+  async addFont(name,buf){if(H('addFont'))return J.host.addFont(name,new Uint8Array(buf));const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));const o=SHIM.get();o['.fonts/'+name]={b64:btoa(s)};SHIM.set(o);return name}};
+async function vList(){try{const r=await vfs.list();V.files=(r.files||[]).filter(f=>f&&f.p);V.fonts=r.fonts||[]}catch(x){toast('The files could not be read: '+(x.message||x))}
+  if(!V.files.some(f=>f.p===JMD))V.files.unshift({p:JMD,d:false,m:0});navDraw();vIndexSoon();fontsLoad();return V.files}
+// what the notes say (for [[links]] back, #tags and searching all of them), read quietly after the list
+let idxT=0;const vIndexSoon=()=>{clearTimeout(idxT);idxT=setTimeout(vIndex,300)};
+async function vIndex(){for(const f of V.files){if(f.d||extOf(f.p)!=='md'||f.p===JMD)continue;const c=V.text.get(f.p);if(c&&f.m&&c.m===f.m)continue;
+    const t=T.list.find(x=>x.path===f.p&&x.view);if(t){V.text.set(f.p,{m:f.m,t:t.view.state.doc.toString()});continue}try{V.text.set(f.p,{m:f.m,t:await vfs.read(f.p)})}catch(x){}}
+  for(const k of [...V.text.keys()])if(!V.files.some(f=>f.p===k))V.text.delete(k);V.ver++;if(T.cur&&T.cur.kind==='note')sideSoon()}
+const textOf=p=>{if(p===JMD)return J.view?J.view.state.doc.toString():'';const t=T.list.find(x=>x.path===p&&x.view);if(t)return t.view.state.doc.toString();const c=V.text.get(p);return c?c.t:''};
+const mdPaths=()=>[JMD,...V.files.filter(f=>!f.d&&extOf(f.p)==='md'&&f.p!==JMD).map(f=>f.p)];
+function vUnique(dir,stem,ext){const pre=dir?dir+'/':'';let n=0,p;do{p=pre+stem+(n?' '+n:'')+ext;n++}while(V.files.some(f=>f.p.toLowerCase()===p.toLowerCase()));return p}
+// the shortest name a [[link]] needs (the path only where two notes share a name)
+function linkName(p){if(extOf(p)!=='md')return baseOf(p);const s=stemOf(p),same=V.files.filter(f=>!f.d&&extOf(f.p)==='md'&&stemOf(f.p).toLowerCase()===s.toLowerCase());return same.length>1?p.replace(/\.md$/i,''):s}
+function resolveLink(nm){const q=nm.trim().replace(/\\/g,'/').toLowerCase();if(!q)return null;const F=V.files.filter(f=>!f.d),ext=kindOf(q)?extOf(q):'';
+  const f=F.find(f=>f.p.toLowerCase()===(ext?q:q+'.md'))||F.find(f=>ext?baseOf(f.p).toLowerCase()===baseOf(q):extOf(f.p)==='md'&&stemOf(f.p).toLowerCase()===baseOf(q));return f?f.p:null}
+
+/* ---------- tabs: the journal (always first) and whatever else is open ---------- */
+const T={list:[],cur:null,prev:null,closed:[],seq:0};
+const activeView=()=>T.cur&&T.cur.kind==='journal'?J.view:T.cur&&T.cur.kind==='note'?T.cur.view:null;
+const tabName=t=>t.kind==='journal'?'Journal':t.path===JCV?'Journal canvas':t.kind==='image'?baseOf(t.path):stemOf(t.path);
+function tabsDraw(){const el=$('#tabs .tlist');if(!el)return;el.innerHTML=T.list.map(t=>`<div class="tab${t===T.cur?' on':''}${t.kind==='journal'?' pin':''}" data-id="${t.id}"${t.kind==='journal'?'':' draggable="true"'} title="${esc(t.kind==='journal'?'The journal (always here)':t.path+' · middle-click or Ctrl+W: close')}"><span class="ti">${IC[t.kind]||''}</span><span class="tn">${esc(tabName(t))}</span>${t.kind==='journal'?'':`<span class="tx" title="Close (Ctrl+W)">${IC.x}</span>`}</div>`).join('');
+  const on=el.querySelector('.tab.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}
+function tabsKeep(){if(T.restoring)return;try{localStorage.setItem('journal.tabs',JSON.stringify({l:T.list.filter(t=>t.kind!=='journal').map(t=>t.path),a:T.cur&&T.cur.path}))}catch(x){}}
+function tabAct(t,o){o=o||{};if(!t)return;const was=T.cur;if(was&&was!==t){tabLeave(was);T.prev=was}T.cur=t;
+  document.body.classList.remove('k-journal','k-note','k-canvas','k-image');document.body.classList.add('k-'+t.kind);
+  for(const x of T.list)if(x.el)x.el.classList.toggle('on',x===t);
+  if(PHONE&&(t.kind==='canvas'||t.kind==='image'))phoneClose();if(t.kind==='canvas')cvShow(t.path);if(t.kind==='image'){$('#imgp').classList.remove('full');$('#imgp img').src=imgSrc(enc(t.path))}
+  tabsDraw();navMark();sideDraw();tabsKeep();if(o.focus!==false)tabFocus(t)}
+function tabLeave(t){if(t.kind==='canvas')cvHide();if(t.kind==='note')noteSaveNow(t)}
+function tabFocus(t){if(!t)return;if(t.kind==='journal'){if(J.view)J.view.focus()}else if(t.kind==='note'){if(t.view)t.view.focus()}else if(t.kind==='canvas')cv.focus({preventScroll:true});else document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}
+function tabDispose(t){if(t.view){t.view.destroy();t.view=null}if(t.el){t.el.remove();t.el=null}}
+// a file opened: where it is open already, there; else it takes the place of the tab in view (as in Obsidian), or (newTab) a tab of its own
+async function tabOpen(path,o){o=o||{};const kind=kindOf(path);if(!kind){if(H('reveal'))J.host.reveal(path);else toast('Journal does not open this kind of file');return null}
+  if(kind==='journal'){tabAct(T.list[0],o);return T.list[0]}
+  let t=T.list.find(x=>x.path===path);
+  if(!t){t={id:++T.seq,path,kind};
+    if(kind==='note'){let text='';try{text=await vfs.read(path)}catch(x){toast('It could not be opened: '+(x.message||x));return null}const again=T.list.find(x=>x.path===path);if(again){tabAct(again,o);return again}noteMount(t,text.replace(/\r\n?/g,'\n'))}
+    const cur=T.cur,i=T.list.indexOf(cur);
+    if(o.bg)T.list.push(t);
+    else if(!o.newTab&&cur&&cur.kind!=='journal'){tabLeave(cur);T.list.splice(i,1,t);tabDispose(cur);if(T.prev===cur)T.prev=null;T.cur=null}
+    else T.list.splice(i<0?T.list.length:i+1,0,t)}
+  if(o.bg){tabsDraw();tabsKeep();return t}
+  tabAct(t,o);return t}
+function tabClose(t){if(!t||t.kind==='journal')return;const i=T.list.indexOf(t);if(i<0)return;if(t===T.cur)tabLeave(t);else if(t.kind==='note')noteSaveNow(t);
+  T.list.splice(i,1);T.closed.push(t.path);if(T.closed.length>30)T.closed.shift();tabDispose(t);if(T.prev===t)T.prev=null;
+  if(T.cur===t){T.cur=null;tabAct(T.prev&&T.list.includes(T.prev)?T.prev:T.list[Math.min(i,T.list.length-1)]||T.list[0])}else{tabsDraw();tabsKeep()}}
+function tabCycle(d){const i=T.list.indexOf(T.cur),n=T.list.length;tabAct(T.list[((i<0?0:i)+d+n)%n])}
+async function tabReopen(){while(T.closed.length){const p=T.closed.pop();if(V.files.some(f=>f.p===p)||p===JCV){await tabOpen(p,{newTab:true});return}}toast('No closed tab to bring back')}
+async function tabsRestore(o){T.restoring=false;if(!o)return;
+  for(const p of o.l||[])if(p===JCV||V.files.some(f=>f.p===p&&!f.d))await tabOpen(p,{bg:true});const a=T.list.find(t=>t.path===o.a);if(a&&a!==T.cur)tabAct(a);else tabsKeep()}
+function tabMenu(t,x,y){const items=[];if(t.kind!=='journal')items.push({t:'Close',k:'Ctrl+W',fn:()=>tabClose(t)});
+  items.push({t:'Close the others',fn:()=>{for(const o of [...T.list])if(o!==t)tabClose(o);tabAct(t)}},{t:'Show it in the files',fn:()=>{navShow(true);navFocus(t.path)}});
+  if(t.kind!=='journal'&&t.path!==JCV)items.push({t:'Rename',k:'F2',fn:()=>{if(t.kind==='note'){tabAct(t,{focus:false});const ti=t.el.querySelector('.ntitle');ti.focus();ti.select()}else{navShow(true);navFocus(t.path);navRename(t.path)}}});items.push({t:'Show in its folder',fn:()=>vReveal(t.path)});if(t.kind!=='journal'&&t.path!==JCV)items.push('-',{t:'Delete',danger:true,fn:()=>vTrash(t.path)});menuAt(x,y,items)}
+
+/* ---------- a note: its name (written as its title) and the writing, kept a moment after each change ---------- */
+function noteMount(t,text){const el=document.createElement('div');el.className='pane note';
+  el.innerHTML=`<div class="nhd"><div class="npath"></div><input class="ntitle" spellcheck="false" placeholder="Untitled" aria-label="The note’s name"></div><div class="crumbs"></div><div class="ed md"></div>`;
+  $('#notes').append(el);t.el=el;t.saved=text;t.view=new EditorView({state:noteState(text,t),parent:el.querySelector('.ed')});noteHead(t);
+  const ti=el.querySelector('.ntitle');
+  ti.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='ArrowDown'||e.key==='Tab'&&!e.shiftKey){e.preventDefault();e.stopPropagation();noteRename(t,ti.value).then(()=>{if(t.view){t.view.focus();t.view.dispatch({selection:{anchor:0}})}})}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();ti.value=stemOf(t.path);t.view.focus()}});
+  ti.addEventListener('blur',()=>{if(ti.value.trim()!==stemOf(t.path))noteRename(t,ti.value)});
+  el.querySelector('.nhd').addEventListener('mousedown',e=>{if(e.target===ti)return;e.preventDefault();ti.focus()});
+  foldRestore(t.view,t.path)}
+function noteHead(t){if(!t.el)return;const d=dirOf(t.path);t.el.querySelector('.npath').textContent=d?d.split('/').join(' / '):'';const ti=t.el.querySelector('.ntitle');if(document.activeElement!==ti)ti.value=stemOf(t.path)}
+function noteState(text,t){return EditorState.create({doc:text,extensions:[NOTEF.of(true),rippleExt,search({top:true}),outl(),...mdExt(OUTK),
+  EditorView.updateListener.of(u=>{if(u.docChanged){noteSaveSoon(t);sideSoon()}else if(u.selectionSet)sideSoon()}),EditorView.contentAttributes.of({'aria-label':'Note'})]})}
+function noteSaveSoon(t){clearTimeout(t.t);t.t=setTimeout(()=>noteSaveNow(t),500)}
+async function noteSaveNow(t){clearTimeout(t.t);if(!t.view)return true;const s=t.view.state.doc.toString(),p=t.path;if(s===t.saved)return true;
+  try{await vfs.write(p,s);t.saved=s;V.text.set(p,{m:Date.now(),t:s});V.ver++;return true}catch(x){toast('Not saved: '+(x.message||x));return false}}
+async function noteRename(t,name){name=(name||'').trim();if(!name||name===stemOf(t.path)){noteHead(t);return}
+  if(BADNAME.test(name)){toast('A name cannot have \\ / : * ? " < > |');noteHead(t);return}await vMove(t.path,(dirOf(t.path)?dirOf(t.path)+'/':'')+name+'.md')}
+async function saveAll(){const r=[await saveNow(),await cvSaveNow()];for(const t of T.list)if(t.kind==='note')r.push(await noteSaveNow(t));return r.every(Boolean)}
+
+/* ---------- moving, renaming, deleting (to the vault's .trash: it can come back) ---------- */
+async function vMove(a,b){if(a===b)return true;if(a===JMD||a===JCV){toast('The journal’s own files keep their names');return false}
+  for(const t of T.list)if(t.kind==='note'&&(t.path===a||t.path.startsWith(a+'/')))await noteSaveNow(t);if(CV.path===a)await cvSaveNow();
+  try{await vfs.rename(a,b)}catch(x){toast('Not moved: '+(x.message||x));for(const t of T.list)noteHead(t);return false}
+  const fix=p=>p===a?b:p&&p.startsWith(a+'/')?b+p.slice(a.length):p;
+  for(const t of T.list){t.path=fix(t.path);noteHead(t)}T.closed=T.closed.map(fix);if(CV.path)CV.path=fix(CV.path);
+  for(const M of [CVS,V.text])for(const [k,v] of [...M]){const n=fix(k);if(n!==k){M.delete(k);M.set(n,v)}}
+  V.open=new Set([...V.open].map(fix));navKeep();V.cur=fix(V.cur);
+  try{const F=foldsAll();let ch=0;for(const k of Object.keys(F)){const n=fix(k);if(n!==k){F[n]=F[k];delete F[k];ch=1}}if(ch)localStorage.setItem('journal.folds',JSON.stringify(F))}catch(x){}
+  await vList();if(extOf(a)==='md'&&extOf(b)==='md')await linksFix(a,b);tabsDraw();tabsKeep();sideDraw();return true}
+// a note renamed or moved: the [[links]] to it follow (in the journal and every note), as in Obsidian
+const LINKRE=/\[\[([^\[\]|#\n]+)((?:#[^\[\]|\n]*)?(?:\|[^\[\]\n]*)?)\]\]/g;
+async function linksFix(a,b){const sa=stemOf(a).toLowerCase(),pa=a.replace(/\.md$/i,'').toLowerCase(),uniq=!V.files.some(f=>f.p!==b&&extOf(f.p)==='md'&&stemOf(f.p).toLowerCase()===sa);
+  const to=linkName(b),fn=m=>{const k=m[1].trim().toLowerCase();return k===pa||k===a.toLowerCase()||uniq&&k===sa?'[['+to+m[2]+']]':null};
+  const changes=t=>{const ch=[];for(const m of t.matchAll(LINKRE)){const r=fn(m);if(r&&r!==m[0])ch.push({from:m.index,to:m.index+m[0].length,insert:r})}return ch};let n=0;
+  for(const v of [J.view,...T.list.filter(t=>t.view).map(t=>t.view)]){const ch=changes(v.state.doc.toString());if(ch.length){v.dispatch({changes:ch});n++}}
+  for(const f of V.files){if(f.d||extOf(f.p)!=='md'||f.p===JMD||T.list.some(t=>t.path===f.p&&t.view))continue;let t;try{t=await vfs.read(f.p)}catch(x){continue}const ch=changes(t);if(!ch.length)continue;
+    let o='',at=0;for(const c of ch){o+=t.slice(at,c.from)+c.insert;at=c.to}o+=t.slice(at);try{await vfs.write(f.p,o);V.text.set(f.p,{m:Date.now(),t:o});n++}catch(x){}}
+  if(n){V.ver++;toast(`Links to it updated in ${n} place${n===1?'':'s'}`)}}
+let lastTrash=null;
+async function vTrash(p){if(p===JMD||p===JCV){toast('The journal and its canvas stay; they cannot be deleted');return}
+  if(CV.path===p||CV.path&&CV.path.startsWith(p+'/'))await cvSaveNow();
+  for(const t of [...T.list])if(t.path===p||t.path.startsWith(p+'/')){if(t.kind==='note')await noteSaveNow(t);tabClose(t)}
+  try{const to=await vfs.trash(p);for(const k of [...CVS.keys()])if(k===p||k.startsWith(p+'/'))CVS.delete(k);if(CV.path===p||CV.path&&CV.path.startsWith(p+'/')){CV.path=null;CV.loaded=false}
+    lastTrash={from:p,to};await vList();toast(`“${baseOf(p)}” is in the trash`,{t:'Undo',fn:vRestore})}catch(x){toast('Not deleted: '+(x.message||x))}}
+async function vRestore(){const L=lastTrash;if(!L){toast('Nothing to bring back');return}lastTrash=null;try{await vfs.rename(L.to,L.from);await vList();navFocus(L.from,true);toast(`“${baseOf(L.from)}” is back`)}catch(x){toast('It could not come back: '+(x.message||x))}}
+function vReveal(p){if(H('reveal'))J.host.reveal(p);else if(H('exportZip')){toast('Your journal is kept inside the app',{t:'Save a copy',fn:()=>J.host.exportZip()})}else toast('The files are kept in this browser')}
+function vHere(){const f=V.cur&&V.files.find(x=>x.p===V.cur);if(f&&document.activeElement===tree())return f.d?f.p:dirOf(f.p);const t=T.cur;return t&&t.kind!=='journal'&&t.path!==JCV?dirOf(t.path):''}
+async function vNewNote(dir,name){const p=vUnique(dir===undefined?vHere():dir,name||'Untitled','.md');try{await vfs.write(p,'')}catch(x){toast('Not made: '+(x.message||x));return null}
+  if(dirOf(p))vOpenDirs(dirOf(p),true);await vList();const t=await tabOpen(p,{newTab:true,focus:false});if(t&&t.el&&!name){const ti=t.el.querySelector('.ntitle');ti.focus();ti.select()}else if(t)tabFocus(t);return t}
+async function vNewCanvas(dir){const p=vUnique(dir===undefined?vHere():dir,'Untitled','.canvas');try{await vfs.write(p,'{\n\t"nodes":[],\n\t"edges":[]\n}')}catch(x){toast('Not made: '+(x.message||x));return}if(dirOf(p))vOpenDirs(dirOf(p),true);await vList();tabOpen(p,{newTab:true})}
+async function vNewFolder(dir){const p=vUnique(dir===undefined?vHere():dir,'New folder','');try{await vfs.mkdir(p)}catch(x){toast('Not made: '+(x.message||x));return}if(dirOf(p))vOpenDirs(dirOf(p),true);await vList();navShow(true);navFocus(p,true);navRename(p)}
+function vOpenDirs(d,self){for(let x=self?d:dirOf(d);x;x=dirOf(x))V.open.add(x);navKeep()}
+// a [[link]] followed: the note it names (made, if there is none yet), in a tab of its own
+async function linkOpen(target,o){const [nm,hd]=String(target).split('#');let p=resolveLink(nm);
+  if(!p){const name=nm.trim();if(!name)return;if(BADNAME.test(baseOf(name))){toast('A note cannot be named that');return}p=(name.includes('/')?name:name)+(kindOf(name)?'':'.md');
+    try{await vfs.write(p,'')}catch(x){toast('Not made: '+(x.message||x));return}await vList();toast('A new note: '+stemOf(p))}
+  const t=await tabOpen(p,{newTab:!o||o.newTab!==false});if(t&&hd&&t.view){const re=new RegExp('^#{1,6}\\s+'+hd.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*$','i');const D=t.view.state.doc;for(let i=1;i<=D.lines;i++)if(re.test(D.line(i).text)){goLine(t.view,i);break}}}
+function goLine(v,n,y){const D=v.state.doc;n=Math.max(1,Math.min(D.lines,n));const p=D.line(n).from,eff=[];foldedRanges(v.state).between(p,D.line(n).to+1,(a,b)=>{if(a<=D.line(n).to+1&&b>=p)eff.push(unfoldEffect.of({from:a,to:b}))});
+  const z=v.state.field(focF,false);if(z&&(p<z.a||p>z.b))eff.push(FOC.of(null));v.dispatch({effects:[...eff,EditorView.scrollIntoView(p,{y:y||'center'})],selection:{anchor:p}});v.focus()}
+
+/* ---------- the files on the left (Ctrl+X): click opens (Ctrl+click: a new tab), arrows move, → ← fold, Enter, F2, Delete, drag ---------- */
+const tree=()=>$('#nav .ntree');
+function navKeep(){try{localStorage.setItem('journal.open',JSON.stringify([...V.open]))}catch(x){}}
+function vRows(){const kids=new Map();for(const f of V.files){const d=dirOf(f.p);if(!kids.has(d))kids.set(d,[]);kids.get(d).push(f)}
+  const cmp=(a,b)=>(a.p===JMD?-1:b.p===JMD?1:0)||(b.d-a.d)||baseOf(a.p).localeCompare(baseOf(b.p),undefined,{numeric:true,sensitivity:'base'});
+  const rows=[],walk=(d,depth)=>{for(const f of (kids.get(d)||[]).sort(cmp)){rows.push({f,depth});if(f.d&&V.open.has(f.p))walk(f.p,depth+1)}};walk('',0);return rows}
+function navDraw(){const el=tree();if(!el)return;const rows=vRows();V.rows=rows.map(r=>r.f.p);
+  el.innerHTML=rows.map(({f,depth})=>{const k=f.d?'dir':kindOf(f.p)||'file',nm=f.d?baseOf(f.p):f.p===JMD?'Journal':k==='note'||k==='canvas'?stemOf(f.p):baseOf(f.p);
+    return `<div class="nr ${k}${f.d&&V.open.has(f.p)?' open':''}" data-p="${esc(f.p)}" style="--d:${depth}"${f.p===JMD?'':' draggable="true"'} title="${esc(f.p)}">${f.d?`<span class="nc">${IC.chev}</span>`:`<span class="ni">${k==='note'?'':IC[k]||''}</span>`}<span class="nn">${esc(nm)}</span>${k==='canvas'?'<span class="nx">canvas</span>':''}</div>`}).join('')
+    +(rows.length<=2?'<div class="nempty">Your notes and folders live here, beside the journal.<br>Ctrl+N: a new note · right-click: more</div>':'');navMark()}
+function navMark(){const el=tree();if(!el)return;const a=T.cur&&T.cur.path;for(const r of el.querySelectorAll('.nr')){r.classList.toggle('act',r.dataset.p===a);r.classList.toggle('foc',r.dataset.p===V.cur)}}
+const rowOf=p=>tree()&&tree().querySelector(`.nr[data-p="${CSS.escape(p)}"]`);
+function navFocus(p,quiet){if(p){vOpenDirs(p);if(!V.rows.includes(p))navDraw();V.cur=p}else if(!V.cur)V.cur=V.rows[0];navMark();const r=V.cur&&rowOf(V.cur);if(r)r.scrollIntoView({block:'nearest'});if(!quiet||document.activeElement!==tree())tree().focus({preventScroll:true})}
+function navShow(on,focus){document.body.classList.toggle('nonav',!on);try{localStorage.setItem('journal.nav',on?'1':'0')}catch(x){}if(on&&focus)navFocus(T.cur&&T.cur.path!==JMD?T.cur.path:V.cur||JMD);else if(!on&&document.activeElement&&$('#nav').contains(document.activeElement))tabFocus(T.cur);measureAll()}
+function navToggle(){const off=document.body.classList.contains('nonav');if(off)navShow(true,true);else if(document.activeElement!==tree())navFocus(V.cur||T.cur&&T.cur.path);else navShow(false)}
+function navOpenRow(p,o){const f=V.files.find(x=>x.p===p);if(!f)return;V.cur=p;if(f.d){if(V.open.has(p))V.open.delete(p);else V.open.add(p);navKeep();navDraw();return}tabOpen(p,o)}
+function navRename(p){const r=rowOf(p),f=V.files.find(x=>x.p===p);if(!r||!f)return;if(p===JMD||p===JCV){toast('The journal’s own files keep their names');return}
+  const nn=r.querySelector('.nn'),keepExt=!f.d&&/\.(md|canvas)$/i.test(p),ext=keepExt?/\.(md|canvas)$/i.exec(p)[0]:'',old=f.d||!keepExt?baseOf(p):stemOf(p);
+  const inp=document.createElement('input');inp.value=old;inp.spellcheck=false;nn.replaceWith(inp);r.draggable=false;inp.focus();if(!f.d&&!keepExt){const d=old.lastIndexOf('.');inp.setSelectionRange(0,d>0?d:old.length)}else inp.select();
+  let done=false;const end=async ok=>{if(done)return;done=true;const v=inp.value.trim();
+    if(ok&&v&&v!==old){if(BADNAME.test(v)){toast('A name cannot have \\ / : * ? " < > |');navDraw();return}const np=(dirOf(p)?dirOf(p)+'/':'')+v+ext;V.cur=np;if(!await vMove(p,np))navDraw()}else navDraw();
+    if(document.activeElement===document.body||!document.activeElement)tree().focus({preventScroll:true})};
+  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();end(true)}else if(e.key==='Escape'){e.preventDefault();end(false)}});
+  inp.addEventListener('blur',()=>end(true));for(const ev of ['mousedown','click','dblclick'])inp.addEventListener(ev,e=>e.stopPropagation())}
+function navKey(e){const rows=V.rows,k=e.key,mod=e.ctrlKey||e.metaKey;let i=rows.indexOf(V.cur);const f=V.files.find(x=>x.p===V.cur);
+  const go=j=>{if(!rows.length)return;V.cur=rows[Math.max(0,Math.min(rows.length-1,j))];navMark();const r=rowOf(V.cur);if(r)r.scrollIntoView({block:'nearest'})},stop=()=>{e.preventDefault();e.stopPropagation()};
+  if(k==='ArrowDown'){stop();go(i<0?0:i+1)}else if(k==='ArrowUp'){stop();go(i<0?0:i-1)}else if(k==='Home'){stop();go(0)}else if(k==='End'){stop();go(rows.length-1)}
+  else if(k==='ArrowRight'){stop();if(f&&f.d){if(!V.open.has(f.p)){V.open.add(f.p);navKeep();navDraw()}else go(i+1)}else if(f)tabOpen(f.p,{focus:false})}
+  else if(k==='ArrowLeft'){stop();if(f&&f.d&&V.open.has(f.p)){V.open.delete(f.p);navKeep();navDraw()}else if(f&&dirOf(f.p))go(rows.indexOf(dirOf(f.p)))}
+  else if(k==='Enter'){stop();if(f){if(f.d)navOpenRow(f.p);else tabOpen(f.p,{newTab:mod})}}
+  else if(k===' '){stop();if(f&&!f.d)tabOpen(f.p,{focus:false});else if(f)navOpenRow(f.p)}
+  else if(k==='F2'){stop();if(f)navRename(f.p)}else if(k==='Delete'||k==='Backspace'&&mod){stop();if(f)vTrash(f.p)}
+  else if(mod&&!e.shiftKey&&k.toLowerCase()==='z'){stop();vRestore()}
+  else if(k==='Escape'){stop();tabFocus(T.cur)}
+  else if(k.length===1&&!mod&&!e.altKey&&/\S/.test(k)){stop();const q=k.toLowerCase(),n=rows.length;for(let s=1;s<=n;s++){const p=rows[((i<0?-1:i)+s)%n];const nm=(p===JMD?'journal':baseOf(p)).toLowerCase();if(nm.startsWith(q)){go(rows.indexOf(p));break}}}}
+function navMenu(p,x,y){const f=p&&V.files.find(q=>q.p===p),dir=f?(f.d?f.p:dirOf(f.p)):'',items=[];
+  if(f&&!f.d)items.push({t:'Open in a new tab',k:'Ctrl+click',fn:()=>tabOpen(p,{newTab:true})},'-');
+  items.push({t:'New note'+(dir?' here':''),k:'Ctrl+N',fn:()=>vNewNote(dir)},{t:'New folder'+(dir?' here':''),fn:()=>vNewFolder(dir)},{t:'New canvas'+(dir?' here':''),fn:()=>vNewCanvas(dir)});
+  if(f&&p!==JMD&&p!==JCV)items.push('-',{t:'Rename',k:'F2',fn:()=>navRename(p)},{t:f.d?'Delete the folder':'Delete',k:'Del',danger:true,fn:()=>vTrash(p)});
+  items.push('-',{t:'Show in its folder',fn:()=>vReveal(p||JMD)});if(lastTrash)items.push({t:`Bring back “${baseOf(lastTrash.from)}”`,k:'Ctrl+Z',fn:vRestore});menuAt(x,y,items)}
+
+/* ---------- a menu (right-click), kept on screen; arrows and Enter work in it ---------- */
+function menuAt(x,y,items){const m=$('#menu');m.innerHTML=items.map((it,i)=>it==='-'?'<hr>':`<button type="button" data-i="${i}"${it.danger?' class="danger"':''}><span>${esc(it.t)}</span>${it.k?`<kbd>${esc(it.k)}</kbd>`:''}</button>`).join('');
+  m.style.display='block';m.style.left='0px';m.style.top='0px';const r=m.getBoundingClientRect();m.style.left=Math.max(4,Math.min(x,innerWidth-r.width-6))+'px';m.style.top=Math.max(4,Math.min(y,innerHeight-r.height-6))+'px';
+  m.onclick=e=>{const b=e.target.closest('button');if(!b)return;menuOff();items[+b.dataset.i].fn()};m.dataset.k='';M_.items=items;M_.back=document.activeElement}
+const M_={items:[],back:null};const menuOff=()=>{$('#menu').style.display='none'};const menuOn=()=>$('#menu').style.display==='block';
+function menuKey(e){const bs=[...$('#menu').querySelectorAll('button')];let i=bs.findIndex(b=>b.classList.contains('on'));const stop=()=>{e.preventDefault();e.stopPropagation()};
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){stop();i=(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,k)=>b.classList.toggle('on',k===i))}else if(e.key==='Enter'){stop();if(bs[i])bs[i].click()}else if(e.key==='Escape'){stop();menuOff()}}
+
+/* ---------- open by name (Ctrl+O), search everything (Ctrl+Shift+F in a note), #tag: what has it ---------- */
+const QS={items:[],i:0,mode:'name'};
+function qsOpen(mode,q){QS.mode=mode||'name';$('#qs').classList.add('on');const inp=$('#qs input');inp.value=q||'';inp.placeholder=QS.mode==='all'?'Search the notes and the journal…':'Open a file by its name…   #tag: what has it';qsDraw();inp.focus();inp.select();vIndexSoon()}
+function qsClose(back){if(!$('#qs').classList.contains('on'))return;$('#qs').classList.remove('on');if(back!==false)tabFocus(T.cur)}
+function fuzzy(q,s){s=s.toLowerCase();if(!q)return 1;const at=s.indexOf(q);if(at>=0)return 1000-at*2-(s.length-q.length)*.1+(at===0||/[\s\/_-]/.test(s[at-1])?200:0);let j=0,sc=0,run=0;for(let i=0;i<s.length&&j<q.length;i++){if(s[i]===q[j]){j++;run++;sc+=run*3+(i===0||/[\s\/_-]/.test(s[i-1])?8:0)}else run=0}return j===q.length?sc:-1}
+function qsDraw(){const q=$('#qs input').value.trim(),ql=q.toLowerCase(),out=[];const files=V.files.filter(f=>!f.d&&kindOf(f.p));
+  const hl=(t,w)=>{if(!w)return esc(t);const i=t.toLowerCase().indexOf(w);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+w.length))+'</mark>'+esc(t.slice(i+w.length))};
+  const lineHits=(w,max,test)=>{let n=0;for(const p of mdPaths()){const L=textOf(p).split('\n');let k=0;for(let i=0;i<L.length&&k<3&&n<max;i++)if(test(L[i])){out.push({p,line:i+1,snip:L[i].trim().slice(0,160),w});k++;n++}}};
+  if(ql.startsWith('#')&&ql.length>1){const tg=ql.slice(1);out.push({h:'Has #'+tg});lineHits(tg,80,l=>[...l.matchAll(TAGRE)].some(m=>m[2].toLowerCase()===tg||m[2].toLowerCase().startsWith(tg+'/')))}
+  else{let named=[];if(!ql){const seen=new Set(),rec=[...T.closed].reverse().concat(T.list.map(t=>t.path));for(const p of rec)if(!seen.has(p)&&files.some(f=>f.p===p)){seen.add(p);named.push(files.find(f=>f.p===p))}
+      named=named.concat(files.filter(f=>!seen.has(f.p)).sort((a,b)=>(b.m||0)-(a.m||0))).slice(0,40)}
+    else named=files.map(f=>({f,s:Math.max(fuzzy(ql,f.p===JMD?'journal':stemOf(f.p)),fuzzy(ql,f.p)-50)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,30).map(x=>x.f);
+    if(QS.mode==='all'&&ql.length>=2){out.push({h:'In the writing'});lineHits(ql,80,l=>l.toLowerCase().includes(ql));if(named.length){out.push({h:'Names'});for(const f of named.slice(0,8))out.push({p:f.p})}}
+    else{for(const f of named)out.push({p:f.p});if(ql.length>=3){const n0=out.length;lineHits(ql,30,l=>l.toLowerCase().includes(ql));if(out.length>n0)out.splice(n0,0,{h:'In the writing'})}}
+    if(ql&&!files.some(f=>stemOf(f.p).toLowerCase()===ql)&&!BADNAME.test(q.replace(/\//g,'')))out.push({create:q})}
+  QS.items=out;QS.i=out.findIndex(x=>!x.h);
+  $('#qs .ql').innerHTML=out.map((x,i)=>x.h?`<div class="qh">${esc(x.h)}</div>`:x.create?`<div class="qi" data-i="${i}"><span class="ni">${IC.note}</span><span class="qn">New note: “${esc(x.create)}”</span><span class="qp">Shift+Enter</span></div>`
+    :x.line?`<div class="qi" data-i="${i}"><span class="ni">${IC[kindOf(x.p)]||''}</span><span class="qn">${esc(x.p===JMD?'Journal':stemOf(x.p))}</span><span class="qt">${hl(x.snip,x.w)}</span></div>`
+    :`<div class="qi" data-i="${i}"><span class="ni">${IC[kindOf(x.p)]||''}</span><span class="qn">${hl(x.p===JMD?'Journal':kindOf(x.p)==='image'?baseOf(x.p):stemOf(x.p),ql)}</span><span class="qp">${esc(dirOf(x.p))}</span></div>`).join('')||'<div class="qh" style="text-transform:none;letter-spacing:0">Nothing yet</div>';qsMark()}
+function qsMark(){for(const el of $('#qs .ql').querySelectorAll('.qi'))el.classList.toggle('on',+el.dataset.i===QS.i);const on=$('#qs .qi.on');if(on)on.scrollIntoView({block:'nearest'})}
+async function qsGo(i,newTab,create){const x=QS.items[i];qsClose(false);const q=$('#qs input').value.trim();
+  if(create||!x||x.create){if(!q)return;const t=await vNewNote(dirOf(q),baseOf(q));return}
+  if(x.line){if(x.p===JMD){tabAct(T.list[0]);goLine(J.view,x.line+0)}else{const t=await tabOpen(x.p,{newTab});if(t&&t.view)goLine(t.view,x.line)}return}tabOpen(x.p,{newTab})}
+
+/* ---------- the right section for a note: its outline, the notes that link to it, its tags ---------- */
+function headsOf(D){const out=[];let code=false;for(let i=1;i<=D.lines;i++){const t=D.line(i).text;if(/^\s*(```|~~~)/.test(t)){code=!code;continue}if(code)continue;const m=/^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(t);if(m)out.push({n:i,l:m[1].length,t:m[2]})}return out}
+const plain=t=>t.replace(/\[\[([^\]|]*\|)?([^\]]*)\]\]/g,'$2').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[*_=~`$]/g,'').replace(/^#{1,6}\s+|^\s*(?:[-*+]|\d+[.)])\s+(\[[ xX]\]\s+)?/,'').trim();
+function noteSide(t){const v=t.view;if(!v)return;const D=v.state.doc,cur=D.lineAt(v.state.selection.main.head).number,Hs=headsOf(D),mn=Math.min(...Hs.map(h=>h.l));let on=-1;Hs.forEach((h,i)=>{if(h.n<=cur)on=i});
+  $('#side .sol').innerHTML=Hs.length?Hs.map((h,i)=>`<button type="button" class="so${i===on?' cur':''}" data-n="${h.n}" style="--l:${h.l-mn}" title="${esc(plain(h.t))}">${esc(plain(h.t))}</button>`).join(''):'<div class="snone">No headings yet · # starts one</div>';
+  const key=V.ver+'|'+J.saved.length+'|'+t.path;if(t.blk!==key){t.blk=key;const me=stemOf(t.path).toLowerCase(),mp=t.path.replace(/\.md$/i,'').toLowerCase(),re=/\[\[([^\[\]|#\n]+)(?:#[^\[\]|\n]*)?(?:\|[^\[\]\n]*)?\]\]/g,bl=[];
+  for(const p of mdPaths()){if(p===t.path)continue;const L=textOf(p).split('\n');for(let i=0;i<L.length&&bl.length<60;i++){for(const m of L[i].matchAll(re)){const n=m[1].trim().toLowerCase();if(n===me||n===mp||n===t.path.toLowerCase()){bl.push({p,n:i+1,s:plain(L[i]).slice(0,120)});break}}}}
+  $('#side .sbls').innerHTML=bl.length?bl.map(b=>`<button type="button" class="sbl" data-p="${esc(b.p)}" data-n="${b.n}"><b>${esc(b.p===JMD?'Journal':stemOf(b.p))}</b><span>${esc(b.s)}</span></button>`).join(''):'<div class="snone">Nothing links here yet · [[ '+esc(stemOf(t.path))+' ]] would</div>';}
+  const tags=new Map();for(let i=1;i<=D.lines;i++){const x=D.line(i).text;if(/^#{1,6}\s/.test(x))continue;for(const m of x.matchAll(TAGRE))tags.set(m[2].toLowerCase(),(tags.get(m[2].toLowerCase())||0)+1)}
+  $('#side .sntg').innerHTML=[...tags].map(([g,n])=>`<button type="button" data-t="${esc(g)}" title="Everything with #${esc(g)}">#${esc(g)}</button>`).join('');$('#side .stgh').style.display=tags.size?'':'none';
+  const words=(D.toString().match(/[\p{L}\p{N}'’-]+/gu)||[]).length;$('#side .snf').textContent=`${words} word${words===1?'':'s'} · ${D.length} characters`}
+
+/* ---------- the outliner: lists and headings fold (Ctrl+↑/↓, the arrow beside them), move with what is under them
+   (Ctrl+Shift+↑/↓, or drag a bullet), nest (Tab / Shift+Tab), and can be zoomed into (a click on a bullet, Ctrl+.) ---------- */
+const indW=s=>{let w=0;for(const c of s)w+=c==='\t'?4:1;return w};
+const LI=/^(\s*)([-*+]|\d+[.)])(\s+)(\[[ xX]\]\s+)?/;
+const isEntry=(st,t)=>st.facet(MAINF)&&HEAD.test(t);
+const isHead=(st,t)=>{const m=/^(#{1,6})\s/.exec(t);return m&&!isEntry(st,t)?m[1].length:0};
+function blockOf(st,n){const D=st.doc,t=D.line(n).text,h=isHead(st,t);let end=n;
+  if(h){for(let i=n+1;i<=D.lines;i++){const x=D.line(i).text,hx=isHead(st,x);if(hx&&hx<=h||isEntry(st,x))break;end=i}while(end>n&&!D.line(end).text.trim())end--;return {a:n,b:end,kind:'h',lv:h}}
+  const m=LI.exec(t);if(m){const w=indW(m[1]);for(let i=n+1;i<=D.lines;i++){const x=D.line(i).text;if(!x.trim())continue;if(indW(/^\s*/.exec(x)[0])>w&&!isEntry(st,x))end=i;else break}return {a:n,b:end,kind:'li',ind:w}}
+  return {a:n,b:n,kind:'p'}}
+const outFold=foldService.of((st,from)=>{const L=st.doc.lineAt(from),b=blockOf(st,L.number);if(b.kind==='p'||b.b<=b.a)return null;const to=st.doc.line(b.b).to;return to>L.to?{from:L.to,to}:null});
+const foldPh=codeFolding({placeholderDOM:(view,onclick)=>{const e=document.createElement('span');e.className='we-fph';e.textContent='⋯';e.title='Folded · a click (or Ctrl+↓) shows it';e.onclick=onclick;return e}});
+const isFoldFx=tr=>tr.effects.some(e=>e.is(foldEffect)||e.is(unfoldEffect));
+const foldAt=(st,pos)=>{let r=null;foldedRanges(st).between(pos,pos,(a,b)=>{if(a===pos)r={from:a,to:b}});return r};
+class FA extends WidgetType{constructor(f){super();this.f=f}eq(o){return o.f===this.f}
+  toDOM(view){const e=document.createElement('span');e.className='fa'+(this.f?' f':'');e.innerHTML=`<b title="${this.f?'Show it (Ctrl+↓)':'Fold it (Ctrl+↑)'}">${IC.down}</b>`;
+    e.addEventListener('mousedown',ev=>{ev.preventDefault();ev.stopPropagation();const L=view.state.doc.lineAt(view.posAtDOM(e)),r=foldable(view.state,L.from,L.to);if(!r)return;const f=foldAt(view.state,r.from);view.dispatch({effects:f?unfoldEffect.of(f):foldEffect.of(r)})});return e}
+  ignoreEvent(){return true}}
+const faPlugin=ViewPlugin.fromClass(class{constructor(v){this.d=this.mk(v)}update(u){if(u.docChanged||u.viewportChanged||u.transactions.some(isFoldFx))this.d=this.mk(u.view)}
+  mk(v){const st=v.state,b=new RangeSetBuilder();for(const {from,to} of v.visibleRanges){for(let p=from;p<=to;){const L=st.doc.lineAt(p);p=L.to+1;const t=L.text;if(!t)continue;const h=isHead(st,t),m=!h&&LI.exec(t);if(!h&&!m)continue;
+    const r=foldable(st,L.from,L.to);if(!r)continue;const at=m?L.from+m[1].length:L.from;b.add(at,at,Decoration.widget({widget:new FA(!!foldAt(st,r.from)),side:-1}))}}return b.finish()}},{decorations:p=>p.d});
+function foldHere(v){const st=v.state,D=st.doc,n=D.lineAt(st.selection.main.head).number;
+  for(let i=n;i>=1;i--){const t=D.line(i).text;if(isEntry(st,t))break;if(!t.trim())continue;const b=blockOf(st,i);if(b.kind==='p'||b.b<=b.a||b.b<n)continue;const L=D.line(i),r={from:L.to,to:D.line(b.b).to};if(foldAt(st,r.from))continue;
+    v.dispatch({effects:foldEffect.of(r),selection:{anchor:L.to}});return true}
+  if(st.facet(MAINF)){const e=entryAt(D,st.selection.main.head);if(e&&!J.fold.has(ekey(e))&&e.to>e.hto+1){v.dispatch({selection:{anchor:e.hto}});foldEntry(ekey(e))}}return true}
+function unfoldHere(v){const st=v.state,D=st.doc,L=D.lineAt(st.selection.main.head),fx=[];foldedRanges(st).between(L.from,L.to+1,(a,b)=>{if(a>=L.from&&a<=L.to+1)fx.push(unfoldEffect.of({from:a,to:b}))});
+  if(fx.length)v.dispatch({effects:fx});else if(st.facet(MAINF)){const e=entryAt(D,L.from);if(e&&J.fold.has(ekey(e)))foldEntry(ekey(e))}return true}
+// a numbered list counts on after a change (only the list the change was in)
+function renumCh(st,lo,hi){const D=st.doc;lo=Math.max(1,Math.min(lo,D.lines));hi=Math.max(lo,Math.min(hi,D.lines));const inL=i=>{const t=D.line(i).text;return !t.trim()||LI.test(t)||/^\s+\S/.test(t)};
+  let a=lo,b=hi;while(a>1&&inL(a-1)&&!isEntry(st,D.line(a-1).text))a--;while(b<D.lines&&inL(b+1)&&!isEntry(st,D.line(b+1).text))b++;
+  const ch=[],stack=[];for(let i=a;i<=b;i++){const L=D.line(i),t=L.text;if(!t.trim())continue;const w=indW(/^\s*/.exec(t)[0]);while(stack.length&&stack[stack.length-1].ind>w)stack.pop();const top=stack[stack.length-1];
+    const m=/^(\s*)(\d+)([.)])\s/.exec(t);if(m){if(top&&top.ind===w&&top.o){top.n++;if(+m[2]!==top.n)ch.push({from:L.from+m[1].length,to:L.from+m[1].length+m[2].length,insert:String(top.n)})}else{if(top&&top.ind===w)stack.pop();stack.push({ind:w,o:true,n:+m[2]})}continue}
+    if(/^\s*[-*+]\s/.test(t)){if(top&&top.ind===w)stack.pop();stack.push({ind:w,o:false});continue}while(stack.length&&stack[stack.length-1].ind>=w)stack.pop()}return ch}
+function withRenum(v,spec,lo,hi){const tr=v.state.update(spec),ch=renumCh(tr.state,lo,hi);if(!ch.length){v.dispatch(tr);return}const cs=tr.state.changes(ch);v.dispatch({changes:tr.changes.compose(cs),selection:tr.selection.map(cs),scrollIntoView:true,userEvent:spec.userEvent})}
+function nest(dir){return v=>{const st=v.state,D=st.doc,sel=st.selection.main,a=D.lineAt(sel.from).number,z=D.lineAt(sel.to).number,m0=LI.exec(D.line(a).text);if(!m0)return false;
+  let end=z;for(let i=a;i<=z;i++){const b=blockOf(st,i);if(b.b>end)end=b.b}const ch=[];
+  if(dir>0){for(let i=a;i<=end;i++){const L=D.line(i);if(L.text.trim())ch.push({from:L.from,insert:'    '})}}
+  else{if(indW(m0[1])===0)return true;for(let i=a;i<=end;i++){const L=D.line(i),s=/^(\t| {1,4})/.exec(L.text);if(s)ch.push({from:L.from,to:L.from+s[0].length})}}
+  if(ch.length)withRenum(v,{changes:ch,userEvent:dir>0?'input.indent':'delete.dedent'},a-1,end+1);return true}}
+function moveBlock(dir){return v=>{const st=v.state,D=st.doc,sel=st.selection.main,n=D.lineAt(sel.head).number;if(isEntry(st,D.line(n).text))return true;const b=blockOf(st,n),A=b.a,B=b.b;let s;
+  if(dir<0){let i=A-1;while(i>=1&&!D.line(i).text.trim())i--;if(i<1||isEntry(st,D.line(i).text))return true;
+    if(b.kind==='li'){while(i>=1){const t=D.line(i).text;if(t.trim()&&indW(/^\s*/.exec(t)[0])<=b.ind)break;i--}if(i<1)return true;const m=LI.exec(D.line(i).text);if(!m||indW(m[1])!==b.ind)return true;s=blockOf(st,i)}
+    else if(b.kind==='h'){while(i>=1){const t=D.line(i).text;if(isEntry(st,t))return true;const h=isHead(st,t);if(h&&h<b.lv)return true;if(h===b.lv)break;i--}if(i<1)return true;s=blockOf(st,i)}
+    else s={a:i,b:i};if(s.b>=A)return true}
+  else{let i=B+1;while(i<=D.lines&&!D.line(i).text.trim())i++;if(i>D.lines)return true;const t=D.line(i).text;if(isEntry(st,t))return true;
+    if(b.kind==='li'){const m=LI.exec(t);if(!m||indW(m[1])!==b.ind)return true;s=blockOf(st,i)}else if(b.kind==='h'){if(isHead(st,t)!==b.lv)return true;s=blockOf(st,i)}else s={a:i,b:i}}
+  const one=dir<0?s:{a:A,b:B},two=dir<0?{a:A,b:B}:s,fa=D.line(one.a).from,fb=D.line(one.b).to,sa=D.line(two.a).from,sb=D.line(two.b).to,t1=D.sliceString(fa,fb),gap=D.sliceString(fb,sa),t2=D.sliceString(sa,sb);
+  const base=D.line(A).from,start=dir<0?fa:fa+t2.length+gap.length;
+  withRenum(v,{changes:{from:fa,to:sb,insert:t2+gap+t1},selection:{anchor:start+sel.anchor-base,head:start+sel.head-base},scrollIntoView:true,userEvent:'move.line'},one.a-1,two.b+1);return true}}
+function selCycle(v){const st=v.state,D=st.doc,s=st.selection.main,L=D.lineAt(s.head),m=LI.exec(L.text);if(!m||st.selection.ranges.length>1)return false;
+  const ia=L.from+m[0].length,ib=L.to;if(ib>ia&&!(s.from===ia&&s.to===ib)&&s.from>=ia&&s.to<=ib){v.dispatch({selection:{anchor:ia,head:ib}});return true}
+  const inL=i=>{const t=D.line(i).text;return LI.test(t)||/^\s+\S/.test(t)};let a=L.number,b=L.number;while(a>1&&inL(a-1))a--;while(b<D.lines&&inL(b+1))b++;
+  const la=D.line(a).from,lb=D.line(b).to;if(!(s.from===la&&s.to===lb)&&s.from>=la&&s.to<=lb){v.dispatch({selection:{anchor:la,head:lb}});return true}return false}
+// zoomed into one item or heading: only it (and what is under it) shows, with the way back above it
+const FOC=StateEffect.define();
+const focF=StateField.define({create:()=>null,update(z,tr){for(const e of tr.effects)if(e.is(FOC))return e.value;if(z&&tr.docChanged){const a=tr.changes.mapPos(z.a,-1),b=tr.changes.mapPos(z.b,1);return b>=a?{a,b}:null}return z}});
+function focSet(st){const z=st.field(focF,false);if(!z)return Decoration.none;const D=st.doc,a=D.lineAt(Math.min(z.a,D.length)).from,b=D.lineAt(Math.min(z.b,D.length)).to,r=[];
+  if(a>0)r.push(Decoration.replace({block:true}).range(0,a-1));if(b<D.length)r.push(Decoration.replace({block:true}).range(b+1,D.length));return Decoration.set(r)}
+const focDecos=EditorView.decorations.compute([focF,'doc'],focSet),focAtomic=EditorView.atomicRanges.of(v=>focSet(v.state));
+const focClamp=EditorState.transactionFilter.of(tr=>{if(!tr.selection&&!tr.docChanged)return tr;const st=tr.state,z=st.field(focF,false);if(!z)return tr;const D=st.doc,a=D.lineAt(Math.min(z.a,D.length)).from,b=D.lineAt(Math.min(z.b,D.length)).to,sel=st.selection;
+  if(sel.ranges.every(r=>r.from>=a&&r.to<=b))return tr;const cl=p=>Math.max(a,Math.min(b,p));return [tr,{selection:EditorSelection.create(sel.ranges.map(r=>EditorSelection.range(cl(r.anchor),cl(r.head))),sel.mainIndex),sequential:true}]});
+function ancestors(st,n){const D=st.doc,out=[],t=D.line(n).text,m=LI.exec(t);let ind=m?indW(m[1]):-1,lv=isHead(st,t)||7;
+  for(let i=n-1;i>=1;i--){const x=D.line(i).text;if(!x.trim())continue;if(isEntry(st,x)){out.unshift(i);break}const mi=LI.exec(x);if(ind>0&&mi&&indW(mi[1])<ind){out.unshift(i);ind=indW(mi[1]);continue}
+    const h=isHead(st,x);if(h&&h<lv){out.unshift(i);lv=h;ind=-1}}return out}
+function lineLabel(st,n){const t=st.doc.line(n).text,m=HEAD.exec(t);if(st.facet(MAINF)&&m)return longDate(m[1])+(m[4]?' · '+m[4]:'');const s=plain(t);return (s.length>48?s.slice(0,46)+'…':s)||'…'}
+function focLine(v,n){const st=v.state,D=st.doc,L=D.line(n);let a=L.from,b;if(isEntry(st,L.text)){const e=entryAt(D,L.from);b=e?e.to:L.to;if(e&&J.fold.has(ekey(e)))foldEntry(ekey(e))}else b=D.line(blockOf(st,n).b).to;
+  const fx=[FOC.of({a,b})],f=foldAt(st,L.to);if(f)fx.push(unfoldEffect.of(f));const cur=st.selection.main.head;v.dispatch({effects:[...fx,EditorView.scrollIntoView(a,{y:'start',yMargin:40})],selection:{anchor:cur>=a&&cur<=b?cur:L.to}});v.focus()}
+function focIn(v){const st=v.state,D=st.doc,n=D.lineAt(st.selection.main.head).number,t=D.line(n).text;if(LI.test(t)||isHead(st,t)){focLine(v,n);return true}const an=ancestors(st,n);
+  if(an.length){focLine(v,an[an.length-1]);return true}if(st.facet(MAINF)){const e=entryAt(D,D.line(n).from);if(e){focLine(v,e.line);return true}}toast('Zoom in on a list item or a heading: put the cursor in it');return true}
+function focOut(v){const st=v.state,z=st.field(focF,false);if(!z)return false;const an=ancestors(st,st.doc.lineAt(z.a).number);if(an.length)focLine(v,an[an.length-1]);else v.dispatch({effects:[FOC.of(null),EditorView.scrollIntoView(st.selection.main.head,{y:'center'})]});return true}
+function focEsc(v){if(!v.state.field(focF,false))return false;v.dispatch({effects:[FOC.of(null),EditorView.scrollIntoView(v.state.selection.main.head,{y:'center'})]});return true}
+function crumbsDraw(v){const host=v.dom.closest('#col,.pane'),el=host&&host.querySelector('.crumbs');if(!el)return;const st=v.state,z=st.field(focF,false);if(!z){el.classList.remove('on');el.innerHTML='';return}
+  const n=st.doc.lineAt(Math.min(z.a,st.doc.length)).number,an=ancestors(st,n);
+  el.innerHTML=`<button type="button" data-n="0" title="All of it (Esc)">${IC.home}</button>`+an.map(a=>`<span>›</span><button type="button" data-n="${a}">${esc(lineLabel(st,a))}</button>`).join('')+`<span>›</span><b>${esc(lineLabel(st,n))}</b>`;el.classList.add('on');
+  el.onmousedown=e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const k=+b.dataset.n;if(!k)focEsc(v);else focLine(v,k);v.focus()}}
+// folds are kept per file (by line), and come back when it opens
+const foldsAll=()=>{try{return JSON.parse(localStorage.getItem('journal.folds')||'{}')}catch(x){return {}}};
+const viewPath=v=>v===J.view?JMD:(T.list.find(t=>t.view===v)||{}).path;
+const foldT=new WeakMap();
+function foldKeepSoon(v){clearTimeout(foldT.get(v));foldT.set(v,setTimeout(()=>{const p=viewPath(v);if(!p)return;const F=foldsAll(),L=[];foldedRanges(v.state).between(0,v.state.doc.length,a=>{L.push(v.state.doc.lineAt(a).number)});if(L.length)F[p]=L.slice(0,500);else delete F[p];try{localStorage.setItem('journal.folds',JSON.stringify(F))}catch(x){}},400))}
+function foldRestore(v,p){const L=foldsAll()[p];if(!L||!L.length)return;const fx=[];for(const n of L){if(n>v.state.doc.lines)continue;const ln=v.state.doc.line(n),r=foldable(v.state,ln.from,ln.to);if(r)fx.push(foldEffect.of(r))}if(fx.length)v.dispatch({effects:fx})}
+// a bullet: a click zooms in on it; dragged, it moves (with what is under it) to where it is let go
+let BD=null;
+function bulDown(e,v,el){const n=v.state.doc.lineAt(v.posAtDOM(el)).number;BD={v,n,x:e.clientX,y:e.clientY,drag:false,to:null};
+  const mv=ev=>{if(!BD)return;if(!BD.drag&&Math.hypot(ev.clientX-BD.x,ev.clientY-BD.y)>5){BD.drag=true;document.body.classList.add('bdrag')}if(BD.drag)bulOver(ev)};
+  const up=ev=>{removeEventListener('pointermove',mv,true);removeEventListener('pointerup',up,true);document.body.classList.remove('bdrag');$('#bdrop').style.display='none';const b=BD;BD=null;if(!b)return;
+    if(!b.drag){const L=b.v.state.doc.line(b.n);b.v.dispatch({selection:{anchor:L.to}});focLine(b.v,b.n)}else if(b.to)bulMove(b.v,b.n,b.to)};
+  addEventListener('pointermove',mv,true);addEventListener('pointerup',up,true)}
+function bulOver(ev){const v=BD.v,st=v.state,D=st.doc,pos=v.posAtCoords({x:ev.clientX,y:ev.clientY},false);const ind=$('#bdrop');if(pos==null){ind.style.display='none';BD.to=null;return}
+  const L=D.lineAt(pos),blk=v.lineBlockAt(L.from),top=blk.top+v.documentTop,bot=blk.bottom+v.documentTop,after=ev.clientY>(top+bot)/2,me=blockOf(st,BD.n);
+  if(L.number>=me.a&&L.number<=me.b||isEntry(st,L.text)&&after===false&&L.number===1){ind.style.display='none';BD.to=null;return}
+  const m=LI.exec(L.text),c=v.coordsAtPos(L.from+(m?m[1].length:0)),cr=v.contentDOM.getBoundingClientRect(),x=c?c.left:cr.left;
+  BD.to={n:L.number,after,ind:m?indW(m[1]):0};ind.style.display='block';ind.style.left=x+'px';ind.style.width=Math.max(60,cr.right-x-40)+'px';ind.style.top=((after?bot:top)-1)+'px'}
+function bulMove(v,n,to){const st=v.state,D=st.doc,b=blockOf(st,n);let ln=to.n;if(to.after){const tb=LI.test(D.line(ln).text)?blockOf(st,ln):{b:ln};ln=tb.b}if(ln>=b.a-(to.after?1:0)&&ln<=b.b)return;
+  const delta=to.ind-b.ind,lines=[];for(let i=b.a;i<=b.b;i++){let t=D.line(i).text;if(delta>0&&t.trim())t=' '.repeat(delta)+t;else if(delta<0){let k=0;while(k<-delta&&(t[k]===' '))k++;t=t.slice(k)}lines.push(t)}
+  const text=lines.join('\n'),from=D.line(b.a).from,toPos=D.line(b.b).to,del=b.b<D.lines?{from,to:toPos+1}:{from:Math.max(0,from-1),to:toPos};
+  const at=to.after?D.line(ln).to:D.line(ln).from,ins=to.after?{from:at,insert:'\n'+text}:{from:at,insert:text+'\n'};
+  const tr=v.state.update({changes:[del,ins],userEvent:'move.drop'}),p=tr.changes.mapPos(at,to.after?1:-1)+(to.after?1:0);
+  const ch=renumCh(tr.state,tr.state.doc.lineAt(Math.min(p,tr.state.doc.length)).number-1,tr.state.doc.lineAt(Math.min(p,tr.state.doc.length)).number+lines.length+1),cs=tr.state.changes(ch);
+  v.dispatch({changes:tr.changes.compose(cs),selection:{anchor:cs.mapPos(Math.min(p,tr.state.doc.length))},userEvent:'move.drop',scrollIntoView:true});v.focus()}
+function outl(){return [outFold,foldPh,faPlugin,focF,focDecos,focAtomic,focClamp,Prec.high(EditorView.domEventHandlers({keydown(e,v){if((e.ctrlKey||e.metaKey)&&e.shiftKey&&!e.altKey&&e.code==='Period'){e.preventDefault();focOut(v);return true}return false}})),EditorView.updateListener.of(u=>{const z0=u.startState.field(focF,false),z1=u.state.field(focF,false);if(z0!==z1)crumbsDraw(u.view);
+  if(u.transactions.some(isFoldFx)||u.docChanged&&foldedRanges(u.state).size)foldKeepSoon(u.view)})]}
+const OUTK=[{key:'Mod-ArrowUp',run:foldHere},{key:'Mod-ArrowDown',run:unfoldHere},{key:'Mod-Shift-ArrowUp',run:moveBlock(-1)},{key:'Mod-Shift-ArrowDown',run:moveBlock(1)},
+  {key:'Tab',run:nest(1)},{key:'Shift-Tab',run:nest(-1)},{key:'Mod-.',run:focIn},{key:'Mod-Shift-.',run:focOut},{key:'Mod->',run:focOut},{key:'Escape',run:focEsc},{key:'Mod-a',run:selCycle}];
+
+/* ---------- fonts of your own: dropped on the window (or picked in Settings), kept in the vault's .fonts ---------- */
+const FONTX=/\.(ttf|otf|woff2?)$/i,FW={thin:100,hairline:100,extralight:200,ultralight:200,light:300,regular:400,normal:400,book:400,roman:400,medium:500,semibold:600,demibold:600,bold:700,extrabold:800,ultrabold:800,black:900,heavy:900};
+function fontMeta(file){let s=file.replace(FONTX,'');const vari=/\[|variable|\bVF\b/i.test(s);s=s.replace(/\[.*?\]/g,'').replace(/[-_ ]?(variable|VF)\b/ig,'');const italic=/italic|oblique/i.test(s),parts=s.split(/[-_ ,]+/).filter(Boolean);let w=400;const fam=[];
+  parts.forEach((p,i)=>{const lo=p.toLowerCase().replace(/italic|oblique/g,'');if(i>0&&(lo===''||lo in FW)){if(lo in FW)w=FW[lo];return}fam.push(p)});
+  return {family:fam.join(' ')||s,weight:vari?'100 900':String(w),style:italic?'italic':'normal'}}
+const FONTS={fam:new Map(),done:new Set()};
+async function fontsLoad(){let any=false;for(const n of V.fonts){if(FONTS.done.has(n))continue;FONTS.done.add(n);const m=fontMeta(n);
+    try{const ff=new FontFace(m.family,await vfs.bytes('.fonts/'+n),{weight:m.weight,style:m.style});await ff.load();document.fonts.add(ff);if(!FONTS.fam.has(m.family))FONTS.fam.set(m.family,[]);FONTS.fam.get(m.family).push(n);any=true}
+    catch(x){console.warn('font',n,x);toast('A font could not be read: '+n)}}
+  for(const [f,L] of [...FONTS.fam]){const k=L.filter(n=>V.fonts.includes(n));if(k.length)FONTS.fam.set(f,k);else FONTS.fam.delete(f)}if(any){measureAll();if($('#set').classList.contains('on'))setDraw()}}
+async function fontsAdd(files){const ok=[];for(const f of files){if(!FONTX.test(f.name))continue;try{ok.push(await vfs.addFont(f.name.replace(/[^\p{L}\p{N}._ ()-]/gu,'_'),await f.arrayBuffer()))}catch(x){toast('Not added: '+f.name+' · '+(x.message||x))}}
+  if(!ok.length){toast('Fonts are .ttf, .otf, .woff or .woff2 files');return}for(const n of ok)FONTS.done.delete(n);await vList();await fontsLoad();const fams=[...new Set(ok.map(n=>fontMeta(n).family))];setOpen();toast('Added: '+fams.join(', ')+' · choose where it is used')}
+async function fontsRemove(fam){const L=FONTS.fam.get(fam)||[];for(const n of L){try{await vfs.trash('.fonts/'+n)}catch(x){}FONTS.done.delete(n)}FONTS.fam.delete(fam);for(const k of ['text','head','code'])if(SET[k]===fam)SET[k]='';setKeep();setApply();await vList();setDraw();toast(fam+' is no longer used (it is in the vault’s .trash)')}
+const SET={text:'',head:'',code:'',lw:700};try{Object.assign(SET,JSON.parse(localStorage.getItem('journal.set')||'{}'))}catch(x){}
+const BASEFONT=getComputedStyle(document.documentElement).getPropertyValue('--font').trim(),BASEMONO=getComputedStyle(document.documentElement).getPropertyValue('--mono').trim();
+const fq=f=>`"${String(f).replace(/["\\;{}]/g,'')}"`;
+function setKeep(){try{localStorage.setItem('journal.set',JSON.stringify(SET))}catch(x){}}
+function setApply(){const r=document.documentElement.style;r.setProperty('--font',SET.text?fq(SET.text)+','+BASEFONT:BASEFONT);r.setProperty('--hfont',SET.head?fq(SET.head)+','+(SET.text?fq(SET.text)+',':'')+BASEFONT:'var(--font)');
+  r.setProperty('--mono',SET.code?fq(SET.code)+','+BASEMONO:BASEMONO);r.setProperty('--lw',(+SET.lw||700)+'px');measureAll()}
+function measureAll(){requestAnimationFrame(()=>{if(J.view)J.view.requestMeasure();for(const t of T.list)if(t.view)t.view.requestMeasure();for(const v of CV.views.values())v.requestMeasure()})}
+const SYSF=['Segoe UI','Calibri','Cambria','Candara','Constantia','Corbel','Georgia','Palatino Linotype','Times New Roman','Arial','Verdana','Tahoma','Trebuchet MS','Bahnschrift','Sitka Text','Consolas','Cascadia Code','Cascadia Mono','Courier New','Lucida Console'];
+function setOpen(){$('#set').classList.add('on');setDraw();const a=$('#set .box');a.scrollTop=0;a.focus({preventScroll:true});if(H('autostart'))J.host.autostart().then(on=>{const c=$('#set input[data-a=auto]');if(c)c.checked=!!on}).catch(()=>{})}
+function setClose(){if(!$('#set').classList.contains('on'))return;$('#set').classList.remove('on');tabFocus(T.cur)}
+function setDraw(){const fams=[...FONTS.fam.keys()].sort(),fs=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||16,opts=[...fams,...SYSF.filter(f=>!fams.includes(f))];
+  const row=(k,lab,sm,ph)=>`<div class="row"><div class="lab">${lab}<small>${sm}</small></div><input class="ft" data-k="${k}" list="fontl" spellcheck="false" placeholder="${ph}" value="${esc(SET[k]||'')}" style="${SET[k]?'font-family:'+esc(fq(SET[k]))+',var(--font)':''}"></div>`;
+  const keys=[['Ctrl+X','The files on the left (with text selected: cut)'],['Ctrl+S','The right section'],['Ctrl+O','Open a file by its name'],['Ctrl+N','A new note'],['Ctrl+W · Ctrl+Shift+T','Close a tab · bring it back'],['Ctrl+Tab','The next tab (Ctrl+Shift+Tab: back)'],['Ctrl+= · Ctrl+− · Ctrl+0','Zoom (or Ctrl+wheel)'],['Shift+→','A new entry (on an empty line)'],['Ctrl+G','The journal’s canvas'],['Ctrl+Shift+D','The calendar (arrows, Enter · Shift+click a day: another entry)'],['Ctrl+↑ · Ctrl+↓','Fold · unfold a list item or heading'],['Ctrl+Shift+↑ · ↓','Move it, with what is under it'],['Tab · Shift+Tab','Nest a list item · take it out'],['Ctrl+. · Esc','Zoom in on an item (or click its bullet) · out'],['Ctrl+A','The item, then its list, then all'],['Ctrl+Shift+F','Search: the entries (in the journal) · everything (in a note)'],['Ctrl+,','Settings']];
+  $('#set .box').innerHTML=`<div class="sth">Settings<button type="button" data-a="x" title="Close (Esc)">${IC.x}</button></div>
+  <h3>Fonts</h3>${row('text','Text','What you write in','Default · Segoe UI')}${row('head','Headings','Titles and # headings','The same as the text')}${row('code','Code and dates','`code`, maths source, times','Default · IBM Plex Mono')}
+  <datalist id="fontl">${opts.map(f=>`<option value="${esc(f)}">`).join('')}</datalist>
+  ${fams.length?`<div class="fams">${fams.map(f=>`<div class="fam"><span class="fp" style="font-family:${esc(fq(f))},var(--font)">${esc(f)} · Aa Bb 123</span><small>${FONTS.fam.get(f).length} file${FONTS.fam.get(f).length===1?'':'s'}</small><button type="button" data-rm="${esc(f)}" title="Remove this font">${IC.x}</button></div>`).join('')}</div>`:''}
+  <div class="drop" tabindex="0">Add fonts: drop .ttf, .otf, .woff or .woff2 files here, anywhere on the window,<br>or click to pick them. They are kept with your notes (in the vault’s .fonts).</div>
+  <h3>Text</h3><div class="row"><div class="lab">Size<small>The writing (the rest stays)</small></div><button type="button" class="b" data-fs="-1">A−</button><span class="v">${fs}px</span><button type="button" class="b" data-fs="1">A+</button></div>
+  <div class="row"><div class="lab">Line width<small>How wide the writing runs</small></div><input type="range" min="520" max="1200" step="20" data-a="lw" value="${+SET.lw||700}"><span class="v">${+SET.lw||700}</span></div>
+  <div class="row"><div class="lab">Pixel ripples while typing<small>Little rings at the cursor, as in your NotallyX</small></div><input type="checkbox" data-a="rip"${ripOn()?' checked':''}></div>
+  <div class="row"><div class="lab">Zoom<small>Everything bigger or smaller · Ctrl+= · Ctrl+− · Ctrl+0 · Ctrl+wheel</small></div><button type="button" class="b" data-z="-1" title="Smaller (Ctrl+−)">−</button><button type="button" class="b zv" data-z="0" title="Back to 100% (Ctrl+0)">${Math.round(ZM*100)}%</button><button type="button" class="b" data-z="1" title="Bigger (Ctrl+=)">+</button></div>
+  <h3>Calendar</h3><div class="row"><div class="lab">The week begins on</div><select class="ft" data-a="wk" style="width:150px">${[[0,'Sunday'],[1,'Monday'],[6,'Saturday']].map(([v,n])=>`<option value="${v}"${WKS()===v?' selected':''}>${n}</option>`).join('')}</select></div>
+  ${H('exportZip')?`<h3>Your journal</h3><div class="row"><div class="lab">Kept inside the app<small>Save a copy of everything (a .zip) where you choose · bring one in (a .zip, or a Journal.md from the PC)</small></div><button type="button" class="b" data-a="exp">Save a copy</button><button type="button" class="b" data-a="imp">Bring one in</button></div>`:''}
+  ${H('autostart')?`<h3>Windows</h3><div class="row"><div class="lab">Start with Windows<small>Quietly, in the hidden icons (the ✕ keeps Journal there; Quit is in its menu)</small></div><input type="checkbox" data-a="auto"></div>`:''}
+  <h3>Keys</h3><div class="keys">${keys.map(([k,w])=>`<kbd>${esc(k)}</kbd><span>${esc(w)}</span>`).join('')}</div>`}
+function fontPick(){const i=document.createElement('input');i.type='file';i.accept='.ttf,.otf,.woff,.woff2';i.multiple=true;i.addEventListener('change',()=>fontsAdd([...i.files]));i.click()}
+
+/* ---------- zoom: everything, as a browser zooms (Ctrl+= · Ctrl+− · Ctrl+0 · Ctrl+wheel); the canvas keeps its own ---------- */
+const ZS=[.5,.67,.75,.8,.9,1,1.1,1.25,1.5,1.75,2,2.5];let ZM=1,zmT=0,zmAcc=0;try{ZM=+localStorage.getItem('journal.zoom')||1}catch(x){}
+function appZoom(z,quiet){ZM=Math.max(.5,Math.min(2.5,Math.round(z*100)/100));try{localStorage.setItem('journal.zoom',ZM)}catch(x){}
+  if(H('zoom'))J.host.zoom(ZM);else document.body.style.zoom=ZM===1?'':String(ZM);
+  if(!quiet){const p=$('#zm');p.textContent=Math.round(ZM*100)+'%';p.title='A click: 100%';p.classList.add('on');clearTimeout(zmT);zmT=setTimeout(()=>p.classList.remove('on'),1400)}
+  if($('#set').classList.contains('on')){const v=$('#set .zv');if(v)v.textContent=Math.round(ZM*100)+'%'}setTimeout(measureAll,60)}
+function appZoomStep(d){const n=d>0?ZS.find(x=>x>ZM+1e-6):[...ZS].reverse().find(x=>x<ZM-1e-6);if(n)appZoom(n);else appZoom(ZM)}
+
+/* ---------- the tray (the hidden icons): the ✕ saves and hides; it shows again at once ---------- */
+window.jClose=async()=>{await saveAll();if(J.host){if(H('hideNow'))J.host.hideNow();else J.host.closeNow()}};
+window.jQuit=async()=>{await saveAll();if(J.host)J.host.closeNow()};
+window.jShown=()=>{if(!J.view)return;topDraw();vList();if(!PHONE)tabFocus(T.cur)};
+window.jNewEntry=()=>{qsClose(false);setClose();tabAct(T.list[0]);newEntry()};
+addEventListener('blur',()=>{saveAll()});
+
+/* ---------- wiring ---------- */
+function wireVault(){
+  const tl=$('#tabs .tlist');
+  tl.addEventListener('mousedown',e=>{if(e.button===1){e.preventDefault();const tb=e.target.closest('.tab'),t=tb&&T.list.find(x=>x.id===+tb.dataset.id);if(t)tabClose(t)}});
+  tl.addEventListener('click',e=>{const tb=e.target.closest('.tab'),t=tb&&T.list.find(x=>x.id===+tb.dataset.id);if(!t)return;if(e.target.closest('.tx')){tabClose(t);return}tabAct(t)});
+  tl.addEventListener('dblclick',e=>{if(!e.target.closest('.tab'))vNewNote()});
+  tl.addEventListener('contextmenu',e=>{const tb=e.target.closest('.tab'),t=tb&&T.list.find(x=>x.id===+tb.dataset.id);if(!t)return;e.preventDefault();tabMenu(t,e.clientX,e.clientY)});
+  tl.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)return;if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){tl.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+  let TD=null;tl.addEventListener('dragstart',e=>{const tb=e.target.closest('.tab');if(!tb)return;TD=+tb.dataset.id;e.dataTransfer.setData('text/x-jtab',String(TD));const t=T.list.find(x=>x.id===TD);if(t)e.dataTransfer.setData('text/plain',`[[${linkName(t.path)}]]`);e.dataTransfer.effectAllowed='copyMove'});
+  tl.addEventListener('dragover',e=>{if(TD==null)return;const tb=e.target.closest('.tab');for(const x of tl.querySelectorAll('.dl,.dr'))x.classList.remove('dl','dr');if(!tb||tb.classList.contains('pin'))return;e.preventDefault();const r=tb.getBoundingClientRect();tb.classList.add(e.clientX<r.left+r.width/2?'dl':'dr')});
+  tl.addEventListener('drop',e=>{if(TD==null)return;e.preventDefault();const tb=tl.querySelector('.dl,.dr');if(tb){const t=T.list.find(x=>x.id===TD),o=T.list.find(x=>x.id===+tb.dataset.id);if(t&&o&&t!==o){T.list.splice(T.list.indexOf(t),1);T.list.splice(T.list.indexOf(o)+(tb.classList.contains('dr')?1:0),0,t);tabsKeep()}}TD=null;tabsDraw()});
+  tl.addEventListener('dragend',()=>{TD=null;for(const x of tl.querySelectorAll('.dl,.dr'))x.classList.remove('dl','dr')});
+  $('#tabs .tl').addEventListener('click',()=>navShow(document.body.classList.contains('nonav')));
+  $('#tabs .tr').addEventListener('click',()=>{if(T.cur&&(T.cur.kind==='canvas'||T.cur.kind==='image')){toast('The right section is for the journal and the notes');return}sideShow(document.body.classList.contains('noside'))});
+  // the files
+  const tr=tree();
+  tr.addEventListener('click',e=>{const r=e.target.closest('.nr');if(!r)return;navOpenRow(r.dataset.p,{newTab:e.ctrlKey||e.metaKey});navMark()});
+  tr.addEventListener('mousedown',e=>{if(e.button===1){const r=e.target.closest('.nr');if(r){e.preventDefault();const f=V.files.find(x=>x.p===r.dataset.p);if(f&&!f.d)tabOpen(f.p,{newTab:true})}}});
+  tr.addEventListener('mousemove',e=>{const r=e.target.closest('.nr');if(r&&r.dataset.p!==V.cur&&!tr.querySelector('input')){V.cur=r.dataset.p;navMark()}});
+  tr.addEventListener('contextmenu',e=>{e.preventDefault();const r=e.target.closest('.nr');if(r){V.cur=r.dataset.p;navMark()}navMenu(r?r.dataset.p:'',e.clientX,e.clientY)});
+  tr.addEventListener('keydown',navKey);
+  let ND=null;const clearDin=()=>{for(const x of tr.querySelectorAll('.din'))x.classList.remove('din');tr.classList.remove('din')};
+  tr.addEventListener('dragstart',e=>{const r=e.target.closest('.nr');if(!r)return;ND=r.dataset.p;const f=V.files.find(x=>x.p===ND);e.dataTransfer.setData('text/x-jpath',ND);
+    e.dataTransfer.setData('text/plain',f&&f.d?ND:IMGX.test(extOf(ND))?`![](${enc(ND)})`:`[[${linkName(ND)}]]`);e.dataTransfer.effectAllowed='copyMove'});
+  tr.addEventListener('dragover',e=>{if(!ND)return;const r=e.target.closest('.nr');clearDin();let d=r?(V.files.find(x=>x.p===r.dataset.p)||{}).d?r.dataset.p:dirOf(r.dataset.p):'';if(d===ND||d.startsWith(ND+'/')||d===dirOf(ND))return;e.preventDefault();e.dataTransfer.dropEffect='move';
+    const dr=d&&rowOf(d);if(dr)dr.classList.add('din');else tr.classList.add('din')});
+  tr.addEventListener('drop',e=>{if(!ND)return;e.preventDefault();const r=e.target.closest('.nr'),d=r?(V.files.find(x=>x.p===r.dataset.p)||{}).d?r.dataset.p:dirOf(r.dataset.p):'';clearDin();const p=ND;ND=null;
+    if(d===p||d.startsWith(p+'/')||d===dirOf(p))return;vMove(p,(d?d+'/':'')+baseOf(p)).then(ok=>{if(ok&&d){V.open.add(d);navKeep();navDraw()}})});
+  tr.addEventListener('dragend',()=>{ND=null;clearDin()});
+  $('#nav .nh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='note')vNewNote();else if(a==='folder')vNewFolder();else if(a==='canvas')vNewCanvas();else if(a==='find')qsOpen('name');else if(a==='fold'){V.open.clear();navKeep();navDraw()}});
+  $('#nav .nf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='set')setOpen();else if(b.dataset.a==='reveal')vReveal(JMD)});
+  // resizing the sections
+  for(const [id,vr,sign,key] of [['#nrz','--navw',1,'journal.navw'],['#srz','--sidew',-1,'journal.sidew']]){const h=$(id);h.addEventListener('pointerdown',e=>{e.preventDefault();h.setPointerCapture(e.pointerId);h.classList.add('on');const x0=e.clientX,w0=(id==='#nrz'?$('#nav'):$('#side')).getBoundingClientRect().width;
+    const mv=ev=>{const w=Math.max(170,Math.min(560,w0+sign*(ev.clientX-x0)));$('#app').style.setProperty(vr,w+'px')};const up=()=>{h.classList.remove('on');h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);try{localStorage.setItem(key,parseInt($('#app').style.getPropertyValue(vr))||'')}catch(x){}measureAll()};
+    h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up)});h.addEventListener('dblclick',()=>{$('#app').style.removeProperty(vr);try{localStorage.removeItem(key)}catch(x){}measureAll()})}
+  // the right section for notes
+  $('#side .sol').addEventListener('click',e=>{const b=e.target.closest('.so');if(b&&T.cur&&T.cur.view)goLine(T.cur.view,+b.dataset.n,'start')});
+  $('#side .sbls').addEventListener('click',async e=>{const b=e.target.closest('.sbl');if(!b)return;const p=b.dataset.p,n=+b.dataset.n;if(p===JMD){tabAct(T.list[0]);goLine(J.view,n)}else{const t=await tabOpen(p,{newTab:true});if(t&&t.view)goLine(t.view,n)}});
+  $('#side .sntg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)qsOpen('name','#'+b.dataset.t)});
+  // the quick switcher
+  const qi=$('#qs input');qi.addEventListener('input',qsDraw);
+  qi.addEventListener('keydown',e=>{const n=QS.items.length,mv=d=>{if(!n)return;let i=QS.i;for(let k=0;k<n;k++){i=(i+d+n)%n;if(!QS.items[i].h)break}QS.i=i;qsMark()};
+    if(e.key==='ArrowDown'){e.preventDefault();mv(1)}else if(e.key==='ArrowUp'){e.preventDefault();mv(-1)}else if(e.key==='Enter'){e.preventDefault();qsGo(QS.i,e.ctrlKey||e.metaKey,e.shiftKey)}else if(e.key==='Escape'){e.preventDefault();qsClose()}else if(e.key==='Tab'){e.preventDefault();mv(e.shiftKey?-1:1)}});
+  $('#qs .ql').addEventListener('mousedown',e=>{const el=e.target.closest('.qi');if(!el)return;e.preventDefault();qsGo(+el.dataset.i,e.ctrlKey||e.metaKey)});
+  $('#qs .ql').addEventListener('mousemove',e=>{const el=e.target.closest('.qi');if(el&&+el.dataset.i!==QS.i){QS.i=+el.dataset.i;qsMark()}});
+  $('#qs').addEventListener('mousedown',e=>{if(e.target.id==='qs')qsClose()});
+  // settings
+  const S=$('#set');S.addEventListener('mousedown',e=>{if(e.target.id==='set')setClose()});
+  S.addEventListener('click',e=>{const b=e.target.closest('button,[data-a],.drop');if(!b)return;if(b.dataset.a==='x')setClose();else if(b.dataset.rm)fontsRemove(b.dataset.rm);else if(b.classList.contains('drop'))fontPick();
+    else if(b.dataset.a==='exp'&&H('exportZip'))J.host.exportZip();else if(b.dataset.a==='imp'&&H('importFile'))J.host.importFile();
+    else if(b.dataset.fs){zoomText(+b.dataset.fs);setDraw()}else if(b.dataset.z!=null){if(+b.dataset.z===0)appZoom(1);else appZoomStep(+b.dataset.z);setDraw()}});
+  S.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){SET[t.dataset.k]=t.value.trim();t.style.fontFamily=SET[t.dataset.k]?fq(SET[t.dataset.k])+',var(--font)':'';setKeep();setApply()}
+    else if(t.dataset.a==='wk'){SET.wk=+t.value;setKeep();calDraw()}
+    else if(t.dataset.a==='lw'){SET.lw=+t.value;t.nextElementSibling.textContent=t.value;setKeep();setApply()}});
+  S.addEventListener('change',e=>{const t=e.target;if(t.dataset.a==='rip'){SET.ripple=t.checked;setKeep();return}if(t.dataset.a==='auto'&&H('autostart'))J.host.autostart(t.checked).then(on=>{t.checked=!!on;toast(on?'Journal starts with Windows, in the hidden icons':'Journal no longer starts with Windows')})});
+  S.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('drop')){e.preventDefault();fontPick()}});
+  for(const ev of ['dragover','dragleave','drop'])S.addEventListener(ev,e=>{const d=e.target.closest&&e.target.closest('.drop');if(d)d.classList.toggle('on',ev==='dragover')});
+  $('#zm').addEventListener('click',()=>appZoom(1));
+  $('#imgp').addEventListener('click',()=>$('#imgp').classList.toggle('full'));
+  addEventListener('mousedown',e=>{if(!e.target.closest('#menu'))menuOff()},true);
+  // Ctrl+wheel: zoom (the canvas zooms itself)
+  addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;if(CV.on&&e.target.closest&&e.target.closest('#cv'))return;e.preventDefault();zmAcc+=e.deltaY;if(Math.abs(zmAcc)>=40){appZoomStep(zmAcc<0?1:-1);zmAcc=0}},{passive:false});
+  // files dropped on the window: fonts are added; pictures go where they are let go
+  let fdT=0;addEventListener('dragover',e=>{const it=[...(e.dataTransfer&&e.dataTransfer.items||[])];if(!it.some(i=>i.kind==='file'))return;e.preventDefault();e.dataTransfer.dropEffect='copy';document.body.classList.add('fdrop');clearTimeout(fdT);fdT=setTimeout(()=>document.body.classList.remove('fdrop'),180)});
+  addEventListener('drop',e=>{document.body.classList.remove('fdrop');const fs=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(!fs.length||e.defaultPrevented)return;e.preventDefault();const fonts=fs.filter(f=>FONTX.test(f.name));if(fonts.length){fontsAdd(fonts);return}
+    const imgs=fs.filter(f=>/^image\//.test(f.type)),v=activeView();if(!imgs.length){toast('Fonts and pictures can be dropped here');return}if(!v){toast('Pictures go into the journal, a note or a canvas');return}
+    const pos=v.posAtCoords({x:e.clientX,y:e.clientY});if(pos!=null)v.dispatch({selection:{anchor:pos}});(async()=>{for(const f of imgs){const ref=await imgRef(f);if(ref)insertImg(v,ref)}})()})}
+
+/* ---------- the calendar (in the right section): a month, each day with entries marked in their colours.
+   A click on a day: its entry (a day with none: one begun, dated that day, in its place among the dates);
+   Shift+click: another that day. Ctrl+Shift+D gives it the keys: arrows, PageUp/PageDown, Home, Enter, Esc ---------- */
+const CAL={y:0,m:0,k:null,last:null,at:null,lastCur:null};
+const WKS=()=>[0,1,6].includes(+SET.wk)?+SET.wk:0;
+function calGo(y,m,quiet){const d=new Date(y,m,1);CAL.y=d.getFullYear();CAL.m=d.getMonth();calDraw();if(quiet)return;const lab=MO[CAL.m]+' '+CAL.y,s=[...document.querySelectorAll('#side .stl .sm')].find(x=>x.textContent===lab);if(s)s.scrollIntoView({block:'start'})}
+function calDraw(E){const el=$('#side .cal');if(!el||!J.view)return;E=E||entries(J.view.state.doc);const now=new Date(),today=dayOf(now);if(!CAL.y){CAL.y=now.getFullYear();CAL.m=now.getMonth()}
+  const ce=entryAt(J.view.state.doc,J.view.state.selection.main.head),ck=ce?ekey(ce):null;if(ck!==CAL.lastCur){CAL.lastCur=ck;if(ce)calAt(ce.date)}
+  if(CAL.at&&CAL.at!==CAL.last&&document.activeElement!==el){CAL.last=CAL.at;const d=dateObj(CAL.at);CAL.y=d.getFullYear();CAL.m=d.getMonth()}const cur=CAL.at?{date:CAL.at}:null;
+  const by=new Map();for(const e of E){if(!by.has(e.date))by.set(e.date,[]);by.get(e.date).push(e)}
+  const lead=(new Date(CAL.y,CAL.m,1).getDay()-WKS()+7)%7,closed=SET.calOff;let g='';
+  const cells=Math.ceil((lead+new Date(CAL.y,CAL.m+1,0).getDate())/7)*7;
+  for(let i=0;i<cells;i++){const d=new Date(CAL.y,CAL.m,1-lead+i),k=dayOf(d),L=by.get(k)||[],words=L.reduce((s,e)=>s+e.words,0);
+    g+=`<button type="button" class="cd${d.getMonth()!==CAL.m?' o':''}${k===today?' t':''}${cur&&cur.date===k?' s':''}${CAL.k===k?' k':''}${L.length?' has':''}" data-d="${k}" tabindex="-1" title="${esc(WD[d.getDay()]+' '+longDate(k)+(L.length?` · ${L.length} entr${L.length===1?'y':'ies'}, ${words} word${words===1?'':'s'} · Shift+click: another`:' · a click begins an entry for it'))}"><span>${d.getDate()}</span><b>${L.slice(0,3).map(e=>`<i style="--dc:${e.c?cvar(e.c):'var(--muted)'}"></i>`).join('')}</b></button>`}
+  const mk=`${CAL.y}-${pad(CAL.m+1)}`,mo=E.filter(e=>e.date.startsWith(mk)).length;let st=0;for(const d=new Date(now);st<3700;d.setDate(d.getDate()-1)){if(by.has(dayOf(d)))st++;else if(dayOf(d)!==today)break}
+  el.classList.toggle('off',!!closed);
+  el.innerHTML=`<div class="ch"><button type="button" class="ct" data-a="t" title="This month (Home)">${MO[CAL.m]} ${CAL.y}</button><button type="button" data-a="p" title="The month before (PageUp)">‹</button><button type="button" data-a="n" title="The month after (PageDown)">›</button><button type="button" class="cx" data-a="x" title="${closed?'Show the calendar':'Fold the calendar away'}">${IC.down}</button></div>`
+    +(closed?'':`<div class="cw">${[...Array(7)].map((_,i)=>`<span>${WD[(i+WKS())%7].slice(0,2)}</span>`).join('')}</div><div class="cg">${g}</div><div class="cf">${mo?`${mo} entr${mo===1?'y':'ies'} this month`:'Nothing written this month yet'}${st>1?` · ${st} days in a row`:''}</div>`)}
+// the day the journal is at: the entry at the cursor, or (scrolling) the one at the top of the view
+function calAt(d){CAL.at=d}
+let calST=0;function calScroll(){clearTimeout(calST);calST=setTimeout(()=>{if(!J.view||T.cur!==T.list[0])return;const r=$('#col').getBoundingClientRect(),cr=J.view.contentDOM.getBoundingClientRect(),y=Math.max(r.top+40,cr.top+4);
+  const pos=J.view.posAtCoords({x:cr.left+40,y},false);if(pos==null)return;const e=entryAt(J.view.state.doc,pos)||entries(J.view.state.doc)[0];if(e&&e.date!==CAL.at){calAt(e.date);calDraw()}},90)}
+// an entry's date clicked: its day on the calendar (the right section shown)
+function calShow(d){calAt(d);CAL.last=null;sideShow(true);calDraw();const b=$(`#side .cal .cd[data-d="${d}"]`);if(b){b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}}
+function calDay(k,another){if(T.cur!==T.list[0])tabAct(T.list[0],{focus:false});const v=J.view,L=entries(v.state.doc).filter(e=>e.date===k);
+  if(L.length&&!another){if(L.some(e=>!shown(e))){J.filter={c:null,q:'',tag:null};$('#side .sq').value='';redraw()}const e=L[0];if(J.fold.has(ekey(e)))foldEntry(ekey(e));
+    const z=v.state.field(focF,false),fx=[EditorView.scrollIntoView(e.from,{y:'start',yMargin:60})];if(z&&(e.from<z.a||e.from>z.b))fx.push(FOC.of(null));v.dispatch({selection:{anchor:e.to},effects:fx});v.focus();sideDraw();return}
+  entryOn(k)}
+// an entry for a given day, in its place among the dates (newest at the top); today's is dated now
+function entryOn(k){if(k===dayOf(new Date()))return newEntry();const v=J.view,D=v.state.doc,E=entries(D),h='## '+k;
+  if(J.filter.c||J.filter.q||J.filter.tag){J.filter={c:null,q:'',tag:null};$('#side .sq').value=''}
+  const nx=E.find(e=>e.date<k);let at,insert,cur;
+  if(nx){at=nx.from;insert=h+'\n\n';cur=at+h.length+1}else{at=D.length;insert=(D.length&&D.sliceString(D.length-1)!=='\n'?'\n':'')+(E.length?'\n':'')+h+'\n';cur=at+insert.length}
+  const fx=[EditorView.scrollIntoView(at,{y:'center'})];if(v.state.field(focF,false))fx.push(FOC.of(null));
+  v.dispatch({changes:{from:at,insert},selection:{anchor:cur},effects:fx});v.focus();sideDraw();toast('An entry for '+WD[dateObj(k).getDay()]+' '+longDate(k));return true}
+function calFocus(){const el=$('#side .cal');if(!el)return;if(SET.calOff){SET.calOff=false;setKeep()}const c=entryAt(J.view.state.doc,J.view.state.selection.main.head);CAL.k=CAL.k||(c&&c.date)||dayOf(new Date());const d=dateObj(CAL.k);CAL.y=d.getFullYear();CAL.m=d.getMonth();calDraw();el.focus({preventScroll:true})}
+function calKey(e){const k=e.key,stop=()=>{e.preventDefault();e.stopPropagation()};if(e.ctrlKey||e.metaKey||e.altKey)return;const base=dateObj(CAL.k||dayOf(new Date()));
+  const to=d=>{CAL.k=dayOf(d);CAL.y=d.getFullYear();CAL.m=d.getMonth();calDraw()},by=n=>{const d=new Date(base);d.setDate(d.getDate()+n);to(d)},mon=n=>{const y=base.getFullYear(),m=base.getMonth()+n;to(new Date(y,m,Math.min(base.getDate(),new Date(y,m+1,0).getDate())))};
+  if(k==='ArrowLeft'){stop();by(-1)}else if(k==='ArrowRight'){stop();by(1)}else if(k==='ArrowUp'){stop();by(-7)}else if(k==='ArrowDown'){stop();by(7)}
+  else if(k==='PageUp'){stop();mon(-1)}else if(k==='PageDown'){stop();mon(1)}else if(k==='Home'){stop();to(new Date())}
+  else if(k==='Enter'||k===' '){stop();const d=CAL.k;CAL.k=null;calDay(d,e.shiftKey)}else if(k==='Escape'){stop();CAL.k=null;calDraw();J.view.focus()}}
+function wireCal(){const el=$('#side .cal');$('#col').addEventListener('scroll',calScroll,{passive:true});
+  el.addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
+  el.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){const t=a.dataset.a;if(t==='p')calGo(CAL.y,CAL.m-1);else if(t==='n')calGo(CAL.y,CAL.m+1);else if(t==='x'){SET.calOff=!SET.calOff;setKeep();calDraw()}else{const n=new Date();calGo(n.getFullYear(),n.getMonth())}return}
+    const b=e.target.closest('.cd');if(b){CAL.k=null;calDay(b.dataset.d,e.shiftKey||e.altKey)}});
+  el.addEventListener('wheel',e=>{if(SET.calOff||e.ctrlKey)return;e.preventDefault();if(Math.abs(e.deltaY)<4)return;calGo(CAL.y,CAL.m+(e.deltaY>0?1:-1),true)},{passive:false});
+  el.addEventListener('keydown',calKey);el.addEventListener('blur',()=>{if(CAL.k){CAL.k=null;calDraw()}})}
+
+/* ==================== on a phone: the sections slide over the page (closed again by writing, or by Back); the
+   writing tools sit above the keyboard; the canvas pans with a finger and zooms with two ==================== */
+const PHONE=!!(J.host&&J.host.mobile)||/[?&]phone\b/.test(location.search);
+const KB=[['entry','A new entry, dated now (Shift+→)',svg('<rect x="2.3" y="3" width="11.4" height="10.7" rx="1.8"/><path d="M2.3 6.6h11.4M8 8.4v3.6M6.2 10.2h3.6"/>',18)],
+  ['undo','Undo',svg('<path d="M5.5 5.5H10a3.5 3.5 0 0 1 0 7H6.5M5.5 5.5l2.5-2.5M5.5 5.5L8 8"/>',18)],['redo','Redo',svg('<path d="M10.5 5.5H6a3.5 3.5 0 0 0 0 7h3.5M10.5 5.5L8 3M10.5 5.5L8 8"/>',18)],'|',
+  ['out','Out a level (Shift+Tab)',svg('<path d="M13.5 4h-7M13.5 8h-5M13.5 12h-7M5 6L3 8l2 2"/>',18)],['in','In a level (Tab)',svg('<path d="M13.5 4h-7M13.5 8h-5M13.5 12h-7M3 6l2 2-2 2"/>',18)],
+  ['up','Move it up, with what is under it',svg('<path d="M8 13V3M4.5 6.5L8 3l3.5 3.5"/>',18)],['down','Move it down',svg('<path d="M8 3v10M4.5 9.5L8 13l3.5-3.5"/>',18)],
+  ['fold','Fold · unfold it',svg('<path d="M4.5 6l3.5 3.5L11.5 6"/>',18)],['zoom','Zoom in on it · out',svg('<circle cx="7" cy="7" r="4.3"/><path d="M10.2 10.2l3.6 3.6M5.2 7h3.6M7 5.2v3.6"/>',18)],'|',
+  ['ul','A list',svg('<circle cx="3.5" cy="4.5" r=".9" fill="currentColor"/><circle cx="3.5" cy="11.5" r=".9" fill="currentColor"/><path d="M7 4.5h6.5M7 11.5h6.5"/>',18)],['task','A task',svg('<rect x="2.5" y="2.5" width="11" height="11" rx="2.5"/><path d="M5.5 8.2l1.8 1.8 3.4-3.6"/>',18)],
+  ['ol','Numbered','<span style="font:600 13px var(--mono)">1.</span>'],['h','A heading (again: smaller, then none)','<span style="font:700 15px var(--font)">H</span>'],
+  ['b','Bold','<b style="font:800 16px var(--font)">B</b>'],['i','Italic','<i style="font:italic 600 16px Georgia,serif;width:auto;height:auto;background:none;margin:0">I</i>'],['hl','Highlight','<span style="background:var(--hl);border-radius:3px;padding:0 4px;font:600 13px var(--font);color:var(--ink)">==</span>'],
+  ['link','A [[link]] to a note','<span style="font:600 13px var(--mono)">[[ ]]</span>'],['pic','A picture',svg('<rect x="2" y="3" width="12" height="10" rx="2"/><circle cx="6" cy="6.5" r="1.1"/><path d="M2.6 12l3.4-3.4 2.5 2.5 2-2 3 3"/>',18)],
+  ['col','The entry’s colour',svg('<circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/>',18)]];
+function kbRun(k){const v=activeView();if(k==='entry'){tabAct(T.list[0],{focus:false});newEntry();return}if(!v)return;
+  const run={undo,redo,in:nest(1),out:nest(-1),up:moveBlock(-1),down:moveBlock(1),ul:list(false),ol:list(true),task,b:fmt('**'),i:fmt('*'),hl:fmt('==')}[k];
+  if(run){if(k==='in'&&!run(v))indentMore(v);else if(k==='out'&&!run(v))indentLess(v);else if(k!=='in'&&k!=='out')run(v);v.focus();return}
+  if(k==='h'){const L=v.state.doc.lineAt(v.state.selection.main.head),m=/^(#{1,6})\s/.exec(L.text),lv=m?m[1].length:0;if(isEntry(v.state,L.text))return;const n=lv===0?1:lv>=3?0:lv+1;v.dispatch({changes:{from:L.from,to:L.from+(m?m[0].length:0),insert:n?'#'.repeat(n)+' ':''}});v.focus();return}
+  if(k==='fold'){const st=v.state,L=st.doc.lineAt(st.selection.main.head);let f=false;foldedRanges(st).between(L.from,L.to+1,a=>{if(a>=L.from)f=true});(f?unfoldHere:foldHere)(v);v.focus();return}
+  if(k==='zoom'){if(v.state.field(focF,false))focOut(v);else focIn(v);v.focus();return}
+  if(k==='link'){const r=v.state.selection.main,t=v.state.sliceDoc(r.from,r.to);v.dispatch({changes:{from:r.from,to:r.to,insert:`[[${t}]]`},selection:t?{anchor:r.from+2,head:r.from+2+t.length}:{anchor:r.from+2}});v.focus();return}
+  if(k==='pic'){const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.addEventListener('change',async()=>{for(const f of i.files){const ref=await imgRef(f);if(ref)insertImg(v,ref)}v.focus()});i.click();return}
+  if(k==='col'){const b=$('#kb [data-k=col]').getBoundingClientRect();menuAt(b.left,b.top-330,[...CK.map((c,n)=>({t:COL[c],fn:()=>{colourHere(c)(v);v.focus()}})),'-',{t:'No colour',fn:()=>{colourHere('')(v);v.focus()}}])}}
+function phoneClose(){if(!PHONE)return;if(!document.body.classList.contains('nonav'))navShow(false);if(!document.body.classList.contains('noside'))sideShow(false)}
+// Back (Android): what is open closes first; then the journal; then Journal goes to the background
+window.jBack=()=>{if(menuOn()){menuOff();return true}if($('#qs').classList.contains('on')){qsClose();return true}if($('#set').classList.contains('on')){setClose();return true}
+  if(!document.body.classList.contains('nonav')||!document.body.classList.contains('noside')&&document.body.classList.contains('k-journal')||!document.body.classList.contains('noside')&&document.body.classList.contains('k-note')){phoneClose();return true}
+  if(CV.on&&CV.ed){cvStopEdit();return true}const v=activeView();if(v&&v.state.field(focF,false)){focEsc(v);return true}
+  if(T.cur&&T.cur!==T.list[0]){tabAct(T.prev&&T.list.includes(T.prev)&&T.prev!==T.cur?T.prev:T.list[0],{focus:false});return true}return false};
+function phoneInit(){if(!PHONE)return;document.body.classList.add('phone','nonav','noside');$('#side .sq').placeholder='Search entries';
+  const kb=document.createElement('div');kb.id='kb';kb.setAttribute('role','toolbar');kb.innerHTML=KB.map(x=>x==='|'?'<i></i>':`<button type="button" data-k="${x[0]}" title="${esc(x[1])}" aria-label="${esc(x[1])}">${x[2]}</button>`).join('');document.body.append(kb);
+  kb.addEventListener('mousedown',e=>e.preventDefault());kb.addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});kb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)kbRun(b.dataset.k)});
+  const sc=document.createElement('div');sc.id='scrim';document.body.append(sc);sc.addEventListener('click',phoneClose);
+  $('#tabs .tr').innerHTML=svg('<rect x="2.3" y="3" width="11.4" height="10.7" rx="1.8"/><path d="M2.3 6.6h11.4M5.4 1.6v2.8M10.6 1.6v2.8"/>',18);$('#tabs .tr').title='The calendar and the entries';
+  $('#tabs .tl').innerHTML=svg('<path d="M2.5 4h11M2.5 8h11M2.5 12h11"/>',18);
+  // writing (or a canvas, a picture) closes what slid over
+  document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('.cm-content'))phoneClose()});
+  // the canvas: a finger on empty canvas moves it; two fingers zoom
+  const pts=new Map();let pin=null;
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,b]=[...pts.values()];pin={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:CV.z,px:CV.px,py:CV.py,mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2};P={k:'pinch'};$('#cvm').style.display='none';e.stopImmediatePropagation();e.preventDefault()}},true);
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&P&&P.k==='box'){P={k:'pan',x:e.clientX,y:e.clientY,px:CV.px,py:CV.py};if(CV.sel.size){CV.sel.clear();cvDraw()}}});
+  cv.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'||!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(!pin||pts.size<2)return;e.stopImmediatePropagation();
+    const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,r=cv.getBoundingClientRect(),z=Math.max(.1,Math.min(3,pin.z*d/pin.d));
+    const wx=(pin.mx-r.left-pin.px)/pin.z,wy=(pin.my-r.top-pin.py)/pin.z;CV.z=z;CV.px=mx-r.left-wx*z;CV.py=my-r.top-wy*z;cvApply()},true);
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2&&pin){pin=null;P=null}};cv.addEventListener('pointerup',up,true);cv.addEventListener('pointercancel',up,true)}
+
+/* ---------- pixel ripples while typing (from the NotallyX fork's PixelRippleView): chunky rings at the cursor.
+   On by default on the phone; Settings turns them on or off; none when the system asks for less motion ---------- */
+const RIP={cv:null,list:[],raf:0};
+const ripOn=()=>SET.ripple==null?PHONE:!!SET.ripple;
+function rippleAt(v){if(!ripOn()||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=v.coordsAtPos(v.state.selection.main.head);if(!c)return;
+  if(!RIP.cv){RIP.cv=document.createElement('canvas');RIP.cv.id='rip';RIP.cv.setAttribute('aria-hidden','true');document.documentElement.append(RIP.cv)}
+  if(RIP.list.length>24)RIP.list.shift();RIP.list.push({x:c.left,y:(c.top+c.bottom)/2,t:performance.now()});if(!RIP.raf)RIP.raf=requestAnimationFrame(ripDraw)}
+function ripDraw(now){const cv=RIP.cv,dpr=devicePixelRatio||1,W=innerWidth,Hh=innerHeight;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(Hh*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr)}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,Hh);const cell=5,maxR=44,ring=1.6,dur=520,steps=4;g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#a882ff';
+  RIP.list=RIP.list.filter(r=>now-r.t<=dur);
+  for(const r of RIP.list){const t=Math.max(0,(now-r.t)/dur),rad=(1-(1-t)*(1-t))*maxR,step=Math.min(steps-1,Math.max(0,Math.floor((1-t)*steps)))+1;g.globalAlpha=step/steps*.78;
+    const reach=rad+ring*cell,x0=Math.floor((r.x-reach)/cell),x1=Math.floor((r.x+reach)/cell),y0=Math.floor((r.y-reach)/cell),y1=Math.floor((r.y+reach)/cell);
+    for(let gx=x0;gx<=x1;gx++)for(let gy=y0;gy<=y1;gy++){const d=Math.hypot((gx+.5)*cell-r.x,(gy+.5)*cell-r.y);if(Math.abs(d-rad)<ring*cell*.5)g.fillRect(gx*cell,gy*cell,cell-1,cell-1)}}
+  g.globalAlpha=1;RIP.raf=RIP.list.length?requestAnimationFrame(ripDraw):0;if(!RIP.raf)g.clearRect(0,0,W,Hh)}
+// only real typing: a few letters at a time (not deleting, pasting or a note opening)
+const rippleExt=EditorView.updateListener.of(u=>{if(!u.docChanged||!u.view.hasFocus||!u.transactions.some(tr=>tr.isUserEvent('input.type')))return;let n=0;u.changes.iterChanges((a,b,c,d)=>{n+=(d-c)-(b-a)});if(n>=1&&n<=3)rippleAt(u.view)});
+
+/* ---------- the app's own keys ---------- */
+addEventListener('keydown',e=>{const mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase(),ae=document.activeElement,stop=()=>{e.preventDefault();e.stopPropagation()};
+  if(menuOn()){menuKey(e);return}
+  if($('#qs').classList.contains('on')){if(k==='escape'){stop();qsClose()}return}
+  if($('#set').classList.contains('on')){if(k==='escape'){stop();setClose()}else if(mod&&k===','){stop();setClose()}return}
+  const typing=ae&&ae.matches&&ae.matches('input,textarea');
+  // Ctrl+X: the files on the left (with something selected: cut, as always)
+  if(mod&&!e.shiftKey&&!e.altKey&&k==='x'){const ce=ae&&ae.closest&&ae.closest('.cm-editor'),cvw2=ce&&EditorView.findFromDOM(ce);
+    const has=cvw2?!cvw2.state.selection.main.empty:typing?ae.selectionStart!==ae.selectionEnd:false;if(!has){stop();navToggle()}return}
+  if(mod&&!e.altKey&&!e.shiftKey&&k==='o'){stop();qsOpen('name');return}
+  if(mod&&!e.altKey&&!e.shiftKey&&k==='n'){stop();vNewNote();return}
+  if(mod&&!e.altKey&&k===','){stop();setOpen();return}
+  if(mod&&!e.altKey&&!e.shiftKey&&k==='w'){stop();if(T.cur&&T.cur.kind!=='journal')tabClose(T.cur);return}
+  if(mod&&e.shiftKey&&!e.altKey&&k==='t'){stop();tabReopen();return}
+  if(mod&&!e.altKey&&(k==='tab'||k==='pagedown'||k==='pageup')){stop();tabCycle(e.shiftKey||k==='pageup'?-1:1);return}
+  if(mod&&!e.shiftKey&&!e.altKey&&k==='g'){stop();if(CV.on)cvClose();else cvOpen();return}
+  if(mod&&!e.shiftKey&&!e.altKey&&k==='s'){stop();if(T.cur&&(T.cur.kind==='canvas'||T.cur.kind==='image'))toast('The right section is for the journal and the notes');else sideShow(document.body.classList.contains('noside'));return}
+  if(CV.on){cvKey(e);return}
+  if(mod&&e.shiftKey&&!e.altKey&&k==='d'){stop();if(T.cur!==T.list[0])tabAct(T.list[0],{focus:false});sideShow(true);calFocus();return}
+  if(mod&&e.shiftKey&&k==='f'){stop();if(T.cur&&T.cur.kind==='journal'){sideShow(true);$('#side .sq').focus()}else qsOpen('all');return}
+  if(mod&&!e.altKey&&(k==='='||k==='+')){stop();appZoomStep(1);return}if(mod&&!e.altKey&&(k==='-'||k==='_')){stop();appZoomStep(-1);return}if(mod&&!e.altKey&&!e.shiftKey&&k==='0'){stop();appZoom(1);return}
+  if(ae===tree()){navKey(e);return}
+  if(k==='f2'&&!mod&&T.cur&&T.cur.kind==='note'&&!typing){stop();const ti=T.cur.el.querySelector('.ntitle');ti.focus();ti.select();return}
+  if(T.cur&&T.cur.kind==='image'){if(k==='escape'){stop();tabAct(T.prev&&T.list.includes(T.prev)?T.prev:T.list[0])}return}
+  if(!mod&&!e.altKey&&(ae===document.body||!ae)&&(k.length===1||k==='enter'||k.startsWith('arrow'))){const v=activeView();if(v)v.focus()}},true);
+function sideShow(on){document.body.classList.toggle('noside',!on);try{localStorage.setItem('journal.side',on?'1':'0')}catch(x){}if(on)sideDraw();measureAll()}
+async function boot(){let text='',canvas='';try{if(J.host){const r=await J.host.load();text=r.text||'';canvas=r.canvas||'';J.dir=r.dir||''}else{text=localStorage.getItem('journal.text')||'';canvas=localStorage.getItem('journal.canvas')||''}}catch(x){toast('The journal could not be read: '+(x.message||x))}
+  text=text.replace(/\r\n?/g,'\n');if(!text.startsWith('\n')&&text.trim())text='\n'+text;   // line 1: the empty line on top, where a new entry begins
+  J.saved=text;try{const f=+localStorage.getItem('journal.fs');if(f)document.documentElement.style.setProperty('--fs',f+'px');if(localStorage.getItem('journal.side')==='0')document.body.classList.add('noside');if(localStorage.getItem('journal.nav')!=='1'||PHONE)document.body.classList.add('nonav');if(PHONE)document.body.classList.add('noside');for(const [k,vr] of [['journal.navw','--navw'],['journal.sidew','--sidew']]){const w=+localStorage.getItem(k);if(w)$('#app').style.setProperty(vr,w+'px')}}catch(x){}setApply();if(ZM!==1)appZoom(ZM,true);
+  try{CV.data=cvNorm(canvas?JSON.parse(canvas):null);CV.saved=canvas}catch(x){toast('The canvas could not be read; it is kept as it was');CV.data={nodes:[],edges:[]};CV.saved=canvas;CV.broken=true}CV.loaded=!CV.broken;cvApply();
+  J.view=new EditorView({state:mainState(text),parent:$('#ed')});
+  // ready to write: on today's entry if there is one, else on the empty line at the top
+  const TE=entries(J.view.state.doc).find(x=>x.date===dayOf(new Date()));if(TE)J.view.dispatch({selection:{anchor:TE.to},effects:EditorView.scrollIntoView(TE.to,{y:'center'})});
+  let kept=null;try{kept=JSON.parse(localStorage.getItem('journal.tabs')||'null')}catch(x){}T.restoring=true;
+  T.list=[{id:++T.seq,path:JMD,kind:'journal'}];tabAct(T.list[0],{focus:false});wireVault();wireCal();phoneInit();foldRestore(J.view,JMD);
+  J.view.focus();sideDraw();setInterval(()=>topDraw(),60000);await vList();await tabsRestore(kept)}
+if(/[?&]test\b/.test(location.search))window.__j={ev:s=>eval(s)};
+boot();
+</script>
+</body>
+</html>
