@@ -134,8 +134,9 @@ class MainActivity : Activity() {
     }
 
     override fun onPause() {
-        // what is written is saved before Journal leaves the screen
-        web.evaluateJavascript("window.saveAll&&saveAll()", null)
+        // what is written is saved before Journal leaves the screen (and the page notes when it left, so coming back
+        // after a while opens at the front: today's date and the big button)
+        web.evaluateJavascript("window.saveAll&&saveAll();window.jAway&&jAway()", null)
         web.onPause()
         super.onPause()
     }
