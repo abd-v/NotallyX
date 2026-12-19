@@ -26,5 +26,7 @@ The page is `app/src/main/assets/web` (copied from the desktop Journal by `build
 `MainActivity.kt` shows it and answers its questions (`Bridge`); `Vault.kt` keeps the files.
 
 Since 1.4.0 this copy of the page has phone-only changes that the desktop page does not have: each day drawn as a box
-of its own (same-day entries share one box), the big button at the top (today's section where you left off, or a new
-one), the app opening at that front, and no pixel ripples. Copying the desktop page over again would undo them.
+of its own (same-day entries share one box, in the order written, the latest at the bottom); a new day shows an empty
+section ready for writing (written into Journal.md once you write in it); a tap on a day's date goes back to where you
+left off in that day; the app opens at the top with the keyboard down; no pixel ripples. Copying the desktop page over
+again would undo them.
