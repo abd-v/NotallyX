@@ -31,7 +31,7 @@
     fileSrc: (path) => 'https://journal.local/' + String(path).split('/').map(encodeURIComponent).join('/'),
     openUrl: (url) => A.openUrl(String(url)),
     exportZip: () => A.exportZip(),
-    importFile: () => A.importFile(),
+    importFile: () => { try { localStorage.removeItem('journal.snap') } catch (x) {} A.importFile() },
     log: (msg) => { try { A.log(String(msg)) } catch (x) {} },
   };
 })();

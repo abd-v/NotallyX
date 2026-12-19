@@ -28,5 +28,6 @@ The page is `app/src/main/assets/web` (copied from the desktop Journal by `build
 Since 1.4.0 this copy of the page has phone-only changes that the desktop page does not have: each day drawn as a box
 of its own (same-day entries share one box, in the order written, the latest at the bottom); a new day shows an empty
 section ready for writing (written into Journal.md once you write in it); a tap on a day's date goes back to where you
-left off in that day; the app opens at the top with the keyboard down; no pixel ripples. Copying the desktop page over
-again would undo them.
+left off in that day; the app opens at the top with the keyboard down; no pixel ripples. Since 1.6.0 it opens faster:
+a copy of the top of the journal (localStorage 'journal.snap') is shown at once while the editor starts, only the visible
+part is parsed first, and KaTeX loads after the first frame. Copying the desktop page over again would undo them.

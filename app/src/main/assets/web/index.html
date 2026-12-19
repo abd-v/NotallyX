@@ -53,7 +53,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 .md .we-done{color:var(--faint);text-decoration:line-through;text-decoration-color:var(--faint)}
 .md .we-hrw{display:inline-block;width:100%;height:0;border-top:2px solid var(--line);vertical-align:middle}
 .md .we-img img{display:block;max-width:100%;max-height:70vh;margin:4px 0;border-radius:4px}
-.md .we-im .katex{font-size:1.05em}.md .we-dm{text-align:center;padding:4px 0}.md .we-dm .katex-display{margin:.3em 0}
+.md .we-kx{font-family:var(--mono);font-size:.9em;color:var(--muted)}.md .we-im .katex{font-size:1.05em}.md .we-dm{text-align:center;padding:4px 0}.md .we-dm .katex-display{margin:.3em 0}
 .md .we-msrc{font-family:var(--mono);font-size:.9em;color:#c9a0ff}
 .md .jq{background:#5aa9ff45;border-radius:2px}
 /* an entry: its date small and quiet, but clearly a new part; room after each */
@@ -327,6 +327,8 @@ body.phone.k-journal #kb,body.phone.k-note #kb{display:flex}
 #kb button:active{background:#ffffff18;color:var(--ink)}#kb i{flex:none;width:1px;height:22px;background:var(--line);margin:0 3px}
 body.phone.k-note #kb [data-k=entry],body.phone.k-note #kb [data-k=col]{display:none}
 @media (hover:none){.tab .tx{opacity:1}}
+#snap{position:fixed;inset:0;z-index:44;display:flex;flex-direction:column;background:var(--bg);pointer-events:none}
+#snap #tabs{flex:none}#snap .snapc{flex:1;min-height:0;position:relative;margin-bottom:48px}#snap #col{visibility:visible}
 /* on a phone: each day a box of its own (drawn behind the writing), a gap between them like a page break */
 body.phone #ed .cm-content{padding:0 30px 55vh 30px}
 .jboxes{position:absolute;left:0;top:0;width:0;height:0;z-index:-1;pointer-events:none}
@@ -383,6 +385,16 @@ body.phone #top .th{display:none}
     <div class="sh">Entries<button type="button" class="ssort" title="Put the entries in order of their dates, newest at the top">Sort</button></div><div class="stl"></div>
     <div class="sf"><button type="button" class="scv" title="The journal’s canvas: cards, pictures, groups (Ctrl+G)"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" style="display:block"><rect x="1.8" y="2.4" width="5.4" height="4.4" rx="1"/><rect x="8.8" y="9.2" width="5.4" height="4.4" rx="1"/><path d="M7.2 4.6h2.3a1.6 1.6 0 0 1 1.6 1.6v3"/></svg></button><button type="button" class="szm" data-d="-1" title="Smaller text">A−</button><button type="button" class="szm" data-d="1" title="Larger text">A+</button><button type="button" class="sfold" title="Show the journal’s folder"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M1.8 12.5V4.2a1 1 0 0 1 1-1h3.3l1.5 1.6h5.1a1 1 0 0 1 1 1v1.4"/><path d="M1.8 12.5l2-5.2a1 1 0 0 1 .9-.6h9.2a.8.8 0 0 1 .8 1.1l-1.7 4.7a1 1 0 0 1-.9.6H2.8"/></svg></button><span class="ss"></span></div></div><div class="snt"><div class="shd">Outline</div><div class="sscroll"><div class="sol"></div><div class="sh">Linked here</div><div class="sbls"></div><div class="sh stgh">Tags</div><div class="sntg stags"></div></div><div class="sf"><span class="snf"></span></div></div></aside>
 </div>
+<script>
+/* the journal's front as it last looked, shown at once while the editor starts (on a phone; taken away when the
+   journal is ready, or after 4 s whatever happens; it never takes a touch) */
+(function(){try{if(!window.JournalAndroid&&!/[?&]phone\b/.test(location.search))return;var s=JSON.parse(localStorage.getItem('journal.snap')||'null');if(!s||s.v!==1)return;
+  var d=new Date(),p=function(n){return(n<10?'0':'')+n};if(s.day!==d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())||s.w!==innerWidth)return;
+  if(s.fs)document.documentElement.style.setProperty('--fs',s.fs);if(s.zm&&s.zm!==1)document.body.style.zoom=String(s.zm);
+  document.body.className+=' '+s.body;var st=document.createElement('style');st.id='snapcss';st.textContent=s.css;document.head.appendChild(st);
+  var o=document.createElement('div');o.id='snap';o.setAttribute('aria-hidden','true');o.innerHTML='<div id="tabs">'+s.tabs+'</div><div class="snapc"><main id="col">'+s.col+'</main></div>'+(s.kb?'<div id="kb">'+s.kb+'</div>':'');document.body.appendChild(o);
+  var c=o.querySelector('#col');if(c)c.scrollTop=0;window.__snapAt=Date.now();setTimeout(function(){var e=document.getElementById('snap');if(e)e.remove();e=document.getElementById('snapcss');if(e)e.remove()},4000)}catch(x){}})();
+</script>
 <div id="cvmenu"></div>
 <div id="menu" role="menu"></div>
 <div id="toast"></div>
@@ -390,7 +402,6 @@ body.phone #top .th{display:none}
 <div id="set" class="modal"><div class="box" tabindex="-1" role="dialog" aria-label="Settings"></div></div>
 <div id="zm"></div><div id="bdrop"></div>
 <script src="jhost-android.js"></script>
-<script src="katex/katex.min.js"></script>
 <script src="cm.js"></script>
 <script>
 'use strict';
@@ -401,6 +412,9 @@ const COL={r:'Red',o:'Orange',y:'Yellow',g:'Green',c:'Cyan',b:'Blue',p:'Purple',
 const chex=k=>getComputedStyle(document.documentElement).getPropertyValue('--c-'+k).trim();
 // an entry starts with its date: ## 2026-12-07 03:12, then its colour {b} and a title, if it has them
 const HEAD=/^## (\d{4}-\d{2}-\d{2})(?:[ T](\d{1,2}:\d{2}))?(?:\s+\{([a-z])\})?(?:\s+(.*?))?\s*$/;
+// KaTeX: loaded just after the journal shows (it is big); every view drawn again once it is there
+const KX={on:!!window.katex,asked:false};
+function kxLoad(){if(KX.on||KX.asked)return;KX.asked=true;const sc=document.createElement('script');sc.src='katex/katex.min.js';sc.onload=()=>{KX.on=true;for(const v of document.querySelectorAll('.cm-editor')){if(v.closest('#snap'))continue;const ev=EditorView.findFromDOM(v);if(ev)ev.dispatch({effects:REDRAW.of(null)})}requestAnimationFrame(()=>requestAnimationFrame(()=>{if(typeof snapDone==='function')snapDone()}))};document.body.append(sc)}
 const J={host:window.jHost||null,dir:'',filter:{c:null,q:'',tag:null},t:0,saved:'',view:null,fold:new Set()};
 try{J.fold=new Set(JSON.parse(localStorage.getItem('journal.fold')||'[]'))}catch(x){}
 const JMD='Journal.md',JCV='Journal.canvas';   // the journal and its canvas, in the vault
@@ -411,9 +425,10 @@ const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'
 const longDate=s=>{const d=dateObj(s);return `${d.getDate()} ${MO[d.getMonth()]} ${d.getFullYear()}`};
 const TAGRE=/(^|[\s(])#([\p{L}\p{N}_\/-]*[\p{L}_\/-][\p{L}\p{N}_\/-]*)/gu;
 /* ---------- the entries: read from the text (each from its date line to the next) ---------- */
-function entries(D){const out=[];for(let i=1;i<=D.lines;i++){const L=D.line(i);if(!L.text.startsWith('## '))continue;const m=HEAD.exec(L.text);if(m)out.push({line:i,from:L.from,hto:L.to,date:m[1],time:m[2]||'',c:COL[m[3]]?m[3]:'',title:(m[4]||'').trim()})}
+const ENTC=new WeakMap();
+function entries(D){const was=ENTC.get(D);if(was)return was;const out=[];for(let i=1;i<=D.lines;i++){const L=D.line(i);if(!L.text.startsWith('## '))continue;const m=HEAD.exec(L.text);if(m)out.push({line:i,from:L.from,hto:L.to,date:m[1],time:m[2]||'',c:COL[m[3]]?m[3]:'',title:(m[4]||'').trim()})}
   for(let k=0;k<out.length;k++){const e=out[k],nx=out[k+1];e.to=nx?nx.from-1:D.length;e.body=e.hto<e.to?D.sliceString(e.hto+1,e.to):'';e.words=(e.body.match(/[\p{L}\p{N}'’]+/gu)||[]).length;e.tags=[...new Set([...e.body.matchAll(TAGRE)].map(m=>m[2].toLowerCase()))]}
-  return out}
+  ENTC.set(D,out);return out}
 const entryAt=(D,pos)=>{let r=null;for(const e of entries(D)){if(e.from<=pos)r=e;else break}return r};
 const shown=e=>(!J.filter.c||e.c===J.filter.c)&&(!J.filter.tag||e.tags.includes(J.filter.tag))&&(!J.filter.q||(e.date+' '+e.title+' '+e.body).toLowerCase().includes(J.filter.q.toLowerCase()));
 /* ---------- drawing Markdown as Obsidian does: what it means shows; its marks show (faint) only where the cursor is ---------- */
@@ -428,7 +443,7 @@ class JW extends WidgetType{constructor(k,o){super();this.k=k;this.o=o||{};this.
       e.addEventListener('mousedown',ev=>{const f=ev.target.closest('.jdf');if(f){ev.preventDefault();ev.stopPropagation();foldEntry(o.k);return}if(PHONE){ev.preventDefault();ev.stopPropagation();dayAt(o.date);return}if(ev.target.closest('.jdd')){ev.preventDefault();ev.stopPropagation();calShow(o.date);return}const d=ev.target.closest('.jdots i');if(!d)return;ev.preventDefault();ev.stopPropagation();setColour(o.pos,d.dataset.c)})}
     else if(k==='ghost'){e=document.createElement('div');e.className='jghost-h';e.innerHTML=`<span class="jdate jt"><span class="jdw">Today · ${WD[dateObj(o.date).getDay()]}</span><span class="jdd">${esc(longDate(o.date))}</span></span>`;
       e.addEventListener('mousedown',ev=>{ev.preventDefault();ev.stopPropagation();dayGo()})}
-    else if(k==='m'||k==='md'){e=document.createElement(k==='md'?'div':'span');e.className=k==='md'?'we-dm':'we-im';try{katex.render(o.t,e,{displayMode:k==='md',throwOnError:false})}catch(x){e.textContent=o.t}}
+    else if(k==='m'||k==='md'){e=document.createElement(k==='md'?'div':'span');e.className=k==='md'?'we-dm':'we-im';if(!KX.on){e.classList.add('we-kx');e.textContent=k==='md'?o.t:'$'+o.t+'$'}else try{katex.render(o.t,e,{displayMode:k==='md',throwOnError:false})}catch(x){e.textContent=o.t}}
     else if(k==='img'){e=document.createElement('span');e.className='we-img';const i=document.createElement('img');i.src=imgSrc(o.src);i.alt=o.alt||'';i.draggable=false;e.append(i)}
     else if(k==='bul'){e=document.createElement('span');e.className='we-bul'+(o.f?' f':'')}
     else if(k==='hr'){e=document.createElement('span');e.className='we-hrw'}
@@ -442,7 +457,7 @@ const wid=(k,o,block)=>Decoration.replace({widget:new JW(k,o),...(block?{block:t
 const imgSrc=s=>/^(data:|https?:|blob:)/.test(s)?s:J.host&&J.dir?J.host.fileSrc(J.dir.replace(/[\\/]$/,'')+'/'+dec(s)):s;
 const colMatches=t=>{const out=[];for(const m of t.matchAll(/\*([a-z]):((?:[^*\n])+?)\*/g))if(COL[m[1]])out.push({a:m.index,b:m.index+m[0].length,c:m[1]});return out};
 const CALLOUT={note:'#5aa9ff',info:'#5aa9ff',todo:'#5aa9ff',abstract:'#53dfdd',summary:'#53dfdd',tip:'#53dfdd',hint:'#53dfdd',important:'#53dfdd',success:'#44cf6e',check:'#44cf6e',done:'#44cf6e',question:'#e9973f',help:'#e9973f',faq:'#e9973f',warning:'#e9973f',caution:'#e9973f',attention:'#e9973f',failure:'#fb464c',fail:'#fb464c',missing:'#fb464c',danger:'#fb464c',error:'#fb464c',bug:'#fb464c',example:'#a882ff',quote:'#9e9e9e',cite:'#9e9e9e'};
-function decos(st){const D=st.doc,main=st.facet(MAINF),reading=st.facet(READF),tree=ensureSyntaxTree(st,D.length,300)||syntaxTree(st),out=[],R=reading?[]:st.selection.ranges,code=[];
+function decos(st){const D=st.doc,main=st.facet(MAINF),reading=st.facet(READF),tree=ensureSyntaxTree(st,PHONE?Math.min(D.length,24000):D.length,PHONE?60:300)||syntaxTree(st),out=[],R=reading?[]:st.selection.ranges,code=[];
   const on=(a,b)=>R.some(r=>r.from<=b&&r.to>=a),curL=new Set();for(const r of R){const a=D.lineAt(r.from).number,b=D.lineAt(r.to).number;for(let i=a;i<=b;i++)curL.add(i)}
   const mark=(a,b,c,at)=>{if(b>a)out.push(Decoration.mark({class:c,...(at?{attributes:at}:{})}).range(a,b))},line=(p,c,at)=>out.push(Decoration.line({class:c,...(at?{attributes:at}:{})}).range(D.lineAt(p).from));
   // a mark: hidden, or (the cursor at it) shown faint
@@ -468,10 +483,10 @@ function decos(st){const D=st.doc,main=st.facet(MAINF),reading=st.facet(READF),t
       if(/^[-*+]$/.test(t)&&!task&&!on(n.from,n.to+1))out.push(wid('bul',fd.has(L.to)?{f:1}:null).range(n.from,n.to));if(task&&!on(n.from,n.to+5))out.push(Decoration.replace({}).range(n.from,Math.min(n.to+1,L.to)));return}
     if(nm==='TaskMarker'){const t=D.sliceString(n.from,n.to);if(!on(n.from,n.to))out.push(wid('task',{x:/x/i.test(t),pos:n.from}).range(n.from,n.to));if(/x/i.test(t)){const L=D.lineAt(n.from);mark(Math.min(n.to+1,L.to),L.to,'we-done')}return}}});
   const inCode=(a,b)=>code.some(([x,y])=>a<y&&b>x),all=D.toString(),DM=[];
-  for(const q of all.matchAll(/\$\$([\s\S]+?)\$\$/g)){const a=q.index,b=a+q[0].length;if(inCode(a,b))continue;DM.push([a,b]);if(on(a,b)){mark(a,b,'we-msrc');continue}const La=D.lineAt(a),Lb=D.lineAt(b);out.push(wid('md',{t:q[1].trim()},La.from===a&&Lb.to===b&&La.number!==Lb.number).range(a,b))}
+  for(const q of all.matchAll(/\$\$([\s\S]+?)\$\$/g)){const a=q.index,b=a+q[0].length;if(inCode(a,b))continue;DM.push([a,b]);if(on(a,b)){mark(a,b,'we-msrc');continue}const La=D.lineAt(a),Lb=D.lineAt(b);out.push(wid('md',{t:q[1].trim(),kx:KX.on},La.from===a&&Lb.to===b&&La.number!==Lb.number).range(a,b))}
   const inDM=(a,b)=>DM.some(([x,y])=>a<y&&b>x),q=main?J.filter.q.trim().toLowerCase():'';
   for(let i=1;i<=D.lines;i++){const L=D.line(i),t=L.text;if(!t||EH.has(i))continue;
-    for(const m of t.matchAll(/(?<![\\$])\$(?!\$)((?:\\.|[^$\\\n])+?)\$(?!\$)/g)){const a=L.from+m.index,b=a+m[0].length;if(inCode(a,b)||inDM(a,b)||!m[1].trim())continue;if(on(a,b))mark(a,b,'we-msrc');else out.push(wid('m',{t:m[1]}).range(a,b))}
+    for(const m of t.matchAll(/(?<![\\$])\$(?!\$)((?:\\.|[^$\\\n])+?)\$(?!\$)/g)){const a=L.from+m.index,b=a+m[0].length;if(inCode(a,b)||inDM(a,b)||!m[1].trim())continue;if(on(a,b))mark(a,b,'we-msrc');else out.push(wid('m',{t:m[1],kx:KX.on}).range(a,b))}
     // ==highlight==: highlighted as soon as there is something in it; its marks faint while the cursor is at it, else hidden
     for(const m of t.matchAll(/==([^=\n]+?)==/g)){const a=L.from+m.index,b=a+m[0].length;if(inCode(a,b)||inDM(a,b))continue;mark(a+2,b-2,'we-hl');const sh=on(a,b);mk(a,a+2,sh);mk(b-2,b,sh)}
     for(const m of colMatches(t)){const a=L.from+m.a,b=L.from+m.b;if(inCode(a,b))continue;mark(a+3,b-1,'we-col',{style:`--cc:${cvar(m.c)}`});const sh=on(a,b);mk(a,a+3,sh);mk(b-1,b,sh)}
@@ -493,7 +508,7 @@ function decos(st){const D=st.doc,main=st.facet(MAINF),reading=st.facet(READF),t
   const kept=hidR.length||folded.length?out.filter(d=>keepW(d)||!hidR.some(h=>d.from<=h.to&&d.to>=h.from)&&!folded.some(([a,b])=>d.from>=a&&d.from<=b)):out;
   try{return Decoration.set(kept,true)}catch(x){console.warn('decos',x);return Decoration.none}}
 const REDRAW=StateEffect.define();
-const live=StateField.define({create:s=>decos(s),update:(v,tr)=>tr.docChanged||tr.selection||tr.reconfigured||tr.effects.some(e=>e.is(REDRAW))||isFoldFx(tr)?decos(tr.state):v,provide:f=>EditorView.decorations.from(f)});
+const live=StateField.define({create:s=>decos(s),update:(v,tr)=>tr.docChanged||tr.selection||tr.reconfigured||syntaxTree(tr.state)!==syntaxTree(tr.startState)||tr.effects.some(e=>e.is(REDRAW))||isFoldFx(tr)?decos(tr.state):v,provide:f=>EditorView.decorations.from(f)});
 const redraw=()=>J.view&&J.view.dispatch({effects:REDRAW.of(null)});
 /* ---------- writing as in Obsidian: a mark with nothing selected takes the word the cursor is in (or opens an empty pair
    to type into, drawn as it is typed); again on it takes it off; * _ = ~ ` $ typed over a selection put it round it, one at
@@ -563,7 +578,7 @@ function sortEntries(){const v=J.view,D=v.state.doc,E=entries(D);if(E.length<2){
 /* ---------- the side: search, colours, tags, the entries by month ---------- */
 let sideT=0;const sideSoon=()=>{clearTimeout(sideT);sideT=setTimeout(sideDraw,160)};
 function tagFilter(t){J.filter.tag=J.filter.tag===t?null:t;redraw();sideDraw();if(J.filter.tag)toast('#'+t+' · its entries only (again: all)')}
-function sideDraw(){if(T.cur&&T.cur.kind==='note'){noteSide(T.cur);return}if(T.cur&&T.cur.kind!=='journal')return;const v=J.view;if(!v)return;const D=v.state.doc,E=entries(D),cur=entryAt(D,v.state.selection.main.head),used=new Map(),tags=new Map();for(const e of E){if(e.c)used.set(e.c,(used.get(e.c)||0)+1);for(const t of e.tags)tags.set(t,(tags.get(t)||0)+1)}
+function sideDraw(){if(PHONE&&document.body.classList.contains('noside')){if(J.view)topDraw();return}if(T.cur&&T.cur.kind==='note'){noteSide(T.cur);return}if(T.cur&&T.cur.kind!=='journal')return;const v=J.view;if(!v)return;const D=v.state.doc,E=entries(D),cur=entryAt(D,v.state.selection.main.head),used=new Map(),tags=new Map();for(const e of E){if(e.c)used.set(e.c,(used.get(e.c)||0)+1);for(const t of e.tags)tags.set(t,(tags.get(t)||0)+1)}
   $('#side .scols').innerHTML=CK.map(c=>`<button type="button" data-c="${c}" style="--dc:${cvar(c)}" class="${used.has(c)?'used':''}${J.filter.c===c?' on':''}" title="${COL[c]}${used.has(c)?': '+used.get(c):''}"></button>`).join('');
   $('#side .stags').innerHTML=[...tags].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,30).map(([t,n])=>`<button type="button" data-t="${esc(t)}" class="${J.filter.tag===t?'on':''}" title="${n} entr${n===1?'y':'ies'}">#${esc(t)}</button>`).join('');
   let h='',mo='';for(const e of E){if(!shown(e))continue;const d=dateObj(e.date),m=MO[d.getMonth()]+' '+d.getFullYear();if(m!==mo){mo=m;h+=`<div class="sm">${m}</div>`}
@@ -829,7 +844,7 @@ function tabAct(t,o){o=o||{};if(!t)return;const was=T.cur;if(was&&was!==t){tabLe
   for(const x of T.list)if(x.el)x.el.classList.toggle('on',x===t);
   if(PHONE&&(t.kind==='canvas'||t.kind==='image'))phoneClose();if(t.kind==='canvas')cvShow(t.path);if(t.kind==='image'){$('#imgp').classList.remove('full');$('#imgp img').src=imgSrc(enc(t.path))}
   tabsDraw();navMark();sideDraw();tabsKeep();if(o.focus!==false)tabFocus(t)}
-function tabLeave(t){if(t.kind==='canvas')cvHide();if(t.kind==='note')noteSaveNow(t)}
+function tabLeave(t){if(t.kind==='journal'&&PHONE)snapTake();if(t.kind==='canvas')cvHide();if(t.kind==='note')noteSaveNow(t)}
 function tabFocus(t){if(!t)return;if(t.kind==='journal'){if(J.view)J.view.focus()}else if(t.kind==='note'){if(t.view)t.view.focus()}else if(t.kind==='canvas')cv.focus({preventScroll:true});else document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}
 function tabDispose(t){if(t.view){t.view.destroy();t.view=null}if(t.el){t.el.remove();t.el=null}}
 // a file opened: where it is open already, there; else it takes the place of the tab in view (as in Obsidian), or (newTab) a tab of its own
@@ -1373,11 +1388,27 @@ const BOXP=ViewPlugin.fromClass(class{
   write(R){const d=this.dom;while(d.children.length>R.length)d.lastChild.remove();while(d.children.length<R.length)d.append(document.createElement('div'));
     R.forEach((r,i)=>{const e=d.children[i];e.className='jbox'+(r.t?' jt':'');e.style.cssText=`top:${r.y}px;left:${r.x}px;width:${r.w}px;height:${Math.max(0,r.h)}px${r.c?`;--bc:var(--c-${r.c})`:''}`})}
   destroy(){this.dom.remove()}});
+// the front kept as it looks (see the script after #app): taken with the journal at its top and the cursor at the very
+// start (as the app opens); dropped if the journal changed and the front can't be taken now
+const SNAPK='journal.snap',textMark=t=>{let h=0;for(let i=0;i<t.length;i+=7)h=(h*31+t.charCodeAt(i))|0;return t.length+':'+h};
+function snapTake(){if(!PHONE||!J.view)return;const v=J.view,col=$('#col'),mark=textMark(v.state.doc.toString());
+  if(T.cur!==T.list[0]||CV.on||col.scrollTop>160||document.getElementById('snap')){try{const o=JSON.parse(localStorage.getItem(SNAPK)||'null');if(o&&o.t!==mark)localStorage.removeItem(SNAPK)}catch(x){}return}
+  const sel=v.state.selection,top=col.scrollTop,moved=sel.main.head!==0||sel.ranges.length>1||!sel.main.empty;
+  try{if(moved)v.dispatch({selection:{anchor:0}});col.scrollTop=0;v.measure();
+    let css='';const first=document.head.querySelector('style');for(const el of document.head.querySelectorAll('style'))if(el!==first&&el.id!=='snapcss')css+=el.textContent+'\n';
+    for(const sh of document.adoptedStyleSheets||[])try{for(const r of sh.cssRules)css+=r.cssText+'\n'}catch(x){}
+    const clean=h=>h.replace(/ contenteditable="(?:true|false)"/g,'').replace(/ jland/g,'');
+    localStorage.setItem(SNAPK,JSON.stringify({v:1,t:mark,day:dayOf(new Date()),w:innerWidth,fs:document.documentElement.style.getPropertyValue('--fs'),zm:ZM,
+      body:['phone','nonav','noside','k-journal'].filter(c=>document.body.classList.contains(c)).join(' '),tabs:$('#tabs').innerHTML,col:clean(col.innerHTML),kb:$('#kb')?$('#kb').innerHTML:'',css}))}
+  catch(x){try{localStorage.removeItem(SNAPK)}catch(y){}}
+  finally{if(moved)v.dispatch({selection:sel});col.scrollTop=top}}
+// the copy shown at the start goes as soon as the real journal is ready (its maths drawn, if the copy has any)
+function snapDone(){const o=document.getElementById('snap');if(!o)return;if(!KX.on&&o.querySelector('.katex')&&Date.now()-(window.__snapAt||0)<2500)return;o.remove();const c=document.getElementById('snapcss');if(c)c.remove()}
 // the front: the journal at its top (today first), the keyboard down (when the app opens, or comes back after a while)
 const AWAY={at:0,ms:15*60e3};
-window.jAway=()=>{AWAY.at=Date.now()};document.addEventListener('visibilitychange',()=>{if(document.hidden&&!AWAY.at)AWAY.at=Date.now()});
-function phoneFront(){if(!PHONE||!J.view)return;if(T.cur!==T.list[0])tabAct(T.list[0],{focus:false});phoneClose();const ae=document.activeElement;if(ae&&ae!==document.body&&ae.blur)ae.blur();
-  const v=J.view;if(v.state.field(focF,false))v.dispatch({effects:FOC.of(null)});$('#col').scrollTop=0;topDraw();redraw()}
+window.jAway=()=>{AWAY.at=Date.now();snapTake()};document.addEventListener('visibilitychange',()=>{if(document.hidden&&!AWAY.at)AWAY.at=Date.now()});
+function phoneFront(first){if(!PHONE||!J.view)return;if(T.cur!==T.list[0])tabAct(T.list[0],{focus:false});phoneClose();const ae=document.activeElement;if(ae&&ae!==document.body&&ae.blur)ae.blur();
+  const v=J.view;if(v.state.field(focF,false))v.dispatch({effects:FOC.of(null)});$('#col').scrollTop=0;topDraw();if(!first)redraw()}
 
 /* ---------- the app's own keys ---------- */
 addEventListener('keydown',e=>{const mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase(),ae=document.activeElement,stop=()=>{e.preventDefault();e.stopPropagation()};
@@ -1409,12 +1440,12 @@ async function boot(){let text='',canvas='';try{if(J.host){const r=await J.host.
   text=text.replace(/\r\n?/g,'\n');if(!text.startsWith('\n')&&text.trim())text='\n'+text;   // line 1: the empty line on top, where a new entry begins
   J.saved=text;try{const f=+localStorage.getItem('journal.fs');if(f)document.documentElement.style.setProperty('--fs',f+'px');if(localStorage.getItem('journal.side')==='0')document.body.classList.add('noside');if(localStorage.getItem('journal.nav')!=='1'||PHONE)document.body.classList.add('nonav');if(PHONE)document.body.classList.add('noside');for(const [k,vr] of [['journal.navw','--navw'],['journal.sidew','--sidew']]){const w=+localStorage.getItem(k);if(w)$('#app').style.setProperty(vr,w+'px')}}catch(x){}setApply();if(ZM!==1)appZoom(ZM,true);
   try{CV.data=cvNorm(canvas?JSON.parse(canvas):null);CV.saved=canvas}catch(x){toast('The canvas could not be read; it is kept as it was');CV.data={nodes:[],edges:[]};CV.saved=canvas;CV.broken=true}CV.loaded=!CV.broken;cvApply();
-  J.view=new EditorView({state:mainState(text),parent:$('#ed')});
+  J.view=new EditorView({state:mainState(text),parent:$('#ed')});requestAnimationFrame(()=>setTimeout(kxLoad,0));
   // ready to write: on today's entry if there is one, else on the empty line at the top
   const TE=PHONE?null:entries(J.view.state.doc).find(x=>x.date===dayOf(new Date()));if(TE)J.view.dispatch({selection:{anchor:TE.to},effects:EditorView.scrollIntoView(TE.to,{y:'center'})});
   let kept=null;try{kept=JSON.parse(localStorage.getItem('journal.tabs')||'null')}catch(x){}T.restoring=true;
   T.list=[{id:++T.seq,path:JMD,kind:'journal'}];tabAct(T.list[0],{focus:false});wireVault();wireCal();phoneInit();foldRestore(J.view,JMD);
-  if(!PHONE)J.view.focus();else if(J.view.state.doc.toString()!==J.saved)saveSoon();sideDraw();setInterval(()=>topDraw(),60000);await vList();await tabsRestore(kept);if(PHONE)phoneFront()}
+  if(!PHONE)J.view.focus();else if(J.view.state.doc.toString()!==J.saved)saveSoon();sideDraw();setInterval(()=>topDraw(),60000);await vList();await tabsRestore(kept);if(PHONE){phoneFront(true);requestAnimationFrame(()=>requestAnimationFrame(snapDone));setTimeout(()=>{const v=J.view;if(v&&!v.hasFocus&&v.state.selection.main.head===0)snapTake()},1500)}}
 if(/[?&]test\b/.test(location.search))window.__j={ev:s=>eval(s)};
 boot();
 </script>
