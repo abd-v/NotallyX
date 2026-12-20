@@ -383,7 +383,7 @@ class MainActivity : Activity() {
         @JavascriptInterface fun clipRestore(item: String): String = answer { Clips.restore(this@MainActivity, JSONObject(item)) }
 
         @JavascriptInterface fun clipState(): String = answer {
-            JSONObject().put("catcher", Clips.catcherOn(this@MainActivity)).put("sdk", Build.VERSION.SDK_INT)
+            JSONObject().put("catcher", Clips.catcherOn(this@MainActivity)).put("can", Clips.catcherBuilt(this@MainActivity)).put("sdk", Build.VERSION.SDK_INT)
         }
 
         /** The copy catcher's switch in Android's settings (its own page where Android allows it, else the list). */

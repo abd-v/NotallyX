@@ -265,6 +265,14 @@ object Clips {
         return false
     }
 
+    /** The copy catcher is in this build of Journal (its service is in the manifest). */
+    fun catcherBuilt(ctx: Context): Boolean = try {
+        ctx.packageManager.getServiceInfo(ComponentName(ctx, ClipCatcher::class.java), 0)
+        true
+    } catch (e: Exception) {
+        false
+    }
+
     /** The copy catcher is turned on in Android's accessibility settings. */
     fun catcherOn(ctx: Context): Boolean {
         val on = Settings.Secure.getString(ctx.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false

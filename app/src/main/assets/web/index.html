@@ -1549,6 +1549,7 @@ function cbCard(it,q){const pic=!!it.pic,t=it.text||'',d=new Date(it.t);
     +`<button type="button" class="cball" data-a="all" hidden>Show all</button>${pic?'':`<button type="button" class="cbc" data-a="copy" aria-label="Copy it again">${CBIC.copy}</button>`}<button type="button" data-a="more" aria-label="More">${CBIC.more}</button></div></div>`}
 // the copy catcher: how to turn it on while it is off (the card can be made small), a quiet line while it is on
 function cbSetDraw(el){const s=el.querySelector('.cbs'),st=CB.state;if(!st||!H('clipSetup')||CB.q){s.innerHTML='';return}
+  if(st.can===false){s.innerHTML='<div class="cbline"><i></i><span>From other apps: your last copy, each time you come back</span></div>';return}
   if(st.catcher){s.innerHTML=`<div class="cbline on"><i></i><span>Keeping every copy, in any app</span><button type="button" data-a="setup">Settings</button></div>`;return}
   if(CB.small){s.innerHTML=`<div class="cbline"><i></i><span>Other apps: only your last copy</span><button type="button" data-a="big">Keep them all</button></div>`;return}
   const help=CB.help&&st.sdk>=33;
