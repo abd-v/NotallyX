@@ -4,6 +4,14 @@
     <!-- Only so the app's own page (https://journal.local, served from inside the app) always loads; Journal sends nothing anywhere -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- The clipboard page says which app a copy came from: Journal may see the names of the apps on the phone's home screen -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -26,5 +34,32 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- The quick reader: an invisible window for a moment after a copy in another app (the clipboard can be read
+             only by the app in focus). Its own task, never in the recent apps, the keyboard left as it was. -->
+        <activity
+            android:name=".ClipRead"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:noHistory="true"
+            android:taskAffinity="com.abdulrahman.journal.clip"
+            android:theme="@style/Theme.Journal.Clip"
+            android:windowSoftInputMode="stateUnchanged|adjustNothing" />
+
+        <!-- The copy catcher (Settings › Accessibility › Journal copy catcher): off until you turn it on -->
+        <service
+            android:name=".ClipCatcher"
+            android:exported="true"
+            android:label="@string/catcher_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/clip_catcher" />
+        </service>
     </application>
 </manifest>

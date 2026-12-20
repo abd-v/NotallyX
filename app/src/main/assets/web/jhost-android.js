@@ -34,4 +34,14 @@
     importFile: () => { try { localStorage.removeItem('journal.snap') } catch (x) {} A.importFile() },
     log: (msg) => { try { A.log(String(msg)) } catch (x) {} },
   };
+  // the clipboard page: everything copied, kept by the phone (Clips.kt)
+  if (A.clipList) Object.assign(window.jHost, {
+    clipList: () => call('clipList'),
+    clipCopy: (id) => call('clipCopy', String(id)),
+    clipDelete: (id) => call('clipDelete', String(id)),
+    clipRestore: (item) => call('clipRestore', String(item)),
+    clipState: () => call('clipState'),
+    clipSetup: () => A.clipSetup(),
+    clipAppInfo: () => A.clipAppInfo(),
+  });
 })();

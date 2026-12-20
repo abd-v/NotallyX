@@ -31,3 +31,18 @@ section ready for writing (written into Journal.md once you write in it); a tap 
 left off in that day; the app opens at the top with the keyboard down; no pixel ripples. Since 1.6.0 it opens faster:
 a copy of the top of the journal (localStorage 'journal.snap') is shown at once while the editor starts, only the visible
 part is parsed first, and KaTeX loads after the first frame. Copying the desktop page over again would undo them.
+
+## The clipboard page (1.7.0)
+
+**Clipboard**, just under the journal in the files, lists everything you copy, the newest at the top, by day, with the
+time and the app it came from. A tap copies one again; ⋮ (or a long press) shows it whole, to copy a part, opens its link,
+or deletes it (Undo brings it back); the search finds any copy. Pictures you copy are kept too.
+
+Android lets an app read the clipboard only while it is in front, so on its own Journal keeps what you copy in Journal
+and the last thing you copied elsewhere each time you come back. To keep every copy in any app, turn on **Journal copy
+catcher** in Settings › Accessibility (the page has a button for it). On Android 13 and later a sideloaded app's switch is
+greyed out at first: App info › ⋮ › *Allow restricted settings* unlocks it. The catcher only notices the signs of a copy
+(a tap on Copy, Android's or an app's "Copied" note, which app is in front) and then opens an invisible window for a moment
+to read the clipboard (`ClipCatcher.kt`, `ClipRead.kt`); Android says "Journal pasted from your clipboard" each time.
+Copies that apps mark as sensitive (passwords) are never kept. The list is kept in the journal's folder,
+`.clipboard/history.json` (pictures in `.clipboard/pics`), so the .zip copy has it too (`Clips.kt`).

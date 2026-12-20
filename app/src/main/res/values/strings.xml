@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Journal</string>
+    <string name="catcher_name">Journal copy catcher</string>
+    <string name="catcher_summary">Keeps everything you copy in Journal’s Clipboard page</string>
+    <string name="catcher_description">When you copy something in any app, Journal keeps it in its Clipboard page. It only notices that a copy was made (a tap on Copy, or a “Copied” note) and which app is in front, then reads the clipboard for a moment. It does not read the screen, and nothing leaves your phone. Copies that apps mark as passwords are never kept.</string>
 </resources>

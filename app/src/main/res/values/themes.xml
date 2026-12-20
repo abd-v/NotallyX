@@ -10,4 +10,16 @@
         <item name="android:navigationBarColor">@color/bg2</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
+    <!-- The quick reader (ClipRead): an invisible window for a moment, with no animation -->
+    <style name="Theme.Journal.Clip" parent="android:Theme.Translucent.NoTitleBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
 </resources>

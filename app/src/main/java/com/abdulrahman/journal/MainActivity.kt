@@ -3,6 +3,8 @@ package com.abdulrahman.journal
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.ClipboardManager
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.graphics.Color
@@ -10,6 +12,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.OpenableColumns
+import android.provider.Settings
 import android.util.Base64
 import android.view.View
 import android.view.ViewGroup
@@ -42,6 +45,10 @@ class MainActivity : Activity() {
     private lateinit var vault: Vault
     private var pickCallback: ValueCallback<Array<Uri>>? = null
     private val io = Executors.newSingleThreadExecutor()
+    private var clips: ClipboardManager? = null
+
+    // a copy made while Journal is in front (on its page, or in a window beside it) goes to the clipboard page at once
+    private val clipWatch = ClipboardManager.OnPrimaryClipChangedListener { Clips.takeNow(this, getString(R.string.app_name)) }
 
     companion object {
         const val HOST = "journal.local"
@@ -91,6 +98,9 @@ class MainActivity : Activity() {
         web.webChromeClient = Picker()
         web.loadUrl(ORIGIN + "index.html")
 
+        clips = getSystemService(ClipboardManager::class.java)
+        Clips.onNew = { web.evaluateJavascript("window.clipNew&&clipNew()", null) }
+
         if (Build.VERSION.SDK_INT >= 33) {
             onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) { back() }
         }
@@ -134,6 +144,8 @@ class MainActivity : Activity() {
     }
 
     override fun onPause() {
+        Clips.journalShown = false
+        clips?.removePrimaryClipChangedListener(clipWatch)
         // what is written is saved before Journal leaves the screen (and the page notes when it left, so coming back
         // after a while opens at the front: today's date and the big button)
         web.evaluateJavascript("window.saveAll&&saveAll();window.jAway&&jAway()", null)
@@ -145,9 +157,19 @@ class MainActivity : Activity() {
         super.onResume()
         web.onResume()
         web.evaluateJavascript("window.jShown&&jShown()", null)
+        Clips.journalShown = true
+        clips?.addPrimaryClipChangedListener(clipWatch)
+    }
+
+    /** Back in front: what was copied meanwhile (the last copy, if the copy catcher is off) goes to the clipboard page. */
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) Clips.takeNow(this, null)
     }
 
     override fun onDestroy() {
+        if (Clips.onNew != null) Clips.onNew = null
+        clips?.removePrimaryClipChangedListener(clipWatch)
         io.shutdown()
         web.destroy()
         super.onDestroy()
@@ -350,5 +372,43 @@ class MainActivity : Activity() {
         @JavascriptInterface fun importFile() = runOnUiThread { startImport() }
 
         @JavascriptInterface fun log(msg: String) = vault.log(msg)
+
+        // ---- the clipboard page ----
+        @JavascriptInterface fun clipList(): String = answer { Clips.list(this@MainActivity) }
+
+        @JavascriptInterface fun clipCopy(id: String): String = answer { Clips.copy(this@MainActivity, id) }
+
+        @JavascriptInterface fun clipDelete(id: String): String = answer { Clips.delete(this@MainActivity, id) }
+
+        @JavascriptInterface fun clipRestore(item: String): String = answer { Clips.restore(this@MainActivity, JSONObject(item)) }
+
+        @JavascriptInterface fun clipState(): String = answer {
+            JSONObject().put("catcher", Clips.catcherOn(this@MainActivity)).put("sdk", Build.VERSION.SDK_INT)
+        }
+
+        /** The copy catcher's switch in Android's settings (its own page where Android allows it, else the list). */
+        @JavascriptInterface fun clipSetup() = runOnUiThread {
+            val me = ComponentName(this@MainActivity, ClipCatcher::class.java).flattenToString()
+            val tries = ArrayList<Intent>()
+            if (Build.VERSION.SDK_INT >= 30) tries.add(Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS").putExtra(Intent.EXTRA_COMPONENT_NAME, me))
+            tries.add(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            for (i in tries) {
+                try {
+                    startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    return@runOnUiThread
+                } catch (e: Exception) {
+                }
+            }
+            say("This phone did not open its accessibility settings")
+        }
+
+        /** Journal's App info page (where Android 13+ has "Allow restricted settings", in its ⋮ menu). */
+        @JavascriptInterface fun clipAppInfo() = runOnUiThread {
+            try {
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            } catch (e: Exception) {
+                say("This phone did not open Journal’s App info")
+            }
+        }
     }
 }

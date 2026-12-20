@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The copy catcher: only the signs of a copy (a tap on Copy, Android's or an app's "Copied" note, which app is in
+     front). It cannot read what is on the screen (canRetrieveWindowContent is off). -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeViewClicked|typeAnnouncement|typeNotificationStateChanged|typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/catcher_description"
+    android:notificationTimeout="80"
+    android:summary="@string/catcher_summary" />
