@@ -25,7 +25,7 @@ import java.util.zip.ZipOutputStream
 class Vault(val dir: File) {
     val journal = File(dir, "Journal.md")
     private val canvas = File(dir, "Journal.canvas")
-    private val shown = setOf("md", "canvas", "png", "jpg", "jpeg", "gif", "webp", "svg", "bmp")
+    private val shown = setOf("md", "canvas", "png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "transcript")
     private val fontExt = setOf("ttf", "otf", "woff", "woff2")
 
     init {
@@ -148,6 +148,122 @@ class Vault(val dir: File) {
         val s = name.filter { it.isLetterOrDigit() || it in "-_. ()" }.trim()
         require(s.isNotEmpty() && !s.startsWith(".")) { "bad name" }
         return s
+    }
+
+    /** A transcript file from the PC (Gridnotes' "Export for Journal on the phone"): a .zip whose first entry is transcript.json. */
+    fun isTranscriptZip(input: InputStream): Boolean = try {
+        ZipInputStream(BufferedInputStream(input)).use { z -> z.nextEntry?.name?.replace('\\', '/')?.substringAfterLast('/') == "transcript.json" }
+    } catch (e: Exception) {
+        false
+    }
+
+    /** A name a file can have on the phone and on Windows: no \ / : * ? " < > |, no control characters, not empty, not too long. */
+    private fun fileName(name: String, fallback: String): String {
+        val s = name.map { if (it in "\\/:*?\"<>|" || it.isISOControl()) ' ' else it }.joinToString("")
+            .split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ").trim('.', ' ').take(100)
+        return if (s.isEmpty()) fallback else s
+    }
+
+    /**
+     * 1.8.0: a transcript made on the PC, brought in as a page of its own. The .zip (Gridnotes ▸ the transcript's ⋯ ▸ Export
+     * for Journal on the phone) holds transcript.json (the words with their times, and names) and the audio (audio.<ext>).
+     * The audio goes to attachments/<name>.<ext>, the page to Transcripts/<name>.transcript: the same JSON, its "audio"
+     * now the audio's place in the journal. The same transcript brought in again (a page of that name whose audio is the
+     * same file) is updated in place; another of the same name gets a number. Returns {path, updated, audio}.
+     */
+    @Synchronized
+    fun bringInTranscript(input: InputStream): JSONObject {
+        var meta: JSONObject? = null
+        var tmp: File? = null
+        var ext = ""
+        try {
+            ZipInputStream(BufferedInputStream(input, 1 shl 16)).use { z ->
+                var e = z.nextEntry
+                while (e != null) {
+                    val n = e.name.replace('\\', '/').substringAfterLast('/')
+                    if (!e.isDirectory) {
+                        if (n == "transcript.json" && meta == null) {
+                            meta = JSONObject(String(z.readBytes(), Charsets.UTF_8))
+                        } else if (n.startsWith("audio.") && tmp == null) {
+                            ext = n.substringAfterLast('.').lowercase().filter { it.isLetterOrDigit() }.take(5)
+                            val t = File(dir, "attachments/.in-${System.currentTimeMillis()}.tmp")
+                            t.parentFile?.mkdirs()
+                            FileOutputStream(t).use { out ->
+                                z.copyTo(out, 1 shl 16)
+                                out.fd.sync()
+                            }
+                            tmp = t
+                        }
+                    }
+                    e = z.nextEntry
+                }
+            }
+            val m = meta ?: throw IOException("this is not a transcript from Gridnotes (it has no transcript.json)")
+            val words = m.optJSONArray("words")
+            require(words != null && words.length() > 0) { "this transcript has no words" }
+            val name = fileName(m.optString("name"), "Transcript")
+            // the audio: beside the pictures, under the transcript's name (the same file again: the one already there)
+            var audio = ""
+            tmp?.let { t ->
+                val e = if (ext.isEmpty()) "audio" else ext
+                var f = File(dir, "attachments/$name.$e")
+                var i = 2
+                while (f.exists() && !(f.length() == t.length() && sameBytes(f, t))) {
+                    f = File(dir, "attachments/$name $i.$e")
+                    i++
+                }
+                if (f.exists()) t.delete() else if (!t.renameTo(f)) throw IOException("the audio could not be kept")
+                tmp = null
+                audio = "attachments/${f.name}"
+            }
+            // the page: the same one again is updated, another of the same name gets a number
+            var page = File(dir, "Transcripts/$name.transcript")
+            var updated = false
+            var i = 2
+            while (page.exists()) {
+                val was = try {
+                    JSONObject(page.readText()).optString("audio")
+                } catch (e: Exception) {
+                    ""
+                }
+                if (audio.isNotEmpty() && was == audio) {
+                    updated = true
+                    break
+                }
+                page = File(dir, "Transcripts/$name $i.transcript")
+                i++
+            }
+            m.put("audio", if (audio.isEmpty()) JSONObject.NULL else audio)
+            m.put("in", System.currentTimeMillis())
+            writeAtomic(page, m.toString().toByteArray())
+            return JSONObject().put("path", page.relativeTo(dir).path.replace(File.separatorChar, '/')).put("updated", updated).put("audio", audio.isNotEmpty())
+        } finally {
+            tmp?.delete()
+        }
+    }
+
+    private fun sameBytes(a: File, b: File): Boolean {
+        fun fill(s: InputStream, buf: ByteArray): Int {
+            var n = 0
+            while (n < buf.size) {
+                val k = s.read(buf, n, buf.size - n)
+                if (k < 0) break
+                n += k
+            }
+            return n
+        }
+        a.inputStream().use { x ->
+            b.inputStream().use { y ->
+                val p = ByteArray(1 shl 16)
+                val q = ByteArray(1 shl 16)
+                while (true) {
+                    val n = fill(x, p)
+                    if (n != fill(y, q)) return false
+                    if (n == 0) return true
+                    for (i in 0 until n) if (p[i] != q[i]) return false
+                }
+            }
+        }
     }
 
     /** A picture: kept in attachments; the path to write in the text is returned. */

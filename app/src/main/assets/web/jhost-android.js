@@ -34,6 +34,11 @@
     importFile: () => { try { localStorage.removeItem('journal.snap') } catch (x) {} A.importFile() },
     log: (msg) => { try { A.log(String(msg)) } catch (x) {} },
   };
+  // a transcript made on the PC, brought in as a page (Vault.kt bringInTranscript; the page hears back through jTrIn)
+  if (A.importTranscript) Object.assign(window.jHost, {
+    importTranscript: () => { try { A.importTranscript() } catch (x) {} },
+    keepAwake: (on) => { try { A.keepAwake(!!on) } catch (x) {} },
+  });
   // the clipboard page: everything copied, kept by the phone (Clips.kt)
   if (A.clipList) Object.assign(window.jHost, {
     clipList: () => call('clipList'),

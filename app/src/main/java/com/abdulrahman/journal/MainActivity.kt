@@ -16,6 +16,7 @@ import android.provider.Settings
 import android.util.Base64
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.webkit.JavascriptInterface
@@ -28,8 +29,13 @@ import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.window.OnBackInvokedDispatcher
 import org.json.JSONObject
+import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.FileInputStream
+import java.io.FileNotFoundException
+import java.io.FilterInputStream
+import java.io.IOException
+import java.io.InputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -56,13 +62,17 @@ class MainActivity : Activity() {
         private const val PICK = 1
         private const val EXPORT = 2
         private const val IMPORT = 3
+        private const val IMPORT_TR = 4
         private val BAR = Color.rgb(0x26, 0x26, 0x26)
         private val MIME = mapOf(
             "html" to "text/html", "js" to "text/javascript", "css" to "text/css", "json" to "application/json",
             "woff2" to "font/woff2", "woff" to "font/woff", "ttf" to "font/ttf", "otf" to "font/otf",
             "png" to "image/png", "jpg" to "image/jpeg", "jpeg" to "image/jpeg", "gif" to "image/gif",
             "webp" to "image/webp", "svg" to "image/svg+xml", "bmp" to "image/bmp", "md" to "text/markdown",
-            "canvas" to "application/json",
+            "canvas" to "application/json", "transcript" to "application/json",
+            "m4a" to "audio/mp4", "mp4" to "audio/mp4", "aac" to "audio/aac", "mp3" to "audio/mpeg", "wav" to "audio/wav",
+            "ogg" to "audio/ogg", "oga" to "audio/ogg", "opus" to "audio/ogg", "flac" to "audio/flac", "webm" to "audio/webm",
+            "mka" to "audio/x-matroska",
         )
     }
 
@@ -149,6 +159,7 @@ class MainActivity : Activity() {
         // what is written is saved before Journal leaves the screen (and the page notes when it left, so coming back
         // after a while opens at the front: today's date and the big button)
         web.evaluateJavascript("window.saveAll&&saveAll();window.jAway&&jAway()", null)
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         web.onPause()
         super.onPause()
     }
@@ -184,7 +195,8 @@ class MainActivity : Activity() {
             return try {
                 if (path.startsWith("vault/")) {
                     val f = vault.file(path.removePrefix("vault/"))
-                    WebResourceResponse(mimeOf(f.name), null, FileInputStream(f))
+                    val mime = mimeOf(f.name)
+                    if (mime.startsWith("audio/")) media(f, mime, request.requestHeaders) else WebResourceResponse(mime, null, FileInputStream(f))
                 } else {
                     require(!path.split('/').contains("..")) { "bad path" }
                     val text = path.endsWith(".html") || path.endsWith(".js") || path.endsWith(".css")
@@ -200,6 +212,66 @@ class MainActivity : Activity() {
             open(request.url)
             return true
         }
+    }
+
+    /**
+     * Audio (1.8.0, a transcript's page), as a media player asks for it: a part at a time (Range: bytes=a-b), so it starts at
+     * once and can go anywhere in it. Asked for whole, it comes whole, saying parts may be asked for.
+     */
+    private fun media(f: File, mime: String, headers: Map<String, String>?): WebResourceResponse {
+        if (!f.isFile) throw FileNotFoundException(f.name)
+        val len = f.length()
+        val range = headers?.entries?.firstOrNull { it.key.equals("Range", ignoreCase = true) }?.value
+        val m = range?.let { Regex("""bytes=(\d*)-(\d*)""").find(it) }
+            ?: return WebResourceResponse(mime, null, 200, "OK", mapOf("Accept-Ranges" to "bytes", "Content-Length" to len.toString()), FileInputStream(f))
+        val a = m.groupValues[1]
+        val b = m.groupValues[2]
+        val start: Long
+        val end: Long
+        if (a.isEmpty()) {
+            start = maxOf(0L, len - (b.toLongOrNull() ?: 0L))
+            end = len - 1
+        } else {
+            start = a.toLong()
+            end = minOf(b.toLongOrNull() ?: (len - 1), len - 1)
+        }
+        if (len == 0L || start >= len || start > end) {
+            return WebResourceResponse(mime, null, 416, "Range Not Satisfiable", mapOf("Content-Range" to "bytes */$len"), ByteArrayInputStream(ByteArray(0)))
+        }
+        val input = FileInputStream(f)
+        input.channel.position(start)
+        val n = end - start + 1
+        return WebResourceResponse(
+            mime, null, 206, "Partial Content",
+            mapOf("Accept-Ranges" to "bytes", "Content-Range" to "bytes $start-$end/$len", "Content-Length" to n.toString()), Part(input, n),
+        )
+    }
+
+    /** At most [left] bytes of a stream: the part asked for. */
+    private class Part(input: InputStream, private var left: Long) : FilterInputStream(input) {
+        override fun read(): Int {
+            if (left <= 0) return -1
+            val c = super.read()
+            if (c >= 0) left--
+            return c
+        }
+
+        override fun read(b: ByteArray, off: Int, len: Int): Int {
+            if (left <= 0) return -1
+            val n = super.read(b, off, minOf(len.toLong(), left).toInt())
+            if (n > 0) left -= n
+            return n
+        }
+
+        override fun skip(n: Long): Long {
+            val k = super.skip(minOf(n, left))
+            left -= k
+            return k
+        }
+
+        override fun available(): Int = minOf(super.available().toLong(), left).toInt()
+
+        override fun markSupported() = false
     }
 
     private fun mimeOf(name: String) = MIME[name.substringAfterLast('.').lowercase()] ?: "application/octet-stream"
@@ -253,15 +325,17 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun startImport() {
+    private fun startImport(code: Int = IMPORT) {
         web.evaluateJavascript("window.saveAll&&saveAll()", null)
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
             type = "*/*"
-            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/zip", "application/x-zip-compressed", "text/markdown", "text/plain", "application/octet-stream"))
+            if (code == IMPORT) {
+                putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/zip", "application/x-zip-compressed", "text/markdown", "text/plain", "application/octet-stream"))
+            }
         }
         try {
-            startActivityForResult(intent, IMPORT)
+            startActivityForResult(intent, code)
         } catch (e: ActivityNotFoundException) {
             say("This phone has no file picker")
         }
@@ -304,13 +378,18 @@ class MainActivity : Activity() {
                     }
                 }
             }
-            IMPORT -> {
+            IMPORT, IMPORT_TR -> {
                 val uri = data?.data ?: return
                 if (resultCode != RESULT_OK) return
                 io.execute {
                     try {
                         Thread.sleep(400)
                         val name = nameOf(uri)
+                        // a transcript from the PC (also when it comes by Bring one in): its page, opened; the rest stays as it is
+                        if (requestCode == IMPORT_TR || name.lowercase().endsWith(".zip") && contentResolver.openInputStream(uri)?.use { vault.isTranscriptZip(it) } == true) {
+                            bringInTranscript(uri)
+                            return@execute
+                        }
                         val done = contentResolver.openInputStream(uri)?.use { vault.bringIn(name, it) } ?: "Nothing was read"
                         runOnUiThread {
                             web.reload()
@@ -322,6 +401,18 @@ class MainActivity : Activity() {
                 }
             }
         }
+    }
+
+    /** A transcript made on the PC: kept by [Vault.bringInTranscript]; the page then opens it (or says why it could not). */
+    private fun bringInTranscript(uri: Uri) {
+        val r = try {
+            say("Bringing in the transcript…")
+            contentResolver.openInputStream(uri)?.use { vault.bringInTranscript(it) } ?: throw IOException("nothing could be read from it")
+        } catch (e: Exception) {
+            vault.log("transcript: $e")
+            JSONObject().put("e", e.message ?: e.toString())
+        }
+        runOnUiThread { web.evaluateJavascript("window.jTrIn&&jTrIn($r)", null) }
     }
 
     /** What the page may ask of the phone (public: the WebView finds these methods by reflection).
@@ -370,6 +461,13 @@ class MainActivity : Activity() {
         @JavascriptInterface fun exportZip() = runOnUiThread { startExport() }
 
         @JavascriptInterface fun importFile() = runOnUiThread { startImport() }
+
+        @JavascriptInterface fun importTranscript() = runOnUiThread { startImport(IMPORT_TR) }
+
+        /** While a transcript plays, the screen stays on (it is being read along). */
+        @JavascriptInterface fun keepAwake(on: Boolean) = runOnUiThread {
+            if (on) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
 
         @JavascriptInterface fun log(msg: String) = vault.log(msg)
 

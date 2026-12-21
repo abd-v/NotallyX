@@ -46,3 +46,21 @@ greyed out at first: App info › ⋮ › *Allow restricted settings* unlocks it
 to read the clipboard (`ClipCatcher.kt`, `ClipRead.kt`); Android says "Journal pasted from your clipboard" each time.
 Copies that apps mark as sensitive (passwords) are never kept. The list is kept in the journal's folder,
 `.clipboard/history.json` (pictures in `.clipboard/pics`), so the .zip copy has it too (`Clips.kt`).
+
+## Audio transcripts from the PC (1.8.0)
+
+A transcript made in Gridnotes on the PC comes to the phone as a file, not a sync. In Gridnotes: the transcript's ⋯ menu ›
+**Export for Journal on the phone…** saves `<name>.transcript.zip` (the words with their times, and the audio; Downloads unless
+you pick another place). Send it to the phone any way you like (Quick Share, a USB cable, a messaging app, Drive), then in
+Journal: the files › the **Import a transcript** button (beside New canvas), or long-press the files › *Import a transcript…*,
+or Settings › Your journal › *Bring one in*.
+
+It becomes a page of its own in **Transcripts** (`Transcripts/<name>.transcript`, the audio in `attachments`). The page plays
+with the word being said highlighted and kept in view, as on the PC: a tap on a word plays from there; scrolling yourself stops
+the following until *Follow the audio*; ±5 s; the speed; the bar goes anywhere; where you were is kept; two fingers (or ⋮) set
+the text size. The screen stays on while it plays; it pauses when you leave the page or Journal. Bringing in the same file again
+updates its page. Deleting the page puts its audio in the trash with it (Undo brings both back).
+
+How it is kept: `Vault.kt` `bringInTranscript` (reads the .zip as it comes, audio straight to a file), `MainActivity.kt` serves
+the audio in parts (HTTP Range) so it starts at once and can go anywhere, and the page's code is under "an audio transcript
+page" in `index.html`.
