@@ -4,6 +4,11 @@
     <!-- Only so the app's own page (https://journal.local, served from inside the app) always loads; Journal sends nothing anywhere -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- A transcript's audio (1.9.0) goes on with the screen off and in other apps, with its controls in a notification -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
     <!-- The clipboard page says which app a copy came from: Journal may see the names of the apps on the phone's home screen -->
     <queries>
         <intent>
@@ -33,6 +38,23 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- A transcript sent from the PC (a .zip), opened from Quick Share, the Files app, a chat or a mail: brought in -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/x-zip-compressed" />
+                <data android:mimeType="application/x-zip" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/x-zip-compressed" />
+                <data android:mimeType="application/x-zip" />
+            </intent-filter>
         </activity>
 
         <!-- The quick reader: an invisible window for a moment after a copy in another app (the clipboard can be read
@@ -47,6 +69,12 @@
             android:taskAffinity="com.abdulrahman.journal.clip"
             android:theme="@style/Theme.Journal.Clip"
             android:windowSoftInputMode="stateUnchanged|adjustNothing" />
+
+        <!-- A transcript's audio playing (AuService.kt): Journal kept running with the player's notification -->
+        <service
+            android:name=".AuService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <!-- The copy catcher (ClipCatcher.kt, an accessibility service) is left out for now: with it in, the phone refused to
              install 1.7.0 ("App not installed"). To bring it back, put this inside <application>:

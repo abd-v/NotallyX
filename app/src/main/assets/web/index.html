@@ -437,27 +437,41 @@ body.phone .clip .cbw{width:auto;margin:0 10px}
 #cbr .cbrt img{display:block;max-width:100%;margin:0 auto;border-radius:8px}
 #cbr .cbrt ::selection{background:var(--sel)}
 #cbr .cbrn{color:var(--faint);font-size:13px;font-style:italic;margin-top:16px;white-space:normal}
-/* ==================== an audio transcript page (1.8.0): a transcript made on the PC, playing with the word being said lit ==================== */
+/* ==================== an audio transcript page (1.8.0; 1.10.0: the lit mark gliding, tap anywhere, zoom of the page, Find) ==================== */
 body.k-audio #notes{display:block}
 body.phone.k-audio #tabs .tr{visibility:hidden}
 #notes .pane.trp{display:flex;flex-direction:column;overflow:hidden;cursor:default;-webkit-tap-highlight-color:transparent}
-.trp .trs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#444 transparent;touch-action:pan-y}
-.trp .trw{width:min(var(--lw),calc(100% - 40px));margin:0 auto;padding:0 0 38vh}
+.trp .trs{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#444 transparent;touch-action:pan-y}
+.trp .trw{--trfs:17px;font-size:var(--trfs);width:min(var(--lw),calc(100% - 40px));margin:0 auto;padding:0 0 42vh}
 body.phone .trp .trw{width:auto;margin:0 10px}
-.trp .trhd{padding:22px 20px 6px;user-select:none}
-.trp .trk{font:600 12px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
-.trp .trt{font:700 1.75em/1.2 var(--font);margin-top:6px;color:var(--ink);overflow-wrap:anywhere}
-.trp .trn{font-size:13px;color:var(--faint);margin-top:6px;min-height:19px}
-.trp .trx{--trfs:17px;padding:14px 20px 0;font:var(--trfs)/1.75 var(--font);color:var(--muted);overflow-wrap:break-word;user-select:text;-webkit-user-select:text}
+.trp .trhd{position:relative;padding:22px 56px 6px 20px;user-select:none}
+.trp .trk{font:600 .7em/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.trp .trt{font:700 1.65em/1.2 var(--font);margin-top:.35em;color:var(--ink);overflow-wrap:anywhere}
+.trp .trn{font-size:.76em;color:var(--faint);margin-top:.4em;min-height:1.4em}
+.trp .trfb{position:absolute;right:8px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--faint);display:grid;place-items:center;cursor:pointer}
+.trp .trfb:active,.trp .trfb:hover{background:#ffffff12;color:var(--ink)}
+.trp .trx{position:relative;z-index:0;padding:14px 20px 0;font:1em/1.75 var(--font);color:var(--muted);overflow-wrap:break-word;user-select:text;-webkit-user-select:text}
 .trp .trx p{margin:0 0 1.05em}
-.trp .trx .w{border-radius:4px;cursor:pointer;transition:background-color .12s,color .12s,box-shadow .12s}
+.trp .trx .w{border-radius:4px;cursor:pointer;transition:color .1s}
 .trp .trx .s.on{color:var(--ink)}
-.trp .trx .w.on{background:var(--accent);color:#16121f;box-shadow:0 0 0 2px var(--accent)}
+.trp .trx .w.on{color:#16121f}
+/* the lit mark under the word being said (it glides along a line), and the one marking where a drag of the bar would go */
+.trp .trhl,.trp .trpv{position:absolute;left:0;top:0;z-index:-1;border-radius:6px;pointer-events:none;opacity:0}
+.trp .trhl{background:var(--accent);transition:opacity .15s}
+.trp .trhl.glide{transition:transform .11s ease-out,width .11s ease-out,opacity .15s}
+.trp .trpv{box-shadow:0 0 0 2px var(--accent) inset;background:#a882ff22;transition:opacity .12s}
+.trp:not(.playing) .trhl{background:#a882ffcc}
+.trp .trx .w.tap{animation:trtap .55s ease-out}
+@keyframes trtap{0%{box-shadow:0 0 0 0 #a882ffaa}100%{box-shadow:0 0 0 14px #a882ff00}}
+.trp .trx .w.fm{background:#ffd34a33;box-shadow:0 0 0 1px #ffd34a33}
+.trp .trx .w.fc{background:#ffd34a;color:#1a1a1a;box-shadow:0 0 0 2px #ffd34a}
 .trp .trx ::selection{background:var(--sel);color:var(--ink)}
 .trp .trbar{flex:none;position:relative;z-index:2;padding:4px 14px calc(8px + env(safe-area-inset-bottom));background:var(--bg2);border-top:1px solid var(--line);user-select:none;-webkit-user-select:none}
 .trp .trpr{position:relative;height:28px;margin:0 4px;cursor:pointer;touch-action:none;outline:0}
 .trp .trpr::before{content:"";position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:#ffffff1a}
 .trp .trpr i{position:absolute;left:0;top:12px;height:4px;border-radius:2px;background:var(--accent);width:0}
+.trp .trpr em{position:absolute;inset:0;pointer-events:none}
+.trp .trpr em s{position:absolute;top:9px;width:2px;height:10px;margin-left:-1px;border-radius:1px;background:#ffd34a;text-decoration:none}
 .trp .trpr u{position:absolute;top:8px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ink);box-shadow:0 1px 4px #0008;left:0;transition:transform .12s}
 .trp .trpr.drag u{transform:scale(1.35)}
 .trp .trpr b{position:absolute;bottom:30px;transform:translateX(-50%);padding:3px 8px;border-radius:7px;background:#3a3a3a;color:var(--ink);font:600 12px var(--font);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;display:none}
@@ -468,18 +482,36 @@ body.phone .trp .trw{width:auto;margin:0 10px}
 .trp .trc button{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:var(--muted);display:grid;place-items:center;padding:0;cursor:pointer}
 .trp .trc button:active{background:#ffffff14;color:var(--ink)}
 .trp .trc button:disabled{opacity:.35}
-.trp .trc .trpl{width:60px;height:60px;background:var(--accent);color:#16121f}
-.trp .trc .trpl:active{background:var(--accent);filter:brightness(1.12)}
+.trp .trc .trpl{width:60px;height:60px;background:var(--accent);color:#16121f;transition:transform .12s}
+.trp .trc .trpl:active{background:var(--accent);filter:brightness(1.12);transform:scale(.94)}
 .trp .trc .trsp{width:auto;min-width:56px;padding:0 10px;border-radius:24px;font:600 14px var(--font);font-variant-numeric:tabular-nums}
-.trp .trfw{position:absolute;left:50%;bottom:136px;z-index:3;transform:translateX(-50%) translateY(10px);display:flex;align-items:center;gap:6px;height:38px;padding:0 16px 0 12px;border:0;border-radius:19px;background:var(--ink);color:#1a1a1a;font:600 13.5px var(--font);box-shadow:0 8px 24px -6px #000;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+/* ↓ Follow the audio: just above the bar, pointing where the word being said is */
+.trp .trfw{position:absolute;left:50%;bottom:calc(100% + 12px);z-index:3;transform:translateX(-50%) translateY(10px);display:flex;align-items:center;gap:6px;height:38px;padding:0 16px 0 12px;border:0;border-radius:19px;background:var(--ink);color:#1a1a1a;font:600 13.5px var(--font);box-shadow:0 8px 24px -6px #000;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap}
+.trp .trfw .trfa{display:grid}
 .trp.away .trfw{opacity:1;pointer-events:auto;transform:translateX(-50%)}
 .trp .trnone{margin:14px 20px 0;padding:12px 14px;border-radius:12px;background:#ffffff08;font-size:13.5px;line-height:1.5;color:var(--muted)}
 .trp .trnone b{color:var(--ink);font-weight:600}
-.trp .trfs{position:absolute;left:50%;top:16px;z-index:3;transform:translateX(-50%);padding:5px 12px;border-radius:14px;background:#3a3a3a;color:var(--ink);font:600 13px var(--font);opacity:0;transition:opacity .15s;pointer-events:none}
+.trp .trfs{position:absolute;left:50%;top:16px;z-index:4;transform:translateX(-50%);padding:5px 12px;border-radius:14px;background:#3a3a3aee;color:var(--ink);font:600 13px var(--font);font-variant-numeric:tabular-nums;opacity:0;transition:opacity .15s;pointer-events:none}
 .trp .trfs.on{opacity:1}
 .trp.bad .trc [data-a=play],.trp.bad .trc [data-a=back],.trp.bad .trc [data-a=fwd],.trp.bad .trc [data-a=speed]{opacity:.35}
+/* Find: a bar over the top of the page */
+.trp .trfind{position:absolute;left:8px;right:8px;top:8px;z-index:5;display:flex;align-items:center;gap:2px;height:46px;padding:0 4px 0 12px;border-radius:23px;background:var(--bg3,#333);box-shadow:0 8px 24px -8px #000;border:1px solid var(--line)}
+.trp .trfind[hidden]{display:none}
+.trp .trfind .trfi{display:grid;color:var(--faint);margin-right:6px}
+.trp .trfind input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:var(--ink);font:15px var(--font)}
+.trp .trfind input::-webkit-search-cancel-button{display:none}
+.trp .trfind .trfc{flex:none;font:12.5px var(--font);font-variant-numeric:tabular-nums;color:var(--faint);padding:0 6px;white-space:nowrap}
+.trp .trfind button{flex:none;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}
+.trp .trfind button:active,.trp .trfind button:hover{background:#ffffff14;color:var(--ink)}
+.trp.finding .trhd{padding-top:64px}
+/* its tab while it plays: the sound bars move */
+.tab.pl .ti svg path{transform-box:fill-box;transform-origin:center;animation:trbars .9s ease-in-out infinite alternate}
+.tab.pl .ti{color:var(--accent)}
+.tab.pl .ti svg path:nth-child(2){animation-delay:-.3s}.tab.pl .ti svg path:nth-child(3){animation-delay:-.6s}.tab.pl .ti svg path:nth-child(4){animation-delay:-.15s}.tab.pl .ti svg path:nth-child(5){animation-delay:-.45s}
+@keyframes trbars{0%{transform:scaleY(.45)}100%{transform:scaleY(1)}}
 /* the files: Import a transcript, beside New note / folder / canvas */
 #nav .nh [data-a=trin][hidden]{display:none}
+#nav .nr.audio .nx{border:0;padding:0;text-transform:none;letter-spacing:0;font-size:12px;font-weight:400;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -952,7 +984,7 @@ function resolveLink(nm){const q=nm.trim().replace(/\\/g,'/').toLowerCase();if(!
 const T={list:[],cur:null,prev:null,closed:[],seq:0};
 const activeView=()=>T.cur&&T.cur.kind==='journal'?J.view:T.cur&&T.cur.kind==='note'?T.cur.view:null;
 const tabName=t=>t.kind==='journal'?'Journal':t.kind==='clip'?'Clipboard':t.path===JCV?'Journal canvas':t.kind==='image'?baseOf(t.path):stemOf(t.path);
-function tabsDraw(){const el=$('#tabs .tlist');if(!el)return;el.innerHTML=T.list.map(t=>`<div class="tab${t===T.cur?' on':''}${t.kind==='journal'?' pin':''}" data-id="${t.id}"${t.kind==='journal'?'':' draggable="true"'} title="${esc(t.kind==='journal'?'The journal (always here)':t.path+' · middle-click or Ctrl+W: close')}"><span class="ti">${IC[t.kind]||''}</span><span class="tn">${esc(tabName(t))}</span>${t.kind==='journal'?'':`<span class="tx" title="Close (Ctrl+W)">${IC.x}</span>`}</div>`).join('');
+function tabsDraw(){const el=$('#tabs .tlist');if(!el)return;el.innerHTML=T.list.map(t=>`<div class="tab${t===T.cur?' on':''}${t.kind==='journal'?' pin':''}${t.kind==='audio'&&t.a&&!t.a.paused?' pl':''}" data-id="${t.id}"${t.kind==='journal'?'':' draggable="true"'} title="${esc(t.kind==='journal'?'The journal (always here)':t.path+' · middle-click or Ctrl+W: close')}"><span class="ti">${IC[t.kind]||''}</span><span class="tn">${esc(tabName(t))}</span>${t.kind==='journal'?'':`<span class="tx" title="Close (Ctrl+W)">${IC.x}</span>`}</div>`).join('');
   const on=el.querySelector('.tab.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}
 function tabsKeep(){if(T.restoring)return;try{localStorage.setItem('journal.tabs',JSON.stringify({l:T.list.filter(t=>t.kind!=='journal').map(t=>t.path),a:T.cur&&T.cur.path}))}catch(x){}}
 function tabAct(t,o){o=o||{};if(!t)return;const was=T.cur;if(was&&was!==t){tabLeave(was);T.prev=was}T.cur=t;
@@ -973,12 +1005,12 @@ async function tabOpen(path,o){o=o||{};const kind=kindOf(path);if(!kind){if(H('r
     if(kind==='note'){let text='';try{text=await vfs.read(path)}catch(x){toast('It could not be opened: '+(x.message||x));return null}const again=T.list.find(x=>x.path===path);if(again){tabAct(again,o);return again}noteMount(t,text.replace(/\r\n?/g,'\n'))}
     const cur=T.cur,i=T.list.indexOf(cur);
     if(o.bg)T.list.push(t);
-    else if(!o.newTab&&cur&&cur.kind!=='journal'){tabLeave(cur);T.list.splice(i,1,t);tabDispose(cur);if(T.prev===cur)T.prev=null;T.cur=null}
+    else if(!o.newTab&&cur&&cur.kind!=='journal'&&!(cur.kind==='audio'&&cur.a&&!cur.a.paused)){tabLeave(cur);T.list.splice(i,1,t);tabDispose(cur);if(T.prev===cur)T.prev=null;T.cur=null}
     else T.list.splice(i<0?T.list.length:i+1,0,t)}
   if(o.bg){tabsDraw();tabsKeep();return t}
   tabAct(t,o);return t}
 function tabClose(t){if(!t||t.kind==='journal')return;const i=T.list.indexOf(t);if(i<0)return;if(t===T.cur)tabLeave(t);else if(t.kind==='note')noteSaveNow(t);
-  T.list.splice(i,1);T.closed.push(t.path);if(T.closed.length>30)T.closed.shift();tabDispose(t);if(T.prev===t)T.prev=null;
+  T.list.splice(i,1);T.closed.push(t.path);if(T.closed.length>30)T.closed.shift();if(t.kind==='audio')trClosed(t);tabDispose(t);if(T.prev===t)T.prev=null;
   if(T.cur===t){T.cur=null;tabAct(T.prev&&T.list.includes(T.prev)?T.prev:T.list[Math.min(i,T.list.length-1)]||T.list[0])}else{tabsDraw();tabsKeep()}}
 function tabCycle(d){const i=T.list.indexOf(T.cur),n=T.list.length;tabAct(T.list[((i<0?0:i)+d+n)%n])}
 async function tabReopen(){while(T.closed.length){const p=T.closed.pop();if(V.files.some(f=>f.p===p)||p===JCV||p===JCB&&cbOn()){await tabOpen(p,{newTab:true});return}}toast('No closed tab to bring back')}
@@ -1057,7 +1089,7 @@ function vRows(){const kids=new Map();for(const f of V.files){const d=dirOf(f.p)
   const rows=[],walk=(d,depth)=>{for(const f of (kids.get(d)||[]).sort(cmp)){rows.push({f,depth});if(f.d&&V.open.has(f.p))walk(f.p,depth+1)}};walk('',0);return rows}
 function navDraw(){const el=tree();if(!el)return;const rows=vRows();V.rows=rows.map(r=>r.f.p);
   el.innerHTML=rows.map(({f,depth})=>{const k=f.d?'dir':kindOf(f.p)||'file',nm=f.d?baseOf(f.p):f.p===JMD?'Journal':f.p===JCB?'Clipboard':k==='note'||k==='canvas'||k==='audio'?stemOf(f.p):baseOf(f.p);
-    return `<div class="nr ${k}${f.d&&V.open.has(f.p)?' open':''}" data-p="${esc(f.p)}" style="--d:${depth}"${f.p===JMD||f.p===JCB?'':' draggable="true"'} title="${esc(f.p)}">${f.d?`<span class="nc">${IC.chev}</span>`:`<span class="ni">${k==='note'?'':IC[k]||''}</span>`}<span class="nn">${esc(nm)}</span>${k==='canvas'?'<span class="nx">canvas</span>':''}</div>`}).join('')
+    return `<div class="nr ${k}${f.d&&V.open.has(f.p)?' open':''}" data-p="${esc(f.p)}" style="--d:${depth}"${f.p===JMD||f.p===JCB?'':' draggable="true"'} title="${esc(f.p)}">${f.d?`<span class="nc">${IC.chev}</span>`:`<span class="ni">${k==='note'?'':IC[k]||''}</span>`}<span class="nn">${esc(nm)}</span>${k==='canvas'?'<span class="nx">canvas</span>':''}${k==='audio'&&trLeftOf(f.p)?`<span class="nx">${trLeftOf(f.p)}</span>`:''}</div>`}).join('')
     +(rows.filter(r=>r.f.p!==JCB).length<=2?'<div class="nempty">Your notes and folders live here, beside the journal.<br>Ctrl+N: a new note · right-click: more</div>':'');navMark()}
 function navMark(){const el=tree();if(!el)return;const a=T.cur&&T.cur.path;for(const r of el.querySelectorAll('.nr')){r.classList.toggle('act',r.dataset.p===a);r.classList.toggle('foc',r.dataset.p===V.cur)}}
 const rowOf=p=>tree()&&tree().querySelector(`.nr[data-p="${CSS.escape(p)}"]`);
@@ -1564,7 +1596,7 @@ async function boot(){let text='',canvas='';try{if(J.host){const r=await J.host.
   const TE=PHONE?null:entries(J.view.state.doc).find(x=>x.date===dayOf(new Date()));if(TE)J.view.dispatch({selection:{anchor:TE.to},effects:EditorView.scrollIntoView(TE.to,{y:'center'})});
   let kept=null;try{kept=JSON.parse(localStorage.getItem('journal.tabs')||'null')}catch(x){}T.restoring=true;
   T.list=[{id:++T.seq,path:JMD,kind:'journal'}];tabAct(T.list[0],{focus:false});wireVault();wireCal();phoneInit();foldRestore(J.view,JMD);
-  if(!PHONE)J.view.focus();else if(J.view.state.doc.toString()!==J.saved)saveSoon();sideDraw();setInterval(()=>topDraw(),60000);await vList();await tabsRestore(kept);if(PHONE){phoneFront(true);requestAnimationFrame(()=>requestAnimationFrame(snapDone));setTimeout(()=>{const v=J.view;if(v&&!v.hasFocus&&v.state.selection.main.head===0)snapTake()},1500)}}
+  if(!PHONE)J.view.focus();else if(J.view.state.doc.toString()!==J.saved)saveSoon();sideDraw();setInterval(()=>topDraw(),60000);await vList();await tabsRestore(kept);J.booted=true;if(PHONE){phoneFront(true);requestAnimationFrame(()=>requestAnimationFrame(snapDone));setTimeout(()=>{const v=J.view;if(v&&!v.hasFocus&&v.state.selection.main.head===0)snapTake()},1500)}}
 /* ==================== the clipboard page (Journal for Android): everything copied, in Journal or (with the copy
    catcher on) in any app, newest first, by day. A tap copies one again; ⋮ or a long press: show it whole (to copy a
    part), open its link, delete it (Undo brings it back); search finds any. The phone keeps the list (see Clips.kt). ==================== */
@@ -1664,124 +1696,265 @@ window.clipNew=async()=>{if(!cbTab())return;const was=new Set(CB.items.map(i=>i.
 /* ==================== an audio transcript page (1.8.0, user 2026-12-21: "import the already made transcription of the audio …
    export a file from pc, then sending it to my phone, where it can be imported as an audio transcript page", not a sync).
    Gridnotes on the PC (the transcript's ⋯ ▸ Export for Journal on the phone) makes one .zip: transcript.json (the words with
-   their times) and the audio. Brought in here (the files ▸ Import a transcript, or Settings ▸ Bring one in), the audio goes to
-   attachments and the page to Transcripts/<name>.transcript (JSON: the words, the audio's place). The page plays with the word
-   being said lit and kept in view, as on the PC: a tap on a word plays from there; scrolling yourself stops the following until
-   ↓ Follow the audio; ±5 s; speed; where you were is kept; two fingers (or the ⋮ menu) set the text size. Each file brought in
-   is a copy: the same one brought in again updates its page. ==================== */
-const TR={rate:1,fs:17};try{TR.rate=+localStorage.getItem('journal.trrate')||1;TR.fs=+localStorage.getItem('journal.trfs')||17}catch(x){}
+   their times) and the audio. Brought in here (opening the file from Quick Share, Files or a chat app; the files ▸ Import a
+   transcript; Settings ▸ Bring one in), the audio goes to attachments and the page to Transcripts/<name>.transcript (JSON: the
+   words, the audio's place). Each file brought in is a copy: the same one brought in again updates its page.
+   1.10.0 (user: "make it like YouTube music open in the back ground stuff. Improve following and the ability to click where
+   to continue. Make the zoom not text based but zoom smoothly over the page in a useful way"; then "make it quick as a workflow
+   to begin studying with it"): the phone plays the sound itself (AuService.kt), so it goes on with the screen off, in other
+   apps and on Journal's other pages, with its controls in the notification and on the lock screen; the word being said is a
+   lit mark gliding from word to word, its line kept in one place by a soft glide; scrolling yourself lets it go on unseen
+   until ↓ Follow the audio, or by itself 6 s after you leave the text alone; a tap anywhere in the text plays from the word
+   there; dragging the bar shows where it would go; two fingers zoom the page itself under them, and on letting go the text
+   settles at that size, wrapped to the screen, the word under the fingers kept where it was; Find (🔍) finds a word, marked
+   in the text and on the bar; the files say how much is left of each. Without the phone's player (a browser) an <audio> plays.
+   ==================== */
+const TR={rate:1,fs:17,base:17,min:12,max:34};try{TR.rate=+localStorage.getItem('journal.trrate')||1;TR.fs=Math.max(TR.min,Math.min(TR.max,+localStorage.getItem('journal.trfs')||17))}catch(x){}
 const TRRATES=[.5,.75,1,1.1,1.25,1.5,1.75,2,2.5,3];
 const TRIC={play:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a1 1 0 0 0 1.52.85l10.9-6.8a1 1 0 0 0 0-1.7L9.52 4.35A1 1 0 0 0 8 5.2z"/></svg>',
   pause:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.6" width="4.2" height="14.8" rx="1.2"/><rect x="13.8" y="4.6" width="4.2" height="14.8" rx="1.2"/></svg>',
   back:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.3 9.2A7.5 7.5 0 1 1 4.6 14"/><path d="M4.6 4.9v4.6h4.6"/><text x="12.4" y="16.3" fill="currentColor" stroke="none" font-size="7.4" font-weight="700" text-anchor="middle" font-family="sans-serif">5</text></svg>',
   fwd:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18.7 9.2A7.5 7.5 0 1 0 19.4 14"/><path d="M19.4 4.9v4.6h-4.6"/><text x="11.6" y="16.3" fill="currentColor" stroke="none" font-size="7.4" font-weight="700" text-anchor="middle" font-family="sans-serif">5</text></svg>',
-  down:svg('<path d="M8 2.8v10M3.8 8.6L8 12.8l4.2-4.2"/>',15)};
-IC.audio=svg('<path d="M2.5 9.6V6.4M5.2 11.6V4.4M7.9 13.4V2.6M10.6 11.1V4.9M13.3 9.2V6.8"/>');
+  down:svg('<path d="M8 2.8v10M3.8 8.6L8 12.8l4.2-4.2"/>',15),up:svg('<path d="M8 13.2v-10M3.8 7.4L8 3.2l4.2 4.2"/>',15),
+  find:svg('<circle cx="7" cy="7" r="4.3"/><path d="M10.2 10.2l3.6 3.6"/>',19),prev:svg('<path d="M3.8 10.2L8 6l4.2 4.2"/>',17),next:svg('<path d="M3.8 5.8L8 10l4.2-4.2"/>',17),x:svg('<path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>',16)};
+// the files' icon for a transcript: sound bars (they move on its tab while it plays)
+IC.audio=svg('<path d="M2.5 9.6V6.4"/><path d="M5.2 11.6V4.4"/><path d="M7.9 13.4V2.6"/><path d="M10.6 11.1V4.9"/><path d="M13.3 9.2V6.8"/>');
 const trFmt=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 const trWords=o=>o&&Array.isArray(o.words)?o.words.filter(w=>Array.isArray(w)&&w.length>=2&&isFinite(+w[1])):[];
 const trPosKey=t=>'journal.trpos:'+(t.o&&t.o.audio||t.path);
+const trSub=t=>t.o&&t.o.note?'from '+t.o.note:'Audio transcript';
+const trNorm=s=>String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,'');
+const AUN=()=>J.host&&J.host.au;
 function trHead(t){if(!t.el||!t.o)return;const o=t.o,W=t.W||[],d=t.a&&isFinite(t.a.duration)?t.a.duration:+o.dur||0;t.el.querySelector('.trt').textContent=stemOf(t.path);
   t.el.querySelector('.trn').textContent=[d?trFmt(d):'',`${W.length.toLocaleString()} word${W.length===1?'':'s'}`,o.note?'from '+o.note:''].filter(Boolean).join(' · ')}
+
+/* ---- the phone's own player (AuService.kt), standing in for an <audio>: the same properties and events, so the page treats
+   both alike. One audio plays at a time: a page owns the player while the player holds its audio. Between the player's
+   reports the place is counted on from the clock (read again from the player every second while it plays). */
+class NAu extends EventTarget{
+  constructor(t){super();this.t=t;this.path=t.o.audio;this.ms=0;this.at=performance.now();this.pl=false;this.want=false;this.r=TR.rate;this.d=NaN;this.own=false;this.ended=false;this.err=null;this.sync=0;
+    let s=null;try{s=AUN().state()}catch(x){}
+    if(s&&s.path===this.path)this.take(s,true);else{const p=AUN().pos(this.path);this.ms=p>=0?p:Math.max(0,trPosGet(t)*1000)}}
+  now(){let m=this.ms;if(this.pl&&!this.want)m+=(performance.now()-this.at)*this.r;const d=this.duration;return d>0?Math.max(0,Math.min(m,d*1000)):Math.max(0,m)}
+  get currentTime(){return this.now()/1000}
+  set currentTime(v){const d=this.duration;this.ms=Math.max(0,Math.min(v*1000,d>0?d*1000-50:Infinity));this.at=performance.now();this.ended=false;if(this.own)AUN().seek(this.ms);this.emit('seeked')}
+  get duration(){return this.d>0?this.d:(+this.t.o.dur>0?+this.t.o.dur:NaN)}
+  get paused(){return !this.pl}
+  get playbackRate(){return this.r}
+  set playbackRate(v){this.r=v;AUN().rate(v);this.emit('ratechange')}
+  play(){const t=this.t;if(this.ended){this.ms=0;this.ended=false}
+    if(this.own&&!this.err)AUN().play();else{this.want=true;AUN().open(this.path,t.path,stemOf(t.path),trSub(t),this.now(),true)}
+    if(!this.pl){this.ms=this.now();this.at=performance.now();this.pl=true;this.emit('play')}return Promise.resolve()}
+  pause(){if(!this.pl)return;this.ms=this.now();this.at=performance.now();this.pl=false;this.want=false;if(this.own)AUN().pause();this.emit('pause')}
+  // what the player says ({path, ms, dur, playing, rate, ready, err, ev})
+  take(s,quiet){const was=this.pl,ev=s.ev||'';this.own=true;
+    const starting=this.want&&!s.playing&&!/^(pause|end|err|busy|close)$/.test(ev);
+    if(!starting){this.pl=!!s.playing;this.want=false;this.ms=s.ms;this.at=performance.now()}
+    if(s.rate)this.r=s.rate;if(s.dur>0)this.d=s.dur/1000;this.err=s.err||null;this.sync=performance.now();if(quiet)return;
+    if(ev==='end'){this.ended=true;this.emit('ended')}else if(ev==='err')this.emit('error');else if(ev==='busy')toast('It can’t play while a call or another sound has the phone');
+    if(this.pl!==was)this.emit(this.pl?'play':'pause');if(ev==='seek')this.emit('seeked');else if(ev==='ready'||ev==='open')this.emit('loadedmetadata');else if(ev==='rate')this.emit('ratechange')}
+  // the player went to another audio (or was put away): this one stops where it was
+  lose(){if(!this.own)return;this.ms=this.now();this.at=performance.now();this.own=false;this.want=false;const was=this.pl;this.pl=false;if(was)this.emit('pause')}
+  resync(){if(!this.own||!this.pl||this.want||performance.now()-this.sync<1000)return;let s=null;try{s=AUN().state()}catch(x){return}if(s.path===this.path)this.take(s);else this.lose()}
+  emit(k){this.dispatchEvent(new Event(k))}
+}
+// the player telling the page (MainActivity: window.jAu): the page holding that audio follows; any other stops
+window.jAu=s=>{if(!s)return;for(const t of T.list)if(t.kind==='audio'&&t.a instanceof NAu){if(s.path&&s.path===t.a.path)t.a.take(s);else t.a.lose()}};
+// the audio's notification tapped: its page is shown (opened again if it was closed)
+window.jAuShow=()=>{AWAY.at=0;const go=async()=>{if(!J.booted){setTimeout(go,120);return}const s=AUN()&&AUN().state();if(!s||!s.path)return;
+  if(menuOn())menuOff();phoneClose();const t=T.list.find(x=>x.kind==='audio'&&x.o&&x.o.audio===s.path);if(t){tabAct(t);return}if(s.page)await tabOpen(s.page,{newTab:true})};go()};
+
 // words → paragraphs of sentences of words (a new paragraph where the speakers pause, or a long one ends a sentence), as on the PC
-function trRender(t){const W=t.W,x=t.el.querySelector('.trx');t.st=new Float64Array(W.map(w=>+w[1]));t.cur=-1;t.sen=-1;t.sOf=new Int32Array(W.length);t.sStart=[0];
+function trRender(t){const W=t.W,x=t.el.querySelector('.trx');t.st=new Float64Array(W.map(w=>+w[1]));t.cur=-1;t.sen=-1;t.sOf=new Int32Array(W.length);t.sStart=[0];t.nw=null;
   if(!W.length){x.innerHTML='<div class="trnone"><b>No words in this transcript</b></div>';return}
   let h='<p><span class="s" data-s="0">',para=0,s=0;
   for(let i=0;i<W.length;i++){const w=W[i],prev=W[i-1],endS=prev&&/[.?!…]["”’)]?$/.test(String(prev[0]));
     if(i&&endS){const gap=+w[1]-(+prev[2]||+prev[1]);if((w[3]&&(gap>700||para>90))||para>170){h+='</span></p><p><span class="s" data-s="'+(++s)+'">';para=0;t.sStart.push(i)}else{h+='</span> <span class="s" data-s="'+(++s)+'">';t.sStart.push(i)}}else if(i)h+=' ';
     t.sOf[i]=s;h+=`<span class="w" data-i="${i}">${esc(String(w[0]))}</span>`;para++}
-  x.innerHTML=h+'</span></p>';t.wEls=x.getElementsByClassName('w');t.sEls=x.getElementsByClassName('s')}
-function trMount(t,o){const el=document.createElement('div');el.className='pane trp';t.o=o;t.W=trWords(o);t.follow=true;t.cur=-1;t.sen=-1;t.raf=0;t.scr=null;
-  el.innerHTML=`<div class="trs"><div class="trw"><header class="trhd"><div class="trk">Audio transcript</div><div class="trt"></div><div class="trn"></div></header><div class="trx" dir="auto"></div></div></div>`
-    +`<div class="trfs"></div><button type="button" class="trfw" data-a="follow">${TRIC.down}<span>Follow the audio</span></button>`
-    +`<div class="trbar"><div class="trpr" role="slider" tabindex="0" aria-label="Where in the audio" aria-valuemin="0"><i></i><u></u><b></b></div><div class="trtm"><span class="tr0">0:00</span><span class="tr1"></span></div>`
+  x.innerHTML='<i class="trhl"></i><i class="trpv"></i>'+h+'</span></p>';t.wEls=x.getElementsByClassName('w');t.sEls=x.getElementsByClassName('s')}
+
+function trMount(t,o){const el=document.createElement('div');el.className='pane trp';t.o=o;t.W=trWords(o);t.follow=true;t.cur=-1;t.sen=-1;t.raf=0;t.scr=null;t.sv=0;t.touchT=0;
+  el.innerHTML=`<div class="trs"><div class="trw"><header class="trhd"><div class="trk">Audio transcript</div><div class="trt"></div><div class="trn"></div>`
+    +`<button type="button" class="trfb" data-a="find" aria-label="Find in the transcript" title="Find (Ctrl+F)">${TRIC.find}</button></header><div class="trx" dir="auto"></div></div></div>`
+    +`<div class="trfind" hidden><span class="trfi">${TRIC.find}</span><input type="search" enterkeyhint="search" placeholder="Find in the transcript" aria-label="Find in the transcript" autocomplete="off" spellcheck="false"><span class="trfc"></span>`
+    +`<button type="button" data-a="fprev" aria-label="Previous">${TRIC.prev}</button><button type="button" data-a="fnext" aria-label="Next">${TRIC.next}</button><button type="button" data-a="fclose" aria-label="Close">${TRIC.x}</button></div>`
+    +`<div class="trfs"></div>`
+    +`<div class="trbar"><button type="button" class="trfw" data-a="follow"><span class="trfa">${TRIC.down}</span><span>Follow the audio</span></button>`
+    +`<div class="trpr" role="slider" tabindex="0" aria-label="Where in the audio" aria-valuemin="0"><em></em><i></i><u></u><b></b></div><div class="trtm"><span class="tr0">0:00</span><span class="tr1"></span></div>`
     +`<div class="trc"><button type="button" class="trsp" data-a="speed" aria-label="Speed">1×</button><button type="button" data-a="back" aria-label="Back 5 seconds">${TRIC.back}</button>`
-    +`<button type="button" class="trpl" data-a="play" aria-label="Play">${TRIC.play}</button><button type="button" data-a="fwd" aria-label="Forward 5 seconds">${TRIC.fwd}</button><button type="button" data-a="more" aria-label="More">${CBIC.more}</button></div></div>`
-    +'<audio preload="metadata"></audio>';
-  $('#notes').append(el);t.el=el;const a=t.a=el.querySelector('audio'),sc=el.querySelector('.trs'),x=el.querySelector('.trx'),bar=el.querySelector('.trpr');
-  x.style.setProperty('--trfs',TR.fs+'px');trRender(t);trHead(t);
-  if(o.audio&&J.host&&J.host.fileSrc){a.src=cbSrc(o.audio);a.playbackRate=TR.rate}else trBad(t,!o.audio?'This transcript came without its audio':'');
-  trIcons(t);
-  a.addEventListener('play',()=>{trIcons(t);trAwake(true);trLoop(t)});
-  a.addEventListener('pause',()=>{trIcons(t);trAwake(false);trPosSave(t)});a.addEventListener('ended',()=>{trIcons(t);trAwake(false);trPosSave(t)});
-  a.addEventListener('loadedmetadata',()=>{const p=trPosGet(t);if(p>0&&p<a.duration-1)a.currentTime=p;a.playbackRate=TR.rate;trHead(t);trTick(t,true)});
+    +`<button type="button" class="trpl" data-a="play" aria-label="Play">${TRIC.play}</button><button type="button" data-a="fwd" aria-label="Forward 5 seconds">${TRIC.fwd}</button><button type="button" data-a="more" aria-label="More">${CBIC.more}</button></div></div>`;
+  $('#notes').append(el);t.el=el;const sc=el.querySelector('.trs'),x=el.querySelector('.trx'),bar=el.querySelector('.trpr'),wrap=el.querySelector('.trw');
+  wrap.style.setProperty('--trfs',TR.fs+'px');trRender(t);
+  // the sound: the phone's player, or (a browser) an <audio>
+  const native=!!(AUN()&&o.audio);let a;
+  if(native)a=t.a=new NAu(t);else{a=t.a=document.createElement('audio');a.preload='metadata';el.append(a);if(o.audio&&J.host&&J.host.fileSrc){a.src=cbSrc(o.audio);a.playbackRate=TR.rate}}
+  if(!o.audio)trBad(t,'This transcript came without its audio');
+  trHead(t);trIcons(t);
+  a.addEventListener('play',()=>{trIcons(t);trTabMark(t);if(t===T.cur)trAwake(true);trLoop(t)});
+  a.addEventListener('pause',()=>{trIcons(t);trTabMark(t);if(t===T.cur)trAwake(false);trPosSave(t);trTick(t,true)});
+  a.addEventListener('ended',()=>{trIcons(t);trTabMark(t);if(t===T.cur)trAwake(false);trPosSave(t);trTick(t,true)});
+  a.addEventListener('loadedmetadata',()=>{if(!native){const p=trPosGet(t);if(p>0&&p<a.duration-1)a.currentTime=p;a.playbackRate=TR.rate}trHead(t);trTick(t,true);trTicks(t)});
   a.addEventListener('seeked',()=>trTick(t,true));a.addEventListener('ratechange',()=>trIcons(t));
-  a.addEventListener('error',()=>{if(a.getAttribute('src'))trBad(t,'The audio can’t be played here (missing, or a kind this phone doesn’t play)')});
+  a.addEventListener('error',()=>{if(native)trBad(t,'The phone can’t play this audio'+(a.err?' ('+a.err+')':''));else if(a.getAttribute('src'))trBad(t,'The audio can’t be played here (missing, or a kind this phone doesn’t play)')});
   // the controls
   el.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){e.stopPropagation();const k=b.dataset.a;
       if(k==='play')trToggle(t);else if(k==='back')trSkip(t,-5);else if(k==='fwd')trSkip(t,5);else if(k==='follow')trFollow(t);
       else if(k==='speed'){const r=b.getBoundingClientRect();menuAt(r.left,r.top-10-TRRATES.length*44,TRRATES.map(v=>({t:v+'×',k:Math.abs(v-(a.playbackRate||1))<1e-6?'now':'',fn:()=>trRate(t,v)})))}
-      else if(k==='more'){const r=b.getBoundingClientRect();trMenu(t,r.right-240,r.top-260)}return}
-    const w=e.target.closest('.trx .w');if(w&&!String(getSelection()).trim())trSeekWord(t,+w.dataset.i)});
-  // the bar: a tap or a drag goes there (the time shown above the finger while dragging)
-  const go=ev=>{if(!isFinite(a.duration))return;const r=bar.getBoundingClientRect(),f=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width));const b=bar.querySelector('b');b.textContent=trFmt(f*a.duration);b.style.left=(f*100)+'%';
-    bar.querySelector('i').style.width=bar.querySelector('u').style.left=(f*100).toFixed(2)+'%';return f};
+      else if(k==='more'){const r=b.getBoundingClientRect();trMenu(t,r.right-250,r.top-330)}
+      else if(k==='find')trFind(t,true);else if(k==='fclose')trFind(t,false);else if(k==='fprev'||k==='fnext')trFindGo(t,k==='fnext'?1:-1);return}
+    // a tap anywhere in the text: plays from the word there (the nearest one on that line)
+    if(e.target.closest('.trx')&&!String(getSelection()).trim()){const i=trWordAt(t,e.clientX,e.clientY);if(i>=0){trTapFx(t,i);trSeekWord(t,i)}}});
+  // the bar: a tap or a drag goes there; while dragging, the text shows where (the time above the finger)
+  const go=ev=>{const d=a.duration;if(!isFinite(d))return;const r=bar.getBoundingClientRect(),f=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width));const b=bar.querySelector('b');b.textContent=trFmt(f*d);b.style.left=(f*100)+'%';
+    bar.querySelector('i').style.width=bar.querySelector('u').style.left=(f*100).toFixed(2)+'%';trPreview(t,f*d*1000);return f};
   bar.addEventListener('pointerdown',e=>{if(e.button>0||!isFinite(a.duration))return;e.preventDefault();try{bar.setPointerCapture(e.pointerId)}catch(x){}bar.classList.add('drag');t.drag=true;go(e);
-    const mv=ev=>go(ev),up=ev=>{const f=go(ev);bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);bar.removeEventListener('pointercancel',up);bar.classList.remove('drag');t.drag=false;
-      if(f!=null){a.currentTime=f*a.duration;t.follow=true;el.classList.remove('away');trTick(t,true)}};
+    const mv=ev=>go(ev),up=ev=>{const f=go(ev);bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);bar.removeEventListener('pointercancel',up);bar.classList.remove('drag');t.drag=false;trPreview(t,-1);
+      if(f!=null){a.currentTime=f*a.duration;trFollow(t)}};
     bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up);bar.addEventListener('pointercancel',up)});
   bar.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();trSkip(t,e.key==='ArrowLeft'?-5:5)}});
-  // scrolling it yourself stops the following, until ↓ Follow the audio (or a tap on a word, or the bar)
-  let ty=null;const away=()=>{if(t.follow&&t.cur>=0){t.follow=false;t.scr=null;el.classList.add('away')}};   /* (before a word is lit there is nothing to follow back to) */
-  sc.addEventListener('touchstart',e=>{ty=e.touches.length===1?e.touches[0].clientY:null},{passive:true});
-  sc.addEventListener('touchmove',e=>{if(ty!=null&&e.touches.length===1&&Math.abs(e.touches[0].clientY-ty)>8)away()},{passive:true});
-  sc.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();trFont(t,e.deltaY<0?1:-1);return}away()},{passive:false});
+  // scrolling it yourself lets the audio go on unseen, until ↓ Follow the audio (or a tap in the text, or the bar), or 6 s untouched
+  let ty=null;const away=()=>{t.touchT=performance.now();if(t.follow){t.follow=false;t.scr=null;t.sv=0;el.classList.add('away');trChip(t);if(!t.raf)trLoop(t)}};
+  sc.addEventListener('touchstart',e=>{t.touchT=performance.now();ty=e.touches.length===1?e.touches[0].clientY:null},{passive:true});
+  sc.addEventListener('touchmove',e=>{if(ty!=null&&e.touches.length===1&&Math.abs(e.touches[0].clientY-ty)>10)away();else t.touchT=performance.now()},{passive:true});
+  sc.addEventListener('scroll',()=>{if(!t.follow)t.touchT=performance.now()},{passive:true});
+  sc.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();e.stopPropagation();trZoomTo(t,TR.fs*(e.deltaY<0?1.1:1/1.1),e.clientX,e.clientY);return}away()},{passive:false});
   sc.addEventListener('keydown',e=>{if(['PageUp','PageDown','Home','End','ArrowUp','ArrowDown'].includes(e.key))away()});
-  // two fingers: the text size (as a pinch zooms a page)
-  let pin=null;const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-  sc.addEventListener('touchstart',e=>{if(e.touches.length===2){pin={d:dist(e),fs:TR.fs};e.preventDefault()}},{passive:false});
-  sc.addEventListener('touchmove',e=>{if(pin&&e.touches.length===2){e.preventDefault();const f=Math.round(Math.max(12,Math.min(32,pin.fs*dist(e)/pin.d)));if(f!==TR.fs)trFont(t,f-TR.fs,true)}},{passive:false});
-  sc.addEventListener('touchend',e=>{if(pin&&e.touches.length<2){pin=null;trFontSave()}});
-  new ResizeObserver(()=>{if(t===T.cur&&t.follow)trScrollTo(t,true)}).observe(sc)}
-function trBad(t,why){t.bad=why||'The audio can’t be played here';t.el.classList.add('bad');const n=t.el.querySelector('.trnone');if(!n)t.el.querySelector('.trx').insertAdjacentHTML('beforebegin',`<div class="trnone"><b>No sound</b> · ${esc(t.bad)}. The transcript is all here.</div>`);trIcons(t)}
-function trIcons(t){if(!t.el)return;const a=t.a,b=t.el.querySelector('.trpl');b.innerHTML=a.paused?TRIC.play:TRIC.pause;b.setAttribute('aria-label',a.paused?'Play':'Pause');t.el.querySelector('.trsp').textContent=(+(a.playbackRate||TR.rate||1).toFixed(2))+'×'}
+  // two fingers: the page zooms under them (smoothly, as a picture would); on letting go the text settles at that size
+  let pin=null;const two=e=>{const p=e.touches[0],q=e.touches[1];return {d:Math.hypot(p.clientX-q.clientX,p.clientY-q.clientY),x:(p.clientX+q.clientX)/2,y:(p.clientY+q.clientY)/2}};
+  sc.addEventListener('touchstart',e=>{if(e.touches.length===2){e.preventDefault();const g=two(e);pin=g;ty=null;trZoomStart(t,g.x,g.y)}},{passive:false});
+  sc.addEventListener('touchmove',e=>{if(pin&&e.touches.length===2){e.preventDefault();const g=two(e);trZoomMove(t,g.d/pin.d,g.x,g.y)}},{passive:false});
+  const pinEnd=e=>{if(pin&&e.touches.length<2){pin=null;trZoomEnd(t)}};sc.addEventListener('touchend',pinEnd);sc.addEventListener('touchcancel',pinEnd);
+  // Find
+  const fi=el.querySelector('.trfind input');fi.addEventListener('input',()=>trFindRun(t,fi.value));
+  fi.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();trFindGo(t,e.shiftKey?-1:1)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();trFind(t,false)}});
+  new ResizeObserver(()=>{if(t!==T.cur||!t.el)return;trMark(t);if(t.follow)trScrollTo(t,true)}).observe(sc)}
+
+function trBad(t,why){t.bad=why||'The audio can’t be played here';t.el.classList.add('bad');const n=t.el.querySelector('.trnone');if(!n)t.el.querySelector('.trx').insertAdjacentHTML('beforebegin',`<div class="trnone"><b>No sound</b> · ${esc(t.bad)}. The transcript is all here.</div>`);else n.innerHTML=`<b>No sound</b> · ${esc(t.bad)}. The transcript is all here.`;trIcons(t)}
+function trIcons(t){if(!t.el)return;const a=t.a,b=t.el.querySelector('.trpl');b.innerHTML=a.paused?TRIC.play:TRIC.pause;b.setAttribute('aria-label',a.paused?'Play':'Pause');t.el.classList.toggle('playing',!a.paused);t.el.querySelector('.trsp').textContent=(+(a.playbackRate||TR.rate||1).toFixed(2))+'×'}
+// its tab: the sound bars move while it plays (on any page)
+function trTabMark(t){const e=document.querySelector(`#tabs .tab[data-id="${t.id}"]`);if(e)e.classList.toggle('pl',!!(t.a&&!t.a.paused))}
 const trAwake=on=>{if(H('keepAwake'))J.host.keepAwake(!!on)};
 function trIdx(t,ms){const S=t.st;if(!S||!S.length||ms<S[0])return -1;let lo=0,hi=S.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(S[m]<=ms)lo=m;else hi=m-1}return lo}
 function trTick(t,force){if(!t.el)return;const a=t.a,tm=a.currentTime||0,d=a.duration,el=t.el;
-  if(!t.drag){const f=isFinite(d)&&d?tm/d*100:0;el.querySelector('.trpr i').style.width=el.querySelector('.trpr u').style.left=f.toFixed(2)+'%';
-    el.querySelector('.tr0').textContent=trFmt(tm);el.querySelector('.tr1').textContent=isFinite(d)?trFmt(d):(t.o.dur?trFmt(t.o.dur):'');const p=el.querySelector('.trpr');p.setAttribute('aria-valuenow',Math.round(tm));p.setAttribute('aria-valuetext',trFmt(tm))}
+  if(!t.drag){const f=isFinite(d)&&d?Math.min(1,tm/d)*100:0;el.querySelector('.trpr i').style.width=el.querySelector('.trpr u').style.left=f.toFixed(2)+'%';
+    el.querySelector('.tr0').textContent=trFmt(tm);el.querySelector('.tr1').textContent=isFinite(d)?'−'+trFmt(Math.max(0,d-tm)):'';const p=el.querySelector('.trpr');p.setAttribute('aria-valuenow',Math.round(tm));p.setAttribute('aria-valuetext',trFmt(tm))}
   if(!t.W.length)return;const i=trIdx(t,tm*1000);if(i===t.cur&&!force)return;
   if(t.cur>=0&&t.wEls[t.cur])t.wEls[t.cur].classList.remove('on');t.cur=i;const s=i>=0?t.sOf[i]:-1;
   if(s!==t.sen){if(t.sen>=0&&t.sEls[t.sen])t.sEls[t.sen].classList.remove('on');t.sen=s;if(s>=0&&t.sEls[s])t.sEls[s].classList.add('on')}
-  if(i>=0&&t.wEls[i])t.wEls[i].classList.add('on');if(t.follow)trScrollTo(t,force)}
-// the word being said is kept about a third of the way down, gliding (never jumping while it plays)
-function trScrollTo(t,now){const sc=t.el.querySelector('.trs'),w=t.cur>=0&&t.wEls&&t.wEls[t.cur];if(!w)return;
-  const sr=sc.getBoundingClientRect(),wr=w.getBoundingClientRect(),want=Math.max(0,sc.scrollTop+(wr.top-sr.top)-sc.clientHeight*.33);
-  if(now){sc.scrollTop=want;t.scr=null;return}const d=want-sc.scrollTop;if(Math.abs(d)<2)return;
-  if(Math.abs(d)>sc.clientHeight*1.5){sc.scrollTop=want;return}t.scr=want;if(!t.raf)trLoop(t)}
-function trLoop(t){cancelAnimationFrame(t.raf);const step=()=>{t.raf=0;if(!t.el)return;const a=t.a;if(!a.paused)trTick(t,false);
-    if(t.scr!=null&&t.follow){const sc=t.el.querySelector('.trs'),d=t.scr-sc.scrollTop;if(Math.abs(d)<1)t.scr=null;else{const b=sc.scrollTop;sc.scrollTop+=d*.14;if(sc.scrollTop===b)t.scr=null}}
+  if(i>=0&&t.wEls[i])t.wEls[i].classList.add('on');trMark(t,!force);if(t.follow)trScrollTo(t,false);else trChip(t)}
+// the lit mark under the word being said: it glides along a line, and appears at once on a new one
+function trMark(t,glide){const hl=t.el&&t.el.querySelector('.trhl');if(!hl)return;const w=t.cur>=0&&t.wEls[t.cur];if(!w){hl.style.opacity=0;return}
+  const r=trBox(t,w);hl.classList.toggle('glide',!!glide&&Math.abs(r.y-(t.hlY??-1e9))<2);t.hlY=r.y;
+  hl.style.transform=`translate(${r.x}px,${r.y}px)`;hl.style.width=r.w+'px';hl.style.height=r.h+'px';hl.style.opacity=1}
+// a word's box in the text's own place (unaffected by scrolling or a zoom under way)
+function trBox(t,w){const x=t.el.querySelector('.trx'),r=w.getClientRects()[0]||w.getBoundingClientRect(),xr=x.getBoundingClientRect(),k=t.zm?t.zm.s:1;
+  return {x:(r.left-xr.left)/k-3,y:(r.top-xr.top)/k-1,w:r.width/k+6,h:r.height/k+2}}
+// the word being said is kept about a third of the way down; when it moves to the next line the text glides there (a soft
+// spring: no jumps, no sudden starts), and a big leap (a seek) is made at once
+function trWant(t,w){const sc=t.el.querySelector('.trs'),sr=sc.getBoundingClientRect(),wr=w.getBoundingClientRect();return Math.max(0,Math.min(sc.scrollHeight-sc.clientHeight,sc.scrollTop+(wr.top-sr.top)-sc.clientHeight*.3))}
+function trScrollTo(t,now){if(!t.el||t.zm)return;const sc=t.el.querySelector('.trs'),w=t.cur>=0&&t.wEls&&t.wEls[t.cur];if(!w)return;const want=trWant(t,w),d=want-sc.scrollTop;
+  if(now||Math.abs(d)>sc.clientHeight*1.6){sc.scrollTop=want;t.scr=null;t.sv=0;return}if(Math.abs(d)<1&&!t.scr)return;t.scr=want;if(!t.raf)trLoop(t)}
+function trLoop(t){if(t.raf)return;let last=performance.now();const step=now=>{if(!t.el||t!==T.cur&&!(t.a&&!t.a.paused)){t.raf=0;return}const a=t.a,dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;
+    if(a.resync)a.resync();const vis=t===T.cur;
+    if(vis&&!a.paused)trTick(t,false);
+    if(vis&&t.scr!=null&&t.follow&&!t.zm){const sc=t.el.querySelector('.trs'),y=t.sy!=null&&Math.abs(t.sy-sc.scrollTop)<2?t.sy:sc.scrollTop,w=13,acc=w*w*(t.scr-y)-2*w*t.sv;
+      t.sv+=acc*dt;let ny=y+t.sv*dt;if(Math.abs(t.scr-ny)<.5&&Math.abs(t.sv)<8){ny=t.scr;t.scr=null;t.sv=0}sc.scrollTop=ny;t.sy=ny;if(Math.abs(sc.scrollTop-ny)>2){t.scr=null;t.sv=0}}
+    // left alone for 6 s while it plays: it follows again
+    if(vis&&!t.follow&&!a.paused&&!t.drag&&!t.zm&&!t.find&&performance.now()-t.touchT>6000)trFollow(t);
     if(!a.paused&&performance.now()-(t.saveT||0)>4000){t.saveT=performance.now();trPosSave(t)}
-    if(!a.paused||t.scr!=null)t.raf=requestAnimationFrame(step)};t.raf=requestAnimationFrame(step)}
-function trToggle(t){const a=t.a;if(t.bad)return toast(t.bad);if(a.paused){if(a.ended)a.currentTime=0;a.play().catch(e=>toast('The audio could not play: '+(e.message||e)))}else a.pause()}
-function trSkip(t,s){const a=t.a;if(t.bad||!isFinite(a.duration))return;a.currentTime=Math.max(0,Math.min(a.duration-.05,a.currentTime+s));trFollow(t,true)}
+    t.raf=!a.paused||(vis&&t.scr!=null)?requestAnimationFrame(step):0};t.raf=requestAnimationFrame(step)}
+// ↓ Follow the audio points where the word being said is (above or below)
+function trChip(t){if(!t.el||t.follow)return;const w=t.cur>=0&&t.wEls[t.cur];if(!w)return;const sc=t.el.querySelector('.trs'),sr=sc.getBoundingClientRect(),r=w.getBoundingClientRect(),up=r.bottom<sr.top+20;
+  const f=t.el.querySelector('.trfa');if(f.dataset.up!==String(up)){f.dataset.up=String(up);f.innerHTML=up?TRIC.up:TRIC.down}}
+function trToggle(t){const a=t.a;if(t.bad)return toast(t.bad);if(a.paused){if(a.ended)a.currentTime=0;Promise.resolve(a.play()).catch(e=>toast('The audio could not play: '+(e.message||e)))}else a.pause()}
+function trSkip(t,s){const a=t.a;if(t.bad||!isFinite(a.duration))return;a.currentTime=Math.max(0,Math.min(a.duration-.05,a.currentTime+s));trFollow(t)}
 function trSentence(t,d){if(!t.W.length)return;const s=Math.max(0,Math.min(t.sStart.length-1,(t.sen<0?0:t.sen)+d));trSeekWord(t,t.sStart[s])}
-function trSeekWord(t,i){const w=t.W[i];if(!w)return;if(t.bad){toast(t.bad);return}t.a.currentTime=+w[1]/1000+.01;trFollow(t,true);if(t.a.paused)t.a.play().catch(()=>{})}
-function trFollow(t,now){t.follow=true;t.el.classList.remove('away');trTick(t,true);if(!now)trScrollTo(t,false)}
+function trSeekWord(t,i){const w=t.W[i];if(!w)return;if(t.bad){toast(t.bad);return}t.a.currentTime=+w[1]/1000+.01;trFollow(t);if(t.a.paused)Promise.resolve(t.a.play()).catch(()=>{})}
+function trFollow(t){if(!t.el)return;t.follow=true;t.el.classList.remove('away');trTick(t,true);trScrollTo(t,false)}
 function trRate(t,v){TR.rate=v;t.a.playbackRate=v;try{localStorage.setItem('journal.trrate',String(v))}catch(x){}trIcons(t)}
-function trFont(t,d,live){TR.fs=d===0?17:Math.max(12,Math.min(32,TR.fs+d));for(const x of T.list)if(x.kind==='audio'&&x.el)x.el.querySelector('.trx').style.setProperty('--trfs',TR.fs+'px');
-  if(t.follow)trScrollTo(t,true);if(!live)trFontSave();const r=t.el.querySelector('.trfs');r.textContent=`Text ${TR.fs}${TR.fs===17?' (as it was)':''}`;r.classList.add('on');clearTimeout(t.fsT);t.fsT=setTimeout(()=>r.classList.remove('on'),900)}
-function trFontSave(){try{localStorage.setItem('journal.trfs',String(TR.fs))}catch(x){}}
+// the word under a point, else the nearest one on that line (or the nearest line): for a tap anywhere in the text
+function trWordAt(t,cx,cy){const e=document.elementFromPoint(cx,cy),w=e&&e.closest&&e.closest('.trx .w');if(w&&t.el.contains(w))return +w.dataset.i;
+  const ps=t.el.querySelectorAll('.trx p');let p=e&&e.closest&&e.closest('.trx p'),best=1e9;
+  if(!p)for(const q of ps){const r=q.getBoundingClientRect(),d=cy<r.top?r.top-cy:cy>r.bottom?cy-r.bottom:0;if(d<best){best=d;p=q}if(r.top>cy+400)break}
+  if(!p)return -1;let bi=-1;best=1e9;for(const x of p.getElementsByClassName('w')){const r=x.getBoundingClientRect(),dy=cy<r.top?r.top-cy:cy>r.bottom?cy-r.bottom:0,dx=cx<r.left?r.left-cx:cx>r.right?cx-r.right:0,d=dy*4+dx;if(d<best){best=d;bi=+x.dataset.i}}return bi}
+// a tap's answer: the word it plays from flashes
+function trTapFx(t,i){const w=t.wEls[i];if(!w)return;w.classList.remove('tap');void w.offsetWidth;w.classList.add('tap');setTimeout(()=>w.classList.remove('tap'),600)}
+// dragging the bar: the text shows the word it would go to (marked), without moving the sound yet
+function trPreview(t,ms){const pv=t.el&&t.el.querySelector('.trpv');if(!pv)return;if(ms<0||!t.W.length){pv.style.opacity=0;if(t.pvT){clearTimeout(t.pvT);t.pvT=0}return}
+  const i=Math.max(0,trIdx(t,ms)),w=t.wEls[i];if(!w)return;const r=trBox(t,w);pv.style.transform=`translate(${r.x}px,${r.y}px)`;pv.style.width=r.w+'px';pv.style.height=r.h+'px';pv.style.opacity=1;
+  const sc=t.el.querySelector('.trs');t.follow=false;t.scr=null;t.el.classList.remove('away');sc.scrollTop=trWant(t,w)}
+
+/* ---- zoom (1.10.0): the page itself scales under two fingers (a transform, so it follows them smoothly); on letting go the
+   text takes that size for real, wrapped to the screen's width, and the word that was under the fingers stays where it was.
+   ⋮ ▸ Zoom in / out / Actual size and Ctrl+wheel glide the same way. One size for every transcript (journal.trfs). */
+function trZoomStart(t,cx,cy){if(!t.el)return;if(t.zm)trZoomEnd(t);const sc=t.el.querySelector('.trs'),w=t.el.querySelector('.trw'),wr=w.getBoundingClientRect(),i=trWordAt(t,cx,cy);
+  t.zm={cx,cy,s:1,fs:TR.fs,i};w.style.transformOrigin=`${cx-wr.left}px ${cy-wr.top}px`;w.style.willChange='transform';t.scr=null;t.sv=0}
+function trZoomMove(t,s,cx,cy){const z=t.zm;if(!z)return;s=Math.max(TR.min/z.fs,Math.min(TR.max/z.fs,s));z.s=s;z.dx=cx-z.cx;z.dy=cy-z.cy;
+  t.el.querySelector('.trw').style.transform=`translate(${z.dx}px,${z.dy}px) scale(${s})`;trZoomSay(t,z.fs*s)}
+function trZoomEnd(t){const z=t.zm;if(!z||!t.el)return;const sc=t.el.querySelector('.trs'),w=t.el.querySelector('.trw'),sr=sc.getBoundingClientRect(),aw=z.i>=0&&t.wEls[z.i];
+  const before=aw?aw.getBoundingClientRect().top-sr.top:0;t.zm=null;w.style.transform='';w.style.transformOrigin='';w.style.willChange='';
+  const fs=Math.round(z.fs*z.s*10)/10;trZoomSet(fs);if(aw){const after=aw.getBoundingClientRect().top-sr.top;sc.scrollTop+=after-before}t.sy=null;trMark(t);if(t.follow)trScrollTo(t,false);else trChip(t)}
+function trZoomSet(fs){TR.fs=Math.max(TR.min,Math.min(TR.max,fs));for(const x of T.list)if(x.kind==='audio'&&x.el)x.el.querySelector('.trw').style.setProperty('--trfs',TR.fs+'px');try{localStorage.setItem('journal.trfs',String(TR.fs))}catch(x){}}
+function trZoomSay(t,fs){const r=t.el.querySelector('.trfs');r.textContent=Math.round(fs/TR.base*100)+'%';r.classList.add('on');clearTimeout(t.fsT);t.fsT=setTimeout(()=>r.classList.remove('on'),900)}
+// a glide to a size, about a point (the word being said if it is in view, else the middle)
+function trZoomTo(t,fs,cx,cy){if(!t.el)return;fs=Math.max(TR.min,Math.min(TR.max,fs));if(t.zm)trZoomEnd(t);if(Math.abs(fs-TR.fs)<.05){trZoomSay(t,TR.fs);return}
+  const sc=t.el.querySelector('.trs'),sr=sc.getBoundingClientRect();if(cx==null){const w=t.cur>=0&&t.wEls[t.cur],r=w&&w.getBoundingClientRect();if(r&&r.top>sr.top&&r.bottom<sr.bottom){cx=r.left+r.width/2;cy=r.top+r.height/2}else{cx=sr.left+sr.width/2;cy=sr.top+sr.height*.35}}
+  trZoomStart(t,cx,cy);const s1=fs/TR.fs,t0=performance.now(),D=200;const st=now=>{if(!t.zm)return;const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);trZoomMove(t,1+(s1-1)*e,cx,cy);if(k<1)requestAnimationFrame(st);else trZoomEnd(t)};requestAnimationFrame(st)}
+
+/* ---- Find (1.10.0): words found are marked in the text and on the bar; Enter / ↓ the next, Shift+Enter / ↑ the one before.
+   A few words find them in a row (the last one may be the start of a word). A tap on one plays from there. */
+function trFind(t,on){const f=t.el.querySelector('.trfind'),i=f.querySelector('input');if(on){f.hidden=false;t.find=true;t.el.classList.add('finding');i.focus();i.select();if(i.value)trFindRun(t,i.value)}
+  else{f.hidden=true;t.find=false;t.el.classList.remove('finding');trFindRun(t,'');i.blur()}}
+function trFindRun(t,q){for(const e of t.el.querySelectorAll('.trx .w.fm'))e.classList.remove('fm','fc');t.fm=[];t.fk=-1;
+  const toks=String(q).trim().split(/\s+/).map(trNorm).filter(Boolean),c=t.el.querySelector('.trfc');if(!toks.length){c.textContent='';return}
+  if(!t.nw)t.nw=t.W.map(w=>trNorm(w[0]));const N=t.nw,k=toks.length,out=[];
+  for(let i=0;i+k<=N.length;i++){let ok;if(k===1)ok=N[i].includes(toks[0]);else{ok=N[i].endsWith(toks[0])&&N[i+k-1].startsWith(toks[k-1]);for(let j=1;ok&&j<k-1;j++)ok=N[i+j]===toks[j]}if(ok)out.push(i)}
+  t.fm=out;t.fk=-1;for(const i of out)for(let j=0;j<k;j++){const e=t.wEls[i+j];if(e)e.classList.add('fm')}
+  trTicks(t);
+  c.textContent=out.length?`${out.length}`:'none';if(out.length){const now=t.a.currentTime*1000;let j=out.findIndex(i=>+t.W[i][1]>=now);trFindShow(t,j<0?0:j,true)}}
+// the words found, as ticks on the bar
+function trTicks(t){const e=t.el&&t.el.querySelector('.trpr em'),d=t.a&&t.a.duration;if(!e)return;e.innerHTML=t.fm&&t.fm.length&&isFinite(d)&&d>0?t.fm.slice(0,300).map(i=>`<s style="left:${(Math.min(1,+t.W[i][1]/1000/d)*100).toFixed(2)}%"></s>`).join(''):''}
+function trFindGo(t,d){if(!t.fm||!t.fm.length)return;trFindShow(t,(t.fk+d+t.fm.length)%t.fm.length)}
+function trFindShow(t,j,soft){const k=String(t.el.querySelector('.trfind input').value).trim().split(/\s+/).filter(Boolean).length||1;
+  for(const e of t.el.querySelectorAll('.trx .w.fc'))e.classList.remove('fc');t.fk=j;const i=t.fm[j];for(let n=0;n<k;n++){const e=t.wEls[i+n];if(e)e.classList.add('fc')}
+  t.el.querySelector('.trfc').textContent=`${j+1} of ${t.fm.length}`;const w=t.wEls[i];if(!w)return;
+  const sc=t.el.querySelector('.trs');if(t.follow){t.follow=false;t.scr=null;t.sv=0;t.el.classList.add('away')}t.touchT=performance.now();
+  const sr=sc.getBoundingClientRect(),r=w.getBoundingClientRect();if(soft&&r.top>sr.top+60&&r.bottom<sr.bottom-60)return;sc.scrollTop+=r.top-sr.top-sc.clientHeight*.35;trChip(t)}
+
 function trPosGet(t){let v=0;try{v=+localStorage.getItem(trPosKey(t))}catch(x){}return isFinite(v)?v:0}
-function trPosSave(t){if(!t.a||!isFinite(t.a.currentTime)||t.bad)return;try{localStorage.setItem(trPosKey(t),String(Math.round(t.a.currentTime*10)/10))}catch(x){}}
+// where it is (for this audio), and how much is left (for the files, by the page's name)
+function trPosSave(t){const a=t.a;if(!a||!isFinite(a.currentTime)||t.bad)return;const p=Math.round(a.currentTime*10)/10,d=a.duration;
+  try{localStorage.setItem(trPosKey(t),String(p));if(isFinite(d)&&d>0){const k='journal.trleft:'+t.path,v=JSON.stringify({p,d:Math.round(d)});if(localStorage.getItem(k)!==v){localStorage.setItem(k,v);trNavLeft(t.path)}}}catch(x){}}
+function trLeftOf(path){let o=null;try{o=JSON.parse(localStorage.getItem('journal.trleft:'+path)||'null')}catch(x){}if(!o||!(o.d>0))return '';const left=o.d-o.p;
+  return left<=2?'heard':left<60?'<1 min left':Math.round(left/60)+' min left'}
+function trNavLeft(path){const r=rowOf(path);if(!r)return;let n=r.querySelector('.nx');const s=trLeftOf(path);if(!s){if(n)n.remove();return}if(!n){n=document.createElement('span');n.className='nx';r.append(n)}n.textContent=s}
 function trText(t){return [...t.el.querySelectorAll('.trx p')].map(p=>p.textContent.replace(/\s+/g,' ').trim()).join('\n\n')}
 async function trCopy(t){const s=trText(t);try{await navigator.clipboard.writeText(s);toast('The transcript is copied');return}catch(x){}
   const ta=document.createElement('textarea');ta.value=s;ta.style.cssText='position:fixed;left:-9999px;top:0';document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}ta.remove();toast(ok?'The transcript is copied':'It could not be copied')}
-function trMenu(t,x,y){menuAt(x,y,[{t:'Larger text',k:TR.fs+'px',fn:()=>trFont(t,1)},{t:'Smaller text',fn:()=>trFont(t,-1)},'-',{t:'Copy the transcript',fn:()=>trCopy(t)},{t:'Show it in the files',fn:()=>{navShow(true);navFocus(t.path)}},'-',{t:'Delete',danger:true,fn:()=>vTrash(t.path)}])}
-function trLeave(t){if(t.a&&!t.a.paused)t.a.pause();trPosSave(t);trAwake(false)}
-function trShow(t){if(!t.el)return;trHead(t);trIcons(t);requestAnimationFrame(()=>{trTick(t,true);if(t.follow)trScrollTo(t,true)})}
-// the keys (a phone with a keyboard, or the desktop): Space, ← → 5 s, Shift+← → a sentence, [ ] speed, F follow
-addEventListener('keydown',e=>{const t=T.cur;if(!t||t.kind!=='audio'||!t.el||e.ctrlKey||e.metaKey||e.altKey||menuOn()||$('#qs').classList.contains('on')||$('#set').classList.contains('on'))return;
-  if(e.target&&e.target.closest&&e.target.closest('input,textarea,[contenteditable=true],#nav'))return;const k=e.key;
+function trMenu(t,x,y){const pct=Math.round(TR.fs/TR.base*100);menuAt(x,y,[{t:'Find in the transcript',k:PHONE?'':'Ctrl+F',fn:()=>trFind(t,true)},'-',
+  {t:'Zoom in',k:pct+'%',fn:()=>trZoomTo(t,TR.fs*1.15)},{t:'Zoom out',fn:()=>trZoomTo(t,TR.fs/1.15)},...(pct!==100?[{t:'Actual size',fn:()=>trZoomTo(t,TR.base)}]:[]),'-',
+  {t:'Copy the transcript',fn:()=>trCopy(t)},{t:'Show it in the files',fn:()=>{navShow(true);navFocus(t.path)}},...(t.a instanceof NAu&&t.a.own?[{t:'Stop and close the player',fn:()=>{AUN().close()}}]:[]),'-',
+  {t:'Delete',danger:true,fn:()=>vTrash(t.path)}])}
+// leaving the page: the phone's player goes on (as a music app does: its tab and notification show it); an <audio> stops
+function trLeave(t){trPosSave(t);trAwake(false);if(t.a&&!(t.a instanceof NAu)&&!t.a.paused)t.a.pause()}
+function trShow(t){if(!t.el)return;trHead(t);trIcons(t);trTabMark(t);if(t.a&&!t.a.paused)trAwake(true);requestAnimationFrame(()=>{trTick(t,true);if(t.follow)trScrollTo(t,true);else trChip(t);trLoop(t)})}
+// its tab closed: the sound stops (and is put away); replaced by another page while it plays, it goes on
+function trClosed(t){if(t.a instanceof NAu&&t.a.own){trPosSave(t);AUN().close()}}
+// the keys (a phone with a keyboard, or the desktop): Space, ← → 5 s, Shift+← → a sentence, [ ] speed, F follow, Ctrl+F find, Esc closes Find
+addEventListener('keydown',e=>{const t=T.cur;if(!t||t.kind!=='audio'||!t.el||e.altKey||menuOn()||$('#qs').classList.contains('on')||$('#set').classList.contains('on'))return;const k=e.key;
+  if(e.ctrlKey||e.metaKey){if((k==='f'||k==='F')&&!e.shiftKey){e.preventDefault();trFind(t,true)}return}
+  if(e.target&&e.target.closest&&e.target.closest('input,textarea,[contenteditable=true],#nav'))return;
   if(k===' '){if(e.target.closest&&e.target.closest('button'))return;trToggle(t)}else if(k==='ArrowLeft'||k==='ArrowRight'){const d=k==='ArrowLeft'?-1:1;e.shiftKey?trSentence(t,d):trSkip(t,5*d)}
   else if(k==='['||k===']'){const r=t.a.playbackRate||1;let i=TRRATES.findIndex(v=>v>=r-1e-6);if(i<0)i=2;trRate(t,TRRATES[Math.max(0,Math.min(TRRATES.length-1,i+(k===']'?1:-1)))])}
-  else if(k==='f'||k==='F')trFollow(t);else return;e.preventDefault()});
+  else if(k==='f'||k==='F')trFollow(t);else if(k==='Escape'&&t.find)trFind(t,false);else return;e.preventDefault()});
 // bringing one in (the phone reads the file and keeps it: Vault.kt bringInTranscript), then its page opens
 function trImport(){if(!H('importTranscript')){toast('Transcripts are brought in on the phone (Journal for Android)');return}phoneClose();J.host.importTranscript()}
 window.jTrIn=async r=>{if(!r)return;if(r.e){toast('Not brought in: '+r.e);return}if(!r.path)return;
-  for(const t of [...T.list])if(t.path===r.path)tabClose(t);
-  await vList();if(dirOf(r.path))vOpenDirs(dirOf(r.path),true);navDraw();const t=await tabOpen(r.path,{newTab:true});
-  toast(r.updated?`Updated: ${stemOf(r.path)}`:`Brought in: ${stemOf(r.path)}${r.audio===false?' (without its audio)':''}`)};
-// Journal leaving the screen: what plays stops there (and is kept)
+  const go=async()=>{if(!J.booted){setTimeout(go,120);return}AWAY.at=0;if(menuOn())menuOff();
+    for(const t of [...T.list])if(t.path===r.path)tabClose(t);
+    await vList();if(dirOf(r.path))vOpenDirs(dirOf(r.path),true);navDraw();phoneClose();const t=await tabOpen(r.path,{newTab:true});
+    toast(r.updated?`Updated: ${stemOf(r.path)}`:`Brought in: ${stemOf(r.path)}${r.audio===false?' (without its audio)':''}`)};go()};
+// Journal leaving the screen: an <audio> stops there (the phone's player goes on); where it was is kept
 {const away=window.jAway;window.jAway=()=>{for(const t of T.list)if(t.kind==='audio')trLeave(t);away()}}
 {const b=$('#nav .nh [data-a=trin]');if(b)b.hidden=!H('importTranscript')}
 if(/[?&]test\b/.test(location.search))window.__j={ev:s=>eval(s)};

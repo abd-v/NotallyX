@@ -84,3 +84,34 @@ above), the clipboard page, fonts, `.trash`, `.backups`.
 How it is kept: the sync itself is `assets/web/jsync.js` (the same file runs in the PC's page), `Sync.kt` reads and writes
 the picked folder through Android's folder access (`ACTION_OPEN_DOCUMENT_TREE`, kept with a persistable permission), and
 `.sync/base-<id>.json` in the journal's folder is what was last merged from each other device.
+
+## The transcript page, played by the phone (1.10.0)
+
+Asked for: "make it like YouTube music open in the back ground", "improve following and the ability to click where to
+continue", "make the zoom not text based but zoom smoothly over the page in a useful way", and "make it quick as a workflow to
+begin studying with it".
+
+- **Quicker in**: a transcript sent from the PC opens straight into Journal. Tap it in Quick Share's or the Files app's list,
+  or a chat's or a mail's attachment (Open with › Journal), or share it to Journal: it is brought in and its page opens.
+  Anything that is not a transcript from Gridnotes is left alone, with a word saying so. (Import a transcript still works.)
+- **Played by the phone** (`AuService.kt`, Android's own player and media session): the sound goes on with the screen off, in
+  other apps and on Journal's other pages, with play/pause, 5 s back and forward and the bar in the notification and on the
+  lock screen (and headphone buttons). Headphones coming out, a call or another app's sound pause it; after a short
+  interruption it goes on. Its tab's sound bars move while it plays; tapping the notification shows its page (opened again if
+  it was closed). Closing its tab stops it. Where each audio was is kept on the phone. Before this the page's own player read
+  the audio through the WebView, which failed on the phone ("The audio can't be played here").
+- **Following**: a lit mark glides from word to word under the word being said, its line kept about a third of the way down
+  by a soft glide (no jumps). Scrolling yourself lets it go on unseen; *Follow the audio* (just above the bar, its arrow
+  pointing where the word is) or 6 s without touching brings it back.
+- **Tap to continue**: a tap anywhere in the text plays from the word there (beside the words: the nearest on that line).
+  Dragging the bar marks the word it would go to and shows it in the text before you let go.
+- **Zoom**: two fingers scale the page itself under them (smoothly, a percentage shown); on letting go the text settles at
+  that size, wrapped to the screen, with the word under the fingers kept where it was. ⋮ › Zoom in / Zoom out / Actual size
+  glide the same way. One size for every transcript.
+- **Study helpers**: Find (🔍 in the header, or ⋮; Ctrl+F) marks the words found in the text and on the bar, Enter / ↓ for
+  the next; the files show how much is left of each transcript ("12 min left", "heard").
+
+How it is kept: `AuService.kt` (`Au`: MediaPlayer, MediaSession, the notification; `AuService`: Journal kept running while it
+plays, `foregroundServiceType="mediaPlayback"`), `MainActivity.kt` (the `au*` bridge methods, `jAu` / `jAuShow` back to the
+page, `incoming` for files opened or shared), `jhost-android.js` (`jHost.au`), and the page's `NAu` (stands in for an
+`<audio>`) under "an audio transcript page" in `index.html`. Without the phone's player (a browser) an `<audio>` plays as before.

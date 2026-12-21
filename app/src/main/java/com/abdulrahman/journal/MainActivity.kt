@@ -53,6 +53,11 @@ class MainActivity : Activity() {
     private var pickCallback: ValueCallback<Array<Uri>>? = null
     private val io = Executors.newSingleThreadExecutor()
     private var clips: ClipboardManager? = null
+    private var pageReady = false // the page has loaded: what is said to it before then waits ([js])
+    private val later = mutableListOf<String>()
+
+    // the transcript audio player (AuService.kt) telling the page what it does
+    private val auTell: (String) -> Unit = { s -> web.evaluateJavascript("window.jAu&&jAu($s)", null) }
 
     // a copy made while Journal is in front (on its page, or in a window beside it) goes to the clipboard page at once
     private val clipWatch = ClipboardManager.OnPrimaryClipChangedListener { Clips.takeNow(this, getString(R.string.app_name)) }
@@ -113,6 +118,9 @@ class MainActivity : Activity() {
 
         clips = getSystemService(ClipboardManager::class.java)
         Clips.onNew = { web.evaluateJavascript("window.clipNew&&clipNew()", null) }
+        Au.onState = auTell
+        if (intent?.action == Au.SHOW) js("window.jAuShow&&jAuShow()") // opened from the audio's notification
+        if (savedInstanceState == null && ((intent?.flags ?: 0) and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) incoming(intent)
 
         if (Build.VERSION.SDK_INT >= 33) {
             onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) { back() }
@@ -181,7 +189,53 @@ class MainActivity : Activity() {
         if (hasFocus) Clips.takeNow(this, null)
     }
 
+    /** The audio's notification tapped while Journal is open: its transcript is shown. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.action == Au.SHOW) js("window.jAuShow&&jAuShow()") else incoming(intent)
+    }
+
+    /**
+     * A transcript sent from the PC, opened straight from where it arrived (1.10.0, user: "make it quick as a workflow to begin
+     * studying"): Quick Share's or the Files app's Open, a chat app's or mail's attachment (Open with / Share ▸ Journal). It is
+     * brought in as with Import a transcript, and its page opens. Anything that is not a transcript is left alone, saying so.
+     */
+    private fun incoming(i: Intent?) {
+        if (i == null) return
+        val uris = when (i.action) {
+            Intent.ACTION_VIEW -> listOfNotNull(i.data)
+            Intent.ACTION_SEND -> listOfNotNull(streamOf(i))
+            Intent.ACTION_SEND_MULTIPLE -> streamsOf(i)
+            else -> emptyList()
+        }
+        if (uris.isEmpty()) return
+        i.action = Intent.ACTION_MAIN // brought in once (not again if Journal's window is made again)
+        io.execute {
+            for (u in uris) {
+                val isTr = try { contentResolver.openInputStream(u)?.use { vault.isTranscriptZip(it) } == true } catch (e: Exception) { false }
+                if (isTr) bringInTranscript(u)
+                else say("“${try { nameOf(u) } catch (e: Exception) { "That file" }}” isn’t a transcript from Gridnotes (on the PC: the transcript’s ⋯ ▸ Export for Journal on the phone)")
+            }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun streamOf(i: Intent): Uri? =
+        if (Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java) else i.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri
+
+    @Suppress("DEPRECATION")
+    private fun streamsOf(i: Intent): List<Uri> =
+        (if (Build.VERSION.SDK_INT >= 33) i.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java) else i.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM))
+            ?.filterNotNull() ?: emptyList()
+
+    /** Says [code] to the page, now if it has loaded, else once it has. */
+    private fun js(code: String) {
+        runOnUiThread { if (pageReady) web.evaluateJavascript(code, null) else later.add(code) }
+    }
+
     override fun onDestroy() {
+        if (Au.onState === auTell) Au.onState = null // the audio goes on (its notification brings Journal back)
         if (Clips.onNew != null) Clips.onNew = null
         clips?.removePrimaryClipChangedListener(clipWatch)
         io.shutdown()
@@ -208,6 +262,12 @@ class MainActivity : Activity() {
             } catch (e: Exception) {
                 WebResourceResponse("text/plain", "utf-8", 404, "Not found", emptyMap(), "".byteInputStream())
             }
+        }
+
+        override fun onPageFinished(view: WebView, url: String?) {
+            pageReady = true
+            for (c in later) view.evaluateJavascript(c, null)
+            later.clear()
         }
 
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
@@ -289,7 +349,7 @@ class MainActivity : Activity() {
 
     /** The page's toast: a word shown at the bottom, as in the app itself. */
     private fun say(msg: String) {
-        runOnUiThread { web.evaluateJavascript("window.toast&&toast(${JSONObject.quote(msg)})", null) }
+        js("window.toast&&toast(${JSONObject.quote(msg)})")
     }
 
     /** Pictures and fonts picked on the page (the system's file picker). */
@@ -407,6 +467,7 @@ class MainActivity : Activity() {
                         }
                         val done = contentResolver.openInputStream(uri)?.use { vault.bringIn(name, it) } ?: "Nothing was read"
                         runOnUiThread {
+                            pageReady = false
                             web.reload()
                             web.postDelayed({ say(done) }, 1200)
                         }
@@ -427,7 +488,7 @@ class MainActivity : Activity() {
             vault.log("transcript: $e")
             JSONObject().put("e", e.message ?: e.toString())
         }
-        runOnUiThread { web.evaluateJavascript("window.jTrIn&&jTrIn($r)", null) }
+        js("window.jTrIn&&jTrIn($r)")
     }
 
     /** What the page may ask of the phone (public: the WebView finds these methods by reflection).
@@ -483,6 +544,29 @@ class MainActivity : Activity() {
         @JavascriptInterface fun keepAwake(on: Boolean) = runOnUiThread {
             if (on) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
+
+        // ---- a transcript's audio (1.9.0): played by the phone (AuService.kt), on with the screen off and in other apps ----
+        /** What plays now: {path, ms, dur, playing, rate, ready, err, title} (path null when nothing is loaded). */
+        @JavascriptInterface fun auState(): String = Au.state()
+
+        /** Where this audio (a vault path) was left, in ms (-1: never played). */
+        @JavascriptInterface fun auPos(path: String): String = Au.posOf(this@MainActivity, path).toString()
+
+        /** Loads this audio (unless it is the one loaded) for its transcript [page] ([title], [sub] under it); at [ms] (< 0: where it was left). */
+        @JavascriptInterface fun auOpen(path: String, page: String, title: String, sub: String, ms: Double, play: Boolean) = runOnUiThread {
+            val f = try { vault.file(path) } catch (e: Exception) { File(vault.dir, ".none") }
+            Au.open(this@MainActivity, path, page, f, title, sub, if (ms.isNaN()) -1L else ms.toLong(), play)
+        }
+
+        @JavascriptInterface fun auPlay() = runOnUiThread { Au.play(this@MainActivity) }
+
+        @JavascriptInterface fun auPause() = runOnUiThread { Au.pause(this@MainActivity) }
+
+        @JavascriptInterface fun auSeek(ms: Double) = runOnUiThread { if (!ms.isNaN()) Au.seek(ms.toLong()) }
+
+        @JavascriptInterface fun auRate(r: Double) = runOnUiThread { if (r > 0) Au.rate(this@MainActivity, r.toFloat()) }
+
+        @JavascriptInterface fun auClose() = runOnUiThread { Au.close(this@MainActivity) }
 
         @JavascriptInterface fun log(msg: String) = vault.log(msg)
 

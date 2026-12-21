@@ -57,6 +57,18 @@
       del: (name) => call('syncDel', String(name)),
     };
   }
+  // a transcript's audio, played by the phone (AuService.kt): on with the screen off and in other apps; it tells the page
+  // what it does through window.jAu
+  if (A.auOpen) window.jHost.au = {
+    state: () => { try { return JSON.parse(A.auState()) } catch (x) { return { path: null } } },
+    pos: (path) => { try { const v = +A.auPos(String(path)); return isFinite(v) ? v : -1 } catch (x) { return -1 } },
+    open: (path, page, title, sub, ms, play) => { try { A.auOpen(String(path), String(page), String(title), String(sub), +ms || 0, !!play) } catch (x) {} },
+    play: () => { try { A.auPlay() } catch (x) {} },
+    pause: () => { try { A.auPause() } catch (x) {} },
+    seek: (ms) => { try { A.auSeek(+ms || 0) } catch (x) {} },
+    rate: (r) => { try { A.auRate(+r || 1) } catch (x) {} },
+    close: () => { try { A.auClose() } catch (x) {} },
+  };
   // the clipboard page: everything copied, kept by the phone (Clips.kt)
   if (A.clipList) Object.assign(window.jHost, {
     clipList: () => call('clipList'),
