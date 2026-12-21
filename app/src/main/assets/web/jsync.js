@@ -344,6 +344,8 @@ const JSY = (() => {
     const w = document.createElement('div'); w.innerHTML = section(); el.previousElementSibling.remove(); el.replaceWith(...w.children);
   }
   function hookSettings() {
+    // the row's buttons go under its words when there is no room beside them (the phone)
+    const css = document.createElement('style'); css.textContent = '#set .row.jsy{flex-wrap:wrap}#set .row.jsy .lab{flex:1 1 220px}'; document.head.append(css);
     const sd = window.setDraw;
     window.setDraw = function () { sd.apply(this, arguments); const box = $('#set .box'); if (!box) return;
       const at = [...box.querySelectorAll('h3')].find(x => /^(Your journal|Windows|Keys)$/.test(x.textContent.trim()));
