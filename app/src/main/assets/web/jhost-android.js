@@ -39,6 +39,24 @@
     importTranscript: () => { try { A.importTranscript() } catch (x) {} },
     keepAwake: (on) => { try { A.keepAwake(!!on) } catch (x) {} },
   });
+  // 1.9.0: the folder Syncthing shares with the PC (Sync.kt; the sync itself is jsync.js). The folder picker answers later,
+  // through jSyncPicked.
+  if (A.syncInfo) {
+    let picked = null;
+    window.jSyncPicked = (info) => { const r = picked; picked = null; if (r) r(info); else if (window.jSyncChanged) window.jSyncChanged() };
+    window.jHost.sync = {
+      info: () => call('syncInfo'),
+      pick: () => new Promise((res) => { picked = res; A.syncPick() }),
+      on: () => window.jHost.sync.pick(),
+      off: () => call('syncOff'),
+      ls: (dir) => call('syncLs', String(dir || '')),
+      read: (name) => call('syncRead', String(name)),
+      write: (name, text) => call('syncWrite', String(name), String(text)),
+      put: (path, name) => call('syncPut', String(path), String(name)),
+      take: (name, path) => call('syncTake', String(name), String(path)),
+      del: (name) => call('syncDel', String(name)),
+    };
+  }
   // the clipboard page: everything copied, kept by the phone (Clips.kt)
   if (A.clipList) Object.assign(window.jHost, {
     clipList: () => call('clipList'),

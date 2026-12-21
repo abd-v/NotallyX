@@ -289,11 +289,11 @@ class Vault(val dir: File) {
         }
     }
 
-    /** A copy of everything (what is in .trash left out), as a zip whose folder is Journal, as on the PC. */
+    /** A copy of everything (what is in .trash and .sync left out), as a zip whose folder is Journal, as on the PC. */
     fun zipTo(out: OutputStream) {
         ZipOutputStream(BufferedOutputStream(out)).use { z ->
             dir.walkTopDown()
-                .onEnter { it == dir || it.name != ".trash" }
+                .onEnter { it == dir || (it.name != ".trash" && it.name != ".sync") } // .sync: this phone's own sync notes
                 .filter { it.isFile && !it.name.endsWith(".tmp") }
                 .forEach { f ->
                     z.putNextEntry(ZipEntry("Journal/" + f.relativeTo(dir).path.replace(File.separatorChar, '/')))
@@ -327,7 +327,7 @@ class Vault(val dir: File) {
                         } catch (e: Exception) {
                             null
                         }
-                        if (f != null && !rel.startsWith(".trash/") && !f.name.endsWith(".tmp")) {
+                        if (f != null && !rel.startsWith(".trash/") && !rel.startsWith(".sync/") && !f.name.endsWith(".tmp")) {
                             writeAtomic(f, z.readBytes())
                             n++
                         }

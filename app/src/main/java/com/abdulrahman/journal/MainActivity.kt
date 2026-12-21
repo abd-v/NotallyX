@@ -49,6 +49,7 @@ import java.util.concurrent.Executors
 class MainActivity : Activity() {
     private lateinit var web: WebView
     private lateinit var vault: Vault
+    private lateinit var sync: Sync
     private var pickCallback: ValueCallback<Array<Uri>>? = null
     private val io = Executors.newSingleThreadExecutor()
     private var clips: ClipboardManager? = null
@@ -63,6 +64,7 @@ class MainActivity : Activity() {
         private const val EXPORT = 2
         private const val IMPORT = 3
         private const val IMPORT_TR = 4
+        private const val SYNC_TREE = 5
         private val BAR = Color.rgb(0x26, 0x26, 0x26)
         private val MIME = mapOf(
             "html" to "text/html", "js" to "text/javascript", "css" to "text/css", "json" to "application/json",
@@ -80,6 +82,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         vault = Vault(File(filesDir, "Journal"))
+        sync = Sync(this, vault)
         if ((applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true)
 
         val root = FrameLayout(this)
@@ -378,6 +381,18 @@ class MainActivity : Activity() {
                     }
                 }
             }
+            SYNC_TREE -> {
+                // the sync folder picked (or not): the page hears back either way
+                val uri = data?.data
+                val info = try {
+                    if (resultCode == RESULT_OK && uri != null) sync.use(uri)
+                    sync.info()
+                } catch (e: Exception) {
+                    vault.log("sync: $e")
+                    JSONObject().put("on", false).put("err", e.message ?: e.toString())
+                }
+                web.evaluateJavascript("window.jSyncPicked&&jSyncPicked($info)", null)
+            }
             IMPORT, IMPORT_TR -> {
                 val uri = data?.data ?: return
                 if (resultCode != RESULT_OK) return
@@ -470,6 +485,48 @@ class MainActivity : Activity() {
         }
 
         @JavascriptInterface fun log(msg: String) = vault.log(msg)
+
+        // ---- the sync folder (1.9.0): a folder Syncthing shares with the PC (Sync.kt) ----
+        /** A call on the folder; if it met a document that went meanwhile (Syncthing moved it), it is tried once more. */
+        private fun synced(f: () -> Any?): String = answer {
+            try {
+                f()
+            } catch (e: Exception) {
+                sync.forget()
+                f()
+            }
+        }
+
+        @JavascriptInterface fun syncInfo(): String = answer { sync.info() }
+
+        @JavascriptInterface fun syncPick() = runOnUiThread {
+            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).addFlags(
+                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION,
+            )
+            try {
+                startActivityForResult(intent, SYNC_TREE)
+            } catch (e: ActivityNotFoundException) {
+                say("This phone has no folder picker")
+                web.evaluateJavascript("window.jSyncPicked&&jSyncPicked(${sync.info()})", null)
+            }
+        }
+
+        @JavascriptInterface fun syncOff(): String = answer {
+            sync.off()
+            sync.info()
+        }
+
+        @JavascriptInterface fun syncLs(dir: String): String = synced { sync.ls(dir) }
+
+        @JavascriptInterface fun syncRead(name: String): String = synced { sync.read(name) }
+
+        @JavascriptInterface fun syncWrite(name: String, text: String): String = synced { sync.write(name, text) }
+
+        @JavascriptInterface fun syncPut(path: String, name: String): String = synced { sync.put(path, name) }
+
+        @JavascriptInterface fun syncTake(name: String, path: String): String = synced { sync.take(name, path) }
+
+        @JavascriptInterface fun syncDel(name: String): String = synced { sync.del(name) }
 
         // ---- the clipboard page ----
         @JavascriptInterface fun clipList(): String = answer { Clips.list(this@MainActivity) }

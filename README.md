@@ -64,3 +64,23 @@ updates its page. Deleting the page puts its audio in the trash with it (Undo br
 How it is kept: `Vault.kt` `bringInTranscript` (reads the .zip as it comes, audio straight to a file), `MainActivity.kt` serves
 the audio in parts (HTTP Range) so it starts at once and can go anywhere, and the page's code is under "an audio transcript
 page" in `index.html`.
+
+## Syncing with the PC (1.9.0)
+
+The phone's journal and the PC's (Journal 1.4.0 for Windows) are kept the same through a folder that **Syncthing** shares
+between them (Syncthing-Fork on the phone). Nothing goes through a server of anyone's: the two devices talk directly,
+encrypted. In Journal: Settings › **Sync** › *Turn on* › pick the folder Syncthing keeps (for example `Journal Sync`).
+
+Each device writes only its own file in that folder (`Phone-<id>.jsync`, `PC-<id>.jsync`: all its writing as text, which
+pictures it has), and reads the other's. What changed on the other device since the last time is merged in: the journal
+entry by entry (an entry is its `## date time` heading), a note line by line, a canvas card by card. Something changed on
+both is kept from both (the PC's lines first, on both devices), so nothing is overwritten; something deleted on one and
+changed on the other is kept; deleted things go to `.trash`. Pictures travel in `files/<id>/` and are taken out of the
+folder once the other device has them. Before the first sync with a device a copy of the journal goes in `.backups`.
+
+Synced: `Journal.md`, notes, canvases, pictures, folders. Not synced: transcripts and their audio (they come by file,
+above), the clipboard page, fonts, `.trash`, `.backups`.
+
+How it is kept: the sync itself is `assets/web/jsync.js` (the same file runs in the PC's page), `Sync.kt` reads and writes
+the picked folder through Android's folder access (`ACTION_OPEN_DOCUMENT_TREE`, kept with a persistable permission), and
+`.sync/base-<id>.json` in the journal's folder is what was last merged from each other device.
