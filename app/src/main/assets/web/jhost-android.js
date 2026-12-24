@@ -71,6 +71,18 @@
     rate: (r) => { try { A.auRate(+r || 1) } catch (x) {} },
     close: () => { try { A.auClose() } catch (x) {} },
   };
+  // 1.12.0: pictures, videos and voice notes (Media.kt; the page's side is jmedia.js). The gallery, the clipboard and the
+  // recorder answer later, through jMediaIn, jMediaInfo and jRec.
+  if (A.mediaPick) window.jHost.media = {
+    pick: () => { try { A.mediaPick() } catch (x) {} },
+    clipHas: () => { try { return !!A.mediaClipHas() } catch (x) { return false } },
+    clipIn: () => { try { A.mediaClipIn() } catch (x) {} },
+    info: (path) => { try { A.mediaInfo(String(path)) } catch (x) {} },
+    play: (path, title) => { try { A.mediaPlay(String(path), String(title || '')) } catch (x) {} },
+    recStart: () => { try { A.recStart() } catch (x) {} },
+    recStop: (keep) => { try { A.recStop(!!keep) } catch (x) {} },
+    recLevel: () => { try { return +A.recLevel() || 0 } catch (x) { return 0 } },
+  };
   // the clipboard page: everything copied, kept by the phone (Clips.kt)
   if (A.clipList) Object.assign(window.jHost, {
     clipList: () => call('clipList'),

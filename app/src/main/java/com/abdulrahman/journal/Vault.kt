@@ -91,7 +91,7 @@ class Vault(val dir: File) {
                 if (f.isDirectory) {
                     files.put(JSONObject().put("p", rel).put("d", true).put("m", f.lastModified()))
                     walk(f, depth + 1)
-                } else if (f.extension.lowercase() in shown) {
+                } else if (f.extension.lowercase() in shown || Media.OWN.matches(f.name)) { // 1.12.0: videos and voice notes too (synced)
                     files.put(JSONObject().put("p", rel).put("d", false).put("m", f.lastModified()).put("s", f.length()))
                 }
             }

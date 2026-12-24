@@ -325,7 +325,7 @@ body.phone.k-journal #main,body.phone.k-note #main{padding-bottom:48px}
 body.phone.k-journal #kb,body.phone.k-note #kb{display:flex}
 #kb button{flex:none;min-width:42px;height:42px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:600 15px var(--font);display:grid;place-items:center;padding:0 6px}
 #kb button:active{background:#ffffff18;color:var(--ink)}#kb i{flex:none;width:1px;height:22px;background:var(--line);margin:0 3px}
-body.phone.k-note #kb [data-k=sec],body.phone.k-note #kb [data-k=entry],body.phone.k-note #kb [data-k=col]{display:none}
+body.phone.k-note #kb [data-k=sec],body.phone.k-note #kb [data-k=rec],body.phone.k-note #kb [data-k=entry],body.phone.k-note #kb [data-k=col]{display:none}
 @media (hover:none){.tab .tx{opacity:1}}
 #snap{position:fixed;inset:0;z-index:44;display:flex;flex-direction:column;background:var(--bg);pointer-events:none}
 #snap #tabs{flex:none}#snap .snapc{flex:1;min-height:0;position:relative;margin-bottom:48px}#snap #col{visibility:visible}
@@ -551,6 +551,7 @@ body.phone .trp .trw{width:auto;margin:0 10px}
 <script src="jhost-android.js"></script>
 <script src="cm.js"></script>
 <script src="jsec.js"></script>
+<script src="jmedia.js"></script>
 <script>
 'use strict';
 const {undo,redo,EditorSelection,RangeSetBuilder,ViewPlugin,codeFolding,foldEffect,unfoldEffect,foldedRanges,foldService,foldable,EditorState,Prec,StateField,StateEffect,Facet,Compartment,EditorView,Decoration,WidgetType,keymap,placeholder,history,historyKeymap,defaultKeymap,indentMore,indentLess,insertNewline,markdown,markdownLanguage,markdownKeymap,syntaxTree,ensureSyntaxTree,indentUnit,Strikethrough,TaskList,search,searchKeymap,highlightSelectionMatches,closeBrackets,closeBracketsKeymap}=CM;
@@ -617,7 +618,7 @@ function decos(st){const D=st.doc,main=st.facet(MAINF),reading=st.facet(READF),t
     if(nm==='InlineCode'){code.push([n.from,n.to]);const sh=on(n.from,n.to);const cm=n.node.getChildren('CodeMark');mark(cm.length?cm[0].to:n.from,cm.length>1?cm[cm.length-1].from:n.to,'we-code');for(const c of cm)mk(c.from,c.to,sh);return false}
     if(nm==='StrongEmphasis'||nm==='Emphasis'||nm==='Strikethrough'){const t=D.sliceString(n.from,n.to);if(nm==='Emphasis'&&/^\*[a-z]:/.test(t))return;
       mark(n.from,n.to,nm==='StrongEmphasis'?'we-b':nm==='Emphasis'?'we-i':'we-s');const sh=on(n.from,n.to);for(const c of n.node.getChildren(nm==='Strikethrough'?'StrikethroughMark':'EmphasisMark'))mk(c.from,c.to,sh);return}
-    if(nm==='Image'){const t=D.sliceString(n.from,n.to),q=/^!\[([^\]]*)\]\(([^)\s]+)/.exec(t);if(q&&!on(n.from,n.to))out.push(wid('img',{src:q[2],alt:q[1]}).range(n.from,n.to));return false}
+    if(nm==='Image'){if(JMED.img(D,n.from,n.to,out,on))return false;const t=D.sliceString(n.from,n.to),q=/^!\[([^\]]*)\]\(([^)\s]+)/.exec(t);if(q&&!on(n.from,n.to))out.push(wid('img',{src:q[2],alt:q[1]}).range(n.from,n.to));return false}
     if(nm==='Link'){const ms=n.node.getChildren('LinkMark');if(ms.length>=2){mark(ms[0].to,ms[1].from,'we-a');const sh=on(n.from,n.to);mk(ms[0].from,ms[0].to,sh);mk(ms[1].from,n.to,sh)}return false}
     if(nm==='Blockquote'){const L0=D.lineAt(n.from),c=/^>\s*\[!([A-Za-z-]+)\][+-]?\s*(.*)$/.exec(L0.text);
       if(c){const col=CALLOUT[c[1].toLowerCase()]||'#5aa9ff';let last=L0;for(let p=n.from;p<=n.to;){const L=D.lineAt(p);last=L;co.add(L.number);line(L.from,'we-co'+(L===L0||L.from===L0.from?' we-co-t':''),{style:`--co:${col}`});p=L.to+1}
@@ -652,6 +653,7 @@ function decos(st){const D=st.doc,main=st.facet(MAINF),reading=st.facet(READF),t
   if(PHONE&&main&&!E.some(e=>e.date===td)&&!D.line(1).text.trim()){out.push(Decoration.widget({widget:new JW('ghost',{date:td}),block:true,side:-1}).range(0));line(0,'jghost');BX.unshift({date:td,from:0,to:D.line(1).to,c:''})}
   if(main)J.boxes=BX;
   if(main)JSEC.deco(st,E,out,folded,R,curL,line,mk);
+  JMED.deco(st,out,on,inCode);
   for(const h of hidR)out.push(wid('hid',{n:h.n},true).range(h.from,h.to));
   const keepW=d=>d.value.widget&&(d.value.widget.k==='hid'||d.value.widget.k==='fold');
   const kept=hidR.length||folded.length?out.filter(d=>keepW(d)||!hidR.some(h=>d.from<=h.to&&d.to>=h.from)&&!folded.some(([a,b])=>d.from>=a&&d.from<=b)):out;
@@ -688,7 +690,7 @@ const leadInput=EditorView.inputHandler.of((v,from,to,text)=>{const s=v.state;if
 // ;r … ;n: write in a colour from here (as in Gridnotes)
 const colInput=EditorView.inputHandler.of((v,from,to,text)=>{if(!COL[text])return false;const s=v.state;if(from<1||s.doc.sliceString(from-1,from)!==';'||(from>=2&&s.doc.sliceString(from-2,from-1)===';'))return false;
   v.dispatch({changes:{from:from-1,to,insert:`*${text}:*`},selection:{anchor:from+2}});return true});
-const mdEvents=EditorView.domEventHandlers({paste(e,v){const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();e.stopPropagation();imgRef(f).then(ref=>{if(ref)insertImg(v,ref)});return true}
+const mdEvents=EditorView.domEventHandlers({paste(e,v){if(JMED.paste(e,v))return true;const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();e.stopPropagation();imgRef(f).then(ref=>{if(ref)insertImg(v,ref)});return true}
     const t=(e.clipboardData&&e.clipboardData.getData('text/plain')||'').trim(),r=v.state.selection.main;if(!r.empty&&/^https?:\/\/\S+$/.test(t)){e.preventDefault();const w=v.state.doc.sliceString(r.from,r.to);v.dispatch({changes:{from:r.from,to:r.to,insert:`[${w}](${t})`}});return true}return false},
   // a link drawn as a link (its marks hidden): a click follows it, as in Obsidian; with the marks showing, a click writes in it
   mousedown(e,v){if(e.button!==0)return false;
@@ -1393,8 +1395,8 @@ function wireVault(){
   // files dropped on the window: fonts are added; pictures go where they are let go
   let fdT=0;addEventListener('dragover',e=>{const it=[...(e.dataTransfer&&e.dataTransfer.items||[])];if(!it.some(i=>i.kind==='file'))return;e.preventDefault();e.dataTransfer.dropEffect='copy';document.body.classList.add('fdrop');clearTimeout(fdT);fdT=setTimeout(()=>document.body.classList.remove('fdrop'),180)});
   addEventListener('drop',e=>{document.body.classList.remove('fdrop');const fs=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(!fs.length||e.defaultPrevented)return;e.preventDefault();const fonts=fs.filter(f=>FONTX.test(f.name));if(fonts.length){fontsAdd(fonts);return}
-    const imgs=fs.filter(f=>/^image\//.test(f.type)),v=activeView();if(!imgs.length){toast('Fonts and pictures can be dropped here');return}if(!v){toast('Pictures go into the journal, a note or a canvas');return}
-    const pos=v.posAtCoords({x:e.clientX,y:e.clientY});if(pos!=null)v.dispatch({selection:{anchor:pos}});(async()=>{for(const f of imgs){const ref=await imgRef(f);if(ref)insertImg(v,ref)}})()})}
+    const imgs=fs.filter(f=>/^(image|video)\//.test(f.type)),v=activeView();if(!imgs.length){toast('Fonts, pictures and videos can be dropped here');return}if(!v){toast('Pictures go into the journal, a note or a canvas');return}
+    const pos=v.posAtCoords({x:e.clientX,y:e.clientY});if(pos!=null)v.dispatch({selection:{anchor:pos}});(async()=>{const refs=[];for(const f of imgs)refs.push(await JMED.attachFile(f));JMED.insert(v,refs)})()})}
 
 /* ---------- the calendar (in the right section): a month, each day with entries marked in their colours.
    A click on a day: its entry (a day with none: one begun, dated that day, in its place among the dates);
@@ -1447,18 +1449,8 @@ function wireCal(){const el=$('#side .cal');$('#col').addEventListener('scroll',
 /* ==================== on a phone: the sections slide over the page (closed again by writing, or by Back); the
    writing tools sit above the keyboard; the canvas pans with a finger and zooms with two ==================== */
 const PHONE=!!(J.host&&J.host.mobile)||/[?&]phone\b/.test(location.search);
-const KB=[['entry','Today’s section: where you left off, or a new one',svg('<rect x="2.3" y="3" width="11.4" height="10.7" rx="1.8"/><path d="M2.3 6.6h11.4M8 8.4v3.6M6.2 10.2h3.6"/>',18)],
-  ['sec','A colour section in the day (health, study…)',svg('<circle cx="3.6" cy="4.6" r="1.5"/><path d="M7.2 4.6h6.3"/><circle cx="3.6" cy="11.4" r="1.5"/><path d="M7.2 11.4h6.3"/>',18)],
-  ['undo','Undo',svg('<path d="M5.5 5.5H10a3.5 3.5 0 0 1 0 7H6.5M5.5 5.5l2.5-2.5M5.5 5.5L8 8"/>',18)],['redo','Redo',svg('<path d="M10.5 5.5H6a3.5 3.5 0 0 0 0 7h3.5M10.5 5.5L8 3M10.5 5.5L8 8"/>',18)],'|',
-  ['out','Out a level (Shift+Tab)',svg('<path d="M13.5 4h-7M13.5 8h-5M13.5 12h-7M5 6L3 8l2 2"/>',18)],['in','In a level (Tab)',svg('<path d="M13.5 4h-7M13.5 8h-5M13.5 12h-7M3 6l2 2-2 2"/>',18)],
-  ['up','Move it up, with what is under it',svg('<path d="M8 13V3M4.5 6.5L8 3l3.5 3.5"/>',18)],['down','Move it down',svg('<path d="M8 3v10M4.5 9.5L8 13l3.5-3.5"/>',18)],
-  ['fold','Fold · unfold it',svg('<path d="M4.5 6l3.5 3.5L11.5 6"/>',18)],['zoom','Zoom in on it · out',svg('<circle cx="7" cy="7" r="4.3"/><path d="M10.2 10.2l3.6 3.6M5.2 7h3.6M7 5.2v3.6"/>',18)],'|',
-  ['ul','A list',svg('<circle cx="3.5" cy="4.5" r=".9" fill="currentColor"/><circle cx="3.5" cy="11.5" r=".9" fill="currentColor"/><path d="M7 4.5h6.5M7 11.5h6.5"/>',18)],['task','A task',svg('<rect x="2.5" y="2.5" width="11" height="11" rx="2.5"/><path d="M5.5 8.2l1.8 1.8 3.4-3.6"/>',18)],
-  ['ol','Numbered','<span style="font:600 13px var(--mono)">1.</span>'],['h','A heading (again: smaller, then none)','<span style="font:700 15px var(--font)">H</span>'],
-  ['b','Bold','<b style="font:800 16px var(--font)">B</b>'],['i','Italic','<i style="font:italic 600 16px Georgia,serif;width:auto;height:auto;background:none;margin:0">I</i>'],['hl','Highlight','<span style="background:var(--hl);border-radius:3px;padding:0 4px;font:600 13px var(--font);color:var(--ink)">==</span>'],
-  ['link','A [[link]] to a note','<span style="font:600 13px var(--mono)">[[ ]]</span>'],['pic','A picture',svg('<rect x="2" y="3" width="12" height="10" rx="2"/><circle cx="6" cy="6.5" r="1.1"/><path d="M2.6 12l3.4-3.4 2.5 2.5 2-2 3 3"/>',18)],
-  ['col','The entry’s colour',svg('<circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/>',18)]];
-function kbRun(k){const v=activeView();if(k==='sec'){JSEC.pick();return}if(k==='entry'){tabAct(T.list[0],{focus:false});newEntry();return}if(!v)return;
+const KB=[['undo','Undo',svg('<path d="M5.5 5.5H10a3.5 3.5 0 0 1 0 7H6.5M5.5 5.5l2.5-2.5M5.5 5.5L8 8"/>',18)],['redo','Redo',svg('<path d="M10.5 5.5H6a3.5 3.5 0 0 0 0 7h3.5M10.5 5.5L8 3M10.5 5.5L8 8"/>',18)],'||',['sec','A colour section in the day (health, study…)',svg('<circle cx="3.6" cy="4.6" r="1.5"/><path d="M7.2 4.6h6.3"/><circle cx="3.6" cy="11.4" r="1.5"/><path d="M7.2 11.4h6.3"/>',18)],['entry','Today’s section: where you left off, or a new one',svg('<rect x="2.3" y="3" width="11.4" height="10.7" rx="1.8"/><path d="M2.3 6.6h11.4M8 8.4v3.6M6.2 10.2h3.6"/>',18)],['pic','Pictures or videos (from the gallery)',svg('<rect x="2" y="3" width="12" height="10" rx="2"/><circle cx="6" cy="6.5" r="1.1"/><path d="M2.6 12l3.4-3.4 2.5 2.5 2-2 3 3"/>',18)],['rec','A voice note (record)',svg('<rect x="5.6" y="2" width="4.8" height="8" rx="2.4"/><path d="M3.4 7.6a4.6 4.6 0 0 0 9.2 0M8 12.2V14"/>',18)],['paste','Paste the copied picture',''],'|',['out','Out a level (Shift+Tab)',svg('<path d="M13.5 4h-7M13.5 8h-5M13.5 12h-7M5 6L3 8l2 2"/>',18)],['in','In a level (Tab)',svg('<path d="M13.5 4h-7M13.5 8h-5M13.5 12h-7M3 6l2 2-2 2"/>',18)],['up','Move it up, with what is under it',svg('<path d="M8 13V3M4.5 6.5L8 3l3.5 3.5"/>',18)],['down','Move it down',svg('<path d="M8 3v10M4.5 9.5L8 13l3.5-3.5"/>',18)],['fold','Fold · unfold it',svg('<path d="M4.5 6l3.5 3.5L11.5 6"/>',18)],['zoom','Zoom in on it · out',svg('<circle cx="7" cy="7" r="4.3"/><path d="M10.2 10.2l3.6 3.6M5.2 7h3.6M7 5.2v3.6"/>',18)],'|',['ul','A list',svg('<circle cx="3.5" cy="4.5" r=".9" fill="currentColor"/><circle cx="3.5" cy="11.5" r=".9" fill="currentColor"/><path d="M7 4.5h6.5M7 11.5h6.5"/>',18)],['task','A task',svg('<rect x="2.5" y="2.5" width="11" height="11" rx="2.5"/><path d="M5.5 8.2l1.8 1.8 3.4-3.6"/>',18)],['ol','Numbered','<span style="font:600 13px var(--mono)">1.</span>'],['h','A heading (again: smaller, then none)','<span style="font:700 15px var(--font)">H</span>'],['b','Bold','<b style="font:800 16px var(--font)">B</b>'],['i','Italic','<i style="font:italic 600 16px Georgia,serif;width:auto;height:auto;background:none;margin:0">I</i>'],['hl','Highlight','<span style="background:var(--hl);border-radius:3px;padding:0 4px;font:600 13px var(--font);color:var(--ink)">==</span>'],['link','A [[link]] to a note','<span style="font:600 13px var(--mono)">[[ ]]</span>'],['col','The entry’s colour',svg('<circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/>',18)]];
+function kbRun(k){const v=activeView();if(k==='sec'){JSEC.pick();return}if(k==='rec'){JMED.rec();return}if(k==='paste'){JMED.clipIn();return}if(k==='pic'&&J.host&&J.host.media){JMED.add(v||J.view);return}if(k==='entry'){tabAct(T.list[0],{focus:false});newEntry();return}if(!v)return;
   const run={undo,redo,in:nest(1),out:nest(-1),up:moveBlock(-1),down:moveBlock(1),ul:list(false),ol:list(true),task,b:fmt('**'),i:fmt('*'),hl:fmt('==')}[k];
   if(run){if(k==='in'&&!run(v))indentMore(v);else if(k==='out'&&!run(v))indentLess(v);else if(k!=='in'&&k!=='out')run(v);v.focus();return}
   if(k==='h'){const L=v.state.doc.lineAt(v.state.selection.main.head),m=/^(#{1,6})\s/.exec(L.text),lv=m?m[1].length:0;if(isEntry(v.state,L.text))return;const n=lv===0?1:lv>=3?0:lv+1;v.dispatch({changes:{from:L.from,to:L.from+(m?m[0].length:0),insert:n?'#'.repeat(n)+' ':''}});v.focus();return}
@@ -1474,7 +1466,7 @@ window.jBack=()=>{if(menuOn()){menuOff();return true}if($('#qs').classList.conta
   if(CV.on&&CV.ed){cvStopEdit();return true}const v=activeView();if(v&&v.state.field(focF,false)){focEsc(v);return true}
   if(T.cur&&T.cur!==T.list[0]){tabAct(T.prev&&T.list.includes(T.prev)&&T.prev!==T.cur?T.prev:T.list[0],{focus:false});return true}return false};
 function phoneInit(){if(!PHONE)return;document.body.classList.add('phone','nonav','noside');$('#side .sq').placeholder='Search entries';
-  const kb=document.createElement('div');kb.id='kb';kb.setAttribute('role','toolbar');kb.innerHTML=KB.map(x=>x==='|'?'<i></i>':`<button type="button" data-k="${x[0]}" title="${esc(x[1])}" aria-label="${esc(x[1])}">${x[2]}</button>`).join('');document.body.append(kb);
+  const kb=document.createElement('div');kb.id='kb';kb.setAttribute('role','toolbar');kb.innerHTML=KB.map(x=>x==='|'?'<i></i>':x==='||'?'<i class="kbfix"></i>':`<button type="button" data-k="${x[0]}" title="${esc(x[1])}" aria-label="${esc(x[1])}">${x[2]}</button>`).join('');document.body.append(kb);
   kb.addEventListener('mousedown',e=>e.preventDefault());kb.addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});kb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)kbRun(b.dataset.k)});
   const sc=document.createElement('div');sc.id='scrim';document.body.append(sc);sc.addEventListener('click',phoneClose);
   $('#tabs .tr').innerHTML=svg('<rect x="2.3" y="3" width="11.4" height="10.7" rx="1.8"/><path d="M2.3 6.6h11.4M5.4 1.6v2.8M10.6 1.6v2.8"/>',18);$('#tabs .tr').title='The calendar and the entries';
@@ -1598,7 +1590,7 @@ async function boot(){JSEC.init();let text='',canvas='';try{if(J.host){const r=a
   // ready to write: on today's entry if there is one, else on the empty line at the top
   const TE=PHONE?null:entries(J.view.state.doc).find(x=>x.date===dayOf(new Date()));if(TE)J.view.dispatch({selection:{anchor:TE.to},effects:EditorView.scrollIntoView(TE.to,{y:'center'})});
   let kept=null;try{kept=JSON.parse(localStorage.getItem('journal.tabs')||'null')}catch(x){}T.restoring=true;
-  T.list=[{id:++T.seq,path:JMD,kind:'journal'}];tabAct(T.list[0],{focus:false});wireVault();wireCal();phoneInit();foldRestore(J.view,JMD);
+  T.list=[{id:++T.seq,path:JMD,kind:'journal'}];tabAct(T.list[0],{focus:false});wireVault();wireCal();phoneInit();JMED.init();foldRestore(J.view,JMD);
   if(!PHONE)J.view.focus();else if(J.view.state.doc.toString()!==J.saved)saveSoon();sideDraw();setInterval(()=>topDraw(),60000);await vList();await tabsRestore(kept);J.booted=true;JSEC.opened();if(PHONE){requestAnimationFrame(()=>requestAnimationFrame(snapDone));setTimeout(()=>{const v=J.view;if(v&&!v.hasFocus&&v.state.selection.main.head===0)snapTake()},1500)}}
 /* ==================== the clipboard page (Journal for Android): everything copied, in Journal or (with the copy
    catcher on) in any app, newest first, by day. A tap copies one again; ⋮ or a long press: show it whole (to copy a

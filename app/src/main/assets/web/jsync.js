@@ -1,4 +1,5 @@
-// Journal sync (PC 1.4.0, phone 1.9.0; PC 1.5.0, phone 1.11.0: quicker, its state on the right, where you last wrote goes across): the PC's and the phone's journals kept the same through a folder that Syncthing
+// Journal sync (PC 1.4.0, phone 1.9.0; PC 1.5.0, phone 1.11.0: quicker, its state on the right, where you last wrote goes across;
+// PC 1.6.0, phone 1.12.0: videos and voice notes added in Journal travel as pictures do): the PC's and the phone's journals kept the same through a folder that Syncthing
 // shares between them. Each device writes only its own file there (<Label>-<id>.jsync: all its writing as text, which
 // pictures it has, and which of them it has put in files/<id>/ for the others to take), so Syncthing never has two
 // devices changing one file. Each device reads the others' files and merges what changed since it last merged them
@@ -147,7 +148,8 @@ const JSY = (() => {
   }
 
   /* ---------- the engine ---------- */
-  const TXT = /\.(md|canvas)$/i, BIN = /\.(png|jpe?g|gif|webp|svg|bmp)$/i, DAY = 864e5;
+  // files: pictures; videos and voice notes made in Journal (vid-…, voice-…), not a transcript's audio, which stays on its device
+  const TXT = /\.(md|canvas)$/i, BIN = /\.(png|jpe?g|gif|webp|svg|bmp)$|(^|\/)(vid|voice)-[^/]*\.(mp4|m4v|mov|webm|3gp|mkv|m4a|aac|mp3|ogg|opus|wav|amr)$/i, DAY = 864e5;
   const SY = { on: false, info: null, busy: false, again: false, edit: 0, wrote: '', prev: undefined, seen: new Map(), bases: new Map(), cache: new Map(),
     last: 0, lastFrom: '', err: '', errShown: '', timer: 0, started: false, log: [] };
   const S = () => J.host && J.host.sync;

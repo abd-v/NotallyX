@@ -9,6 +9,9 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
+    <!-- Voice notes in the journal (1.12.0): asked for the first time one is recorded -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
     <!-- The clipboard page says which app a copy came from: Journal may see the names of the apps on the phone's home screen -->
     <queries>
         <intent>
@@ -69,6 +72,13 @@
             android:taskAffinity="com.abdulrahman.journal.clip"
             android:theme="@style/Theme.Journal.Clip"
             android:windowSoftInputMode="stateUnchanged|adjustNothing" />
+
+        <!-- A video in the journal, played full screen (Player.kt, 1.12.0) -->
+        <activity
+            android:name=".Player"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection"
+            android:exported="false"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
 
         <!-- A transcript's audio playing (AuService.kt): Journal kept running with the player's notification -->
         <service

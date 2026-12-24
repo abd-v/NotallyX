@@ -1,5 +1,6 @@
 package com.abdulrahman.journal
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -7,10 +8,12 @@ import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.provider.Settings
 import android.util.Base64
@@ -29,6 +32,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.window.OnBackInvokedDispatcher
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
 import java.io.File
@@ -48,7 +52,7 @@ import java.util.concurrent.Executors
  * the journal through [Bridge]; the files live in the app (see [Vault]). Back closes what is open on the page first.
  */
 class MainActivity : Activity() {
-    private lateinit var web: WebView
+    private lateinit var web: JWeb
     private lateinit var vault: Vault
     private lateinit var sync: Sync
     private var pickCallback: ValueCallback<Array<Uri>>? = null
@@ -57,12 +61,17 @@ class MainActivity : Activity() {
     private var pageReady = false // the page has loaded: what is said to it before then waits ([js])
     private val later = mutableListOf<String>()
     private var kbWanted = false // the page asked for the keyboard (1.11.0: opening where you go on typing)
+    private var rec: Media.Rec? = null // a voice note being recorded (1.12.0)
+    private var trAwake = false // a transcript keeps the screen on (keepAwake)
 
     // the transcript audio player (AuService.kt) telling the page what it does
     private val auTell: (String) -> Unit = { s -> web.evaluateJavascript("window.jAu&&jAu($s)", null) }
 
     // a copy made while Journal is in front (on its page, or in a window beside it) goes to the clipboard page at once
-    private val clipWatch = ClipboardManager.OnPrimaryClipChangedListener { Clips.takeNow(this, getString(R.string.app_name)) }
+    private val clipWatch = ClipboardManager.OnPrimaryClipChangedListener {
+        Clips.takeNow(this, getString(R.string.app_name))
+        clipTell()
+    }
 
     companion object {
         const val HOST = "journal.local"
@@ -72,6 +81,8 @@ class MainActivity : Activity() {
         private const val IMPORT = 3
         private const val IMPORT_TR = 4
         private const val SYNC_TREE = 5
+        private const val PICK_MEDIA = 6
+        private const val MIC = 7
         private val BAR = Color.rgb(0x26, 0x26, 0x26)
         private val MIME = mapOf(
             "html" to "text/html", "js" to "text/javascript", "css" to "text/css", "json" to "application/json",
@@ -81,7 +92,8 @@ class MainActivity : Activity() {
             "canvas" to "application/json", "transcript" to "application/json",
             "m4a" to "audio/mp4", "mp4" to "audio/mp4", "aac" to "audio/aac", "mp3" to "audio/mpeg", "wav" to "audio/wav",
             "ogg" to "audio/ogg", "oga" to "audio/ogg", "opus" to "audio/ogg", "flac" to "audio/flac", "webm" to "audio/webm",
-            "mka" to "audio/x-matroska",
+            "mka" to "audio/x-matroska", "amr" to "audio/amr",
+            "mov" to "video/quicktime", "m4v" to "video/mp4", "3gp" to "video/3gpp", "mkv" to "video/x-matroska",
         )
     }
 
@@ -94,7 +106,9 @@ class MainActivity : Activity() {
 
         val root = FrameLayout(this)
         root.setBackgroundColor(BAR)
-        web = WebView(this)
+        web = JWeb(this)
+        // a picture, GIF or video from the keyboard's picture insert (1.12.0): into the journal where the cursor is
+        web.onContent = { uri, type, done -> bringMedia(listOf(uri to type), done) }
         web.setBackgroundColor(Color.rgb(0x1e, 0x1e, 0x1e))
         root.addView(web, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         setContentView(root)
@@ -167,6 +181,7 @@ class MainActivity : Activity() {
     }
 
     override fun onPause() {
+        if (rec?.on == true) recEnd(true, "left") // a voice note being recorded is kept as it is when Journal leaves the screen
         Clips.journalShown = false
         clips?.removePrimaryClipChangedListener(clipWatch)
         // what is written is saved before Journal leaves the screen (and the page notes when it left, so coming back
@@ -189,6 +204,7 @@ class MainActivity : Activity() {
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) Clips.takeNow(this, null)
+        if (hasFocus) clipTell()
         if (hasFocus && kbWanted) showKeyboard()
     }
 
@@ -272,7 +288,7 @@ class MainActivity : Activity() {
                 if (path.startsWith("vault/")) {
                     val f = vault.file(path.removePrefix("vault/"))
                     val mime = mimeOf(f.name)
-                    if (mime.startsWith("audio/")) media(f, mime, request.requestHeaders) else WebResourceResponse(mime, null, FileInputStream(f))
+                    if (mime.startsWith("audio/") || mime.startsWith("video/")) media(f, mime, request.requestHeaders) else WebResourceResponse(mime, null, FileInputStream(f))
                 } else {
                     require(!path.split('/').contains("..")) { "bad path" }
                     val text = path.endsWith(".html") || path.endsWith(".js") || path.endsWith(".css")
@@ -447,6 +463,13 @@ class MainActivity : Activity() {
                 val uris = if (clip != null) Array(clip.itemCount) { clip.getItemAt(it).uri } else data.data?.let { arrayOf(it) }
                 cb.onReceiveValue(uris)
             }
+            PICK_MEDIA -> {
+                // the pictures and videos picked (in the order picked), or none
+                val clip = data?.clipData
+                val uris = if (resultCode != RESULT_OK || data == null) emptyList()
+                else if (clip != null) (0 until clip.itemCount).mapNotNull { clip.getItemAt(it).uri } else listOfNotNull(data.data)
+                bringMedia(uris.map { it to null })
+            }
             EXPORT -> {
                 val uri = data?.data ?: return
                 if (resultCode != RESULT_OK) return
@@ -496,6 +519,123 @@ class MainActivity : Activity() {
                 }
             }
         }
+    }
+
+    // ---- 1.12.0: pictures, videos and voice notes (Media.kt; the page's side is jmedia.js) ----
+
+    /** Pictures and videos from the gallery: the phone's photo picker (Android 13 and newer), else its file picker. */
+    private fun pickMedia() {
+        val files = Intent(Intent.ACTION_GET_CONTENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "*/*"
+            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("image/*", "video/*"))
+            putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+        }
+        val gallery = if (Build.VERSION.SDK_INT >= 33) {
+            Intent(MediaStore.ACTION_PICK_IMAGES).putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, minOf(50, MediaStore.getPickImagesMaxLimit()))
+        } else files
+        for (i in listOf(gallery, files)) {
+            try {
+                startActivityForResult(i, PICK_MEDIA)
+                return
+            } catch (e: ActivityNotFoundException) {
+            }
+        }
+        say("This phone has no gallery to pick from")
+        js("window.jMediaIn&&jMediaIn({cancel:true})")
+    }
+
+    /** What was copied, if it is a picture or a video: into the journal (the bar's Paste, or a paste with nothing else in it). */
+    private fun clipMedia() {
+        val clip = try { clips?.primaryClip } catch (e: Exception) { null }
+        val list = Media.clipUris(clip)
+        if (list.isEmpty()) {
+            say("Nothing copied is a picture or a video")
+            js("window.jMediaIn&&jMediaIn({cancel:true})")
+            return
+        }
+        bringMedia(list)
+    }
+
+    /** The page's Paste button shows while a picture or a video is on the clipboard. */
+    private fun clipTell() {
+        val has = try { Media.clipHas(clips?.primaryClipDescription) } catch (e: Exception) { false }
+        js("window.jClipMedia&&jClipMedia($has)")
+    }
+
+    /**
+     * Pictures and videos copied into attachments, one after another (a large video takes a moment: the page says so), then
+     * handed to the page, which writes their lines where they were asked for ([done]: the keyboard's file may be let go).
+     */
+    private fun bringMedia(list: List<Pair<Uri, String?>>, done: (() -> Unit)? = null) {
+        if (list.isEmpty()) {
+            js("window.jMediaIn&&jMediaIn({cancel:true})")
+            return
+        }
+        io.execute {
+            val refs = JSONArray()
+            var err: String? = null
+            try {
+                val size = list.sumOf { maxOf(0L, Media.sizeOf(this, it.first)) }
+                if (size > 12_000_000L) say(if (list.size > 1) "Adding ${list.size} files…" else "Adding the video…")
+                for ((u, hint) in list) {
+                    try {
+                        val ref = Media.bringIn(this, vault, u, hint)
+                        if (ref != null) refs.put(ref) else err = "That isn’t a picture or a video"
+                    } catch (e: Exception) {
+                        vault.log("media: $e")
+                        err = "It could not be added: ${e.message ?: e}"
+                    }
+                }
+            } finally {
+                done?.invoke()
+            }
+            val o = JSONObject().put("refs", refs)
+            if (err != null) o.put("err", err)
+            js("window.jMediaIn&&jMediaIn($o)")
+        }
+    }
+
+    /** A voice note: the microphone asked for the first time, then recording (the page shows its sheet once it hears 'on'). */
+    private fun recBegin() {
+        if (rec?.on == true) return
+        if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), MIC)
+            return
+        }
+        try {
+            if (Au.playing) Au.pause(this)
+            val r = rec ?: Media.Rec(this, vault).also { rec = it }
+            r.start()
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            js("window.jRec&&jRec({state:'on'})")
+        } catch (e: Exception) {
+            vault.log("rec: $e")
+            js("window.jRec&&jRec(${JSONObject().put("state", "err").put("e", e.message ?: e.toString())})")
+        }
+    }
+
+    /** The voice note stopped: kept (its line goes into the journal) or thrown away. [why] 'left': Journal left the screen. */
+    private fun recEnd(keep: Boolean, why: String?) {
+        val r = rec ?: return
+        if (!r.on) return
+        if (!trAwake) window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        val o = try {
+            val k = r.stop(keep)
+            if (k == null) JSONObject().put("state", "off")
+            else JSONObject().put("state", "done").put("ref", k.first).put("ms", k.second).also { if (why != null) it.put("why", why) }
+        } catch (e: Exception) {
+            vault.log("rec: $e")
+            JSONObject().put("state", "err").put("e", e.message ?: e.toString())
+        }
+        js("window.jRec&&jRec($o)")
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != MIC) return
+        if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) recBegin()
+        else js("window.jRec&&jRec({state:'denied'})")
     }
 
     /** A transcript made on the PC: kept by [Vault.bringInTranscript]; the page then opens it (or says why it could not). */
@@ -561,7 +701,9 @@ class MainActivity : Activity() {
 
         /** While a transcript plays, the screen stays on (it is being read along). */
         @JavascriptInterface fun keepAwake(on: Boolean) = runOnUiThread {
-            if (on) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            trAwake = on
+            if (on) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            else if (rec?.on != true) window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) // a voice note recording keeps it on
         }
 
         // ---- a transcript's audio (1.9.0): played by the phone (AuService.kt), on with the screen off and in other apps ----
@@ -635,6 +777,36 @@ class MainActivity : Activity() {
         @JavascriptInterface fun syncDel(name: String): String = synced { sync.del(name) }
 
         // ---- the clipboard page ----
+        // ---- 1.12.0: pictures, videos and voice notes (answers come back through jMediaIn, jMediaInfo and jRec) ----
+        @JavascriptInterface fun mediaPick() = runOnUiThread { pickMedia() }
+
+        @JavascriptInterface fun mediaClipHas(): Boolean = try { Media.clipHas(clips?.primaryClipDescription) } catch (e: Exception) { false }
+
+        @JavascriptInterface fun mediaClipIn() = runOnUiThread { clipMedia() }
+
+        /** A video's first frame and length, a voice note's length: told to the page by jMediaInfo(path, info). */
+        @JavascriptInterface fun mediaInfo(path: String) {
+            io.execute {
+                val o = try { Media.info(vault, path) } catch (e: Exception) { JSONObject().put("e", e.message ?: e.toString()) }
+                js("window.jMediaInfo&&jMediaInfo(${JSONObject.quote(path)},$o)")
+            }
+        }
+
+        /** A video played full screen ([Player]). */
+        @JavascriptInterface fun mediaPlay(path: String, title: String) = runOnUiThread {
+            try {
+                startActivity(Intent(this@MainActivity, Player::class.java).putExtra(Player.PATH, path).putExtra(Player.TITLE, title))
+            } catch (e: Exception) {
+                say("The video could not be opened")
+            }
+        }
+
+        @JavascriptInterface fun recStart() = runOnUiThread { recBegin() }
+
+        @JavascriptInterface fun recStop(keep: Boolean) = runOnUiThread { recEnd(keep, null) }
+
+        @JavascriptInterface fun recLevel(): Double = rec?.level() ?: 0.0
+
         @JavascriptInterface fun clipList(): String = answer { Clips.list(this@MainActivity) }
 
         @JavascriptInterface fun clipCopy(id: String): String = answer { Clips.copy(this@MainActivity, id) }

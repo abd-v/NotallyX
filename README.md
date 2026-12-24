@@ -152,3 +152,45 @@ compatible with the colour sections", and "improve the system of syncing between
 How it is kept: `assets/web/jsec.js` (the same file in the PC page) does the sections, opening place, folding and jump
 button; `jsync.js` carries where you last wrote; the page's few hooks into it are added by the PC source's
 `sections/patch.py`. Tested with made-up journals only, in Chrome; not yet on a real phone.
+
+## Pictures, videos, voice notes, sections as blocks, a simpler bar (1.12.0, PC 1.6.0)
+
+Asked for: "add image pasting too. Where you can make image groups that can be scrolled through horizontally, the one you
+land on is stored", "Add voice recording too", "Add adding videos too, with the same grouping functionality", "The colour
+sections are more like the date sections, like text blocks", "Make them more accessible too they are a vital feature",
+"Make things like undo more accessible too", and "make the whole UI much simpler, bigger buttons and systems for important
+things, make everything important much more accessible".
+
+- **Pictures and videos**: each is a line of its own, `![](attachments/…)`, as on the PC. Lines one after another (no empty
+  line between) make a **group**: a strip you swipe through sideways, with dots and "2 / 5". The group opens on the one you
+  last landed on (kept on each device, localStorage `journal.mland`). Adding several at once makes a group; **+** at a
+  group's end adds to it. A long press on one: open it large or play it, move it left or right, take it out of the group,
+  paste the copied picture into the group, or take it out of the entry (the file is kept; Undo brings it back).
+- **Adding them**: **Media** on the bar (the phone's photo picker, several at once, pictures and videos); **Paste** on the
+  bar, shown while a picture or video is copied (also a paste with nothing else in it); the keyboard's own picture insert
+  (Gboard's GIFs and stickers, Samsung's keyboard clipboard), as `JWeb.kt` tells the keyboard the journal takes pictures.
+  Pictures are named `img-…` as before, videos `vid-YYYYMMDD-HHMMSS-xxxx.<ext>`, copied whole (a large one says "Adding the
+  video…"). A video shows its first frame and length (made once by the phone, kept in `.thumbs`, never synced); a tap plays
+  it full screen (`Player.kt`).
+- **Voice notes**: **Voice** on the bar records (the microphone is asked for the first time); a sheet shows the time and
+  level, with Cancel and Done. Done writes `![Voice note](attachments/voice-YYYYMMDD-HHMMSS.m4a)` under the cursor (AAC,
+  mono, 96 kbit/s, about 0.7 MB a minute). It is drawn as a small player (play, pause, seek, time), played by the phone's
+  own player (on with the screen off, in the notification). Leaving Journal while recording stops it and keeps it.
+- **Sync**: files named `vid-…` and `voice-…` now travel with the sync like pictures (both directions). Other audio
+  (a transcript's) still does not.
+- **Colour sections as blocks**: each section is drawn as a block in its colour that you write inside (a light tint, a
+  thin border, a coloured edge on the left, its name at the top in its colour), like the day boxes. The text in
+  Journal.md is unchanged (`### {g} Name`), so sections already written show as blocks too.
+- **Sections in reach**: at the end of the day you are in, a row of chips of your kinds (the day's own first, then the
+  most used): a tap goes on with that section in that day, or starts it there; **+ New** starts a new kind. **Section**
+  on the bar opens the picker as § did.
+- **A simpler bar**: one row of big named buttons, Undo, Redo, Section, Media, Voice (Paste when something is copied),
+  and **More**, which opens a second row with every other tool the bar had (nothing removed; More stays open or closed as
+  you left it). A two-finger tap on the text undoes, a three-finger tap redoes.
+
+How it is kept: `assets/web/jmedia.js` (the same file in the PC page) draws groups, videos and voice notes and runs the
+bar; `jsec.js` draws the section blocks and chips; `Media.kt` brings files in, makes first frames, records;
+`JWeb.kt` takes the keyboard's pictures; `Player.kt` plays videos; `MainActivity.kt` (the `media*` and `rec*` bridge
+methods; answers through `jMediaIn`, `jMediaInfo`, `jClipMedia`, `jRec`); `Vault.list` lists `vid-`/`voice-` files so
+the sync sees them. The page's hooks are added by the PC source's `media/patch.py`. Tested in Chrome with made-up files
+and a fake phone bridge (`test/media/host.mjs` in the PC source); not yet on a real phone.
