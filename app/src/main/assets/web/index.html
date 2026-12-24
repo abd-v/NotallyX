@@ -325,7 +325,7 @@ body.phone.k-journal #main,body.phone.k-note #main{padding-bottom:48px}
 body.phone.k-journal #kb,body.phone.k-note #kb{display:flex}
 #kb button{flex:none;min-width:42px;height:42px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:600 15px var(--font);display:grid;place-items:center;padding:0 6px}
 #kb button:active{background:#ffffff18;color:var(--ink)}#kb i{flex:none;width:1px;height:22px;background:var(--line);margin:0 3px}
-body.phone.k-note #kb [data-k=entry],body.phone.k-note #kb [data-k=col]{display:none}
+body.phone.k-note #kb [data-k=sec],body.phone.k-note #kb [data-k=entry],body.phone.k-note #kb [data-k=col]{display:none}
 @media (hover:none){.tab .tx{opacity:1}}
 #snap{position:fixed;inset:0;z-index:44;display:flex;flex-direction:column;background:var(--bg);pointer-events:none}
 #snap #tabs{flex:none}#snap .snapc{flex:1;min-height:0;position:relative;margin-bottom:48px}#snap #col{visibility:visible}
@@ -550,6 +550,7 @@ body.phone .trp .trw{width:auto;margin:0 10px}
 <div id="zm"></div><div id="bdrop"></div>
 <script src="jhost-android.js"></script>
 <script src="cm.js"></script>
+<script src="jsec.js"></script>
 <script>
 'use strict';
 const {undo,redo,EditorSelection,RangeSetBuilder,ViewPlugin,codeFolding,foldEffect,unfoldEffect,foldedRanges,foldService,foldable,EditorState,Prec,StateField,StateEffect,Facet,Compartment,EditorView,Decoration,WidgetType,keymap,placeholder,history,historyKeymap,defaultKeymap,indentMore,indentLess,insertNewline,markdown,markdownLanguage,markdownKeymap,syntaxTree,ensureSyntaxTree,indentUnit,Strikethrough,TaskList,search,searchKeymap,highlightSelectionMatches,closeBrackets,closeBracketsKeymap}=CM;
@@ -577,7 +578,7 @@ function entries(D){const was=ENTC.get(D);if(was)return was;const out=[];for(let
   for(let k=0;k<out.length;k++){const e=out[k],nx=out[k+1];e.to=nx?nx.from-1:D.length;e.body=e.hto<e.to?D.sliceString(e.hto+1,e.to):'';e.words=(e.body.match(/[\p{L}\p{N}'’]+/gu)||[]).length;e.tags=[...new Set([...e.body.matchAll(TAGRE)].map(m=>m[2].toLowerCase()))]}
   ENTC.set(D,out);return out}
 const entryAt=(D,pos)=>{let r=null;for(const e of entries(D)){if(e.from<=pos)r=e;else break}return r};
-const shown=e=>(!J.filter.c||e.c===J.filter.c)&&(!J.filter.tag||e.tags.includes(J.filter.tag))&&(!J.filter.q||(e.date+' '+e.title+' '+e.body).toLowerCase().includes(J.filter.q.toLowerCase()));
+const shown=e=>JSEC.shown(e)&&(!J.filter.c||e.c===J.filter.c)&&(!J.filter.tag||e.tags.includes(J.filter.tag))&&(!J.filter.q||(e.date+' '+e.title+' '+e.body).toLowerCase().includes(J.filter.q.toLowerCase()));
 /* ---------- drawing Markdown as Obsidian does: what it means shows; its marks show (faint) only where the cursor is ---------- */
 const MAINF=Facet.define({combine:v=>v.some(Boolean)}),READF=Facet.define({combine:v=>v.some(Boolean)});
 class JW extends WidgetType{constructor(k,o){super();this.k=k;this.o=o||{};this.s=JSON.stringify(this.o)}eq(x){return x.k===this.k&&x.s===this.s}
@@ -611,7 +612,7 @@ function decos(st){const D=st.doc,main=st.facet(MAINF),reading=st.facet(READF),t
   const mk=(a,b,show)=>{if(b<=a)return;if(show)mark(a,b,'we-mk');else out.push(Decoration.replace({}).range(a,b))};
   const E=main?entries(D):[],EH=new Set(E.map(e=>e.line)),co=new Set(),fd=new Set();foldedRanges(st).between(0,D.length,a=>{fd.add(a)});
   tree.iterate({enter:n=>{const nm=n.name;let m;
-    if((m=/^ATXHeading(\d)$/.exec(nm))){const ln=D.lineAt(n.from);if(EH.has(ln.number))return false;line(n.from,'we-h'+m[1]);const h=n.node.getChild('HeaderMark');if(h)mk(h.from,Math.min(h.to+1,ln.to),curL.has(ln.number));return}
+    if((m=/^ATXHeading(\d)$/.exec(nm))){const ln=D.lineAt(n.from);if(EH.has(ln.number)||JSEC.isSec(ln.text))return false;line(n.from,'we-h'+m[1]);const h=n.node.getChild('HeaderMark');if(h)mk(h.from,Math.min(h.to+1,ln.to),curL.has(ln.number));return}
     if(nm==='FencedCode'||nm==='CodeBlock'){for(let p=n.from;p<=n.to;){const L=D.lineAt(p);line(L.from,'we-pre');p=L.to+1}code.push([n.from,n.to]);return false}
     if(nm==='InlineCode'){code.push([n.from,n.to]);const sh=on(n.from,n.to);const cm=n.node.getChildren('CodeMark');mark(cm.length?cm[0].to:n.from,cm.length>1?cm[cm.length-1].from:n.to,'we-code');for(const c of cm)mk(c.from,c.to,sh);return false}
     if(nm==='StrongEmphasis'||nm==='Emphasis'||nm==='Strikethrough'){const t=D.sliceString(n.from,n.to);if(nm==='Emphasis'&&/^\*[a-z]:/.test(t))return;
@@ -650,6 +651,7 @@ function decos(st){const D=st.doc,main=st.facet(MAINF),reading=st.facet(READF),t
   if(PHONE&&main&&E.some(e=>e.date===td)&&!D.line(1).text.trim()&&D.lines>1)line(0,'jlead');
   if(PHONE&&main&&!E.some(e=>e.date===td)&&!D.line(1).text.trim()){out.push(Decoration.widget({widget:new JW('ghost',{date:td}),block:true,side:-1}).range(0));line(0,'jghost');BX.unshift({date:td,from:0,to:D.line(1).to,c:''})}
   if(main)J.boxes=BX;
+  if(main)JSEC.deco(st,E,out,folded,R,curL,line,mk);
   for(const h of hidR)out.push(wid('hid',{n:h.n},true).range(h.from,h.to));
   const keepW=d=>d.value.widget&&(d.value.widget.k==='hid'||d.value.widget.k==='fold');
   const kept=hidR.length||folded.length?out.filter(d=>keepW(d)||!hidR.some(h=>d.from<=h.to&&d.to>=h.from)&&!folded.some(([a,b])=>d.from>=a&&d.from<=b)):out;
@@ -753,7 +755,7 @@ function zoomText(d){const f=Math.max(12,Math.min(26,(parseFloat(getComputedStyl
 function saveSoon(){clearTimeout(J.t);J.t=setTimeout(saveNow,500)}
 async function saveNow(){clearTimeout(J.t);const t=J.view.state.doc.toString();if(t===J.saved)return true;try{if(J.host)await J.host.save(t);else localStorage.setItem('journal.text',t);J.saved=t;return true}catch(x){toast('Not saved: '+(x.message||x));return false}}
 addEventListener('beforeunload',()=>{if(J.host)return;try{for(const t of T.list)if(t.kind==='note')noteSaveNow(t);if(J.view)localStorage.setItem('journal.text',J.view.state.doc.toString());if(CV.loaded)localStorage.setItem('journal.canvas',JSON.stringify(CV.data))}catch(x){}});
-function mainState(text){if(PHONE)text=dayOrder(text);return EditorState.create({doc:text,selection:{anchor:0},extensions:[MAINF.of(true),leftOff,ghostGo,leadInput,...(PHONE?[BOXP]:[]),search({top:true}),outl(),...mdExt([...OUTK,{key:'Shift-ArrowRight',run:shiftRight},...CK.map((c,i)=>({key:'Alt-'+(i+1),run:colourHere(c)})),{key:'Alt-0',run:colourHere('')}]),
+function mainState(text){if(PHONE)text=dayOrder(text);return EditorState.create({doc:text,selection:{anchor:0},extensions:[MAINF.of(true),JSEC.ext(),leftOff,ghostGo,leadInput,...(PHONE?[BOXP]:[]),search({top:true}),outl(),...mdExt([...OUTK,{key:'Shift-ArrowRight',run:shiftRight},...CK.map((c,i)=>({key:'Alt-'+(i+1),run:colourHere(c)})),{key:'Alt-0',run:colourHere('')}]),
   EditorView.updateListener.of(u=>{if(u.docChanged){saveSoon();sideSoon()}else if(u.selectionSet)sideSoon()}),EditorView.contentAttributes.of({'aria-label':'Journal'})]})}
 /* ==================== the canvas (Ctrl+G): Obsidian's JSON Canvas, kept as Journal.canvas beside the journal ====================
    Text cards (written with the same editor: double-click or Enter), pictures (paste, drop, or the picture button), groups (G
@@ -1296,7 +1298,7 @@ function setOpen(){$('#set').classList.add('on');setDraw();const a=$('#set .box'
 function setClose(){if(!$('#set').classList.contains('on'))return;$('#set').classList.remove('on');tabFocus(T.cur)}
 function setDraw(){const fams=[...FONTS.fam.keys()].sort(),fs=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||16,opts=[...fams,...SYSF.filter(f=>!fams.includes(f))];
   const row=(k,lab,sm,ph)=>`<div class="row"><div class="lab">${lab}<small>${sm}</small></div><input class="ft" data-k="${k}" list="fontl" spellcheck="false" placeholder="${ph}" value="${esc(SET[k]||'')}" style="${SET[k]?'font-family:'+esc(fq(SET[k]))+',var(--font)':''}"></div>`;
-  const keys=[['Ctrl+X','The files on the left (with text selected: cut)'],['Ctrl+S','The right section'],['Ctrl+O','Open a file by its name'],['Ctrl+N','A new note'],['Ctrl+W · Ctrl+Shift+T','Close a tab · bring it back'],['Ctrl+Tab','The next tab (Ctrl+Shift+Tab: back)'],['Ctrl+= · Ctrl+− · Ctrl+0','Zoom (or Ctrl+wheel)'],['Shift+→','A new entry (on an empty line)'],['Ctrl+G','The journal’s canvas'],['Ctrl+Shift+D','The calendar (arrows, Enter · Shift+click a day: another entry)'],['Ctrl+↑ · Ctrl+↓','Fold · unfold a list item or heading'],['Ctrl+Shift+↑ · ↓','Move it, with what is under it'],['Tab · Shift+Tab','Nest a list item · take it out'],['Ctrl+. · Esc','Zoom in on an item (or click its bullet) · out'],['Ctrl+A','The item, then its list, then all'],['Ctrl+Shift+F','Search: the entries (in the journal) · everything (in a note)'],['Ctrl+,','Settings']];
+  const keys=[['Ctrl+X','The files on the left (with text selected: cut)'],['Ctrl+S','The right section'],['Ctrl+O','Open a file by its name'],['Ctrl+N','A new note'],['Ctrl+W · Ctrl+Shift+T','Close a tab · bring it back'],['Ctrl+Tab','The next tab (Ctrl+Shift+Tab: back)'],['Ctrl+= · Ctrl+− · Ctrl+0','Zoom (or Ctrl+wheel)'],['Shift+→','A new entry (on an empty line)'],['Alt+S','A colour section in the day: 1–9 a kind you have, or name a new one (its chip on the right: only that kind)'],['Ctrl+G','The journal’s canvas'],['Ctrl+Shift+D','The calendar (arrows, Enter · Shift+click a day: another entry)'],['Ctrl+↑ · Ctrl+↓','Fold · unfold a list item or heading'],['Ctrl+Shift+↑ · ↓','Move it, with what is under it'],['Tab · Shift+Tab','Nest a list item · take it out'],['Ctrl+. · Esc','Zoom in on an item (or click its bullet) · out'],['Ctrl+A','The item, then its list, then all'],['Ctrl+Shift+F','Search: the entries (in the journal) · everything (in a note)'],['Ctrl+,','Settings']];
   $('#set .box').innerHTML=`<div class="sth">Settings<button type="button" data-a="x" title="Close (Esc)">${IC.x}</button></div>
   <h3>Fonts</h3>${row('text','Text','What you write in','Default · Segoe UI')}${row('head','Headings','Titles and # headings','The same as the text')}${row('code','Code and dates','`code`, maths source, times','Default · IBM Plex Mono')}
   <datalist id="fontl">${opts.map(f=>`<option value="${esc(f)}">`).join('')}</datalist>
@@ -1322,7 +1324,7 @@ function appZoomStep(d){const n=d>0?ZS.find(x=>x>ZM+1e-6):[...ZS].reverse().find
 /* ---------- the tray (the hidden icons): the ✕ saves and hides; it shows again at once ---------- */
 window.jClose=async()=>{await saveAll();if(J.host){if(H('hideNow'))J.host.hideNow();else J.host.closeNow()}};
 window.jQuit=async()=>{await saveAll();if(J.host)J.host.closeNow()};
-window.jShown=()=>{if(!J.view)return;topDraw();vList();if(!PHONE)tabFocus(T.cur);else if(AWAY.at&&Date.now()-AWAY.at>AWAY.ms)phoneFront();AWAY.at=0};
+window.jShown=()=>{if(!J.view)return;topDraw();vList();if(JSEC.shownAgain(AWAY.at)){}else if(!PHONE)tabFocus(T.cur);AWAY.at=0};
 window.jNewEntry=()=>{qsClose(false);setClose();tabAct(T.list[0]);newEntry()};
 addEventListener('blur',()=>{saveAll()});
 
@@ -1446,6 +1448,7 @@ function wireCal(){const el=$('#side .cal');$('#col').addEventListener('scroll',
    writing tools sit above the keyboard; the canvas pans with a finger and zooms with two ==================== */
 const PHONE=!!(J.host&&J.host.mobile)||/[?&]phone\b/.test(location.search);
 const KB=[['entry','Today’s section: where you left off, or a new one',svg('<rect x="2.3" y="3" width="11.4" height="10.7" rx="1.8"/><path d="M2.3 6.6h11.4M8 8.4v3.6M6.2 10.2h3.6"/>',18)],
+  ['sec','A colour section in the day (health, study…)',svg('<circle cx="3.6" cy="4.6" r="1.5"/><path d="M7.2 4.6h6.3"/><circle cx="3.6" cy="11.4" r="1.5"/><path d="M7.2 11.4h6.3"/>',18)],
   ['undo','Undo',svg('<path d="M5.5 5.5H10a3.5 3.5 0 0 1 0 7H6.5M5.5 5.5l2.5-2.5M5.5 5.5L8 8"/>',18)],['redo','Redo',svg('<path d="M10.5 5.5H6a3.5 3.5 0 0 0 0 7h3.5M10.5 5.5L8 3M10.5 5.5L8 8"/>',18)],'|',
   ['out','Out a level (Shift+Tab)',svg('<path d="M13.5 4h-7M13.5 8h-5M13.5 12h-7M5 6L3 8l2 2"/>',18)],['in','In a level (Tab)',svg('<path d="M13.5 4h-7M13.5 8h-5M13.5 12h-7M3 6l2 2-2 2"/>',18)],
   ['up','Move it up, with what is under it',svg('<path d="M8 13V3M4.5 6.5L8 3l3.5 3.5"/>',18)],['down','Move it down',svg('<path d="M8 3v10M4.5 9.5L8 13l3.5-3.5"/>',18)],
@@ -1455,7 +1458,7 @@ const KB=[['entry','Today’s section: where you left off, or a new one',svg('<r
   ['b','Bold','<b style="font:800 16px var(--font)">B</b>'],['i','Italic','<i style="font:italic 600 16px Georgia,serif;width:auto;height:auto;background:none;margin:0">I</i>'],['hl','Highlight','<span style="background:var(--hl);border-radius:3px;padding:0 4px;font:600 13px var(--font);color:var(--ink)">==</span>'],
   ['link','A [[link]] to a note','<span style="font:600 13px var(--mono)">[[ ]]</span>'],['pic','A picture',svg('<rect x="2" y="3" width="12" height="10" rx="2"/><circle cx="6" cy="6.5" r="1.1"/><path d="M2.6 12l3.4-3.4 2.5 2.5 2-2 3 3"/>',18)],
   ['col','The entry’s colour',svg('<circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/>',18)]];
-function kbRun(k){const v=activeView();if(k==='entry'){tabAct(T.list[0],{focus:false});newEntry();return}if(!v)return;
+function kbRun(k){const v=activeView();if(k==='sec'){JSEC.pick();return}if(k==='entry'){tabAct(T.list[0],{focus:false});newEntry();return}if(!v)return;
   const run={undo,redo,in:nest(1),out:nest(-1),up:moveBlock(-1),down:moveBlock(1),ul:list(false),ol:list(true),task,b:fmt('**'),i:fmt('*'),hl:fmt('==')}[k];
   if(run){if(k==='in'&&!run(v))indentMore(v);else if(k==='out'&&!run(v))indentLess(v);else if(k!=='in'&&k!=='out')run(v);v.focus();return}
   if(k==='h'){const L=v.state.doc.lineAt(v.state.selection.main.head),m=/^(#{1,6})\s/.exec(L.text),lv=m?m[1].length:0;if(isEntry(v.state,L.text))return;const n=lv===0?1:lv>=3?0:lv+1;v.dispatch({changes:{from:L.from,to:L.from+(m?m[0].length:0),insert:n?'#'.repeat(n)+' ':''}});v.focus();return}
@@ -1526,7 +1529,7 @@ function dayGo(text){const v=J.view;if(!v)return true;const td=dayOf(new Date())
   const D=v.state.doc,h='## '+td,lead=D.line(1).text.trim()==='',at=lead?D.line(1).to:0,insert=lead?'\n'+h+'\n'+f:'\n'+h+'\n'+f+'\n',cur=at+1+h.length+1+f.length;
   v.dispatch({changes:{from:at,insert},selection:{anchor:cur},effects:[...fx,EditorView.scrollIntoView(cur,{y:'center'})]});v.focus();sideDraw();return true}
 // a new day: its empty section shows at the top, ready; it is written into the journal once you go to write in it
-const ghostGo=EditorView.updateListener.of(u=>{if(!PHONE||!u.view.hasFocus||!(u.selectionSet||u.focusChanged))return;const s=u.state,r=s.selection.main;if(!r.empty||s.doc.lineAt(r.head).number!==1||s.doc.line(1).text.trim())return;
+const ghostGo=EditorView.updateListener.of(u=>{if(JSEC.quiet())return;if(!PHONE||!u.view.hasFocus||!(u.selectionSet||u.focusChanged))return;const s=u.state,r=s.selection.main;if(!r.empty||s.doc.lineAt(r.head).number!==1||s.doc.line(1).text.trim())return;
   const td=dayOf(new Date());if(entries(s.doc).some(e=>e.date===td))return;setTimeout(()=>{const v=J.view;if(v&&v.hasFocus&&v.state.selection.main.empty&&v.state.doc.lineAt(v.state.selection.main.head).number===1&&!entries(v.state.doc).some(e=>e.date===td))dayGo()},0)});
 // each day's box, drawn behind the writing (as CodeMirror draws a selection)
 const BXG=16,BXI=10;
@@ -1587,7 +1590,7 @@ addEventListener('keydown',e=>{const mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCas
   if(T.cur&&T.cur.kind==='image'){if(k==='escape'){stop();tabAct(T.prev&&T.list.includes(T.prev)?T.prev:T.list[0])}return}
   if(!mod&&!e.altKey&&(ae===document.body||!ae)&&(k.length===1||k==='enter'||k.startsWith('arrow'))){const v=activeView();if(v)v.focus()}},true);
 function sideShow(on){document.body.classList.toggle('noside',!on);try{localStorage.setItem('journal.side',on?'1':'0')}catch(x){}if(on)sideDraw();measureAll()}
-async function boot(){let text='',canvas='';try{if(J.host){const r=await J.host.load();text=r.text||'';canvas=r.canvas||'';J.dir=r.dir||''}else{text=localStorage.getItem('journal.text')||'';canvas=localStorage.getItem('journal.canvas')||''}}catch(x){toast('The journal could not be read: '+(x.message||x))}
+async function boot(){JSEC.init();let text='',canvas='';try{if(J.host){const r=await J.host.load();text=r.text||'';canvas=r.canvas||'';J.dir=r.dir||''}else{text=localStorage.getItem('journal.text')||'';canvas=localStorage.getItem('journal.canvas')||''}}catch(x){toast('The journal could not be read: '+(x.message||x))}
   text=text.replace(/\r\n?/g,'\n');if(!text.startsWith('\n')&&text.trim())text='\n'+text;   // line 1: the empty line on top, where a new entry begins
   J.saved=text;try{const f=+localStorage.getItem('journal.fs');if(f)document.documentElement.style.setProperty('--fs',f+'px');if(localStorage.getItem('journal.side')==='0')document.body.classList.add('noside');if(localStorage.getItem('journal.nav')!=='1'||PHONE)document.body.classList.add('nonav');if(PHONE)document.body.classList.add('noside');for(const [k,vr] of [['journal.navw','--navw'],['journal.sidew','--sidew']]){const w=+localStorage.getItem(k);if(w)$('#app').style.setProperty(vr,w+'px')}}catch(x){}setApply();if(ZM!==1)appZoom(ZM,true);
   try{CV.data=cvNorm(canvas?JSON.parse(canvas):null);CV.saved=canvas}catch(x){toast('The canvas could not be read; it is kept as it was');CV.data={nodes:[],edges:[]};CV.saved=canvas;CV.broken=true}CV.loaded=!CV.broken;cvApply();
@@ -1596,7 +1599,7 @@ async function boot(){let text='',canvas='';try{if(J.host){const r=await J.host.
   const TE=PHONE?null:entries(J.view.state.doc).find(x=>x.date===dayOf(new Date()));if(TE)J.view.dispatch({selection:{anchor:TE.to},effects:EditorView.scrollIntoView(TE.to,{y:'center'})});
   let kept=null;try{kept=JSON.parse(localStorage.getItem('journal.tabs')||'null')}catch(x){}T.restoring=true;
   T.list=[{id:++T.seq,path:JMD,kind:'journal'}];tabAct(T.list[0],{focus:false});wireVault();wireCal();phoneInit();foldRestore(J.view,JMD);
-  if(!PHONE)J.view.focus();else if(J.view.state.doc.toString()!==J.saved)saveSoon();sideDraw();setInterval(()=>topDraw(),60000);await vList();await tabsRestore(kept);J.booted=true;if(PHONE){phoneFront(true);requestAnimationFrame(()=>requestAnimationFrame(snapDone));setTimeout(()=>{const v=J.view;if(v&&!v.hasFocus&&v.state.selection.main.head===0)snapTake()},1500)}}
+  if(!PHONE)J.view.focus();else if(J.view.state.doc.toString()!==J.saved)saveSoon();sideDraw();setInterval(()=>topDraw(),60000);await vList();await tabsRestore(kept);J.booted=true;JSEC.opened();if(PHONE){requestAnimationFrame(()=>requestAnimationFrame(snapDone));setTimeout(()=>{const v=J.view;if(v&&!v.hasFocus&&v.state.selection.main.head===0)snapTake()},1500)}}
 /* ==================== the clipboard page (Journal for Android): everything copied, in Journal or (with the copy
    catcher on) in any app, newest first, by day. A tap copies one again; ⋮ or a long press: show it whole (to copy a
    part), open its link, delete it (Undo brings it back); search finds any. The phone keeps the list (see Clips.kt). ==================== */

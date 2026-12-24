@@ -28,7 +28,8 @@ The page is `app/src/main/assets/web` (copied from the desktop Journal by `build
 Since 1.4.0 this copy of the page has phone-only changes that the desktop page does not have: each day drawn as a box
 of its own (same-day entries share one box, in the order written, the latest at the bottom); a new day shows an empty
 section ready for writing (written into Journal.md once you write in it); a tap on a day's date goes back to where you
-left off in that day; the app opens at the top with the keyboard down; no pixel ripples. Since 1.6.0 it opens faster:
+left off in that day; no pixel ripples. (Up to 1.10.0 the app opened at the top with the keyboard down; since 1.11.0 it
+opens where you can go on writing, with the keyboard up.) Since 1.6.0 it opens faster:
 a copy of the top of the journal (localStorage 'journal.snap') is shown at once while the editor starts, only the visible
 part is parsed first, and KaTeX loads after the first frame. Copying the desktop page over again would undo them.
 
@@ -115,3 +116,39 @@ How it is kept: `AuService.kt` (`Au`: MediaPlayer, MediaSession, the notificatio
 plays, `foregroundServiceType="mediaPlayback"`), `MainActivity.kt` (the `au*` bridge methods, `jAu` / `jAuShow` back to the
 page, `incoming` for files opened or shared), `jhost-android.js` (`jHost.au`), and the page's `NAu` (stands in for an
 `<audio>`) under "an audio transcript page" in `index.html`. Without the phone's player (a browser) an `<audio>` plays as before.
+
+## Colour sections, opening where you go on writing, quicker sync (1.11.0, PC 1.5.0)
+
+Asked for: "subsections in my specific date section, these sections are indicated by colours ... view just them in the form
+of outline in the right", "when I open it, it instantly puts me where I can continue typing, the cursor is put there", "a
+better system for going down paragraphs in a date section ... hide them, or a way to easily scroll down", "make this
+compatible with the colour sections", and "improve the system of syncing between them".
+
+- **Colour sections**: a part of a day kept for one thing (health and gym, study…). In Journal.md a section is a line
+  `### {g} Health & gym` inside an entry (the letter is its colour: r o y g c b p k n) and runs to the next section or the
+  end of the entry, so it syncs and stays readable as plain text. It is drawn as a small coloured label with a thin
+  coloured line down its text; the heading folds with its chevron; tapping its dot renames it or changes its colour
+  (in every day at once, one undo).
+  - Starting one: **§** in the keyboard bar (the phone) or **Alt+S** (the PC) lists the kinds you already have, numbered
+    1–9; pick one, or type a new name (a colour is picked for it, Tab or a dot changes it). If today already has that kind
+    it goes to the end of it to go on writing; otherwise it starts it on the line you are on (or after the day's text).
+  - **On the right** (the PC's side panel; on the phone the drawer on the right): *Sections* lists your kinds as chips with how many
+    days have each; under each day in the list its sections, a tap going to the end of that section. A tap on a chip
+    shows only that kind: other writing folds into one line ("⋯ N words of other writing"), days without it are hidden,
+    and the calendar marks its days. Esc or the chip again shows everything. A long press (right-click) on a chip: go on
+    with it today, rename, colour.
+  - Only the view changes when folding or showing one kind: the text of Journal.md is never changed by it.
+- **Opening where you go on writing**: the app opens (and comes back after 15 minutes away) with the cursor where you last
+  wrote, on the PC or on the phone, whichever was later today (it travels with the sync), else at the end of today's
+  writing. On the phone the keyboard comes up with it (`MainActivity.showKeyboard`, bridge `keyboard()`). The line glows
+  for a moment. If the other device's newer writing arrives in the first seconds, it moves there and says so.
+- **Long days on the phone**: when you come back to a day with a lot written, the earlier paragraphs of each section (and of
+  the writing before the first section) fold into one line, "⋯ N earlier paragraphs", leaving the last three above you;
+  a tap shows them. Scrolled away from where you write, a **Back to writing** button takes you back.
+- **Sync**: the other device's changes are looked for every 2.5 s while Journal is in front (after a short pause in
+  typing), not every 6 s; the side panel shows "Synced 14:05" (a tap syncs now, its tip says when the other device last
+  wrote) or a problem.
+
+How it is kept: `assets/web/jsec.js` (the same file in the PC page) does the sections, opening place, folding and jump
+button; `jsync.js` carries where you last wrote; the page's few hooks into it are added by the PC source's
+`sections/patch.py`. Tested with made-up journals only, in Chrome; not yet on a real phone.

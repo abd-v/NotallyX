@@ -1,0 +1,715 @@
+// Journal: colour sections, opening where you go on typing, and (on the phone) a tidy day. PC 1.5.0, phone 1.11.0.
+// The same file in the PC page and the Android page (app/src/main/assets/web/jsec.js), loaded after cm.js and before the
+// page's own script, which calls it at a few places (JSEC.init, deco, shown, ext, opened, shown…).
+//
+// User, 2026-12-24: "subsections in my specific date section, these sections are indicated by colours ... a whole system,
+// where for example I can view just them in the form of outline in the right ... for example there's a colour section for
+// writing about health and gym stuff like that, and another about other things like studying", "when I open it, it
+// instantly puts me where I can continue typing, the cursor is put there and all", and on the phone "a better system for
+// going down paragraphs in a date section ... hide them, or a way to easily scroll down", "compatible with the colour sections".
+//
+// A section is one line in a day's entry, its colour then its name:   ### {g} Health & gym
+// It runs to the next section or to the end of the entry. Its name is its kind: every day's "Health & gym" is the same
+// kind, and the kinds (their names, their colours) are read from the journal itself, so they sync with it and read well in
+// any Markdown app. Alt+S (the phone: the § button) starts one in the day, or goes on with the day's one of that kind.
+// The right section lists each day's sections under it; a kind's chip there shows only that kind, everywhere.
+// Folding (a section, or the earlier paragraphs of a long day on the phone) only changes what is shown, never the text.
+'use strict';
+const JSEC = window.JSEC = (() => {
+  const { Decoration, WidgetType, EditorView, Prec, keymap, Transaction } = CM;
+  const SECRE = /^### \{([a-z])\}(?:[ \t]+(.*?))?[ \t]*$/;
+  const isSec = t => t.length > 6 && t.charCodeAt(4) === 123 && t.startsWith('### {') && SECRE.test(t);
+  const keyOf = n => String(n || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  const NEWC = ['g', 'b', 'o', 'p', 'c', 'y', 'k', 'r', 'n'];          // colours offered to a new kind, in this order
+  const TIDY_AT = 6, TIDY_KEEP = 3;                                      // a part longer than 6 paragraphs shows its last 3
+  const AWAY_MS = 15 * 60e3, RECENT_MS = 3 * 3600e3;
+  const S = { filter: null, cache: null, tidy: new Map(), reveal: new Set(), lastw: null, peers: new Map(), frontAt: 0,
+    frontRec: null, moved: true, pending: false, awayAt: 0, quietTill: 0, pick: null, inited: false, booted: false };
+  try { S.lastw = JSON.parse(localStorage.getItem('journal.lastw') || 'null') } catch (x) { }
+  const tpad = t => (t || '').padStart(5, '0');
+  const hasFold = () => typeof foldedRanges === 'function';
+
+  /* ---------- the sections, read from the text ---------- */
+  // for a document: its entries, each entry's sections, and the kinds (first used first, so their numbers stay)
+  function parse(D, E) {
+    if (S.cache && S.cache.D === D) return S.cache;
+    E = E || entries(D);
+    const all = [], byE = new Map(), kinds = new Map(), byDate = new Map(), found = new Map();
+    // the section lines, found in the text at once (quicker than line by line), each put in its entry
+    const text = D.toString(), re = /^### \{([a-z])\}(?:[ \t]+(.*?))?[ \t]*$/gm;
+    for (let m; (m = re.exec(text));) {
+      const at = m.index; let lo = 0, hi = E.length - 1, e = null;
+      while (lo <= hi) { const k = (lo + hi) >> 1; if (E[k].from <= at) { e = E[k]; lo = k + 1 } else hi = k - 1 }
+      if (!e || at <= e.hto || at > e.to) continue;
+      const c = COL[m[1]] ? m[1] : '', raw = (m[2] || '').trim(), name = raw || (c ? COL[c] : 'Section'), L = D.lineAt(at);
+      if (!found.has(e.from)) found.set(e.from, []);
+      found.get(e.from).push({ e, line: L.number, from: L.from, hto: L.to, c, raw, name, key: keyOf(name), pre: m[2] ? m[0].indexOf(m[2]) : L.length });
+    }
+    for (const e of E) {
+      const list = found.get(e.from) || [];
+      list.forEach((s, i) => { const nx = list[i + 1]; s.to = nx ? nx.from - 1 : e.to; s.idx = i; s.last = D.lineAt(Math.max(s.hto, s.to)).number;
+        s.lastT = s.line; for (let n = s.last; n > s.line; n--) if (D.line(n).text.trim()) { s.lastT = n; break }
+        if (s.lastT === s.line && s.last > s.line) s.lastT = s.line + 1 });
+      byE.set(e.from, list); all.push(...list);
+      if (list.length) { if (!byDate.has(e.date)) byDate.set(e.date, []); byDate.get(e.date).push(...list) }
+    }
+    // the kinds: the name and colour of their latest use; numbered by their first use (oldest first)
+    const order = [...all].sort((x, y) => x.e.date.localeCompare(y.e.date) || tpad(x.e.time).localeCompare(tpad(y.e.time)) || x.from - y.from);
+    for (const s of order) {
+      let k = kinds.get(s.key); if (!k) { k = { key: s.key, name: s.name, c: s.c, n: 0, days: new Set(), first: s.e.date, last: '' }; kinds.set(s.key, k) }
+      k.n++; k.days.add(s.e.date); if (s.e.date >= k.last) { k.last = s.e.date; k.name = s.name; if (s.c) k.c = s.c }
+    }
+    S.cache = { D, E, all, byE, kinds, byDate };
+    return S.cache;
+  }
+  const kindList = D => [...parse(D).kinds.values()];
+  const secsOf = (D, e) => parse(D).byE.get(e.from) || [];
+  // the entry a place is in (the cached read, halved down to it)
+  function entryIn(D, pos) { const E = parse(D).E; let lo = 0, hi = E.length - 1, r = null; while (lo <= hi) { const m = (lo + hi) >> 1; if (E[m].from <= pos) { r = E[m]; lo = m + 1 } else hi = m - 1 } return r }
+  const sectionAt = (D, pos) => { const e = entryIn(D, pos); if (!e) return null; let r = null; for (const s of secsOf(D, e)) if (s.from <= pos) r = s; return r };
+  // a day's entries (those of one date, one after the other)
+  function groups(E) { const G = []; let g = null; for (const e of E) { if (g && g.date === e.date) { g.list.push(e); g.to = e.to } else { g = { date: e.date, from: e.from, to: e.to, list: [e] }; G.push(g) } } return G }
+  // the words of a section, and its first words (for the outline)
+  function about(D, s) {
+    if (s._a) return s._a;
+    const body = s.to > s.hto ? D.sliceString(s.hto + 1, s.to) : '';
+    const words = (body.match(/[\p{L}\p{N}'’]+/gu) || []).length;
+    const first = (body.split('\n').map(x => x.replace(/^\s*(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|>\s*|#{1,6}\s+)/, '').replace(/[*=_~`$\[\]]/g, '').trim()).find(Boolean) || '');
+    return (s._a = { words, first });
+  }
+  // the end of a section's writing: where you go on in it
+  function endOf(D, s) {
+    for (let n = s.last; n > s.line; n--) { const L = D.line(n); if (L.text.trim()) return { pos: L.to, line: n } }
+    return { pos: s.hto, line: s.line, empty: true };
+  }
+  // the end of an entry's writing (its last line with words that is not a heading)
+  function entryEnd(D, e) {
+    const b = D.lineAt(Math.min(e.to, D.length)).number, h = D.lineAt(e.hto).number;
+    for (let n = b; n > h; n--) { const L = D.line(n); if (L.text.trim() && !HEAD.test(L.text)) return L.to }
+    return null;
+  }
+
+  /* ---------- drawing ---------- */
+  const CHEV = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>';
+  // the start of a section's line (### {g} ), drawn as its colour: a fold arrow and a dot (its name stays text you can edit)
+  class Head extends WidgetType {
+    constructor(o) { super(); this.o = o; this.s = JSON.stringify(o) }
+    eq(x) { return x.s === this.s }
+    toDOM(view) {
+      const o = this.o, e = document.createElement('span'); e.className = 'jsec-h'; e.style.setProperty('--sc', o.c ? cvar(o.c) : 'var(--muted)');
+      e.innerHTML = `<b class="jsf${o.f ? ' on' : ''}" title="${o.f ? 'Show it' : 'Fold it away (only what is shown changes)'}">${CHEV}</b><i class="jsdot" title="${esc(o.name)}: a click for more"></i>${o.raw ? '' : `<span class="jsnm">${esc(o.name)}</span>`}`;
+      e.addEventListener('mousedown', ev => {
+        ev.preventDefault(); ev.stopPropagation();
+        const pos = view.posAtDOM(e), L = view.state.doc.lineAt(pos);
+        if (ev.target.closest('.jsf')) { foldSec(view, L.from); return }
+        const s = sectionAt(view.state.doc, L.from); if (!s) return; const r = e.querySelector('.jsdot').getBoundingClientRect(); kindMenu(s, r.left, r.bottom + 4);
+      });
+      return e;
+    }
+    ignoreEvent() { return true }
+  }
+  // a block standing in for what is not shown: the earlier paragraphs of a long part (a tap shows them), or, with one kind
+  // shown, the rest of a day
+  class Bar extends WidgetType {
+    constructor(o) { super(); this.o = o; this.s = JSON.stringify(o); this.k = 'fold' }
+    eq(x) { return x.s === this.s }
+    toDOM() {
+      const o = this.o, e = document.createElement('div');
+      if (o.t === 'tidy') {
+        e.className = 'jtidy'; if (o.c) e.style.setProperty('--sc', cvar(o.c));
+        e.innerHTML = `<span>⋯ ${o.n} earlier paragraph${o.n === 1 ? '' : 's'}</span><small>${PHONE ? 'tap' : 'click'} to show</small>`;
+        e.addEventListener('mousedown', ev => { ev.preventDefault(); ev.stopPropagation(); S.reveal.add(o.p); redraw() });
+      } else {
+        e.className = 'jsoth'; e.textContent = o.n ? `⋯ ${o.n} word${o.n === 1 ? '' : 's'} of other writing` : '⋯';
+        e.title = 'Not shown: only one kind of section is · a click shows everything';
+        e.addEventListener('mousedown', ev => { ev.preventDefault(); ev.stopPropagation(); setFilter(null) });
+      }
+      return e;
+    }
+    ignoreEvent() { return true }
+  }
+  const isFoldedAt = (st, pos) => { if (!hasFold()) return false; let f = false; foldedRanges(st).between(pos, pos, a => { if (a === pos) f = true }); return f };
+  const foldTouch = (st, a, b) => { if (!hasFold()) return false; let f = false; foldedRanges(st).between(a, b, () => { f = true }); return f };
+  const wordsIn = (D, a, b) => (D.sliceString(a, b).match(/[\p{L}\p{N}'’]+/gu) || []).length;
+
+  // each section's look (its line as a dot and its name, its writing with a bar in its colour), for what is on screen
+  // only, so that typing stays as quick in a long journal as before
+  const lineDeco = new Map();
+  const lineOf = (cls, sc) => { const k = cls + sc; let d = lineDeco.get(k); if (!d) { d = Decoration.line({ class: cls, attributes: { style: sc } }); lineDeco.set(k, d) } return d };
+  const MK = Decoration.mark({ class: 'we-mk' });
+  function look(v) {
+    const st = v.state, D = st.doc; if (!st.facet(MAINF)) return Decoration.none;
+    const P = parse(D), A = P.all; if (!A.length) return Decoration.none;
+    const reading = typeof READF !== 'undefined' && st.facet(READF), curL = new Set();
+    if (!reading) for (const r of st.selection.ranges) { const a = D.lineAt(r.from).number, b = D.lineAt(r.to).number; for (let i = a; i <= b; i++) curL.add(i) }
+    const out = [];
+    for (const { from, to } of v.visibleRanges) {
+      // the first section that reaches into this range
+      let lo = 0, hi = A.length; while (lo < hi) { const m = (lo + hi) >> 1; if (A[m].to < from) lo = m + 1; else hi = m }
+      for (let i = lo; i < A.length && A[i].from <= to; i++) {
+        const s = A[i], sc = `--sc:${s.c ? cvar(s.c) : 'var(--muted)'}`, hl = D.lineAt(s.e.hto).number;
+        if (s.from >= from && s.from <= to) {
+          const raw = curL.has(s.line), preEnd = s.from + (s.raw ? s.pre : s.hto - s.from);
+          out.push(lineOf('jsh' + (raw ? ' jsh-raw' : '') + (s.idx === 0 && s.line === hl + 1 ? ' jsh1' : ''), sc).range(s.from));
+          if (raw) { if (preEnd > s.from) out.push(MK.range(s.from, preEnd)) }
+          else out.push(Decoration.replace({ widget: new Head({ c: s.c, name: s.name, raw: s.raw, f: isFoldedAt(st, s.hto) }) }).range(s.from, preEnd));
+        }
+        const a = Math.max(s.line + 1, D.lineAt(Math.max(from, s.from)).number), b = Math.min(s.lastT, D.lineAt(Math.min(to, D.length)).number);
+        for (let n = a; n <= b; n++) out.push(lineOf('jsb' + (n === s.lastT ? ' jsbe' : ''), sc).range(D.line(n).from));
+      }
+    }
+    try { return Decoration.set(out, true) } catch (x) { console.warn('sections look', x); return Decoration.none }
+  }
+  const lookPlugin = CM.ViewPlugin.fromClass(class {
+    constructor(v) { this.d = look(v) }
+    update(u) { if (u.docChanged || u.viewportChanged || u.selectionSet || u.transactions.some(tr => tr.effects.length)) this.d = look(u.view) }
+  }, { decorations: p => p.d });
+
+  // called by the page's decos (the main journal only), before what is not shown is taken out: adds to `folded` (with a
+  // block standing in) what one kind shown, or a tidy day, leaves out
+  function deco(st, E, out, folded, R, curL, line, mk) {
+    const D = st.doc, P = parse(D, E), F = S.filter;   // read here with the page's own entries (no second read of them)
+    if (!F && !S.tidy.size) return;
+    const sel = (a, b) => R.some(r => r.from >= a && r.from <= b + 1 && r.to >= a);
+    const hide = (a, b, o) => { if (b < a) return; out.push(Decoration.replace({ widget: new Bar(o), block: true }).range(a, b)); folded.push([a, b]) };
+    for (const e of E) {
+      if (!shown(e)) continue;
+      if (J.fold.has(ekey(e)) && e.to > e.hto + 1 && !R.some(r => r.from > e.hto && r.from <= e.to)) continue;
+      const list = P.byE.get(e.from) || [], hl = D.lineAt(e.hto).number, lastL = D.lineAt(Math.min(e.to, D.length)).number;
+      if (S.tidy.size && !F && e.date !== S.tidyDate) continue;
+      // one kind shown: the rest of this entry stands in a thin line
+      if (F) {
+        let runA = -1, runB = -1;
+        const flush = () => { if (runA >= 0 && !sel(runA, runB) && !foldTouch(st, runA, runB)) hide(runA, runB, { t: 'oth', n: wordsIn(D, runA, runB) }); runA = -1 };
+        const parts = [{ a: hl + 1, b: list.length ? list[0].line - 1 : lastL, keep: false }, ...list.map(s => ({ a: s.line, b: s.last, keep: s.key === F }))];
+        for (const p of parts) {
+          if (p.a > p.b) continue;
+          if (p.keep) { flush(); continue }
+          const A = D.line(p.a).from, B = D.line(p.b).to;
+          if (runA < 0) runA = A; runB = B;
+        }
+        flush();
+        continue;
+      }
+      // the phone, a long day where you write: each part's earlier paragraphs fold away (a tap shows them)
+      if (S.tidy.size) {
+        const parts = [{ k: `${ekey(e)}|-1`, a: hl + 1, b: list.length ? list[0].line - 1 : lastL, c: '' }, ...list.map(s => ({ k: `${ekey(e)}|${s.idx}`, a: s.line + 1, b: s.last, c: s.c, h: s.hto }))];
+        for (const p of parts) {
+          const n = S.tidy.get(p.k); if (!n || S.reveal.has(p.k) || p.a > p.b) continue;
+          if (p.h != null && isFoldedAt(st, p.h)) continue;
+          let seen = 0, endL = -1;
+          for (let i = p.a; i <= p.b; i++) { if (D.line(i).text.trim()) { seen++; if (seen === n) { endL = i; break } } }
+          if (endL < 0) continue;
+          const A = D.line(p.a).from, B = D.line(endL).to;
+          if (sel(A, B)) { S.reveal.add(p.k); continue }
+          hide(A, B, { t: 'tidy', n, p: p.k, c: p.c });
+        }
+      }
+    }
+  }
+  // with one kind shown, only the entries that have it
+  function shownE(e) {
+    if (!S.filter) return true;
+    if (!e.body || e.body.indexOf('### {') < 0) return false;
+    for (const t of e.body.split('\n')) if (isSec(t)) { const m = SECRE.exec(t); if (keyOf((m[2] || '').trim() || COL[m[1]] || 'Section') === S.filter) return true }
+    return false;
+  }
+
+  /* ---------- starting a section, going to one ---------- */
+  const view = () => J.view;
+  function toJournal() { if (T.cur !== T.list[0]) tabAct(T.list[0], { focus: false }); if (PHONE) phoneClose() }
+  function flash(v, p) {
+    if (typeof landFlash === 'function') { landFlash(v, p); return }
+    requestAnimationFrame(() => { try { const r = v.domAtPos(p); let el = r.node.nodeType === 1 ? r.node : r.node.parentElement; el = el && el.closest('.cm-line'); if (!el) return; el.classList.remove('jland'); void el.offsetWidth; el.classList.add('jland'); setTimeout(() => el.classList.remove('jland'), 1100) } catch (x) { } })
+  }
+  function keyboard() { if (PHONE && J.host && J.host.keyboard) { try { J.host.keyboard() } catch (x) { } } }
+  // the cursor to pos, in view (y: where on the screen), the editor focused (and on the phone the keyboard up)
+  function land(pos, o) {
+    o = o || {}; const v = view(); if (!v) return;
+    const fx = []; if (typeof focF !== 'undefined' && v.state.field(focF, false)) fx.push(FOC.of(null));
+    const tr = { selection: { anchor: pos }, effects: [...fx, EditorView.scrollIntoView(pos, { y: o.y || 'center', yMargin: 80 })] };
+    if (o.insert) Object.assign(tr, { changes: o.insert, selection: { anchor: o.insert.from + o.insert.insert.length } });
+    v.dispatch(tr); v.focus(); if (o.kb !== false) keyboard(); if (o.flash !== false) flash(v, v.state.selection.main.head); sideSoon();
+  }
+  // a section's end, ready to write (unfolded, shown)
+  function goSec(s, o) {
+    const v = view(); if (!v) return;
+    toJournal();
+    if (S.filter && S.filter !== s.key) setFilter(null, true);
+    let D = v.state.doc; const e = entryAt(D, s.from);
+    if (e && J.fold.has(ekey(e))) foldEntry(ekey(e));
+    if (hasFold()) { const fx = []; foldedRanges(v.state).between(s.from, s.to, (a, b) => { fx.push(unfoldEffect.of({ from: a, to: b })) }); if (fx.length) v.dispatch({ effects: fx }) }
+    D = v.state.doc; const cur = parse(D).all.find(x => x.from === s.from) || s, end = endOf(D, cur);
+    for (const k of S.tidy.keys()) if (k.startsWith(ekey(cur.e) + '|' + cur.idx)) S.reveal.delete(k);
+    if (end.empty) {
+      const nx = cur.line < cur.last ? D.line(cur.line + 1) : null;
+      if (nx && !nx.text.trim()) land(nx.from, o); else land(0, { ...o, insert: { from: cur.hto, insert: '\n' } });
+      return;
+    }
+    land(end.pos, o);
+  }
+  // the day to start a section in: the one the cursor is in, else today's (made if there is none)
+  function targetEntry() {
+    const v = view(), D = v.state.doc, head = v.state.selection.main.head, today = dayOf(new Date());
+    let e = entryAt(D, head); if (e && head >= e.from) return e;
+    const T_ = entries(D).filter(x => x.date === today);
+    if (T_.length) return T_.reduce((a, b) => tpad(b.time) > tpad(a.time) ? b : a);
+    newEntry(); const D2 = v.state.doc; return entryAt(D2, v.state.selection.main.head);
+  }
+  // a section of that kind ({name, c}) in the day: gone on with if the day has one, else begun
+  function start(k) {
+    const v = view(); if (!v || !k || !k.name) return;
+    toJournal(); if (S.filter) setFilter(null, true);
+    const e = targetEntry(); if (!e) return;
+    let D = v.state.doc; const key = keyOf(k.name);
+    const day = parse(D).byDate.get(e.date) || [], have = day.find(s => s.key === key);
+    if (have) { goSec(have); toast(`${have.name}: going on with today’s`); return }
+    const c = k.c || nextColour(D), h = `### {${c}} ${k.name.trim()}`;
+    const head = v.state.selection.main.head, L = D.lineAt(head), hl = D.lineAt(e.hto).number;
+    const inBody = head > e.hto && head <= e.to;
+    if (inBody && !L.text.trim() && L.number > hl) { land(L.from + h.length + 1, { insert: { from: L.from, insert: h + '\n' } }); return }
+    const end = entryEnd(D, e);
+    if (end == null) { land(0, { insert: { from: e.hto, insert: '\n' + h + '\n' } }); return }
+    land(0, { insert: { from: end, insert: '\n' + h + '\n' } });
+  }
+  function nextColour(D) { const used = new Set(kindList(D).map(k => k.c)); return NEWC.find(c => !used.has(c)) || NEWC[kindList(D).length % NEWC.length] }
+  // every section of a kind renamed or recoloured (one change: Ctrl+Z takes it back)
+  function rewrite(key, fn) {
+    const v = view(), D = v.state.doc, ch = [];
+    for (const s of parse(D).all) if (s.key === key) { const n = fn(s); const t = `### {${n.c}} ${n.name}`; if (t !== D.line(s.line).text) ch.push({ from: s.from, to: s.hto, insert: t }) }
+    if (ch.length) v.dispatch({ changes: ch });
+    return ch.length;
+  }
+  function rename(key, name) {
+    name = String(name || '').trim(); if (!name) return;
+    const n = rewrite(key, s => ({ c: s.c, name })); if (S.filter === key) S.filter = keyOf(name);
+    toast(`${n} section${n === 1 ? '' : 's'} renamed “${name}” · Ctrl+Z: as it was`); sideDraw();
+  }
+  function recolour(key, c) { const n = rewrite(key, s => ({ c, name: s.raw || s.name })); toast(`${n} section${n === 1 ? '' : 's'} now ${COL[c].toLowerCase()}`); sideDraw() }
+  // one kind shown (again: everything)
+  function setFilter(key, quiet) {
+    S.filter = key && S.filter !== key ? key : null; S.cache = null;
+    const v = view(); redraw(); sideDraw();
+    if (!v) return;
+    if (S.filter) {
+      const k = parse(v.state.doc).kinds.get(S.filter);
+      if (!quiet) toast(`Only “${k ? k.name : key}” sections · ${PHONE ? 'tap its chip again' : 'Esc or its chip again'}: everything`);
+      // the cursor where it can be seen: the end of the newest of them
+      const s = parse(v.state.doc).all.find(x => x.key === S.filter);
+      const cur = sectionAt(v.state.doc, v.state.selection.main.head);
+      if (s && (!cur || cur.key !== S.filter)) v.dispatch({ selection: { anchor: endOf(v.state.doc, s).pos }, effects: EditorView.scrollIntoView(s.from, { y: 'start', yMargin: 80 }) });
+    } else if (!quiet) toast('Everything shown');
+  }
+  function foldSec(v, from) {
+    if (!hasFold()) return; const L = v.state.doc.lineAt(from), r = foldable(v.state, L.from, L.to); if (!r) { toast('Nothing in it to fold'); return }
+    let f = null; foldedRanges(v.state).between(r.from, r.from, (a, b) => { if (a === r.from) f = { from: a, to: b } });
+    v.dispatch({ effects: f ? unfoldEffect.of(f) : foldEffect.of(r) });
+  }
+  function kindMenu(s, x, y) {
+    const k = parse(view().state.doc).kinds.get(s.key) || s;
+    menuAt(x, y, [
+      { t: `Go on writing in “${k.name}” here`, fn: () => goSec(s) },
+      { t: S.filter === s.key ? 'Show everything again' : `Show only “${k.name}” sections`, fn: () => setFilter(s.key) },
+      { t: 'Fold it · show it', fn: () => foldSec(view(), s.from) },
+      '-',
+      { t: `Rename “${k.name}” (every day’s)…`, fn: () => askName(`Rename “${k.name}”`, k.name, n => rename(s.key, n)) },
+      { t: 'Its colour…', fn: () => colourMenu(s.key, x, y) },
+    ]);
+  }
+  function colourMenu(key, x, y) {
+    const k = parse(view().state.doc).kinds.get(key); if (!k) return;
+    menuAt(x, y, CK.map(c => ({ t: (k.c === c ? '✓ ' : '') + COL[c], fn: () => recolour(key, c) })));
+    // the menu's own words are plain; its rows get the colours as dots
+    const m = $('#menu'); [...m.querySelectorAll('button')].forEach((b, i) => { const d = document.createElement('i'); d.className = 'jsmdot'; d.style.background = cvar(CK[i]); b.prepend(d) });
+  }
+
+  /* ---------- the picker: the kinds (1–9), or a new one named, with its colour ---------- */
+  function pickerEl() {
+    let el = $('#jsp'); if (el) return el;
+    el = document.createElement('div'); el.id = 'jsp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'A colour section');
+    el.innerHTML = `<div class="jspbox"><div class="jsph"><b>Section</b><span></span></div><div class="jspl" role="listbox"></div>`
+      + `<div class="jspn"><input type="text" spellcheck="false" autocomplete="off" enterkeyhint="done" aria-label="A new kind of section: its name"><div class="jspc"></div></div><div class="jspf"></div></div>`;
+    document.body.append(el);
+    const inp = el.querySelector('input');
+    el.addEventListener('mousedown', e => { if (e.target === el) { e.preventDefault(); pickClose(true) } else if (!e.target.closest('input')) e.preventDefault() });
+    el.querySelector('.jspl').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) pickGo(+b.dataset.i) });
+    el.querySelector('.jspc').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; S.pick.c = b.dataset.c; pickDraw(); if (inp.value.trim()) pickGo(-1); else inp.focus() });
+    inp.addEventListener('input', () => { S.pick.i = 0; pickDraw() });
+    inp.addEventListener('keydown', e => pickKey(e));
+    return el;
+  }
+  function pickItems() {
+    const P = S.pick, q = keyOf(P.inp.value);
+    return P.kinds.map((k, i) => ({ ...k, num: i + 1 })).filter(k => !q || k.key.includes(q));
+  }
+  function pickDraw() {
+    const P = S.pick, el = P.el, q = P.inp.value.trim(), L = pickItems(), exact = L.some(k => k.key === keyOf(q));
+    if (P.i >= L.length + (q && !exact ? 1 : 0)) P.i = 0;
+    el.querySelector('.jsph span').textContent = P.mode === 'name' ? '' : P.day;
+    el.querySelector('.jsph b').textContent = P.mode === 'name' ? P.title : 'A colour section';
+    const list = el.querySelector('.jspl');
+    if (P.mode === 'name') list.innerHTML = '';
+    else list.innerHTML = L.map((k, j) => `<button type="button" role="option" data-i="${P.kinds.indexOf(P.kinds.find(x => x.key === k.key))}" class="${j === P.i ? 'on' : ''}" style="--sc:${cvar(k.c || 'n')}">`
+      + `<kbd>${k.num <= 9 ? k.num : ''}</kbd><i></i><span>${esc(k.name)}</span><small>${P.today.has(k.key) ? 'today: go on' : k.days.size + ' day' + (k.days.size === 1 ? '' : 's')}</small></button>`).join('')
+      + (q && !exact ? `<button type="button" data-i="-1" class="jspnew${P.i === L.length ? ' on' : ''}" style="--sc:${cvar(P.c)}"><kbd>↵</kbd><i></i><span>New: “${esc(q)}”</span><small>${COL[P.c]}</small></button>` : '')
+      + (!P.kinds.length && !q ? '<div class="jspe">No sections yet. Name the first kind below, for example “Health &amp; gym” or “Study”, and pick its colour.</div>' : '');
+    el.querySelector('.jspc').innerHTML = P.mode === 'name' ? '' : CK.map(c => `<button type="button" data-c="${c}" class="${P.c === c ? 'on' : ''}" style="--sc:${cvar(c)}" title="${COL[c]}" aria-label="${COL[c]}"></button>`).join('');
+    P.inp.placeholder = P.mode === 'name' ? 'Its name' : P.kinds.length ? 'Or a new kind: its name' : 'A name, e.g. Health & gym';
+    el.querySelector('.jspf').innerHTML = P.mode === 'name' ? (PHONE ? '' : '<kbd>Enter</kbd> rename · <kbd>Esc</kbd> no')
+      : PHONE ? 'A kind the day already has: you go on with it' : '<kbd>1</kbd>–<kbd>9</kbd> or <kbd>↑↓</kbd> <kbd>Enter</kbd> pick · type a new name · <kbd>Tab</kbd> its colour · <kbd>Esc</kbd> close';
+    const on = list.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+  }
+  function pickOpen(o) {
+    const v = view(); if (!v) return true;
+    o = o || {}; const el = pickerEl(), D = v.state.doc, kinds = kindList(D), today = dayOf(new Date());
+    const e = entryAt(D, v.state.selection.main.head), d = e ? e.date : today;
+    S.pick = { el, inp: el.querySelector('input'), kinds, i: 0, c: nextColour(D), mode: o.mode || 'pick', title: o.title || '', cb: o.cb || null,
+      today: new Set((parse(D).byDate.get(d) || []).map(s => s.key)), day: d === today ? 'Today' : longDate(d), back: document.activeElement };
+    S.pick.inp.value = o.value || '';
+    el.classList.toggle('name', S.pick.mode === 'name');
+    pickDraw(); el.classList.add('on');
+    // on a PC beside the cursor; on the phone a sheet over the keyboard bar
+    const box = el.querySelector('.jspbox');
+    if (!PHONE) {
+      let x = innerWidth / 2 - 170, y = innerHeight / 3;
+      if (S.pick.mode === 'pick') { const c = v.coordsAtPos(v.state.selection.main.head); if (c) { x = c.left - 20; y = c.bottom + 8 } }
+      box.style.left = Math.max(8, Math.min(x, innerWidth - 356)) + 'px'; box.style.top = '0px';
+      const h = box.offsetHeight; box.style.top = Math.max(8, y + h > innerHeight - 8 ? Math.max(8, y - h - 30) : y) + 'px';
+    }
+    if (!PHONE || S.pick.mode === 'name' || !kinds.length) setTimeout(() => S.pick && S.pick.inp.focus(), 0);
+    return true;
+  }
+  function pickClose(back) {
+    const P = S.pick; if (!P) return; P.el.classList.remove('on'); S.pick = null;
+    if (back) { const v = view(); if (v && (P.back === v.contentDOM || P.inp === document.activeElement || PHONE)) { v.focus(); keyboard() } }
+  }
+  function pickGo(i) {
+    const P = S.pick; if (!P) return;
+    if (P.mode === 'name') { const n = P.inp.value.trim(), cb = P.cb; pickClose(true); if (n && cb) cb(n); return }
+    const k = i >= 0 ? P.kinds[i] : { name: P.inp.value.trim(), c: P.c };
+    if (!k || !k.name) return;
+    pickClose(false); start(k);
+  }
+  function pickKey(e) {
+    const P = S.pick; if (!P) return;
+    const L = pickItems(), q = P.inp.value.trim(), extra = q && !L.some(k => k.key === keyOf(q)) ? 1 : 0, n = L.length + extra;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); pickClose(true); return }
+    if (P.mode === 'name') { if (e.key === 'Enter') { e.preventDefault(); pickGo(0) } return }
+    if (e.key === 'ArrowDown') { e.preventDefault(); P.i = n ? (P.i + 1) % n : 0; pickDraw(); return }
+    if (e.key === 'ArrowUp') { e.preventDefault(); P.i = n ? (P.i - 1 + n) % n : 0; pickDraw(); return }
+    if (e.key === 'Tab') { e.preventDefault(); const i = CK.indexOf(P.c); P.c = CK[(i + (e.shiftKey ? CK.length - 1 : 1)) % CK.length]; pickDraw(); return }
+    if (e.altKey && /^[1-9]$/.test(e.key)) { e.preventDefault(); P.c = CK[+e.key - 1] || P.c; pickDraw(); return }
+    if (!q && /^[1-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey) { const k = P.kinds[+e.key - 1]; if (k) { e.preventDefault(); pickGo(+e.key - 1) } return }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (P.i < L.length && L[P.i]) pickGo(P.kinds.findIndex(x => x.key === L[P.i].key)); else if (q) pickGo(-1);
+    }
+  }
+  function askName(title, value, cb) { pickOpen({ mode: 'name', title, value, cb }); setTimeout(() => { if (S.pick) S.pick.inp.select() }, 0) }
+
+  /* ---------- the right section: the kinds, and each day's sections under it ---------- */
+  function sideAfter() {
+    const v = view(); if (!v || !T.cur || T.cur.kind !== 'journal') return;
+    if (PHONE && document.body.classList.contains('noside')) return;
+    const D = v.state.doc, P = parse(D), kinds = [...P.kinds.values()];
+    // the kinds: a chip each (a click: only that kind; again: everything)
+    let row = $('#side .ssec');
+    if (!row) { row = document.createElement('div'); row.className = 'ssec'; const at = $('#side .scols'); at.after(row);
+      row.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a === 'new') { toJournal(); pickOpen(); return } setFilter(b.dataset.k); if (!PHONE && view()) view().focus() });
+      row.addEventListener('contextmenu', e => { const b = e.target.closest('button[data-k]'); if (!b) return; e.preventDefault(); const k = P_k(b.dataset.k); if (k) chipMenu(k, e.clientX, e.clientY) });
+      longPress(row, b => { const k = P_k(b.dataset.k); if (k) { const r = b.getBoundingClientRect(); chipMenu(k, r.left, r.bottom + 4) } }); }
+    row.innerHTML = (kinds.length ? '<div class="ssech">Sections</div>' : '') + kinds.map(k => `<button type="button" data-k="${esc(k.key)}" style="--sc:${cvar(k.c || 'n')}" class="${S.filter === k.key ? 'on' : ''}" title="${esc(k.name)}: ${k.days.size} day${k.days.size === 1 ? '' : 's'} · a ${PHONE ? 'tap' : 'click'}: only these · ${PHONE ? 'hold' : 'right-click'}: more"><i></i>${esc(k.name)}<small>${k.days.size}</small></button>`).join('')
+      + `<button type="button" data-a="new" class="ssnew" title="A colour section in the day${PHONE ? '' : ' (Alt+S)'}">${kinds.length ? '+' : '+ Colour sections'}</button>`;
+    // each day's sections, under its entry in the list
+    const list = $('#side .stl'); if (!list) return;
+    const curS = sectionAt(D, v.state.selection.main.head);
+    for (const b of [...list.querySelectorAll('.se')]) {
+      const e = P.E.find(x => x.from === +b.dataset.p); if (!e) continue;
+      const secs = (P.byE.get(e.from) || []).filter(s => !S.filter || s.key === S.filter); if (!secs.length) continue;
+      const box = document.createElement('div'); box.className = 'sses';
+      box.innerHTML = secs.map(s => { const a = about(D, s); return `<button type="button" class="sse${curS && curS.from === s.from ? ' cur' : ''}" data-s="${s.from}" style="--sc:${cvar(s.c || 'n')}" title="${esc(s.name)} · ${a.words} word${a.words === 1 ? '' : 's'} · a ${PHONE ? 'tap' : 'click'}: go on writing in it"><i></i><span class="ssn">${esc(s.name)}</span><span class="sst">${esc(a.first.slice(0, 70))}</span></button>` }).join('');
+      b.after(box);
+    }
+    if (S.filter) { const k = P.kinds.get(S.filter), h = $('#side .sj .sh'); if (h && !h.querySelector('.jsfl') && k) { const t = document.createElement('button'); t.type = 'button'; t.className = 'jsfl'; t.style.setProperty('--sc', cvar(k.c || 'n')); t.innerHTML = `<i></i>${esc(k.name)} only ✕`; t.title = 'Show everything'; t.addEventListener('click', ev => { ev.stopPropagation(); setFilter(null) }); h.insertBefore(t, h.querySelector('.ssort')) } }
+    else { const t = $('#side .sj .sh .jsfl'); if (t) t.remove() }
+  }
+  const P_k = key => { const v = view(); return v && parse(v.state.doc).kinds.get(key) };
+  function chipMenu(k, x, y) {
+    const v = view(), D = v.state.doc, today = dayOf(new Date()), mine = (parse(D).byDate.get(today) || []).find(s => s.key === k.key);
+    menuAt(x, y, [
+      { t: mine ? `Go on with today’s “${k.name}”` : `Start “${k.name}” today`, fn: () => { toJournal(); if (mine) goSec(mine); else { v.dispatch({ selection: { anchor: 0 } }); start(k) } } },
+      { t: S.filter === k.key ? 'Show everything again' : `Show only “${k.name}” sections`, fn: () => setFilter(k.key) },
+      '-',
+      { t: `Rename “${k.name}”…`, fn: () => askName(`Rename “${k.name}”`, k.name, n => rename(k.key, n)) },
+      { t: 'Its colour…', fn: () => colourMenu(k.key, x, y) },
+    ]);
+  }
+  function longPress(el, fn) {
+    let t = 0, b = null, x = 0, y = 0;
+    el.addEventListener('touchstart', e => { b = e.target.closest('button[data-k]'); if (!b) return; x = e.touches[0].clientX; y = e.touches[0].clientY; clearTimeout(t); t = setTimeout(() => { const bb = b; b = null; if (bb) { bb.dataset.lp = '1'; fn(bb) } }, 480) }, { passive: true });
+    el.addEventListener('touchmove', e => { if (b && Math.hypot(e.touches[0].clientX - x, e.touches[0].clientY - y) > 10) { clearTimeout(t); b = null } }, { passive: true });
+    el.addEventListener('touchend', () => { clearTimeout(t); b = null }, { passive: true });
+    el.addEventListener('click', e => { const bb = e.target.closest('button[data-lp]'); if (bb) { delete bb.dataset.lp; e.stopImmediatePropagation(); e.preventDefault() } }, true);
+  }
+  // the calendar: a day's dots show its sections' colours too; with one kind shown, the days that have it stand out
+  function calAfter() {
+    const v = view(), el = $('#side .cal'); if (!v || !el) return;
+    const P = parse(v.state.doc);
+    for (const b of el.querySelectorAll('.cd[data-d]')) {
+      const L = P.byDate.get(b.dataset.d); b.classList.toggle('jsf', !!(S.filter && L && L.some(s => s.key === S.filter)));
+      b.classList.toggle('jsdim', !!(S.filter && b.classList.contains('has') && !(L && L.some(s => s.key === S.filter))));
+      if (!L || !L.length) continue;
+      const cs = [...new Set(L.map(s => s.c).filter(Boolean))];
+      const dots = b.querySelector('b'); if (!dots) continue;
+      const own = [...dots.querySelectorAll('i')].filter(i => !/--muted/.test(i.getAttribute('style') || ''));
+      dots.innerHTML = own.map(i => i.outerHTML).join('') + cs.slice(0, Math.max(0, 4 - own.length)).map(c => `<i style="--dc:${cvar(c)}"></i>`).join('');
+    }
+  }
+
+  /* ---------- where you last wrote (on this device or the other), and opening there ---------- */
+  function rec(st, pos) {
+    const D = st.doc, e = entryIn(D, pos); if (!e || pos <= e.hto) return null;
+    const L = D.lineAt(pos), hl = D.lineAt(e.from).number;
+    return { k: ekey(e), d: e.date, line: L.text.slice(0, 200), n: L.number - hl, col: pos - L.from, t: Date.now(), dev: PHONE ? 'Phone' : 'PC' };
+  }
+  let lwT = 0;
+  function keepLast(r) { S.lastw = r; clearTimeout(lwT); lwT = setTimeout(() => { try { localStorage.setItem('journal.lastw', JSON.stringify(S.lastw)) } catch (x) { } }, 400) }
+  // a place written down as text (entry, line, column) found again in the text as it is now
+  function resolve(D, r) {
+    if (!r || !r.k) return null;
+    const E = parse(D).E; let e = E.find(x => ekey(x) === r.k);
+    const linesOf = x => { const a = D.lineAt(x.from).number, b = D.lineAt(Math.min(x.to, D.length)).number; return [a, b] };
+    const find = x => { const [a, b] = linesOf(x); let best = null, bd = 1e9; for (let n = a + 1; n <= b; n++) { const L = D.line(n); if (L.text.slice(0, 200) === r.line && L.text.trim()) { const d = Math.abs(n - a - r.n); if (d < bd) { bd = d; best = L } } } return best };
+    if (!e) e = E.filter(x => x.date === r.d).find(x => find(x)) || null;
+    if (!e) return null;
+    const L = r.line.trim() ? find(e) : null;
+    if (L) return L.from + Math.min(r.col, L.length);
+    const [a, b] = linesOf(e), n = a + r.n; if (n > a && n <= b) { const Ln = D.line(n); if (!r.line.trim() && !Ln.text.trim()) return Ln.from }
+    const end = entryEnd(D, e); return end == null ? null : end;
+  }
+  function bestRec() {
+    const now = Date.now(), today = dayOf(new Date()); let best = null;
+    for (const r of [S.lastw, ...S.peers.values()]) if (r && r.t && r.k && (r.d === today || now - r.t < RECENT_MS) && (!best || r.t > best.t)) best = r;
+    return best;
+  }
+  // where to open: where you last wrote (here or on the other device) if that was today or in the last hours; else today's
+  // writing (where you left off in it, or its end); else the empty line at the top, where typing begins today's entry
+  function spot() {
+    const v = view(), D = v.state.doc, today = dayOf(new Date()), r = bestRec();
+    let pos = r ? resolve(D, r) : null;
+    if (pos != null) return { pos, r };
+    const E = entries(D), g = groups(E).find(x => x.date === today);
+    if (g) {
+      if (PHONE && typeof leftPos === 'function') return { pos: leftPos(g) };
+      const e = g.list.reduce((a, b) => tpad(b.time) > tpad(a.time) ? b : a), end = entryEnd(D, e);
+      if (end != null) return { pos: end };
+      const nx = D.lineAt(e.hto).number < D.lines ? D.line(D.lineAt(e.hto).number + 1) : null;
+      if (nx && nx.from <= e.to && !nx.text.trim()) return { pos: nx.from };
+      return { pos: e.hto, add: true };
+    }
+    return { pos: 0 };
+  }
+  // a long day on the phone: in each of its parts (before its first section, each section) the paragraphs before the
+  // last few fold away; where the cursor is stays in view with the paragraphs just above it
+  function tidyFor(D, pos) {
+    S.tidy.clear(); S.reveal.clear(); if (!PHONE) return;
+    const E = parse(D).E, e0 = entryIn(D, pos), date = e0 ? e0.date : dayOf(new Date()); S.tidyDate = date;
+    const P = parse(D, E);
+    for (const e of E.filter(x => x.date === date)) {
+      const list = P.byE.get(e.from) || [], hl = D.lineAt(e.hto).number, lastL = D.lineAt(Math.min(e.to, D.length)).number;
+      const parts = [{ k: `${ekey(e)}|-1`, a: hl + 1, b: list.length ? list[0].line - 1 : lastL }, ...list.map(s => ({ k: `${ekey(e)}|${s.idx}`, a: s.line + 1, b: s.last }))];
+      for (const p of parts) {
+        const paras = []; for (let n = p.a; n <= p.b; n++) if (D.line(n).text.trim()) paras.push(n);
+        if (paras.length <= TIDY_AT) continue;
+        let hideN = paras.length - TIDY_KEEP;
+        const at = D.lineAt(pos).number; if (at >= p.a && at <= p.b) { const i = paras.findIndex(n => n >= at); if (i >= 0) hideN = Math.min(hideN, Math.max(0, i - 2)) }
+        if (hideN >= 2) S.tidy.set(p.k, hideN);
+      }
+    }
+  }
+  // opening: the journal, the cursor where you go on, ready to type
+  function front(why) {
+    const v = view(); if (!v) return false;
+    if (S.pick) pickClose(false);
+    toJournal();
+    if (J.filter.c || J.filter.q || J.filter.tag) { J.filter = { c: null, q: '', tag: null }; const q = $('#side .sq'); if (q) q.value = '' }
+    if (S.filter) S.filter = null;
+    const sp = spot(), D = v.state.doc;
+    tidyFor(D, sp.pos);
+    S.frontAt = Date.now(); S.frontRec = sp.r || null; S.moved = false; S.quietTill = Date.now() + 900; S.pending = false;
+    if (sp.add) land(0, { insert: { from: sp.pos, insert: '\n' }, y: 'center', flash: false });
+    else land(sp.pos, { y: 'center', flash: why !== 'open' || !PHONE });
+    redraw();
+    return true;
+  }
+  // the page has started (from its boot): open where you go on, unless the window is hidden (started in the tray)
+  function opened() {
+    S.booted = true;
+    if (document.hidden) { S.pending = true; return }
+    front('open');
+  }
+  // the window shown again (the PC's tray, the phone coming back): after a while away, open where you go on
+  function shownAgain(awayAt) {
+    const at = awayAt || S.awayAt; S.awayAt = 0;
+    if (!S.booted) return false;
+    if (S.pending || (at && Date.now() - at > AWAY_MS)) return front('back');
+    return false;
+  }
+  // the other device's place, from its sync file; just after opening, before you have done anything, it is gone to when
+  // it is newer than where Journal opened (so writing on the phone, then opening the PC, lands where the phone left off)
+  function peer(r, label) {
+    if (!r || !r.k || !r.t) return;
+    const was = S.peers.get(label); if (was && was.t >= r.t) return;
+    S.peers.set(label, r);
+  }
+  function afterSync() {
+    if (!S.booted || S.moved || Date.now() - S.frontAt > 25000) return;
+    const b = bestRec(); if (!b || (S.frontRec && b.t <= S.frontRec.t) || b === S.lastw) return;
+    const v = view(); if (!v) return; const pos = resolve(v.state.doc, b); if (pos == null) return;
+    S.frontRec = b; tidyFor(v.state.doc, pos); land(pos, { y: 'center' }); S.moved = false; redraw();
+    toast(`Where you wrote on ${b.dev === 'Phone' ? 'the phone' : 'the PC'}`);
+  }
+  const quiet = () => Date.now() < S.quietTill;
+
+  /* ---------- the phone: back to where you write, from anywhere in the journal ---------- */
+  function jumpEl() {
+    let b = $('#jgo'); if (b) return b;
+    b = document.createElement('button'); b.type = 'button'; b.id = 'jgo'; b.setAttribute('aria-label', 'Back to where you write');
+    b.innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.8v10M3.8 8.6L8 12.8l4.2-4.2"/></svg><span>Back to writing</span>`;
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.addEventListener('click', () => { const v = view(); if (!v) return; const p = jumpPos(); if (p == null) return; tidyFor(v.state.doc, p); land(p, { y: 'center' }); redraw(); jumpCheck() });
+    document.body.append(b); return b;
+  }
+  function jumpPos() {
+    const v = view(); if (!v) return null;
+    const r = S.lastw; if (r) { const p = resolve(v.state.doc, r); if (p != null) return p }
+    return null;
+  }
+  let jT = 0;
+  function jumpCheck() {
+    if (!PHONE) return; cancelAnimationFrame(jT);
+    jT = requestAnimationFrame(() => {
+      const b = jumpEl(), v = view(), on = T.cur === T.list[0] && v && !CV.on && document.body.classList.contains('noside') && document.body.classList.contains('nonav');
+      const p = on ? jumpPos() : null; let show = false, up = false;
+      if (p != null) {
+        const col = $('#col').getBoundingClientRect(), c = v.coordsAtPos(p);
+        if (!c) { const blk = v.lineBlockAt(p), top = v.documentTop + blk.top; show = true; up = top < col.top }
+        else { show = c.bottom < col.top + 10 || c.top > col.bottom - 10; up = c.bottom < col.top + 10 }
+      }
+      b.classList.toggle('on', show); b.classList.toggle('up', up);
+    });
+  }
+
+  /* ---------- the editor's part: where you write is kept; Alt+S; Esc shows everything again ---------- */
+  function ext() {
+    return [
+      EditorView.updateListener.of(u => {
+        if (!u.state.facet(MAINF)) return;
+        const typed = u.docChanged && u.transactions.some(tr => tr.isUserEvent('input') || tr.isUserEvent('delete') || tr.isUserEvent('undo') || tr.isUserEvent('redo') || tr.isUserEvent('move'));
+        if (typed) { const r = rec(u.state, u.state.selection.main.head); if (r) keepLast(r) }
+        if (typed || u.transactions.some(tr => tr.isUserEvent('select') || tr.isUserEvent('input'))) S.moved = true;
+        if (PHONE && (u.docChanged || u.selectionSet || u.viewportChanged || u.geometryChanged)) jumpCheck();
+      }),
+      lookPlugin,
+      Prec.highest(keymap.of([
+        { key: 'Alt-s', run: () => pickOpen() },
+        { key: 'Escape', run: () => { if (S.filter) { setFilter(null); return true } return false } },
+      ])),
+    ];
+  }
+
+  /* ---------- the look ---------- */
+  const CSS = `
+.ed .cm-line.jsh{padding-top:14px!important;padding-bottom:2px!important;font:600 .8em/1.4 var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--sc)}
+.ed .cm-line.jsh.jsh1{padding-top:4px!important}
+.ed .cm-line.jsh.jsh-raw{text-transform:none;letter-spacing:0;font:500 .9em/1.4 var(--mono)}
+.ed .jsh .fa{display:none}
+.ed .jsec-h{display:inline-flex;align-items:center;gap:7px;margin-right:7px;vertical-align:-1px;user-select:none}
+.ed .jsec-h .jsdot{width:9px;height:9px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 3px color-mix(in srgb,var(--sc) 22%,transparent);cursor:pointer}
+.ed .jsec-h .jsf{display:grid;place-items:center;width:18px;height:18px;margin-left:-25px;border-radius:4px;color:var(--faint);cursor:pointer;opacity:0;transition:opacity .12s,transform .12s}
+.ed .cm-line.jsh:hover .jsf,.ed .jsec-h .jsf.on{opacity:1}.ed .jsec-h .jsf.on{transform:rotate(-90deg)}.ed .jsec-h .jsf:hover{background:#ffffff14;color:var(--ink)}
+.ed .jsec-h .jsnm{color:var(--sc)}
+.ed .cm-line.jsb{border-left:2px solid color-mix(in srgb,var(--sc) 55%,transparent);padding-left:12px!important}
+.ed .cm-line.jsb.jsbe{padding-bottom:6px!important}
+.ed .jtidy{display:flex;align-items:baseline;gap:10px;margin:4px 0 6px;padding:7px 12px;border-radius:8px;background:color-mix(in srgb,var(--sc,var(--accent)) 9%,#ffffff06);color:var(--muted);font:12.5px var(--font);cursor:pointer;user-select:none}
+.ed .jtidy small{color:var(--faint);font-size:11.5px}.ed .jtidy:active,.ed .jtidy:hover{background:color-mix(in srgb,var(--sc,var(--accent)) 16%,#ffffff0a);color:var(--ink)}
+.ed .jsoth{display:block;padding:4px 0 6px;font:11.5px var(--mono);color:var(--faint);cursor:pointer;user-select:none;opacity:.8}
+.cm-line.jland{animation:jland 1s ease-out;border-radius:4px}
+@keyframes jland{0%{background:color-mix(in srgb,var(--accent) 24%,transparent)}100%{background:transparent}}
+#side .ssec{display:flex;flex-wrap:wrap;gap:5px;padding:2px 12px 8px}
+#side .ssec .ssech{flex:0 0 100%;font:600 10px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding:4px 2px 3px}
+#side .ssec button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:2em;padding:3px 9px 3px 7px;background:color-mix(in srgb,var(--sc,#888) 13%,transparent);color:var(--ink);font:12px var(--font);cursor:pointer;opacity:.9;max-width:100%}
+#side .ssec button i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--sc)}
+#side .ssec button small{color:var(--faint);font-size:10.5px}
+#side .ssec button:hover{opacity:1;background:color-mix(in srgb,var(--sc,#888) 22%,transparent)}
+#side .ssec button.on{opacity:1;box-shadow:0 0 0 1.5px var(--sc);background:color-mix(in srgb,var(--sc) 24%,transparent)}
+#side .ssec .ssnew{background:transparent;color:var(--faint);padding:3px 8px}#side .ssec .ssnew:hover{color:var(--ink);background:#ffffff10}
+#side .sses{display:flex;flex-direction:column;margin:0 0 3px 30px;border-left:1px solid #ffffff12}
+#side .sse{display:flex;align-items:baseline;gap:6px;width:100%;padding:2px 8px;border:0;border-radius:5px;background:transparent;color:var(--muted);font:12px var(--font);text-align:left;cursor:pointer;min-width:0}
+#side .sse i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--sc);align-self:center}
+#side .sse .ssn{flex:none;color:var(--sc);font-weight:600;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#side .sse .sst{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--faint)}
+#side .sse:hover{background:#ffffff0c;color:var(--ink)}#side .sse.cur{background:#ffffff12}
+#side .sh .jsfl{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:1px 7px;border-radius:2em;background:color-mix(in srgb,var(--sc) 18%,transparent);color:var(--ink);font:11px var(--font);letter-spacing:0;text-transform:none}
+#side .sh .jsfl i{width:6px;height:6px;border-radius:50%;background:var(--sc)}
+#side .cal .cd.jsf{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 60%,transparent)}#side .cal .cd.jsdim{opacity:.45}
+#menu .jsmdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:0}
+#jsp{position:fixed;inset:0;z-index:70;display:none}#jsp.on{display:block}
+#jsp .jspbox{position:absolute;width:340px;max-height:min(440px,80vh);display:flex;flex-direction:column;background:#262626;border:1px solid #3a3a3a;border-radius:10px;box-shadow:0 12px 40px #000c;overflow:hidden}
+#jsp .jsph{display:flex;align-items:baseline;gap:8px;padding:10px 14px 6px;font:600 12.5px var(--font);color:var(--ink)}#jsp .jsph span{margin-left:auto;font-weight:400;font-size:11.5px;color:var(--faint)}
+#jsp .jspl{flex:1;min-height:0;overflow-y:auto;padding:2px 6px}
+#jsp .jspl button{display:flex;align-items:center;gap:9px;width:100%;padding:6px 8px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:13px var(--font);text-align:left;cursor:pointer}
+#jsp .jspl button kbd{flex:none;width:14px;color:var(--faint);font:11px var(--mono);text-align:center}
+#jsp .jspl button i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--sc)}
+#jsp .jspl button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#jsp .jspl button small{flex:none;color:var(--faint);font-size:11px}
+#jsp .jspl button.on,#jsp .jspl button:hover{background:color-mix(in srgb,var(--sc) 16%,#ffffff08)}
+#jsp .jspe{padding:6px 8px 8px;color:var(--muted);font:12.5px/1.45 var(--font)}
+#jsp .jspn{display:flex;flex-direction:column;gap:8px;padding:8px 12px 6px;border-top:1px solid #333}
+#jsp .jspn input{width:100%;padding:6px 9px;border:1px solid #3a3a3a;border-radius:6px;background:var(--bg);color:var(--ink);font:13px var(--font);outline:0}#jsp .jspn input:focus{border-color:var(--accent)}
+#jsp .jspc{display:flex;gap:7px;flex-wrap:wrap}#jsp .jspc:empty{display:none}
+#jsp .jspc button{width:20px;height:20px;padding:0;border:0;border-radius:50%;background:var(--sc);cursor:pointer;opacity:.75}
+#jsp .jspc button.on{opacity:1;box-shadow:0 0 0 2px #262626,0 0 0 4px var(--sc)}
+#jsp .jspf{padding:4px 14px 10px;color:var(--faint);font:11px var(--font)}#jsp .jspf:empty{display:none}
+#jsp .jspf kbd{font:10.5px var(--mono);padding:0 3px;border-radius:3px;background:#ffffff10;color:var(--muted)}
+body.phone #jsp{background:#0007}
+body.phone #jsp .jspbox{left:0;right:0;bottom:0;width:auto;max-height:70vh;border-radius:16px 16px 0 0;border-width:1px 0 0;padding-bottom:6px}
+body.phone #jsp .jsph{padding:14px 18px 8px;font-size:14px}
+body.phone #jsp .jspl{padding:2px 10px}
+body.phone #jsp .jspl button{padding:11px 10px;font-size:15px}body.phone #jsp .jspl button kbd{display:none}
+body.phone #jsp .jspl button i{width:12px;height:12px}
+body.phone #jsp .jspn{padding:10px 16px 8px}body.phone #jsp .jspn input{padding:10px 12px;font-size:15px}
+body.phone #jsp .jspc{gap:10px}body.phone #jsp .jspc button{width:28px;height:28px}
+body.phone #jsp .jspf{padding:2px 18px 8px;font-size:12px}
+body.phone #side .ssec{padding:4px 12px 10px;gap:7px}body.phone #side .ssec button{padding:6px 12px 6px 9px;font-size:13.5px}
+body.phone #side .sse{padding:7px 8px;font-size:13.5px}
+body.phone .ed .jsec-h .jsf{opacity:.7;margin-left:-22px}body.phone .ed .jsec-h .jsdot{width:11px;height:11px}
+#jgo{position:fixed;right:14px;bottom:62px;z-index:31;display:none;align-items:center;gap:6px;padding:9px 14px 9px 11px;border:0;border-radius:2em;background:color-mix(in srgb,var(--accent) 26%,#2a2a2a);color:var(--ink);font:600 13px var(--font);box-shadow:0 4px 18px #000a}
+#jgo.on{display:flex}#jgo.up svg{transform:rotate(180deg)}#jgo:active{filter:brightness(1.2)}
+`;
+
+  /* ---------- the start (called by the page's boot, once its functions are there) ---------- */
+  function init() {
+    if (S.inited) return; S.inited = true;
+    const st = document.createElement('style'); st.id = 'jseccss'; st.textContent = CSS; document.head.append(st);
+    const sd = window.sideDraw; window.sideDraw = function () { const r = sd.apply(this, arguments); try { sideAfter() } catch (x) { console.warn('sections side', x) } return r };
+    const cd = window.calDraw; window.calDraw = function () { const r = cd.apply(this, arguments); try { calAfter() } catch (x) { console.warn('sections calendar', x) } return r };
+    // the PC: when the window went away (its ✕ hides it in the tray)
+    const jc = window.jClose; if (typeof jc === 'function') window.jClose = function () { S.awayAt = Date.now(); return jc.apply(this, arguments) };
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { if (!S.awayAt) S.awayAt = Date.now() } else if (!PHONE && S.pending && S.booted) front('back') });
+    if (PHONE) {
+      $('#col').addEventListener('scroll', jumpCheck, { passive: true });
+      // the keyboard coming up (the page made shorter): where you write stays in view
+      let h = innerHeight; addEventListener('resize', () => { const v = view(); const was = h; h = innerHeight; if (v && v.hasFocus && innerHeight < was) requestAnimationFrame(() => v.dispatch({ effects: EditorView.scrollIntoView(v.state.selection.main.head, { y: 'nearest', yMargin: 60 }) })); jumpCheck() });
+    }
+    // Esc (anywhere but a box being written in): everything shown again
+    document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !S.filter || S.pick || e.defaultPrevented) return; const a = document.activeElement; if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') || $('#menu').style.display === 'block' || document.querySelector('.modal.on')) return; e.preventDefault(); setFilter(null) });
+    $('#side .stl').addEventListener('click', e => {
+      const b = e.target.closest('.sse'); if (!b) return; e.stopPropagation();
+      const v = view(); if (!v) return; const s = parse(v.state.doc).all.find(x => x.from === +b.dataset.s); if (s) goSec(s);
+    }, true);
+  }
+
+  return { init, isSec, deco, shown: shownE, ext, opened, shownAgain, quiet, peer, afterSync, front, pick: pickOpen, pickKey: () => pickOpen(),
+    start, goSec, setFilter, rename, recolour, parse, resolve, rec, spot, tidyFor, lastw: () => S.lastw, S, SECRE, keyOf };
+})();

@@ -1,4 +1,4 @@
-// Journal sync (PC 1.4.0, phone 1.9.0): the PC's and the phone's journals kept the same through a folder that Syncthing
+// Journal sync (PC 1.4.0, phone 1.9.0; PC 1.5.0, phone 1.11.0: quicker, its state on the right, where you last wrote goes across): the PC's and the phone's journals kept the same through a folder that Syncthing
 // shares between them. Each device writes only its own file there (<Label>-<id>.jsync: all its writing as text, which
 // pictures it has, and which of them it has put in files/<id>/ for the others to take), so Syncthing never has two
 // devices changing one file. Each device reads the others' files and merges what changed since it last merged them
@@ -281,9 +281,10 @@ const JSY = (() => {
       try { await S().put(p, `files/${me.id}/${p}`); need.push(p) } catch (x) { }
     }
     for (const p of was.keys()) if (!need.includes(p)) { try { await S().del(`files/${me.id}/${p}`) } catch (x) { } }
-    const body = JSON.stringify({ text: mine.text, bin: mine.bin, dirs: mine.dirs, out: need });
-    if (prev && JSON.stringify({ text: prev.text, bin: prev.bin, dirs: prev.dirs, out: prev.out }) === body) return false;
-    const st = { 'journal-sync': 1, id: me.id, label: me.label, rev: ((prev && prev.rev) || 0) + 1, made: Date.now(), app: me.app || '', text: mine.text, bin: mine.bin, dirs: mine.dirs, out: need };
+    const left = window.JSEC ? JSEC.lastw() : null;   // 1.5.0: where you last wrote here, so the other device can open there
+    const body = JSON.stringify({ text: mine.text, bin: mine.bin, dirs: mine.dirs, out: need, left });
+    if (prev && JSON.stringify({ text: prev.text, bin: prev.bin, dirs: prev.dirs, out: prev.out, left: prev.left || null }) === body) return false;
+    const st = { 'journal-sync': 1, id: me.id, label: me.label, rev: ((prev && prev.rev) || 0) + 1, made: Date.now(), app: me.app || '', text: mine.text, bin: mine.bin, dirs: mine.dirs, out: need, left };
     await S().write(myName(), JSON.stringify(st));
     SY.prev = st; return true;
   }
@@ -299,22 +300,24 @@ const JSY = (() => {
         const was = SY.seen.get(f.n); let st = was && was.m === f.m && was.s === f.s ? was.st : null;
         if (!st) { try { st = JSON.parse(await S().read(f.n)) } catch (x) { continue } SY.seen.set(f.n, { m: f.m, s: f.s, st }) }
         if (!st || st['journal-sync'] !== 1 || !st.id || st.id === SY.info.id) continue;
+        if (window.JSEC && st.left) JSEC.peer(st.left, st.label || st.id);
         const base = await baseGet(st.id);
         if (base && base.rev === st.rev && !base.pending && !force) continue;
         const k = await mergeIn(st); got += k; if (k) from.push(st.label || 'another device');
       }
       await push();
       SY.last = Date.now(); SY.err = ''; SY.errShown = '';
+      if (window.JSEC) JSEC.afterSync();
       if (got) { SY.lastFrom = from.join(', '); toast(`Synced from ${SY.lastFrom}: ${got} change${got === 1 ? '' : 's'} brought in`) }
     } catch (x) {
       SY.err = String((x && x.message) || x);
       if (SY.err !== SY.errShown) { SY.errShown = SY.err; toast('Sync: ' + SY.err) }
-    } finally { SY.busy = false; setRedraw() }
+    } finally { SY.busy = false; setRedraw(); badge() }
     if (SY.again) { SY.again = false; setTimeout(() => tick(), 50) }
     return got;
   }
-  // every 6 s while Journal is in view (30 s when hidden); while you type, it waits until you stop (up to 20 s)
-  function loop() { clearTimeout(SY.timer); if (!SY.on || window.__jsyNoLoop) return; SY.timer = setTimeout(async () => { if (Date.now() - SY.edit < 3000 && Date.now() - SY.lastTry < 20000) { loop(); return } SY.lastTry = Date.now(); await tick(); loop() }, document.hidden ? 30000 : 6000) }
+  // every 2.5 s while Journal is in view (30 s when hidden); while you type, it waits for a pause of 1.5 s (up to 20 s)
+  function loop() { clearTimeout(SY.timer); if (!SY.on || window.__jsyNoLoop) return; SY.timer = setTimeout(async () => { if (Date.now() - SY.edit < 1500 && Date.now() - SY.lastTry < 20000) { SY.timer = setTimeout(loop, 0); return } SY.lastTry = Date.now(); await tick(); loop() }, document.hidden ? 30000 : Date.now() - SY.edit < 4000 ? 1500 : 2500) }
 
   async function refresh() {
     if (!S()) return;
@@ -322,6 +325,23 @@ const JSY = (() => {
     SY.on = !!(SY.info && SY.info.on && SY.info.id); SY.prev = undefined; SY.seen.clear();
     setRedraw();
     if (SY.on) { await tick(true); loop() } else clearTimeout(SY.timer);
+  }
+
+  /* ---------- at the foot of the right section: how the sync is (a click syncs now) ---------- */
+  function badge() {
+    const foot = $('#side .sj .sf'); if (!foot) return;
+    let b = foot.querySelector('.ssy');
+    if (!SY.on) { if (b) b.remove(); return }
+    if (!b) {
+      b = document.createElement('button'); b.type = 'button'; b.className = 'ssy'; foot.insertBefore(b, foot.querySelector('.ss'));
+      b.addEventListener('click', async () => { toast('Syncing…'); SY.seen.clear(); const k = await tick(true); if (!k && !SY.err) toast('Synced: nothing new came in') });
+      const css = document.createElement('style'); css.textContent = '#side .sf .ssy{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}#side .sf .ssy i{width:7px;height:7px;border-radius:50%;background:#44cf6e}#side .sf .ssy.err i{background:#fb464c}#side .sf .ssy.busy i{background:#e9973f}'; document.head.append(css);
+    }
+    const I = SY.info, bad = SY.err || (I && I.ok === false), peers = [...SY.bases.values()].filter(Boolean);
+    const lastIn = peers.reduce((m, p) => Math.max(m, p.made || 0), 0);
+    b.className = 'ssy' + (bad ? ' err' : SY.busy ? ' busy' : '');
+    b.innerHTML = `<i></i>${bad ? 'Sync: a problem' : SY.last ? 'Synced ' + hhmm(SY.last) : 'Syncing…'}`;
+    b.title = (bad ? (SY.err || 'The folder can’t be reached') + ' · ' : '') + (lastIn ? `${other()[0].toUpperCase() + other().slice(1)} last wrote at ${hhmm(lastIn)}${dayOf(new Date(lastIn)) === dayOf(new Date()) ? '' : ' on ' + dayOf(new Date(lastIn))}` : `Nothing from ${other()} yet`) + ' · a click: sync now';
   }
 
   /* ---------- Settings › Sync ---------- */
@@ -375,9 +395,10 @@ const JSY = (() => {
   function start() {
     if (SY.started || !S()) return; SY.started = true; SY.lastTry = 0;
     hookSettings(); hookLife();
-    setTimeout(refresh, 1200);
+    const sd = window.sideDraw; window.sideDraw = function () { const r = sd.apply(this, arguments); try { badge() } catch (x) { } return r };
+    setTimeout(refresh, 300);
   }
   window.jSyncChanged = () => { SY.bases.clear(); refresh() };   // the host: a folder was picked (the phone answers after its picker)
-  return { start, tick, refresh, SY, diff, merge3, mergeLines, jMerge, cvMerge, merge1, applyDoc, jParse, snap };
+  return { start, tick, refresh, badge, SY, diff, merge3, mergeLines, jMerge, cvMerge, merge1, applyDoc, jParse, snap };
 })();
 (function wait() { if (typeof J !== 'undefined' && J.view && typeof V !== 'undefined') JSY.start(); else setTimeout(wait, 200) })();

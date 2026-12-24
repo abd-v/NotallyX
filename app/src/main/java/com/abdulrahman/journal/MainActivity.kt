@@ -19,6 +19,7 @@ import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.WindowInsets
 import android.view.WindowInsetsController
+import android.view.inputmethod.InputMethodManager
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -55,6 +56,7 @@ class MainActivity : Activity() {
     private var clips: ClipboardManager? = null
     private var pageReady = false // the page has loaded: what is said to it before then waits ([js])
     private val later = mutableListOf<String>()
+    private var kbWanted = false // the page asked for the keyboard (1.11.0: opening where you go on typing)
 
     // the transcript audio player (AuService.kt) telling the page what it does
     private val auTell: (String) -> Unit = { s -> web.evaluateJavascript("window.jAu&&jAu($s)", null) }
@@ -187,6 +189,23 @@ class MainActivity : Activity() {
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) Clips.takeNow(this, null)
+        if (hasFocus && kbWanted) showKeyboard()
+    }
+
+    /**
+     * The keyboard up for the page's cursor (1.11.0, user: "when I open it, it instantly puts me where I can continue typing,
+     * the cursor is put there and all"). The page has put its cursor in the journal first; Android shows a keyboard only for a
+     * focused view in a focused window, so if the window is not focused yet it comes when it is ([onWindowFocusChanged]).
+     */
+    private fun showKeyboard() {
+        web.requestFocus()
+        if (!hasWindowFocus()) { kbWanted = true; return }
+        kbWanted = false
+        val imm = getSystemService(InputMethodManager::class.java)
+        if (Build.VERSION.SDK_INT >= 30) web.windowInsetsController?.show(WindowInsets.Type.ime())
+        imm?.showSoftInput(web, InputMethodManager.SHOW_IMPLICIT)
+        // once more a moment later: the page's editor may only just have taken the focus
+        web.postDelayed({ if (web.hasFocus()) imm?.showSoftInput(web, InputMethodManager.SHOW_IMPLICIT) }, 220)
     }
 
     /** The audio's notification tapped while Journal is open: its transcript is shown. */
@@ -569,6 +588,9 @@ class MainActivity : Activity() {
         @JavascriptInterface fun auClose() = runOnUiThread { Au.close(this@MainActivity) }
 
         @JavascriptInterface fun log(msg: String) = vault.log(msg)
+
+        /** 1.11.0: the keyboard up, for the cursor the page has just put where you go on writing. */
+        @JavascriptInterface fun keyboard() = runOnUiThread { showKeyboard() }
 
         // ---- the sync folder (1.9.0): a folder Syncthing shares with the PC (Sync.kt) ----
         /** A call on the folder; if it met a document that went meanwhile (Syncthing moved it), it is tried once more. */
