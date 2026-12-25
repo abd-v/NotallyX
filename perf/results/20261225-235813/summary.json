@@ -1,0 +1,277 @@
+{
+ "before": {
+  "ref": "c8b39322b1e6d2e6aaf59357d19b114347596421",
+  "steps_ms_from_process_start": {
+   "create": 288,
+   "shown": 3594,
+   "keyboard-asked": 4184,
+   "ready": 4635,
+   "page": 6323
+  },
+  "steps_all": {
+   "create": [
+    288,
+    221,
+    549,
+    176,
+    456,
+    243,
+    421
+   ],
+   "shown": [
+    3850,
+    3731,
+    3899,
+    3335,
+    3594,
+    3324,
+    3467
+   ],
+   "keyboard-asked": [
+    4301,
+    4184,
+    5479,
+    4055,
+    3408
+   ],
+   "ready": [
+    4789,
+    4593,
+    6200,
+    4635,
+    4183
+   ],
+   "page": [
+    6874,
+    4930,
+    6323
+   ]
+  },
+  "displayed_ms": 1611,
+  "displayed_all": [
+   1812,
+   1408,
+   1611,
+   1474,
+   1658,
+   1632,
+   1354
+  ],
+  "am_total_time_ms": 1611,
+  "frames_type": [
+   "Total frames rendered: 119",
+   "Janky frames: 119 (100.00%)",
+   "Janky frames (legacy): 119 (100.00%)",
+   "50th percentile: 53ms",
+   "90th percentile: 150ms",
+   "95th percentile: 150ms",
+   "99th percentile: 200ms"
+  ],
+  "frames_scroll": [
+   "Total frames rendered: 149",
+   "Janky frames: 139 (93.29%)",
+   "Janky frames (legacy): 146 (97.99%)",
+   "50th percentile: 89ms",
+   "90th percentile: 150ms",
+   "95th percentile: 150ms",
+   "99th percentile: 200ms"
+  ],
+  "page": {
+   "docKB": 851,
+   "keyWorkMedian": 29.4,
+   "keyWorkP90": 62.1,
+   "keyToSecondFrameMedian": 56.5,
+   "keyToSecondFrameP90": 69.3,
+   "moveWorkMedian": 11.8,
+   "domContentLoaded": 3313,
+   "load": 3749,
+   "paint": [
+    [
+     "first-paint",
+     2227
+    ],
+    [
+     "first-contentful-paint",
+     2227
+    ]
+   ],
+   "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36"
+  },
+  "film": {
+   "before-rec1": {
+    "settled_ms_after_tap": 60,
+    "changes": [
+     0,
+     40
+    ]
+   },
+   "before-rec2": {
+    "settled_ms_after_tap": 1960,
+    "changes": [
+     0,
+     40,
+     120,
+     200,
+     300,
+     1500,
+     1540,
+     1940
+    ]
+   }
+  }
+ },
+ "after": {
+  "ref": "journal-speed",
+  "steps_ms_from_process_start": {
+   "create": 203,
+   "web": 467,
+   "keyboard-asked": 1123,
+   "shown": 3132,
+   "keyboard-up": 3129,
+   "page": 5306,
+   "ready": 4054
+  },
+  "steps_all": {
+   "create": [
+    243,
+    183,
+    203,
+    103,
+    253,
+    94,
+    264
+   ],
+   "web": [
+    536,
+    394,
+    398,
+    452,
+    697,
+    467,
+    496
+   ],
+   "keyboard-asked": [
+    1469,
+    2623,
+    888,
+    1051,
+    1313,
+    1114,
+    1123
+   ],
+   "shown": [
+    3575,
+    3058,
+    3136,
+    3102,
+    3363,
+    2791,
+    3132
+   ],
+   "keyboard-up": [
+    3650,
+    3244,
+    3109,
+    3129,
+    3092
+   ],
+   "page": [
+    2662,
+    5233,
+    5621,
+    5708,
+    2571,
+    5380
+   ],
+   "ready": [
+    3059,
+    5227,
+    4187,
+    4169,
+    2791,
+    3940
+   ]
+  },
+  "displayed_ms": 1190,
+  "displayed_all": [
+   1497,
+   1262,
+   1190,
+   1045,
+   1206,
+   1117,
+   1044
+  ],
+  "am_total_time_ms": 1190,
+  "frames_type": [
+   "Total frames rendered: 133",
+   "Janky frames: 131 (98.50%)",
+   "Janky frames (legacy): 133 (100.00%)",
+   "50th percentile: 101ms",
+   "90th percentile: 150ms",
+   "95th percentile: 150ms",
+   "99th percentile: 250ms"
+  ],
+  "frames_scroll": [
+   "Total frames rendered: 164",
+   "Janky frames: 158 (96.34%)",
+   "Janky frames (legacy): 159 (96.95%)",
+   "50th percentile: 97ms",
+   "90th percentile: 150ms",
+   "95th percentile: 150ms",
+   "99th percentile: 150ms"
+  ],
+  "page": {
+   "docKB": 851,
+   "keyWorkMedian": 6.9,
+   "keyWorkP90": 15.5,
+   "keyToSecondFrameMedian": 39.4,
+   "keyToSecondFrameP90": 42.5,
+   "moveWorkMedian": 1.9,
+   "domContentLoaded": 3474,
+   "load": 3900,
+   "paint": [
+    [
+     "first-paint",
+     1829
+    ],
+    [
+     "first-contentful-paint",
+     1829
+    ]
+   ],
+   "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36"
+  },
+  "film": {
+   "after-rec1": {
+    "settled_ms_after_tap": 3720,
+    "changes": [
+     0,
+     40,
+     120,
+     200,
+     1900,
+     3680,
+     3700
+    ]
+   },
+   "after-rec2": {
+    "settled_ms_after_tap": 4240,
+    "changes": [
+     0,
+     20,
+     100,
+     160,
+     240,
+     1280,
+     1560,
+     2860,
+     2920,
+     2980,
+     3240,
+     4220
+    ]
+   }
+  }
+ }
+}

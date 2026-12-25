@@ -1,0 +1,5 @@
+total 880
+drwxrwxrwx 3 u0_a192 u0_a192   4096 2026-12-25 23:53 .
+drwxrwxrwx 3 u0_a192 u0_a192   4096 2026-12-25 23:53 ..
+-rwxr-xr-x 1 u0_a192 u0_a192 871443 2026-12-25 23:53 Journal.md
+drwxrwxrwx 2 u0_a192 u0_a192   4096 2026-12-25 23:53 attachments
