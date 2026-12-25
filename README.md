@@ -194,3 +194,29 @@ bar; `jsec.js` draws the section blocks and chips; `Media.kt` brings files in, m
 methods; answers through `jMediaIn`, `jMediaInfo`, `jClipMedia`, `jRec`); `Vault.list` lists `vid-`/`voice-` files so
 the sync sees them. The page's hooks are added by the PC source's `media/patch.py`. Tested in Chrome with made-up files
 and a fake phone bridge (`test/media/host.mjs` in the PC source); not yet on a real phone.
+
+## A smooth opening, pictures that can always be deleted, titles and descriptions (1.13.0, PC 1.7.0)
+
+Asked for: "polish everything and make the start smooth and quick, when it opens it like glitches, make a smooth transition
+to the app, some loading or something. For images, you can add descriptions and titles for them. Also there is a bug where
+images can't be deleted and are stuck."
+
+- **Opening**: the app's splash (Android 12 and newer; a plain cover of the same colour on older phones) stays while the page
+  starts, puts the journal where you go on writing and draws it, then fades into it (`MainActivity.reveal`, the page's
+  `ready()`; never longer than 2.5 s). The keyboard comes up after the fade, and the line you go on is put about a quarter of
+  the way down, so the keyboard does not move the page. The 1.6.0 copy of the page is no longer shown (it was the top of the
+  journal, then the page jumped to where you write). Coming back after a while, the page fades in where you go on instead of
+  jumping. Measured (4x slowed CPU, 400 days): the journal in place at ~0.8 s, as in 1.12.0.
+- **Deleting pictures**: every picture, video and voice note has a menu (**⋯** on it, or a long press): Delete, with Undo. A
+  picture on its own had none before (a tap did nothing), which is why pictures got stuck. A picture left inside a line of
+  text (as Backspace used to leave one) has it too, with "Move it onto a line of its own". **Backspace** just under a picture
+  marks it; Backspace again deletes it (it no longer joins the line below onto the picture's line, which showed its code).
+  Typing on a picture's line puts the words on a line of their own. The file stays in attachments (for Undo and the sync).
+- **Titles and descriptions**: ⋯ › Add a title or description (or a tap on them). They are kept in the line itself,
+  `![Title](attachments/img-….jpg "Description")` (standard Markdown: the picture's alt text and title), so they sync
+  and show on the PC. Shown under the picture; in a group, those of the one shown.
+
+How it is kept: `jmedia.js` (`Pic`, `InPic`, the menus, the sheet, `bsKey`, `typeGuard`, `ready`), `jsec.js` (where the
+cursor lands), `media/patch.py`'s `patch2` (its hooks: `JMED.ext()` in every writing editor, `JMED.ready()` after the
+opening), `MainActivity.kt` (`reveal`, the splash's exit listener, `ready()` bridge). Tested in Chrome with made-up entries
+and the fake phone (`test/media/ui.mjs`, `test/media/host.mjs`); not yet on a real phone.

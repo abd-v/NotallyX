@@ -36,6 +36,8 @@
   };
   // 1.11.0: the keyboard up for the cursor (opening where you go on writing)
   if (A.keyboard) window.jHost.keyboard = () => { try { A.keyboard() } catch (x) {} };
+  // 1.13.0: the journal is in place; the phone's opening cover (its splash) fades into it
+  if (A.ready) window.jHost.ready = () => { try { A.ready() } catch (x) {} };
   // a transcript made on the PC, brought in as a page (Vault.kt bringInTranscript; the page hears back through jTrIn)
   if (A.importTranscript) Object.assign(window.jHost, {
     importTranscript: () => { try { A.importTranscript() } catch (x) {} },

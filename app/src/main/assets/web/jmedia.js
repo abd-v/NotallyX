@@ -15,13 +15,20 @@
 'use strict';
 const JMED = window.JMED = (() => {
   const { Decoration, WidgetType } = CM;
-  const EMB = /^!\[([^\]\n]*)\]\(([^)\s]+)\)[ \t]*$/;
+  // a file on a line of its own: ![Title](attachments/… "Description") (1.13.0: the title and the description are optional)
+  const EMB = /^!\[((?:[^\]\\\n]|\\.)*)\]\(([^)\s]+)(?:[ \t]+"((?:[^"\\\n]|\\.)*)")?\)[ \t]*$/;
+  const unesc = x => String(x || '').replace(/\\(.)/g, '$1');
+  const escAlt = x => String(x || '').replace(/\s*[\r\n]+\s*/g, ' ').trim().replace(/[\\[\]]/g, '\\$&');
+  const escTit = x => String(x || '').replace(/\s*[\r\n]+\s*/g, ' ').trim().replace(/[\\"]/g, '\\$&');
+  const INL = /^!\[((?:[^\]\\\n]|\\.)*)\]\(([^)\s]+)(?:[ \t]+"((?:[^"\\\n]|\\.)*)")?\)/;   // one inside a line of text
+  const lineOf = (src, title, desc) => `![${escAlt(title)}](${src}${String(desc || '').trim() ? ` "${escTit(desc)}"` : ''})`;
   const VIDX = /\.(mp4|m4v|mov|webm|3gp|mkv)$/i, AUDX = /\.(m4a|aac|mp3|ogg|oga|opus|wav|flac|amr)$/i;
   const kind = src => { const s = String(src); if (/^data:video\//.test(s)) return 'vid'; if (/^data:audio\//.test(s)) return 'aud'; const p = s.split(/[?#]/)[0]; return VIDX.test(p) ? 'vid' : AUDX.test(p) ? 'aud' : 'pic' };
   const host = () => (J.host && J.host.media) || null;       // the phone's own picker, clipboard, video player, recorder
   const S = { target: null, rec: null, clip: false, meta: null, asked: new Set(), inited: false };
   const svgI = (p, s) => `<svg width="${s || 16}" height="${s || 16}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
   const PLUS = svgI('<path d="M8 3.2v9.6M3.2 8h9.6"/>', 15);
+  const DOTS = '<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="3.4" cy="8" r="1.45" fill="currentColor"/><circle cx="8" cy="8" r="1.45" fill="currentColor"/><circle cx="12.6" cy="8" r="1.45" fill="currentColor"/></svg>';
   const PLAY = '<svg width="18" height="18" viewBox="0 0 16 16"><path d="M5 3.2v9.6L13 8z" fill="currentColor"/></svg>';
   const PAUSE = '<svg width="18" height="18" viewBox="0 0 16 16"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg>';
   const fmt = ms => { const s = Math.max(0, Math.round((+ms || 0) / 1000)), m = Math.floor(s / 60); return m >= 60 ? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : `${m}:${String(s % 60).padStart(2, '0')}` };
@@ -50,20 +57,20 @@ const JMED = window.JMED = (() => {
   const metaOf = src => metaMap()[keyOf(src)] || null;
 
   /* ---------- the groups, read from the text ---------- */
-  // every line that is only a picture, video or voice note: pictures and videos next to each other make a group; a video
-  // or a voice note on its own is drawn here too (a picture on its own is drawn by the page, as before)
+  // every line that is only a picture, video or voice note: pictures and videos next to each other make a group; one on its
+  // own is drawn here too (1.13.0: a picture on its own too, so it has the same menu, title and description)
   let C = null;
   function scan(D) {
     if (C && C.D === D) return C;
-    const text = D.toString(), re = /^!\[[^\]\n]*\]\([^)\s\n]+\)[ \t]*$/gm, runs = [], at = new Map(), one = [];
+    const text = D.toString(), re = /^!\[(?:[^\]\\\n]|\\.)*\]\([^)\s\n]+(?:[ \t]+"(?:[^"\\\n]|\\.)*")?\)[ \t]*$/gm, runs = [], at = new Map(), one = [];
     let g = null;
     for (let m; (m = re.exec(text));) {
-      const from = m.index, to = from + m[0].length, q = EMB.exec(m[0]), it = { from, to, alt: q[1], src: q[2], k: kind(q[2]) };
+      const from = m.index, to = from + m[0].length; const q = EMB.exec(m[0]); if (!q) continue; const it = { from, to, alt: unesc(q[1]), desc: unesc(q[3]), src: q[2], k: kind(q[2]) };
       if (it.k === 'aud') { g = null; one.push(it); continue }
       if (g && g.to + 1 === from) { g.to = to; g.items.push(it) } else { g = { from, to, items: [it] }; runs.push(g) }
     }
     const G = [];
-    for (const r of runs) { if (r.items.length > 1) { G.push(r); for (const it of r.items) at.set(it.from, r) } else if (r.items[0].k === 'vid') one.push(r.items[0]) }
+    for (const r of runs) { if (r.items.length > 1) { G.push(r); for (const it of r.items) at.set(it.from, r) } else one.push(r.items[0]) }
     for (const it of one) at.set(it.from, it);
     one.sort((a, b) => a.from - b.from);
     return (C = { D, G, one, at });
@@ -76,30 +83,47 @@ const JMED = window.JMED = (() => {
   // the page met a picture (an Image node): true when this file draws it (a group's, a video, a voice note)
   function img(D, from, to, out, on) {
     const L = D.lineAt(from); if (scan(D).at.has(L.from) && L.from === from) return true;
-    const q = /^!\[([^\]]*)\]\(([^)\s]+)/.exec(D.sliceString(from, to)); if (!q) return false;
-    const k = kind(q[2]); if (k === 'pic') return false;
-    if (!on(from, to)) out.push(Decoration.replace({ widget: k === 'aud' ? new Voice(q[2], q[1]) : new Strip([{ src: q[2], alt: q[1], k }]) }).range(from, to));
+    const q = INL.exec(D.sliceString(from, to)); if (!q) return false;
+    const k = kind(q[2]);
+    // a picture inside a line of text (as Backspace used to leave one): drawn here too, so it has its menu (Delete)
+    if (k === 'pic') { if (PHONE || !on(from, to)) out.push(Decoration.replace({ widget: new InPic({ src: q[2], alt: unesc(q[1]), desc: unesc(q[3]) }) }).range(from, to)); return true }
+    if (PHONE || !on(from, to)) out.push(Decoration.replace({ widget: k === 'aud' ? new Voice(q[2], q[1]) : new Strip([{ src: q[2], alt: q[1], k }]) }).range(from, to));
     return true;
   }
   // the groups, the videos and the voice notes on lines of their own; their text shows while the cursor is in them
   function deco(st, out, on, inCode) {
     const s = scan(st.doc);
     for (const g of s.G) {
-      if (inCode && inCode(g.from, g.to)) continue; if (on(g.from, g.to)) continue;
-      out.push(Decoration.replace({ widget: new Strip(g.items.map(i => ({ src: i.src, alt: i.alt, k: i.k }))), block: true }).range(g.from, g.to));
+      if (inCode && inCode(g.from, g.to)) continue; if (!PHONE && on(g.from, g.to)) continue;
+      out.push(Decoration.replace({ widget: new Strip(g.items.map(i => ({ src: i.src, alt: i.alt, desc: i.desc, k: i.k }))), block: true }).range(g.from, g.to));
     }
     for (const it of s.one) {
-      if (inCode && inCode(it.from, it.to)) continue; if (on(it.from, it.to)) continue;
-      out.push(Decoration.replace({ widget: it.k === 'aud' ? new Voice(it.src, it.alt) : new Strip([{ src: it.src, alt: it.alt, k: it.k }]) }).range(it.from, it.to));
+      if (inCode && inCode(it.from, it.to)) continue; if (!PHONE && on(it.from, it.to)) continue;
+      const one = { src: it.src, alt: it.alt, desc: it.desc, k: it.k };
+      out.push(Decoration.replace({ widget: it.k === 'aud' ? new Voice(it.src, it.alt) : it.k === 'pic' ? new Pic(one) : new Strip([one]) }).range(it.from, it.to));
     }
   }
 
   class Strip extends WidgetType {
-    constructor(items) { super(); this.items = items; this.s = items.map(i => i.k + ':' + i.src).join('\n') }
+    constructor(items) { super(); this.items = items; this.s = items.map(i => i.k + ':' + i.src + ':' + (i.alt || '') + ':' + (i.desc || '')).join('\n') }
     eq(x) { return x.s === this.s }
     toDOM(view) { return stripEl(view, this.items) }
     get estimatedHeight() { return PHONE ? 290 : 380 }
     ignoreEvent() { return true }
+  }
+  // a picture on its own: its own size (kept, so the page does not jump while it loads), ⋯ and its title and description
+  class Pic extends WidgetType {
+    constructor(it) { super(); this.it = it; this.s = it.src + '\n' + (it.alt || '') + '\n' + (it.desc || '') }
+    eq(x) { return x.s === this.s }
+    toDOM(view) { return picEl(view, this.it) }
+    get estimatedHeight() { const m = metaOf(this.it.src); if (!m || !m.w) return 260; const mh = PHONE ? innerHeight * .62 : Math.min(innerHeight * .7, 640), w = Math.min(m.w, PHONE ? innerWidth - 40 : 760, mh * m.w / m.h); return Math.round(w * m.h / m.w) + 14 + (this.it.alt || this.it.desc ? 44 : 0) }
+    ignoreEvent() { return true }
+  }
+  class InPic extends WidgetType {
+    constructor(it) { super(); this.it = it; this.s = it.src + '\n' + (it.alt || '') + '\n' + (it.desc || '') }
+    eq(x) { return x.s === this.s }
+    toDOM(view) { return inPicEl(view, this.it) }
+    ignoreEvent(e) { return PHONE || e.type === 'contextmenu' || !!(e.target && e.target.closest && e.target.closest('button')) }
   }
   class Voice extends WidgetType {
     constructor(src, alt) { super(); this.src = src; this.alt = alt || '' }
@@ -126,7 +150,8 @@ const JMED = window.JMED = (() => {
     el.innerHTML = `<div class="jmgs">${items.map(itemHTML).join('')}</div>`
       + (one ? '' : `<div class="jmgd" aria-hidden="true">${items.map((_, i) => `<i></i>`).join('')}</div><span class="jmgc"></span>`
         + `<button type="button" class="jmgp jmgl" data-d="-1" aria-label="The one before">${svgI('<path d="M10 3.5L5.5 8l4.5 4.5"/>', 16)}</button><button type="button" class="jmgp jmgr" data-d="1" aria-label="The next one">${svgI('<path d="M6 3.5L10.5 8 6 12.5"/>', 16)}</button>`)
-      + `<button type="button" class="jmga" title="Add pictures or videos ${one ? 'beside it (a group)' : 'to this group'}" aria-label="Add pictures or videos">${PLUS}</button>`;
+      + `<button type="button" class="jmga" title="Add pictures or videos ${one ? 'beside it (a group)' : 'to this group'}" aria-label="Add pictures or videos">${PLUS}</button>`
+      + `<button type="button" class="jmmo" title="Title, description, delete…" aria-label="Options: title, description, delete">${DOTS}</button><div class="jmcap"></div>`;
     wire(view, el, items);
     for (const vd of el.querySelectorAll('video')) vd.addEventListener('error', () => vd.parentNode.classList.add('bad'));
     if (host()) for (const it of items) if (it.k === 'vid' && !(metaOf(it.src) || {}).th) askInfo(it.src);
@@ -136,7 +161,7 @@ const JMED = window.JMED = (() => {
     const sc = el.querySelector('.jmgs'), n = items.length;
     let land = Math.min(n - 1, landedIndex(items)), tm = 0, tries = 0;
     const idx = () => sc.clientWidth ? Math.max(0, Math.min(n - 1, Math.round(sc.scrollLeft / sc.clientWidth))) : land;
-    const show = i => { el.querySelectorAll('.jmgd i').forEach((d, j) => d.classList.toggle('on', j === i)); const c = el.querySelector('.jmgc'); if (c) c.textContent = `${i + 1} / ${n}`; el.classList.toggle('at0', i === 0); el.classList.toggle('atn', i === n - 1) };
+    const show = i => { el.querySelectorAll('.jmgd i').forEach((d, j) => d.classList.toggle('on', j === i)); const c = el.querySelector('.jmgc'); if (c) c.textContent = `${i + 1} / ${n}`; el.classList.toggle('at0', i === 0); el.classList.toggle('atn', i === n - 1); capDraw(el.querySelector('.jmcap'), items[i]) };
     const go = (i, smooth) => { i = Math.max(0, Math.min(n - 1, i)); sc.scrollTo({ left: i * sc.clientWidth, behavior: smooth ? 'smooth' : 'instant' }); show(i); if (smooth && i !== land) { land = i; landed(items[i].src) } };
     el._go = go;
     // opened on the one landed on last, once it has a width
@@ -148,7 +173,8 @@ const JMED = window.JMED = (() => {
     sc.addEventListener('wheel', e => { if (n < 2) return; const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0; if (!dx) return; e.preventDefault(); if (Math.abs(dx) < 4 || el._wt) return; el._wt = setTimeout(() => { el._wt = 0 }, 260); go(idx() + (dx > 0 ? 1 : -1), true) }, { passive: false });
     el.addEventListener('mousedown', e => { if (!e.target.closest('video')) e.preventDefault() });
     el.addEventListener('click', e => {
-      const b = e.target.closest('button'); if (b) { e.preventDefault(); if (b.classList.contains('jmopen')) { const it = b.closest('.jmgi'); if (it) J.host.openPath(pathOf(items[+it.dataset.i].src)); return } if (b.classList.contains('jmgp')) go(idx() + +b.dataset.d, true); else if (b.classList.contains('jmga')) add(view, el); return }
+      const b = e.target.closest('button'); if (b) { e.preventDefault(); if (b.classList.contains('jmopen')) { const it = b.closest('.jmgi'); if (it) J.host.openPath(pathOf(items[+it.dataset.i].src)); return } if (b.classList.contains('jmgp')) go(idx() + +b.dataset.d, true); else if (b.classList.contains('jmga')) add(view, el); else if (b.classList.contains('jmmo')) { const r = b.getBoundingClientRect(); itemMenu(view, el, idx(), r.left, r.bottom + 4) } return }
+      if (e.target.closest('.jmcap')) { capEdit(view, el, idx()); return }
       if (el._lp) { el._lp = false; return }
       const it = e.target.closest('.jmgi'); if (!it) return;
       if (it.classList.contains('vid') && host()) { playVideo(items[+it.dataset.i]); return }
@@ -157,8 +183,64 @@ const JMED = window.JMED = (() => {
     el.addEventListener('dblclick', e => { const it = e.target.closest('.jmgi'); if (it && !PHONE && !it.classList.contains('vid')) openPic(items[+it.dataset.i]) });
     el.addEventListener('contextmenu', e => { const it = e.target.closest('.jmgi'); if (!it) return; e.preventDefault(); itemMenu(view, el, +it.dataset.i, e.clientX, e.clientY) });
     // the phone: a long press is the menu
+    let lpi = 0; longPress(el, e => { const it = e.target.closest('.jmgi'); if (it) lpi = +it.dataset.i; return !!it }, (x, y) => { el._lp = true; itemMenu(view, el, lpi, x, y + 10) });
+  }
+  function capHTML(it) { const t = it.alt && !/^(voice note|image|pasted image)$/i.test(it.alt.trim()) ? it.alt : ''; return (t ? `<b>${esc(t)}</b>` : '') + (it.desc ? `<span>${esc(it.desc)}</span>` : '') }
+  function capDraw(c, it) { if (!c) return; const h = it ? capHTML(it) : ''; c.innerHTML = h; c.classList.toggle('none', !h) }
+  function picEl(view, it) {
+    const el = document.createElement('div'); el.className = 'jmp'; el.dataset.src = it.src; el.setAttribute('role', 'img'); el.setAttribute('aria-label', it.alt || 'A picture');
+    el.innerHTML = `<div class="jmpi"><img src="${esc(srcUrl(it.src))}" alt="${esc(it.alt || '')}" decoding="async" draggable="false">`
+      + `<button type="button" class="jmmo" title="Title, description, delete…" aria-label="Options: title, description, delete">${DOTS}</button></div><div class="jmcap"></div>`;
+    capDraw(el.querySelector('.jmcap'), it);
+    const box = el.querySelector('.jmpi'), im = box.querySelector('img');
+    const size = (w, h) => { box.style.setProperty('--r', String(w / h)); box.style.setProperty('--w', w + 'px'); box.classList.add('sized') };
+    const m = metaOf(it.src); if (m && m.w && m.h) size(m.w, m.h);
+    im.addEventListener('load', () => { const w = im.naturalWidth, h = im.naturalHeight; if (!w || !h) return; size(w, h); const k = metaOf(it.src) || {}; if (k.w !== w || k.h !== h) metaSet(it.src, { w, h }) });
+    im.addEventListener('error', () => el.classList.add('bad'));
+    el.addEventListener('mousedown', e => e.preventDefault());
+    el.addEventListener('click', e => {
+      if (el._lp) { el._lp = false; return }
+      const b = e.target.closest('.jmmo'); if (b) { const r = b.getBoundingClientRect(); itemMenu(view, el, 0, r.left, r.bottom + 4); return }
+      if (e.target.closest('.jmcap')) { capEdit(view, el, 0); return }
+      if (PHONE && e.target.closest('.jmpi') && !el.classList.contains('bad')) openPic(it);
+    });
+    el.addEventListener('dblclick', e => { if (!PHONE && e.target.closest('.jmpi')) openPic(it) });
+    el.addEventListener('contextmenu', e => { e.preventDefault(); itemMenu(view, el, 0, e.clientX, e.clientY) });
+    longPress(el, e => !e.target.closest('button'), (x, y) => { el._lp = true; itemMenu(view, el, 0, x, y + 10) });
+    return el;
+  }
+  // a picture inside a line of text: its ⋯ and menu (Delete; onto a line of its own, where it can join a group)
+  function inPicEl(view, it) {
+    const el = document.createElement('span'); el.className = 'jmip'; el.dataset.src = it.src;
+    el.innerHTML = `<img src="${esc(srcUrl(it.src))}" alt="${esc(it.alt || '')}" decoding="async" draggable="false"><button type="button" class="jmmo" title="Title, description, delete…" aria-label="Options: title, description, delete">${DOTS}</button>`;
+    el.querySelector('img').addEventListener('error', () => el.classList.add('bad'));
+    const menu = (x, y) => inMenu(view, el, it, x, y);
+    el.addEventListener('click', e => { if (el._lp) { el._lp = false; return } const b = e.target.closest('.jmmo'); if (b) { e.preventDefault(); const r = b.getBoundingClientRect(); menu(r.left, r.bottom + 4); return } if (PHONE) openPic(it) });
+    el.addEventListener('contextmenu', e => { e.preventDefault(); menu(e.clientX, e.clientY) });
+    longPress(el, e => !e.target.closest('button'), (x, y) => { el._lp = true; menu(x, y + 10) });
+    return el;
+  }
+  // where it is in the text now: { from, to, line }
+  function inAt(view, el, src) {
+    let pos; try { pos = view.posAtDOM(el) } catch (x) { return null }
+    const D = view.state.doc, L = D.lineAt(pos);
+    for (let i = L.text.indexOf('!['); i >= 0; i = L.text.indexOf('![', i + 1)) { const m = INL.exec(L.text.slice(i)); if (m && m[2] === src && Math.abs(L.from + i - pos) <= 1) return { from: L.from + i, to: L.from + i + m[0].length, L } }
+    return null;
+  }
+  function inMenu(view, el, it, x, y) {
+    if (!inAt(view, el, it.src)) return;
+    menuAt(x, y, [
+      { t: 'Open it large', fn: () => openPic(it) },
+      { t: capHTML(it) || it.desc ? 'Change the title or description' : 'Add a title or description', fn: () => { const r = inAt(view, el, it.src); if (r) capOpen(view, it, r) } },
+      { t: 'Move it onto a line of its own', fn: () => { const r = inAt(view, el, it.src); if (!r) return; const md = view.state.doc.sliceString(r.from, r.to), a = view.state.doc.sliceString(r.L.from, r.from).replace(/[ \t]+$/, ''), b = view.state.doc.sliceString(r.to, r.L.to).replace(/^[ \t]+/, ''); view.dispatch({ changes: { from: r.L.from, to: r.L.to, insert: (a ? a + '\n' : '') + md + (b ? '\n' + b : '') }, userEvent: 'input' }) } },
+      '-',
+      { t: 'Delete the picture', danger: true, fn: () => { const r = inAt(view, el, it.src); if (!r) return; const D = view.state.doc, lone = !D.sliceString(r.L.from, r.from).trim() && !D.sliceString(r.to, r.L.to).trim(); view.dispatch({ changes: lone ? { from: r.L.from, to: Math.min(D.length, r.L.to + 1) } : { from: r.from, to: r.to }, userEvent: 'delete' }); toast('Picture deleted', { t: 'Undo', fn: () => undo(view) }) } },
+    ]);
+  }
+  // the phone: a long press (a finger held still) on el is its menu
+  function longPress(el, ok, fn) {
     let lt = 0, lx = 0, ly = 0;
-    el.addEventListener('touchstart', e => { const it = e.target.closest('.jmgi'); if (!it || e.touches.length > 1) { clearTimeout(lt); return } lx = e.touches[0].clientX; ly = e.touches[0].clientY; clearTimeout(lt); lt = setTimeout(() => { el._lp = true; itemMenu(view, el, +it.dataset.i, lx, ly + 10) }, 480) }, { passive: true });
+    el.addEventListener('touchstart', e => { if (e.touches.length > 1 || !ok(e)) { clearTimeout(lt); return } lx = e.touches[0].clientX; ly = e.touches[0].clientY; clearTimeout(lt); lt = setTimeout(() => fn(lx, ly), 480) }, { passive: true });
     el.addEventListener('touchmove', e => { if (Math.hypot(e.touches[0].clientX - lx, e.touches[0].clientY - ly) > 10) clearTimeout(lt) }, { passive: true });
     el.addEventListener('touchend', () => clearTimeout(lt), { passive: true });
     el.addEventListener('touchcancel', () => clearTimeout(lt), { passive: true });
@@ -185,9 +267,10 @@ const JMED = window.JMED = (() => {
   function itemMenu(view, el, i, x, y) {
     const g = here(view, el); if (!g) return;
     const n = g.items.length, it = g.items[i]; if (!it) return;
-    const vid = it.k === 'vid', what = vid ? 'video' : 'picture';
+    const vid = it.k === 'vid', what = vid ? 'video' : 'picture', has = (it.alt && capHTML(it)) || it.desc;
     menuAt(x, y, [
       { t: vid ? (host() ? 'Play it' : 'Play it · pause it') : 'Open it large', fn: () => vid ? playVideo(it) : openPic(it) },
+      { t: has ? 'Change the title or description' : 'Add a title or description', fn: () => capEdit(view, el, i) },
       ...(vid && !host() && J.host && J.host.openPath && !/^(data:|blob:|https?:)/.test(it.src) ? [{ t: 'Open it in the video player', fn: () => J.host.openPath(pathOf(it.src)) }] : []),
       ...(n > 1 && i > 0 ? [{ t: 'Move it left', fn: () => { const L = lines(view, g); [L[i - 1], L[i]] = [L[i], L[i - 1]]; landed(it.src); rewrite(view, g, L) } }] : []),
       ...(n > 1 && i < n - 1 ? [{ t: 'Move it right', fn: () => { const L = lines(view, g); [L[i + 1], L[i]] = [L[i], L[i + 1]]; landed(it.src); rewrite(view, g, L) } }] : []),
@@ -195,8 +278,100 @@ const JMED = window.JMED = (() => {
       { t: n > 1 ? 'Add pictures or videos to the group' : 'Add pictures or videos beside it', fn: () => add(view, el) },
       ...(S.clip && host() ? [{ t: 'Paste the copied picture into the group', fn: () => { S.target = { view, src: it.src, at: Date.now() }; host().clipIn() } }] : []),
       '-',
-      { t: `Take it out of the entry (the file is kept)`, fn: () => { const L = lines(view, g); L.splice(i, 1); rewrite(view, g, L); toast(`The ${what} is out of the entry`, { t: 'Undo', fn: () => undo(view) }) } },
+      { t: `Delete the ${what}`, danger: true, fn: () => delItem(view, g, i, what) },
     ]);
+  }
+  // out of the entry (its file stays in attachments, so Undo, and the other device, still have it)
+  function delItem(view, g, i, what) {
+    const L = lines(view, g); L.splice(i, 1); rewrite(view, g, L);
+    toast(`${what[0].toUpperCase() + what.slice(1)} deleted`, { t: 'Undo', fn: () => undo(view) });
+  }
+
+  /* ---------- a picture's (or video's) title and description: a small sheet ---------- */
+  const CAP = { el: null, view: null, src: null };
+  function capSheet() {
+    if (CAP.el) return CAP.el;
+    const el = document.createElement('div'); el.id = 'jmcapm'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Title and description');
+    el.innerHTML = `<div class="jmcb"><div class="jmch"><img class="jmct" alt=""><b>Title and description</b></div>`
+      + `<input class="jmci" type="text" placeholder="Title" aria-label="Title" maxlength="300" spellcheck="true" autocomplete="off">`
+      + `<textarea class="jmcd" placeholder="Description" aria-label="Description" rows="3" spellcheck="true"></textarea>`
+      + `<div class="jmcf"><button type="button" class="jmcx">Cancel</button><button type="button" class="jmcok">Save</button></div></div>`;
+    el.addEventListener('mousedown', e => { if (e.target === el) { e.preventDefault(); capClose() } });
+    el.querySelector('.jmcx').addEventListener('click', () => capClose());
+    el.querySelector('.jmcok').addEventListener('click', () => capSave());
+    el.querySelector('.jmci').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); el.querySelector('.jmcd').focus() } else if (e.key === 'Escape') { e.preventDefault(); capClose() } });
+    const ta = el.querySelector('.jmcd'), grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, innerHeight * .34) + 'px' };
+    ta.addEventListener('input', grow);
+    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); capSave() } else if (e.key === 'Escape') { e.preventDefault(); capClose() } });
+    document.body.append(el); CAP.el = el; CAP.grow = grow; return el;
+  }
+  function capEdit(view, el, i) {
+    const g = here(view, el); if (!g) return; const it = g.items[i]; if (!it || it.k === 'aud') return;
+    capOpen(view, it, null);
+  }
+  function capOpen(view, it, inl) {
+    const s = capSheet(); CAP.view = view; CAP.src = it.src; CAP.inl = inl ? { from: inl.from, to: inl.to } : null;
+    const t = s.querySelector('.jmct'); if (it.k === 'vid') { const m = metaOf(it.src); if (m && m.th) t.src = srcUrl(enc(m.th)); else t.removeAttribute('src') } else t.src = srcUrl(it.src);
+    s.querySelector('.jmci').value = capHTML({ alt: it.alt }) ? it.alt : ''; s.querySelector('.jmcd').value = it.desc || '';
+    s.classList.add('on'); document.body.classList.add('jm-cap'); CAP.grow();
+    setTimeout(() => s.querySelector(it.alt ? '.jmcd' : '.jmci').focus(), 30);
+  }
+  const capOn = () => !!(CAP.el && CAP.el.classList.contains('on'));
+  function capClose() { if (!CAP.el) return; CAP.el.classList.remove('on'); document.body.classList.remove('jm-cap'); const a = document.activeElement; if (a && CAP.el.contains(a)) a.blur() }
+  function capSave() {
+    const view = CAP.view, src = CAP.src; if (!view || !src) { capClose(); return }
+    const title = CAP.el.querySelector('.jmci').value, desc = CAP.el.querySelector('.jmcd').value;
+    if (CAP.inl) { const r = CAP.inl, D = view.state.doc, m = INL.exec(D.sliceString(r.from, Math.min(D.length, r.to))); capClose(); if (!m || m[2] !== src) { toast('It is no longer in the entry'); return } view.dispatch({ changes: { from: r.from, to: r.from + m[0].length, insert: lineOf(src, title, desc) }, userEvent: 'input' }); return }
+    const g = groupOfSrc(view.state.doc, src); capClose(); if (!g) { toast('It is no longer in the entry'); return }
+    const i = g.items.findIndex(x => x.src === src), L = lines(view, g); L[i] = lineOf(src, title, desc);
+    if (L[i] !== lines(view, g)[i]) rewrite(view, g, L);
+  }
+
+  /* ---------- Backspace just under a picture, video or voice note: it is chosen (marked), and Backspace again deletes it;
+     the line below is never joined onto the file's line (which turned it into its text) ---------- */
+  function bsClear() { const b = S.bs; S.bs = null; if (b) for (const e of document.querySelectorAll('.jmsel')) e.classList.remove('jmsel') }
+  function bsMark(view, g, i) {
+    for (const el of view.dom.querySelectorAll('.jmg,.jmp,.jmv')) {
+      const h = el.classList.contains('jmv') ? (() => { try { const p = view.posAtDOM(el), L = view.state.doc.lineAt(p); return { from: L.from, to: L.to } } catch (x) { return null } })() : here(view, el);
+      if (!h || h.from !== g.from) continue;
+      el.classList.add('jmsel'); if (el._go) { el._go(i, true); const it = el.querySelector(`.jmgi[data-i="${i}"]`); if (it) it.classList.add('jmsel') }
+      break;
+    }
+  }
+  function bsKey(view) {
+    const sel = view.state.selection; if (sel.ranges.length > 1 || !sel.main.empty) return false;
+    const D = view.state.doc, L = D.lineAt(sel.main.head); if (sel.main.head !== L.from || L.number === 1) return false;
+    const P = D.line(L.number - 1); if (!EMB.test(P.text)) return false;
+    const g = groupAt(D, P.from); if (!g) return false;
+    const i = g.items.findIndex(x => x.from === P.from), it = g.items[i]; if (!it) return false;
+    const what = it.k === 'vid' ? 'video' : it.k === 'aud' ? 'voice note' : 'picture', now = Date.now(), b = S.bs;
+    if (b && b.view === view && b.from === P.from && b.text === P.text && now - b.t < 6000) {
+      if (now - b.last < 350) { b.last = now; return true }          // held down: it waits for a fresh press
+      bsClear();
+      if (it.k === 'aud' && V.src === it.src) vStop();
+      view.dispatch({ changes: { from: P.from, to: L.from }, userEvent: 'delete' });
+      toast(`${what[0].toUpperCase() + what.slice(1)} deleted`, { t: 'Undo', fn: () => undo(view) });
+      return true;
+    }
+    bsClear(); S.bs = { view, from: P.from, text: P.text, t: now, last: now };
+    bsMark(view, g, Math.max(0, i));
+    toast(`Backspace again deletes the ${what}`, { t: 'Delete it', fn: () => { const c = S.bs; if (!c) return; c.last = 0; c.t = Date.now(); bsKey(view) } });
+    return true;
+  }
+  // typing on a file's line (the phone): the words go on a line of their own beside it, never into its link
+  function typeGuard(view, from, to, text) {
+    if (!PHONE || from !== to || !text || text.includes('\n')) return false;
+    const D = view.state.doc, L = D.lineAt(from); if (!EMB.test(L.text)) return false;
+    if (from === L.from) { view.dispatch({ changes: { from: L.from, insert: text + '\n' }, selection: { anchor: L.from + text.length }, userEvent: 'input.type' }); return true }
+    view.dispatch({ changes: { from: L.to, insert: '\n' + text }, selection: { anchor: L.to + 1 + text.length }, scrollIntoView: true, userEvent: 'input.type' }); return true;
+  }
+  // what the editors take in (the page adds it to every writing editor)
+  function ext() {
+    return [
+      CM.Prec.highest(CM.keymap.of([{ key: 'Backspace', run: bsKey }])),
+      CM.EditorView.inputHandler.of(typeGuard),
+      CM.EditorView.updateListener.of(u => { if (S.bs && S.bs.view === u.view && (u.selectionSet || u.docChanged || u.focusChanged)) bsClear() }),
+    ];
   }
 
   /* ---------- adding: the gallery (the phone), files (the PC), a paste, a voice note ---------- */
@@ -295,7 +470,7 @@ const JMED = window.JMED = (() => {
       { t: V.src === src && V.playing ? 'Pause it' : 'Play it', fn: () => vToggle(src, alt) },
       { t: 'From the start', fn: () => vSeek(src, alt, 0) },
       '-',
-      { t: 'Take it out of the entry (the file is kept)', fn: () => { let pos; try { pos = view.posAtDOM(el) } catch (x) { return } const D = view.state.doc, L = D.lineAt(pos), whole = EMB.test(L.text); if (V.src === src) vStop(); view.dispatch({ changes: whole ? { from: L.from, to: Math.min(D.length, L.to + 1) } : { from: pos, to: pos + D.sliceString(pos, L.to).indexOf(')') + 1 }, userEvent: 'delete' }); toast('The voice note is out of the entry', { t: 'Undo', fn: () => undo(view) }) } },
+      { t: 'Delete the voice note', danger: true, fn: () => { let pos; try { pos = view.posAtDOM(el) } catch (x) { return } const D = view.state.doc, L = D.lineAt(pos), whole = EMB.test(L.text); if (V.src === src) vStop(); view.dispatch({ changes: whole ? { from: L.from, to: Math.min(D.length, L.to + 1) } : { from: pos, to: pos + D.sliceString(pos, L.to).indexOf(')') + 1 }, userEvent: 'delete' }); toast('Voice note deleted', { t: 'Undo', fn: () => undo(view) }) } },
     ]);
   }
   const vDur = src => (V.src === src && V.dur) || ((metaOf(src) || {}).ms || 0);
@@ -396,7 +571,7 @@ const JMED = window.JMED = (() => {
   function phoneUndo() {
     let tp = null;
     document.addEventListener('touchstart', e => {
-      if (!(e.target.closest && e.target.closest('.cm-editor')) || e.target.closest('.jmg,.jmv')) { tp = null; return }
+      if (!(e.target.closest && e.target.closest('.cm-editor')) || e.target.closest('.jmg,.jmv,.jmp,.jmip')) { tp = null; return }
       if (e.touches.length >= 2) { if (!tp) tp = { t: performance.now(), n: 0, pts: new Map(), moved: false }; tp.n = Math.max(tp.n, e.touches.length); for (const t of e.touches) if (!tp.pts.has(t.identifier)) tp.pts.set(t.identifier, [t.clientX, t.clientY]) }
     }, { passive: true, capture: true });
     document.addEventListener('touchmove', e => { if (!tp) return; for (const t of e.touches) { const p = tp.pts.get(t.identifier); if (p && Math.hypot(t.clientX - p[0], t.clientY - p[1]) > 14) tp.moved = true } }, { passive: true, capture: true });
@@ -498,7 +673,61 @@ body.phone.k-journal #main,body.phone.k-note #main{padding-bottom:60px}body.phon
 body.phone #toast{bottom:78px}body.phone.kb-more #toast{bottom:128px}
 body.phone #jgo{bottom:74px}body.phone.kb-more #jgo{bottom:124px}
 body.jm-rec #kb{visibility:hidden}
+.ed .jmp{position:relative;display:block;margin:6px 0 8px;user-select:none;-webkit-user-select:none;--mh:min(70vh,640px)}
+body.phone .ed .jmp{--mh:62vh}
+.ed .jmpi{position:relative;display:block;max-width:100%;border-radius:8px;overflow:hidden;background:#ffffff08}
+.ed .jmpi.sized{width:min(100%,var(--w),calc(var(--mh) * var(--r)));aspect-ratio:var(--r)}
+.ed .jmpi img{display:block;max-width:100%;max-height:var(--mh);border-radius:8px}
+.ed .jmpi.sized img{width:100%;height:100%;max-height:none;object-fit:contain}
+.ed .jmpi:not(.sized){display:inline-block;min-width:120px;min-height:80px;vertical-align:top}
+.ed .jmp.bad .jmpi{display:grid;place-items:center;width:200px;height:120px;aspect-ratio:auto}.ed .jmp.bad .jmpi img{display:none}
+.ed .jmp.bad .jmpi::after{content:'This picture is missing';font:13px var(--font);color:var(--muted)}
+.ed .jmmo{position:absolute;top:8px;width:32px;height:32px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#000a;color:#fff;cursor:pointer;opacity:.85;transition:opacity .15s}
+.ed .jmmo:active{background:color-mix(in srgb,var(--accent) 60%,#000)}
+.ed .jmp .jmmo{right:8px}
+.ed .jmg .jmmo{right:46px}
+body:not(.phone) .ed .jmmo{opacity:0}body:not(.phone) .ed .jmp:hover .jmmo,body:not(.phone) .ed .jmg:hover .jmmo{opacity:.85}
+.ed .jmip{position:relative;display:inline-block;max-width:100%;vertical-align:top;margin:4px 0}
+.ed .jmip img{display:block;max-width:100%;max-height:min(70vh,640px);border-radius:6px}.ed .jmip .jmmo{right:6px;top:6px;width:28px;height:28px}
+.ed .jmip.bad{min-width:160px;min-height:60px;background:#ffffff0a;border-radius:6px}.ed .jmip.bad img{display:none}
+body:not(.phone) .ed .jmip:hover .jmmo{opacity:.85}
+.ed .jmcap{display:block;padding:7px 2px 1px;cursor:pointer}.ed .jmcap.none{display:none}
+.ed .jmg .jmcap{padding:8px 12px 10px}
+.ed .jmcap b{display:block;font:600 15px/1.35 var(--font);color:var(--ink)}
+.ed .jmcap span{display:block;margin-top:2px;font:14px/1.45 var(--font);color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.ed .jmsel,.ed .jmp.jmsel .jmpi{outline:2.5px solid var(--accent);outline-offset:2px}.ed .jmp.jmsel{outline:0}
+.ed .jmg.jmsel{outline-offset:-2px}
+#jmcapm{position:fixed;inset:0;z-index:88;display:none;background:#0009;align-items:flex-start;justify-content:center;padding-top:16vh}
+#jmcapm.on{display:flex}
+#jmcapm .jmcb{width:min(460px,calc(100vw - 24px));display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:var(--bg3,#2a2a2a);box-shadow:0 0 0 1px #444,0 16px 40px #000b}
+#jmcapm .jmch{display:flex;align-items:center;gap:10px}#jmcapm .jmch b{font:600 15px var(--font);color:var(--ink)}
+#jmcapm .jmct{width:44px;height:44px;border-radius:6px;object-fit:cover;background:#ffffff10}#jmcapm .jmct:not([src]){visibility:hidden}
+#jmcapm input,#jmcapm textarea{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #444;border-radius:8px;background:var(--bg,#1e1e1e);color:var(--ink);font:15px/1.4 var(--font);outline:0;resize:none}
+#jmcapm input:focus,#jmcapm textarea:focus{border-color:var(--accent)}
+#jmcapm .jmcf{display:flex;justify-content:flex-end;gap:8px}
+#jmcapm button{height:38px;padding:0 16px;border:0;border-radius:9px;font:600 14px var(--font);cursor:pointer}
+#jmcapm .jmcx{background:transparent;color:var(--muted)}#jmcapm .jmcok{background:var(--accent);color:#141414}
+body.phone #jmcapm{align-items:flex-end;padding:0}
+body.phone #jmcapm .jmcb{width:100%;border-radius:16px 16px 0 0;padding:16px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px #000a}
+body.phone #jmcapm input,body.phone #jmcapm textarea{font-size:16px}
+body.phone #jmcapm button{height:44px;padding:0 20px;font-size:15px}
 `;
+
+  /* ---------- the phone's opening (1.13.0, user: "make the start smooth and quick, when it opens it like glitches, make a
+     smooth transition to the app"): the phone keeps its cover (the app's splash) up until the journal is in place, where
+     you go on writing, with the pictures in view drawn; then it fades into it. Told once; the phone gives up waiting by itself. */
+  function ready() {
+    if (S.ready || !(J.host && J.host.ready)) return;
+    const send = () => { if (S.ready) return; S.ready = true; try { J.host.ready() } catch (x) { } };
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const col = document.querySelector('#col'), r = col && col.getBoundingClientRect();
+      const wait = r ? [...document.querySelectorAll('#col .cm-editor img')].filter(im => { if (im.complete) return false; const b = im.getBoundingClientRect(); return b.bottom > r.top && b.top < r.bottom }) : [];
+      if (!wait.length) { send(); return }
+      let left = wait.length; const one = () => { if (--left <= 0) requestAnimationFrame(send) };
+      for (const im of wait) { im.addEventListener('load', one, { once: true }); im.addEventListener('error', one, { once: true }) }
+      setTimeout(send, 280);
+    }));
+  }
 
   /* ---------- the start (called by the page's boot) ---------- */
   function init() {
@@ -507,13 +736,15 @@ body.jm-rec #kb{visibility:hidden}
     // the phone's player: voice notes follow it too (transcript pages keep theirs)
     const ja = window.jAu; window.jAu = s => { try { if (ja) ja(s) } catch (x) { console.warn(x) } try { auState(s) } catch (x) { console.warn('voice', x) } };
     const js = window.jAuShow; window.jAuShow = () => { const s = AU() && AU().state(); if (s && s.page && String(s.page).startsWith('voice:')) { if (typeof toJournalTab === 'function') toJournalTab(); else if (T.cur !== T.list[0]) tabAct(T.list[0], { focus: false }); return } if (js) js() };
+    const jb = window.jBack; window.jBack = () => { if (capOn()) { capClose(); return true } return jb ? jb() : false };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && capOn()) { e.preventDefault(); capClose() } });
     if (PHONE) {
       phoneUndo(); simpleBar();
       const h = host(); if (h && h.clipHas) { const chk = () => { try { clipHas(h.clipHas()) } catch (x) { } }; chk(); addEventListener('focus', chk); document.addEventListener('visibilitychange', () => { if (!document.hidden) chk() }) }
     }
   }
 
-  return { init, img, deco, paste, add, insert, mediaIn, info, clipHas, clipIn, rec, recState, scan, kind, landed, landedIndex, attachFile, S, V };
+  return { init, ready, img, deco, ext, paste, add, insert, mediaIn, info, clipHas, clipIn, rec, recState, scan, kind, landed, landedIndex, attachFile, lineOf, EMB, capEdit, S, V };
 })();
 // the phone talking back (MainActivity): files brought in, a video's first frame, the clipboard, the recorder
 window.jMediaIn = o => JMED.mediaIn(o);

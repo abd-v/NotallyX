@@ -32,6 +32,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.window.OnBackInvokedDispatcher
+import android.window.SplashScreenView
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
@@ -63,6 +64,10 @@ class MainActivity : Activity() {
     private var kbWanted = false // the page asked for the keyboard (1.11.0: opening where you go on typing)
     private var rec: Media.Rec? = null // a voice note being recorded (1.12.0)
     private var trAwake = false // a transcript keeps the screen on (keepAwake)
+    // 1.13.0: the opening's cover (the app's splash on Android 12 and newer, else a plain one) until the page is in place
+    private var covered = true
+    private var kbAfterCover = false
+    private var cover: View? = null
 
     // the transcript audio player (AuService.kt) telling the page what it does
     private val auTell: (String) -> Unit = { s -> web.evaluateJavascript("window.jAu&&jAu($s)", null) }
@@ -113,6 +118,18 @@ class MainActivity : Activity() {
         root.addView(web, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         setContentView(root)
         fitBars(root)
+        // the opening, smooth (1.13.0, user: "make the start smooth and quick, when it opens it like glitches, make a smooth
+        // transition to the app"): the splash (or on older phones a plain cover of the same colour) stays while the page starts,
+        // puts the journal where you go on writing and draws it; the page then says ready() and the cover fades into it
+        if (Build.VERSION.SDK_INT >= 31) {
+            splashScreen.setOnExitAnimationListener { v -> if (covered) cover = v else fadeAway(v) }
+        } else {
+            val c = View(this)
+            c.setBackgroundColor(BAR)
+            root.addView(c, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+            cover = c
+        }
+        root.postDelayed({ reveal() }, 2500) // never longer than this, whatever the page does
 
         web.settings.apply {
             javaScriptEnabled = true
@@ -169,6 +186,24 @@ class MainActivity : Activity() {
         }
     }
 
+    /** The journal is in place: the cover fades into it, and the keyboard (if the page asked for it) comes up. */
+    private fun reveal() {
+        if (!covered) return
+        covered = false
+        cover?.let { fadeAway(it) }
+        cover = null
+        if (kbAfterCover) {
+            kbAfterCover = false
+            web.postDelayed({ showKeyboard() }, 80)
+        }
+    }
+
+    private fun fadeAway(v: View) {
+        v.animate().alpha(0f).setDuration(240).withEndAction {
+            if (Build.VERSION.SDK_INT >= 31 && v is SplashScreenView) v.remove() else (v.parent as? ViewGroup)?.removeView(v)
+        }.start()
+    }
+
     /** Back: the page closes what is open (a menu, the sections, a zoomed-in item, a note); else Journal steps back. */
     private fun back() {
         web.evaluateJavascript("(window.jBack&&window.jBack())?'1':'0'") { r -> if (r != "\"1\"") moveTaskToBack(true) }
@@ -215,6 +250,7 @@ class MainActivity : Activity() {
      */
     private fun showKeyboard() {
         web.requestFocus()
+        if (covered) { kbAfterCover = true; return } // once the cover has gone (1.13.0)
         if (!hasWindowFocus()) { kbWanted = true; return }
         kbWanted = false
         val imm = getSystemService(InputMethodManager::class.java)
@@ -733,6 +769,9 @@ class MainActivity : Activity() {
 
         /** 1.11.0: the keyboard up, for the cursor the page has just put where you go on writing. */
         @JavascriptInterface fun keyboard() = runOnUiThread { showKeyboard() }
+
+        /** 1.13.0: the journal is in place (where you go on writing, drawn): the opening's cover goes. */
+        @JavascriptInterface fun ready() = runOnUiThread { reveal() }
 
         // ---- the sync folder (1.9.0): a folder Syncthing shares with the PC (Sync.kt) ----
         /** A call on the folder; if it met a document that went meanwhile (Syncthing moved it), it is tried once more. */

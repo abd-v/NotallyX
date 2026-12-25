@@ -136,7 +136,7 @@ const JSEC = window.JSEC = (() => {
   const isFoldedAt = (st, pos) => { if (!hasFold()) return false; let f = false; foldedRanges(st).between(pos, pos, a => { if (a === pos) f = true }); return f };
   const foldTouch = (st, a, b) => { if (!hasFold()) return false; let f = false; foldedRanges(st).between(a, b, () => { f = true }); return f };
   // a paragraph, for the tidy day: a line with words; pictures and videos one after the other (a group) count as one
-  const EMBL = /^!\[[^\]\n]*\]\([^)\s]+\)[ \t]*$/;
+  const EMBL = /^!\[(?:[^\]\\\n]|\\.)*\]\([^)\s]+(?:[ \t]+"(?:[^"\\\n]|\\.)*")?\)[ \t]*$/;   // a picture's line (with a title and description too)
   const isPara = (D, n) => { const t = D.line(n).text; return !!t.trim() && !(n > 1 && EMBL.test(t) && EMBL.test(D.line(n - 1).text)) };
   const wordsIn = (D, a, b) => (D.sliceString(a, b).match(/[\p{L}\p{N}'’]+/gu) || []).length;
 
@@ -306,7 +306,7 @@ const JSEC = window.JSEC = (() => {
   function land(pos, o) {
     o = o || {}; const v = view(); if (!v) return;
     const fx = []; if (typeof focF !== 'undefined' && v.state.field(focF, false)) fx.push(FOC.of(null));
-    const tr = { selection: { anchor: pos }, effects: [...fx, EditorView.scrollIntoView(pos, { y: o.y || 'center', yMargin: 80 })] };
+    const tr = { selection: { anchor: pos }, effects: [...fx, EditorView.scrollIntoView(pos, { y: o.y || 'center', yMargin: o.ym != null ? o.ym : 80 })] };
     if (o.insert) Object.assign(tr, { changes: o.insert, selection: { anchor: o.insert.from + o.insert.insert.length } });
     v.dispatch(tr); v.focus(); if (o.kb !== false) keyboard(); if (o.flash !== false) flash(v, v.state.selection.main.head); sideSoon();
   }
@@ -617,9 +617,13 @@ const JSEC = window.JSEC = (() => {
     const sp = spot(), D = v.state.doc;
     tidyFor(D, sp.pos);
     S.frontAt = Date.now(); S.frontRec = sp.r || null; S.moved = false; S.quietTill = Date.now() + 900; S.pending = false;
-    if (sp.add) land(0, { insert: { from: sp.pos, insert: '\n' }, y: 'center', flash: false });
-    else land(sp.pos, { y: 'center', flash: why !== 'open' || !PHONE });
+    // on the phone the line goes about a quarter of the way down (1.13.0), so the keyboard coming up does not move the page
+    const col = $('#col'), top0 = col ? col.scrollTop : 0, at = PHONE ? { y: 'start', ym: Math.round(innerHeight * .26) } : { y: 'center' };
+    if (sp.add) land(0, { insert: { from: sp.pos, insert: '\n' }, ...at, flash: false });
+    else land(sp.pos, { ...at, flash: why !== 'open' || !PHONE });
     redraw();
+    // coming back to the phone after a while: if the page moved to where you go on, it fades in there instead of jumping
+    if (PHONE && why === 'back' && col && col.animate) requestAnimationFrame(() => { if (Math.abs(col.scrollTop - top0) > 40) col.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }) });
     return true;
   }
   // the page has started (from its boot): open where you go on, unless the window is hidden (started in the tray)
