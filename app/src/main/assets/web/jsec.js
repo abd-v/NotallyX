@@ -67,6 +67,39 @@ const JSEC = window.JSEC = (() => {
     S.cache = { D, E, all, byE, kinds, byDate };
     return S.cache;
   }
+  // 1.15.0: the sections of a changed text worked out from the last ones when no date or section line was touched (a key
+  // typed: the sections after it moved, the one typed in measured again), instead of reading the whole journal on every key.
+  // The page calls it from its decorations' update, after its own entries (entriesNext), with the transaction.
+  function next(tr) {
+    const P = S.cache, D0 = tr.startState.doc, D = tr.state.doc; if (!P || P.D !== D0 || !tr.docChanged) return;
+    let ok = true, a = Infinity, b = -1;
+    const bad = t => t.startsWith('## ') || isSec(t);
+    tr.changes.iterChangedRanges((fA, tA, fB, tB) => {
+      if (!ok) return; a = Math.min(a, fA); b = Math.max(b, tA);
+      for (let n = D0.lineAt(fA).number, z = D0.lineAt(tA).number; n <= z; n++) if (bad(D0.line(n).text)) { ok = false; return }
+      for (let n = D.lineAt(fB).number, z = D.lineAt(tB).number; n <= z; n++) if (bad(D.line(n).text)) { ok = false; return }
+    });
+    if (!ok) return;
+    const E = entries(D); if (E.length !== P.E.length) return;
+    const d = D.length - D0.length, dl = D.lines - D0.lines, em = new Map(P.E.map((e, i) => [e, E[i]]));
+    const all = [], byE = new Map(), byDate = new Map(), was = new Map();
+    for (const s0 of P.all) {
+      const e = em.get(s0.e); if (!e) return;
+      let n;
+      if (s0.to < a) n = { ...s0, e };                                                          // before the change
+      else if (s0.from > b) n = { ...s0, e, from: s0.from + d, hto: s0.hto + d, to: s0.to + d, line: s0.line + dl, last: s0.last + dl, lastT: s0.lastT + dl };
+      else if (s0.hto < a && b <= s0.to) {                                                      // typed in this one
+        n = { ...s0, e, to: s0.to + d }; n.last = D.lineAt(Math.max(n.hto, n.to)).number;
+        n.lastT = n.line; for (let k = n.last; k > n.line; k--) if (D.line(k).text.trim()) { n.lastT = k; break }
+        if (n.lastT === n.line && n.last > n.line) n.lastT = n.line + 1;
+      } else return;                                                                             // anything else: read again
+      all.push(n); was.set(s0, n);
+    }
+    const ix = new Map(P.E.map((e, i) => [e.from, i]));
+    for (const [f0, l0] of P.byE) { const e = E[ix.get(f0)]; if (!e) return; byE.set(e.from, l0.map(x => was.get(x))) }
+    for (const [dt, l0] of P.byDate) byDate.set(dt, l0.map(x => was.get(x)));
+    S.cache = { D, E, all, byE, kinds: P.kinds, byDate };
+  }
   const kindList = D => [...parse(D).kinds.values()];
   const secsOf = (D, e) => parse(D).byE.get(e.from) || [];
   // the entry a place is in (the cached read, halved down to it)
@@ -827,6 +860,6 @@ body.phone .ed .jschips button{flex:none;padding:7px 13px 7px 10px;font-size:13.
     }, true);
   }
 
-  return { init, isSec, deco, shown: shownE, ext, opened, shownAgain, quiet, peer, afterSync, front, pick: pickOpen, pickKey: () => pickOpen(),
+  return { init, isSec, deco, next, shown: shownE, ext, opened, shownAgain, quiet, peer, afterSync, front, pick: pickOpen, pickKey: () => pickOpen(),
     start, goSec, setFilter, rename, recolour, parse, resolve, rec, spot, tidyFor, lastw: () => S.lastw, S, SECRE, keyOf };
 })();

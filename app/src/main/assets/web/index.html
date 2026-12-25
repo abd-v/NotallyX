@@ -542,6 +542,15 @@ body.phone .trp .trw{width:auto;margin:0 10px}
   var o=document.createElement('div');o.id='snap';o.setAttribute('aria-hidden','true');o.innerHTML='<div id="tabs">'+s.tabs+'</div><div class="snapc"><main id="col">'+s.col+'</main></div>'+(s.kb?'<div id="kb">'+s.kb+'</div>':'');document.body.appendChild(o);
   var c=o.querySelector('#col');if(c)c.scrollTop=0;window.__snapAt=Date.now();setTimeout(function(){var e=document.getElementById('snap');if(e)e.remove();e=document.getElementById('snapcss');if(e)e.remove()},4000)}catch(x){}})();
 </script>
+<script>
+/* 1.15.0: on a start from the icon the keyboard is asked for at once: the phone slides it up behind its splash while the rest
+   of the page starts. A hidden box has the cursor until the journal takes it (kbEarlyDone); anything typed into it by then
+   goes into the journal. */
+(function(){try{var A=window.JournalAndroid;if(A&&A.plainStart&&A.keyboard&&A.plainStart()){var t=document.createElement('textarea');t.id='kbearly';t.setAttribute('aria-hidden','true');t.setAttribute('autocomplete','off');t.tabIndex=-1;
+  t.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;border:0;padding:0;margin:0;resize:none;font-size:16px;caret-color:transparent;z-index:-1;pointer-events:none';
+  document.body.appendChild(t);t.focus({preventScroll:true});A.keyboard()}}catch(x){}
+  window.kbEarlyDone=function(){var t=document.getElementById('kbearly');if(!t)return;var s=t.value;t.remove();try{if(s&&J.view&&J.view.hasFocus)J.view.dispatch(J.view.state.replaceSelection(s))}catch(x){}}})();
+</script>
 <div id="cvmenu"></div>
 <div id="menu" role="menu"></div>
 <div id="toast"></div>
@@ -606,13 +615,36 @@ const wid=(k,o,block)=>Decoration.replace({widget:new JW(k,o),...(block?{block:t
 const imgSrc=s=>/^(data:|https?:|blob:)/.test(s)?s:J.host&&J.dir?J.host.fileSrc(J.dir.replace(/[\\/]$/,'')+'/'+dec(s)):s;
 const colMatches=t=>{const out=[];for(const m of t.matchAll(/\*([a-z]):((?:[^*\n])+?)\*/g))if(COL[m[1]])out.push({a:m.index,b:m.index+m[0].length,c:m[1]});return out};
 const CALLOUT={note:'#5aa9ff',info:'#5aa9ff',todo:'#5aa9ff',abstract:'#53dfdd',summary:'#53dfdd',tip:'#53dfdd',hint:'#53dfdd',important:'#53dfdd',success:'#44cf6e',check:'#44cf6e',done:'#44cf6e',question:'#e9973f',help:'#e9973f',faq:'#e9973f',warning:'#e9973f',caution:'#e9973f',attention:'#e9973f',failure:'#fb464c',fail:'#fb464c',missing:'#fb464c',danger:'#fb464c',error:'#fb464c',bug:'#fb464c',example:'#a882ff',quote:'#9e9e9e',cite:'#9e9e9e'};
-function decos(st){const D=st.doc,main=st.facet(MAINF),reading=st.facet(READF),tree=ensureSyntaxTree(st,PHONE?Math.min(D.length,24000):D.length,PHONE?60:300)||syntaxTree(st),out=[],R=reading?[]:st.selection.ranges,code=[];
+// 1.15.0: the part of the journal whose marks are drawn (on and around the screen), kept by the view as it moves
+const VPE=StateEffect.define(),WIN_ALL=30000;
+const VPW=StateField.define({create:()=>null,update:(v,tr)=>{for(const e of tr.effects)if(e.is(VPE))return e.value;return v&&tr.docChanged?{from:tr.changes.mapPos(v.from,-1),to:tr.changes.mapPos(v.to,1)}:v}});
+const vpWatch=ViewPlugin.fromClass(class{constructor(v){this.v=v;this.raf=0;this.check()}
+  update(u){if(u.viewportChanged||u.docChanged)this.check()}
+  check(){const v=this.v,st=v.state,D=st.doc;if(D.length<=WIN_ALL||!st.facet(MAINF)||this.raf)return;const w=st.field(VPW,false),{from,to}=v.viewport,s=Math.max(8000,(to-from)*1.5);
+    if(w&&w.from<=Math.max(0,from-s*.4)&&w.to>=Math.min(D.length,to+s*.4))return;
+    this.raf=requestAnimationFrame(()=>{this.raf=0;const D2=this.v.state.doc,vp=this.v.viewport;this.v.dispatch({effects:VPE.of({from:Math.max(0,vp.from-s),to:Math.min(D2.length,vp.to+s)})})})}
+  destroy(){if(this.raf)cancelAnimationFrame(this.raf)}});
+function winOf(st,main){const D=st.doc;if(D.length<=WIN_ALL||!main)return{from:0,to:D.length};const w=st.field(VPW,false),h=st.selection.main.head;
+  let a=Math.max(0,w?w.from:h-15000),b=Math.min(D.length,w?w.to:h+15000),s=0,z=D.length;
+  for(const e of entries(D)){if(e.from<=a)s=e.from;else if(e.from>b){z=e.from-1;break}}   // whole days: a $$ … $$ is never cut in two
+  return{from:s,to:Math.max(s,z)}}
+// 1.15.0: a key typed reads again only the day it was typed in (the later days moved), unless a date line was touched
+function entriesNext(tr){const D0=tr.startState.doc,D=tr.state.doc,P=ENTC.get(D0);if(!P||ENTC.has(D))return;let a=Infinity,b=-1,ok=true;
+  tr.changes.iterChangedRanges((fA,tA,fB,tB)=>{if(!ok)return;a=Math.min(a,fA);b=Math.max(b,tA);
+    for(let n=D0.lineAt(fA).number,z=D0.lineAt(tA).number;n<=z;n++)if(D0.line(n).text.startsWith('## ')){ok=false;return}
+    for(let n=D.lineAt(fB).number,z=D.lineAt(tB).number;n<=z;n++)if(D.line(n).text.startsWith('## ')){ok=false;return}});
+  if(!ok)return;let k=-1;for(let i=0;i<P.length;i++){if(P[i].from<=a)k=i;else break}
+  if(k>=0&&b>P[k].to)return;
+  const d=D.length-D0.length,dl=D.lines-D0.lines,out=P.map((e,i)=>i<=k?{...e}:{...e,line:e.line+dl,from:e.from+d,hto:e.hto+d,to:e.to+d});
+  if(k>=0){const e=out[k];e.to=P[k].to+d;e.body=e.hto<e.to?D.sliceString(e.hto+1,e.to):'';e.words=(e.body.match(/[\p{L}\p{N}'’]+/gu)||[]).length;e.tags=[...new Set([...e.body.matchAll(TAGRE)].map(m=>m[2].toLowerCase()))]}
+  ENTC.set(D,out)}
+function decos(st){const D=st.doc,main=st.facet(MAINF),reading=st.facet(READF),W=winOf(st,main),tree=ensureSyntaxTree(st,Math.min(D.length,W.to+2000),PHONE?60:300)||syntaxTree(st),out=[],R=reading?[]:st.selection.ranges,code=[];
   const on=(a,b)=>R.some(r=>r.from<=b&&r.to>=a),curL=new Set();for(const r of R){const a=D.lineAt(r.from).number,b=D.lineAt(r.to).number;for(let i=a;i<=b;i++)curL.add(i)}
   const mark=(a,b,c,at)=>{if(b>a)out.push(Decoration.mark({class:c,...(at?{attributes:at}:{})}).range(a,b))},line=(p,c,at)=>out.push(Decoration.line({class:c,...(at?{attributes:at}:{})}).range(D.lineAt(p).from));
   // a mark: hidden, or (the cursor at it) shown faint
   const mk=(a,b,show)=>{if(b<=a)return;if(show)mark(a,b,'we-mk');else out.push(Decoration.replace({}).range(a,b))};
   const E=main?entries(D):[],EH=new Set(E.map(e=>e.line)),co=new Set(),fd=new Set();foldedRanges(st).between(0,D.length,a=>{fd.add(a)});
-  tree.iterate({enter:n=>{const nm=n.name;let m;
+  tree.iterate({from:W.from,to:W.to,enter:n=>{const nm=n.name;let m;
     if((m=/^ATXHeading(\d)$/.exec(nm))){const ln=D.lineAt(n.from);if(EH.has(ln.number)||JSEC.isSec(ln.text))return false;line(n.from,'we-h'+m[1]);const h=n.node.getChild('HeaderMark');if(h)mk(h.from,Math.min(h.to+1,ln.to),curL.has(ln.number));return}
     if(nm==='FencedCode'||nm==='CodeBlock'){for(let p=n.from;p<=n.to;){const L=D.lineAt(p);line(L.from,'we-pre');p=L.to+1}code.push([n.from,n.to]);return false}
     if(nm==='InlineCode'){code.push([n.from,n.to]);const sh=on(n.from,n.to);const cm=n.node.getChildren('CodeMark');mark(cm.length?cm[0].to:n.from,cm.length>1?cm[cm.length-1].from:n.to,'we-code');for(const c of cm)mk(c.from,c.to,sh);return false}
@@ -631,10 +663,10 @@ function decos(st){const D=st.doc,main=st.facet(MAINF),reading=st.facet(READF),t
       const ind=/^[ \t]*/.exec(L.text)[0];for(let i=0,u=0;i<ind.length;){const s=ind[i]==='\t'?1:Math.min(4,ind.length-i);mark(L.from+i,L.from+i+s,'we-ind');i+=s;u++}
       if(/^[-*+]$/.test(t)&&!task&&!on(n.from,n.to+1))out.push(wid('bul',fd.has(L.to)?{f:1}:null).range(n.from,n.to));if(task&&!on(n.from,n.to+5))out.push(Decoration.replace({}).range(n.from,Math.min(n.to+1,L.to)));return}
     if(nm==='TaskMarker'){const t=D.sliceString(n.from,n.to);if(!on(n.from,n.to))out.push(wid('task',{x:/x/i.test(t),pos:n.from}).range(n.from,n.to));if(/x/i.test(t)){const L=D.lineAt(n.from);mark(Math.min(n.to+1,L.to),L.to,'we-done')}return}}});
-  const inCode=(a,b)=>code.some(([x,y])=>a<y&&b>x),all=D.toString(),DM=[];
-  for(const q of all.matchAll(/\$\$([\s\S]+?)\$\$/g)){const a=q.index,b=a+q[0].length;if(inCode(a,b))continue;DM.push([a,b]);if(on(a,b)){mark(a,b,'we-msrc');continue}const La=D.lineAt(a),Lb=D.lineAt(b);out.push(wid('md',{t:q[1].trim(),kx:KX.on},La.from===a&&Lb.to===b&&La.number!==Lb.number).range(a,b))}
+  const inCode=(a,b)=>code.some(([x,y])=>a<y&&b>x),all=D.sliceString(W.from,W.to),DM=[];
+  for(const q of all.matchAll(/\$\$([\s\S]+?)\$\$/g)){const a=W.from+q.index,b=a+q[0].length;if(inCode(a,b))continue;DM.push([a,b]);if(on(a,b)){mark(a,b,'we-msrc');continue}const La=D.lineAt(a),Lb=D.lineAt(b);out.push(wid('md',{t:q[1].trim(),kx:KX.on},La.from===a&&Lb.to===b&&La.number!==Lb.number).range(a,b))}
   const inDM=(a,b)=>DM.some(([x,y])=>a<y&&b>x),q=main?J.filter.q.trim().toLowerCase():'';
-  for(let i=1;i<=D.lines;i++){const L=D.line(i),t=L.text;if(!t||EH.has(i))continue;
+  for(let i=D.lineAt(W.from).number,iN=D.lineAt(W.to).number;i<=iN;i++){const L=D.line(i),t=L.text;if(!t||EH.has(i))continue;
     for(const m of t.matchAll(/(?<![\\$])\$(?!\$)((?:\\.|[^$\\\n])+?)\$(?!\$)/g)){const a=L.from+m.index,b=a+m[0].length;if(inCode(a,b)||inDM(a,b)||!m[1].trim())continue;if(on(a,b))mark(a,b,'we-msrc');else out.push(wid('m',{t:m[1],kx:KX.on}).range(a,b))}
     // ==highlight==: highlighted as soon as there is something in it; its marks faint while the cursor is at it, else hidden
     for(const m of t.matchAll(/==([^=\n]+?)==/g)){const a=L.from+m.index,b=a+m[0].length;if(inCode(a,b)||inDM(a,b))continue;mark(a+2,b-2,'we-hl');const sh=on(a,b);mk(a,a+2,sh);mk(b-2,b,sh)}
@@ -659,7 +691,7 @@ function decos(st){const D=st.doc,main=st.facet(MAINF),reading=st.facet(READF),t
   const kept=hidR.length||folded.length?out.filter(d=>keepW(d)||!hidR.some(h=>d.from<=h.to&&d.to>=h.from)&&!folded.some(([a,b])=>d.from>=a&&d.from<=b)):out;
   try{return Decoration.set(kept,true)}catch(x){console.warn('decos',x);return Decoration.none}}
 const REDRAW=StateEffect.define();
-const live=StateField.define({create:s=>decos(s),update:(v,tr)=>tr.docChanged||tr.selection||tr.reconfigured||syntaxTree(tr.state)!==syntaxTree(tr.startState)||tr.effects.some(e=>e.is(REDRAW))||isFoldFx(tr)?decos(tr.state):v,provide:f=>EditorView.decorations.from(f)});
+const live=StateField.define({create:s=>decos(s),update:(v,tr)=>{if(tr.docChanged){entriesNext(tr);if(JSEC.next)JSEC.next(tr)}return tr.docChanged||tr.selection||tr.reconfigured||syntaxTree(tr.state)!==syntaxTree(tr.startState)||tr.effects.some(e=>e.is(REDRAW)||e.is(VPE))||isFoldFx(tr)?decos(tr.state):v},provide:f=>EditorView.decorations.from(f)});
 const redraw=()=>J.view&&J.view.dispatch({effects:REDRAW.of(null)});
 /* ---------- writing as in Obsidian: a mark with nothing selected takes the word the cursor is in (or opens an empty pair
    to type into, drawn as it is typed); again on it takes it off; * _ = ~ ` $ typed over a selection put it round it, one at
@@ -707,7 +739,7 @@ async function imgRef(f){try{const buf=new Uint8Array(await f.arrayBuffer());con
     return await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f)})}catch(x){toast('The picture could not be added: '+(x.message||x));return ''}}
 function insertImg(v,ref){const s=v.state,p=s.selection.main.head,L=s.doc.lineAt(p),ins=(L.text.trim()?'\n':'')+`![](${ref})`+'\n';v.dispatch({changes:{from:L.to,insert:ins},selection:{anchor:L.to+ins.length}});v.focus()}
 // what writing has, in the journal and in a card alike
-function mdExt(extra){return [JMED.ext(),history(),EditorView.lineWrapping,markdown({base:markdownLanguage,extensions:[Strikethrough,TaskList]}),live,
+function mdExt(extra){return [JMED.ext(),history(),EditorView.lineWrapping,markdown({base:markdownLanguage,extensions:[Strikethrough,TaskList]}),VPW,live,vpWatch,
   EditorState.languageData.of(()=>[{closeBrackets:{brackets:['(','[','{','"']}}]),closeBrackets(),highlightSelectionMatches(),wrapInput,colInput,mdEvents,indentUnit.of('    '),
   Prec.high(keymap.of([...(extra||[]),{key:'Mod-b',run:fmt('**')},{key:'Mod-i',run:fmt('*')},{key:'Mod-Shift-h',run:fmt('==')},{key:'Mod-e',run:fmt('`')},{key:'Mod-m',run:fmt('$')},{key:'Mod-Shift-x',run:fmt('~~')},
     {key:'Mod-1',run:head(1)},{key:'Mod-2',run:head(2)},{key:'Mod-3',run:head(3)},{key:'Mod-4',run:head(4)},{key:'Mod-Shift-8',run:list(false)},{key:'Mod-Shift-7',run:list(true)},{key:'Mod-l',run:task},{key:'Mod-k',run:link},
@@ -1593,7 +1625,7 @@ async function boot(){JSEC.init();let text='',canvas='';try{if(J.host){const r=a
   const TE=PHONE?null:entries(J.view.state.doc).find(x=>x.date===dayOf(new Date()));if(TE)J.view.dispatch({selection:{anchor:TE.to},effects:EditorView.scrollIntoView(TE.to,{y:'center'})});
   let kept=null;try{kept=JSON.parse(localStorage.getItem('journal.tabs')||'null')}catch(x){}T.restoring=true;
   T.list=[{id:++T.seq,path:JMD,kind:'journal'}];tabAct(T.list[0],{focus:false});wireVault();wireCal();phoneInit();JMED.init();foldRestore(J.view,JMD);
-  if(!PHONE)J.view.focus();else if(J.view.state.doc.toString()!==J.saved)saveSoon();sideDraw();setInterval(()=>topDraw(),60000);await vList();await tabsRestore(kept);J.booted=true;JSEC.opened();JMED.ready();if(PHONE){requestAnimationFrame(()=>requestAnimationFrame(snapDone));setTimeout(()=>{const v=J.view;if(v&&!v.hasFocus&&v.state.selection.main.head===0)snapTake()},1500)}}
+  if(!PHONE)J.view.focus();else if(J.view.state.doc.toString()!==J.saved)saveSoon();sideDraw();setInterval(()=>topDraw(),60000);await vList();await tabsRestore(kept);J.booted=true;JSEC.opened();window.kbEarlyDone&&kbEarlyDone();JMED.ready();if(PHONE){requestAnimationFrame(()=>requestAnimationFrame(snapDone));setTimeout(()=>{const v=J.view;if(v&&!v.hasFocus&&v.state.selection.main.head===0)snapTake()},1500)}}
 /* ==================== the clipboard page (Journal for Android): everything copied, in Journal or (with the copy
    catcher on) in any app, newest first, by day. A tap copies one again; ⋮ or a long press: show it whole (to copy a
    part), open its link, delete it (Undo brings it back); search finds any. The phone keeps the list (see Clips.kt). ==================== */

@@ -73,6 +73,7 @@ class MainActivity : Activity() {
     private var kbUp = false // ... and it has come up, its slide over
     private var imeSliding = false
     private var pulse: android.animation.Animator? = null
+    private var plain = false // 1.15.0: started from the icon (not a transcript, a share or the audio's notification)
 
     // the transcript audio player (AuService.kt) telling the page what it does
     private val auTell: (String) -> Unit = { s -> web.evaluateJavascript("window.jAu&&jAu($s)", null) }
@@ -108,9 +109,16 @@ class MainActivity : Activity() {
         )
     }
 
+    /** 1.15.0: how long the opening's steps take, from the process starting (logcat tag JournalPerf; measured on an emulator). */
+    private fun perf(what: String) {
+        android.util.Log.i("JournalPerf", "$what ${android.os.SystemClock.uptimeMillis() - android.os.Process.getStartUptimeMillis()}")
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        perf("create")
+        plain = intent?.action == null || intent?.action == Intent.ACTION_MAIN
         vault = Vault(File(filesDir, "Journal"))
         sync = Sync(this, vault)
         if ((applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true)
@@ -121,6 +129,7 @@ class MainActivity : Activity() {
         // a picture, GIF or video from the keyboard's picture insert (1.12.0): into the journal where the cursor is
         web.onContent = { uri, type, done -> bringMedia(listOf(uri to type), done) }
         web.setBackgroundColor(Color.rgb(0x1e, 0x1e, 0x1e))
+        perf("web")
         root.addView(web, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         setContentView(root)
         fitBars(root)
@@ -228,6 +237,7 @@ class MainActivity : Activity() {
     private fun keyboardUp() {
         if (kbUp) return
         kbUp = true
+        perf("keyboard-up")
         revealSoon()
     }
 
@@ -235,6 +245,8 @@ class MainActivity : Activity() {
     private fun reveal() {
         if (!covered) return
         covered = false
+        perf("shown")
+        try { reportFullyDrawn() } catch (e: Exception) { }
         pulse?.cancel()
         pulse = null
         cover?.let { fadeAway(it) }
@@ -321,7 +333,7 @@ class MainActivity : Activity() {
     private fun showKeyboard() {
         web.requestFocus()
         // 1.14.0: asked for while the splash is still up, it comes up behind it, and the splash waits for it ([revealSoon])
-        if (covered && kbBehind == 0L) kbBehind = android.os.SystemClock.uptimeMillis()
+        if (covered && kbBehind == 0L) { kbBehind = android.os.SystemClock.uptimeMillis(); perf("keyboard-asked") }
         if (!hasWindowFocus()) { kbWanted = true; return }
         kbWanted = false
         val imm = getSystemService(InputMethodManager::class.java)
@@ -407,6 +419,7 @@ class MainActivity : Activity() {
         }
 
         override fun onPageFinished(view: WebView, url: String?) {
+            perf("page")
             pageReady = true
             for (c in later) view.evaluateJavascript(c, null)
             later.clear()
@@ -842,7 +855,13 @@ class MainActivity : Activity() {
         @JavascriptInterface fun keyboard() = runOnUiThread { showKeyboard() }
 
         /** 1.13.0: the journal is in place (where you go on writing, drawn): the opening's cover goes. */
-        @JavascriptInterface fun ready() = runOnUiThread { saidReady = true; revealSoon() }
+        @JavascriptInterface fun ready() = runOnUiThread { perf("ready"); saidReady = true; revealSoon() }
+
+        /**
+         * 1.15.0: started from the icon, so the page asks for the keyboard at once (a hidden box has the cursor until the journal
+         * takes it): the keyboard slides up behind the splash while the rest of the page starts, instead of after it.
+         */
+        @JavascriptInterface fun plainStart(): Boolean = plain
 
         // ---- the sync folder (1.9.0): a folder Syncthing shares with the PC (Sync.kt) ----
         /** A call on the folder; if it met a document that went meanwhile (Syncthing moved it), it is tried once more. */
