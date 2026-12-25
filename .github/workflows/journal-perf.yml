@@ -1,0 +1,86 @@
+# Journal's speed measured on an Android emulator (GitHub's runner): two builds side by side, the first line of perf/refs.txt
+# ("before") and the second ("after"). Each is built, given the same made-up journal, opened cold several times (timings from
+# logcat, two openings filmed), typed in and scrolled (frame times from dumpsys gfxinfo), and timed inside the page over the
+# WebView's debugging connection. The results are committed to this branch under perf/results/.
+name: Journal speed (emulator)
+on:
+  push:
+    branches: [journal-perf]
+    paths-ignore: ['perf/results/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: perf-branch
+      - name: Which builds
+        id: refs
+        run: |
+          echo "before=$(sed -n 1p perf-branch/perf/refs.txt)" >> $GITHUB_OUTPUT
+          echo "after=$(sed -n 2p perf-branch/perf/refs.txt)" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.refs.outputs.before }}
+          path: before
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.refs.outputs.after }}
+          path: after
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build both (debuggable, so the journal can be put in and the page timed; the same for both)
+        run: |
+          for d in before after; do
+            python3 perf-branch/perf/prepare.py $d
+            (cd $d && chmod +x gradlew && ./gradlew --no-daemon -q assembleRelease)
+            cp $d/app/build/outputs/apk/release/*.apk $d.apk
+          done
+          ls -la *.apk
+      - name: A made-up journal (pictures, a video, a voice note, sections)
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null || true
+          python3 perf-branch/perf/make_journal.py journal
+          du -sh journal; ls journal/attachments | head
+      - name: Node tools for the page timings
+        run: |
+          mkdir -p tools && cd tools && npm init -y > /dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install -s ws@8 > /dev/null
+          pip3 install -q numpy pillow
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Measure on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
+          script: bash perf-branch/perf/run.sh
+      - name: Sum up and keep the results on this branch
+        if: always()
+        run: |
+          python3 perf-branch/perf/summarize.py out "${{ steps.refs.outputs.before }}" "${{ steps.refs.outputs.after }}" || true
+          R=perf-branch/perf/results/$(date -u +%Y%m%d-%H%M%S)
+          mkdir -p $R && cp out/summary.* out/*.png out/*.txt $R/ 2>/dev/null || true
+          cd perf-branch
+          git config user.name "Journal speed"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add perf/results && git commit -q -m "Journal speed: results" && git push || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: journal-speed
+          path: out/
