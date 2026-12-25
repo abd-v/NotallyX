@@ -220,3 +220,42 @@ How it is kept: `jmedia.js` (`Pic`, `InPic`, the menus, the sheet, `bsKey`, `typ
 cursor lands), `media/patch.py`'s `patch2` (its hooks: `JMED.ext()` in every writing editor, `JMED.ready()` after the
 opening), `MainActivity.kt` (`reveal`, the splash's exit listener, `ready()` bridge). Tested in Chrome with made-up entries
 and the fake phone (`test/media/ui.mjs`, `test/media/host.mjs`); not yet on a real phone.
+
+## A smoother opening, a new video player with loop, fixes (1.14.0, PC 1.8.0)
+
+Asked for: "The mobile journal, polish and fix everything. Add a smooth transition when opening it. Improve the video player,
+copy some minimal open source software for, and add a looping functionality to the video."
+
+- **Opening**: the keyboard the page asks for now comes up *behind* the splash, while the page finishes drawing; the splash
+  fades into the journal once the keyboard's slide is over (followed with a `WindowInsetsAnimation` callback; on Android 10 and
+  older, the page getting shorter), so nothing moves after the fade. In 1.13.0 the keyboard came after the fade, and the bottom
+  bar jumped up before the keyboard got there. The keyboard is waited for at most 0.65 s, the whole opening at most 2.5 s. If
+  opening takes longer than 0.7 s the splash's icon breathes (a small spinner on older phones). The fade is a little softer,
+  with the icon growing slightly as it goes (`MainActivity.revealSoon`, `keyboardUp`, `reveal`, `waiting`).
+- **Video player** (`Player.kt`, made anew): its controls follow the player controls of **AndroidX Media3**
+  (PlayerControlView, https://github.com/androidx/media, Apache License 2.0): play / pause in the middle with back 10 s and
+  forward 10 s beside it, the time bar at the bottom with the time gone and the length, hiding by themselves while it plays,
+  the time bar moving every 200 ms. Its icons are Media3's, copied unchanged with their notice (`res/drawable/pl_*.xml`); the
+  licence is in `assets/licenses/Media3-LICENSE.txt`. The code is Journal's own, on Android's built-in MediaPlayer and a
+  TextureView, so the app does not grow by Media3's several megabytes.
+  - **Loop**: the repeat button (top right) plays the video again and again; it lights up in the accent colour, says "Loop
+    on" / "Loop off", and is remembered for the next video. Turned on after a video has ended, it plays it again.
+  - A tap shows or hides the controls; a **double tap** on the left or right goes back or forward 10 s, in the middle plays
+    or pauses. Drag the time bar to go anywhere.
+  - It opens on the video's first frame (the one the journal shows) and fades into the video; it fades in over the journal
+    and out again when closed. It keeps the screen on while playing, pauses for a call or another player, and when
+    headphones are taken out; leaving it pauses it where it was. The title (if the video has one) shows at the top.
+- **Fixes** found looking through the phone app:
+  - Back (the gesture or button) sent Journal away with the section picker still open; it now closes the picker. Back while a
+    voice note is recording stops it and keeps it; Back with only one kind of section shown shows them all again.
+  - Going on with a section (its chip) whose last line was a picture or video put the cursor on that line, out of sight;
+    it now goes on a line just under them. The same for opening, when where you left off was a picture's line.
+  - In a group with a title, the dots (and the PC's arrows) sat over the title text; they are on the pictures again.
+  - The outline (the right drawer) took every - ( ) ! out of an entry's first line, so "made-up" showed as "madeup".
+  - Settings did not fit a phone's width and spoke of dropping files, Ctrl+wheel and Segoe UI; its rows now stack, and it
+    speaks of tapping and the phone's own font. The empty files list says long-press instead of right-click.
+
+How it is kept: `Player.kt`, `res/anim/pl_*.xml`, `res/drawable/pl_*.xml`, `Theme.Journal.Player`; `MainActivity.kt` (the
+opening); `jsec.js` (`underMedia`, Back), `jmedia.js` (Back, the dots), `media/patch.py`'s `patch3` (the outline, Settings, the
+files' hint). Tested in Chrome with made-up entries and the fake phone (`test/media/polish.mjs` and the earlier suites); the
+player and the opening compile against Android 15's API (kotlinc), but neither has been run on a real phone here.

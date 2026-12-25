@@ -612,13 +612,13 @@ const JMED = window.JMED = (() => {
 
   /* ---------- the look ---------- */
   const CSSX = `
-.ed .jmg{position:relative;display:block;margin:6px 0 8px;border-radius:12px;background:#ffffff08;overflow:hidden;user-select:none;-webkit-user-select:none}
-.ed .jmgs{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;height:min(62vh,400px)}
+.ed .jmg{--gh:min(62vh,400px);position:relative;display:block;margin:6px 0 8px;border-radius:12px;background:#ffffff08;overflow:hidden;user-select:none;-webkit-user-select:none}
+.ed .jmgs{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;height:var(--gh)}
 .ed .jmgs::-webkit-scrollbar{display:none}
 .ed .jmgi{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;background:#0000001f}
 .ed .jmgi img,.ed .jmgi video{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:0}
 .ed .jmgi video{width:100%;height:100%;background:#000}
-.ed .jmg.one .jmgs{height:min(56vh,360px)}
+.ed .jmg.one{--gh:min(56vh,360px)}
 .ed .jmgi.vid{background:#000;cursor:pointer}
 .ed .jmbad{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#111;color:var(--muted);font:13px var(--font)}
 .ed .jmgi.bad .jmbad{display:flex}.ed .jmbad button{border:0;border-radius:8px;padding:7px 12px;background:var(--accent);color:#141414;font:600 13px var(--font);cursor:pointer}
@@ -627,15 +627,15 @@ const JMED = window.JMED = (() => {
 .ed .jmpl{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;display:grid;place-items:center;background:#000a;color:#fff;box-shadow:0 2px 14px #0008;pointer-events:none}
 .ed .jmpl svg{width:22px;height:22px;margin-left:3px}
 .ed .jmdu{position:absolute;right:10px;bottom:10px;padding:2px 7px;border-radius:6px;background:#000b;color:#fff;font:600 11.5px var(--mono);pointer-events:none}.ed .jmdu:empty{display:none}
-.ed .jmgd{position:absolute;left:0;right:0;bottom:9px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.ed .jmgd{position:absolute;left:0;right:0;top:calc(var(--gh) - 15px);display:flex;justify-content:center;gap:6px;pointer-events:none}
 .ed .jmgd i{width:6px;height:6px;border-radius:50%;background:#ffffff70;box-shadow:0 0 3px #000a;transition:transform .15s,background .15s}.ed .jmgd i.on{background:#fff;transform:scale(1.25)}
 .ed .jmgc{position:absolute;left:10px;top:9px;padding:2px 8px;border-radius:2em;background:#000a;color:#fff;font:600 11px var(--mono);pointer-events:none}
 .ed .jmga{position:absolute;right:8px;top:8px;width:32px;height:32px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#000a;color:#fff;cursor:pointer;opacity:.85}
 .ed .jmga:hover,.ed .jmga:active{opacity:1;background:color-mix(in srgb,var(--accent) 60%,#000)}
-.ed .jmgp{position:absolute;top:50%;margin-top:-18px;width:36px;height:36px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#000a;color:#fff;cursor:pointer;opacity:0;transition:opacity .15s}
+.ed .jmgp{position:absolute;top:calc(var(--gh) / 2 - 18px);width:36px;height:36px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#000a;color:#fff;cursor:pointer;opacity:0;transition:opacity .15s}
 .ed .jmgl{left:8px}.ed .jmgr{right:8px}.ed .jmg:hover .jmgp{opacity:.85}.ed .jmg.at0 .jmgl,.ed .jmg.atn .jmgr{display:none}
 body.phone .ed .jmgp{display:none}
-body.phone .ed .jmg{margin:6px -6px 8px}body.phone .ed .jmgs{height:min(52vh,330px)}body.phone .ed .jmg.one .jmgs{height:min(46vh,290px)}
+body.phone .ed .jmg{margin:6px -6px 8px}body.phone .ed .jmg{--gh:min(52vh,330px)}body.phone .ed .jmg.one{--gh:min(46vh,290px)}
 .ed .jmv{display:inline-flex;align-items:center;gap:10px;width:min(100%,420px);margin:3px 0;padding:6px 12px 6px 6px;border-radius:2em;background:color-mix(in srgb,var(--accent) 12%,#ffffff06);vertical-align:middle;user-select:none;-webkit-user-select:none;cursor:default}
 .ed .jmv .jmvp{flex:none;width:34px;height:34px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#141414;cursor:pointer}
 .ed .jmv .jmvp svg{width:16px;height:16px}.ed .jmv .jmvp[data-s=play] svg{margin-left:2px}
@@ -736,7 +736,8 @@ body.phone #jmcapm button{height:44px;padding:0 20px;font-size:15px}
     // the phone's player: voice notes follow it too (transcript pages keep theirs)
     const ja = window.jAu; window.jAu = s => { try { if (ja) ja(s) } catch (x) { console.warn(x) } try { auState(s) } catch (x) { console.warn('voice', x) } };
     const js = window.jAuShow; window.jAuShow = () => { const s = AU() && AU().state(); if (s && s.page && String(s.page).startsWith('voice:')) { if (typeof toJournalTab === 'function') toJournalTab(); else if (T.cur !== T.list[0]) tabAct(T.list[0], { focus: false }); return } if (js) js() };
-    const jb = window.jBack; window.jBack = () => { if (capOn()) { capClose(); return true } return jb ? jb() : false };
+    // Back: the title sheet closes; a voice note being recorded stops and is kept (1.14.0: Back sent Journal away instead)
+    const jb = window.jBack; window.jBack = () => { if (capOn()) { capClose(); return true } if (S.rec) { recStop(true); return true } return jb ? jb() : false };
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && capOn()) { e.preventDefault(); capClose() } });
     if (PHONE) {
       phoneUndo(); simpleBar();

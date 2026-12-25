@@ -303,8 +303,18 @@ const JSEC = window.JSEC = (() => {
   }
   function keyboard() { if (PHONE && J.host && J.host.keyboard) { try { J.host.keyboard() } catch (x) { } } }
   // the cursor to pos, in view (y: where on the screen), the editor focused (and on the phone the keyboard up)
+  // a spot on a picture, video or voice note's own line (where no cursor shows, and the phone draws no text) moves just
+  // under the run of them: onto the empty line there, else a new one (1.14.0: a section ending in a picture, or a day whose
+  // last thing is one, put the cursor out of sight)
+  function underMedia(D, pos) {
+    const L = D.lineAt(pos); if (!EMBL.test(L.text)) return null;
+    let n = L.number; while (n < D.lines && EMBL.test(D.line(n + 1).text)) n++;
+    const last = D.line(n), nx = n < D.lines ? D.line(n + 1) : null;
+    return nx && !nx.text.trim() ? { pos: nx.from } : { insert: { from: last.to, insert: '\n' } };
+  }
   function land(pos, o) {
     o = o || {}; const v = view(); if (!v) return;
+    if (!o.insert) { const u = underMedia(v.state.doc, pos); if (u && u.insert) o = { ...o, insert: u.insert }; else if (u) pos = u.pos }
     const fx = []; if (typeof focF !== 'undefined' && v.state.field(focF, false)) fx.push(FOC.of(null));
     const tr = { selection: { anchor: pos }, effects: [...fx, EditorView.scrollIntoView(pos, { y: o.y || 'center', yMargin: o.ym != null ? o.ym : 80 })] };
     if (o.insert) Object.assign(tr, { changes: o.insert, selection: { anchor: o.insert.from + o.insert.insert.length } });
@@ -791,6 +801,14 @@ body.phone .ed .jschips button{flex:none;padding:7px 13px 7px 10px;font-size:13.
   function init() {
     if (S.inited) return; S.inited = true;
     const st = document.createElement('style'); st.id = 'jseccss'; st.textContent = CSS; document.head.append(st);
+    // the phone's Back (1.14.0): the section picker closes (it used to send Journal away with the picker still open); with
+    // nothing else open, one kind shown goes back to everything
+    const jb = window.jBack; window.jBack = () => {
+      if (S.pick && !(typeof menuOn === 'function' && menuOn())) { pickClose(true); return true }
+      if (jb && jb()) return true;
+      if (S.filter) { setFilter(null); return true }
+      return false;
+    };
     const sd = window.sideDraw; window.sideDraw = function () { const r = sd.apply(this, arguments); try { sideAfter() } catch (x) { console.warn('sections side', x) } return r };
     const cd = window.calDraw; window.calDraw = function () { const r = cd.apply(this, arguments); try { calAfter() } catch (x) { console.warn('sections calendar', x) } return r };
     // the PC: when the window went away (its ✕ hides it in the tray)

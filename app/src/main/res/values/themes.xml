@@ -10,6 +10,14 @@
         <item name="android:navigationBarColor">@color/bg2</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
+    <!-- The video player (Player.kt, 1.14.0): black, full screen, Material controls in the accent -->
+    <style name="Theme.Journal.Player" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:colorBackground">@android:color/black</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+    </style>
     <!-- The quick reader (ClipRead): an invisible window for a moment, with no animation -->
     <style name="Theme.Journal.Clip" parent="android:Theme.Translucent.NoTitleBar">
         <item name="android:windowBackground">@android:color/transparent</item>

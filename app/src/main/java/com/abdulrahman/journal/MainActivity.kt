@@ -64,10 +64,15 @@ class MainActivity : Activity() {
     private var kbWanted = false // the page asked for the keyboard (1.11.0: opening where you go on typing)
     private var rec: Media.Rec? = null // a voice note being recorded (1.12.0)
     private var trAwake = false // a transcript keeps the screen on (keepAwake)
-    // 1.13.0: the opening's cover (the app's splash on Android 12 and newer, else a plain one) until the page is in place
+    // 1.13.0: the opening's cover (the app's splash on Android 12 and newer, else a plain one) until the page is in place;
+    // 1.14.0: and until the keyboard the page asked for is up behind it, so the journal fades in ready to type, still
     private var covered = true
-    private var kbAfterCover = false
     private var cover: View? = null
+    private var saidReady = false // the page said ready() (the journal is in place, drawn)
+    private var kbBehind = 0L // when the keyboard was asked for behind the cover (0: it was not)
+    private var kbUp = false // ... and it has come up, its slide over
+    private var imeSliding = false
+    private var pulse: android.animation.Animator? = null
 
     // the transcript audio player (AuService.kt) telling the page what it does
     private val auTell: (String) -> Unit = { s -> web.evaluateJavascript("window.jAu&&jAu($s)", null) }
@@ -89,6 +94,7 @@ class MainActivity : Activity() {
         private const val PICK_MEDIA = 6
         private const val MIC = 7
         private val BAR = Color.rgb(0x26, 0x26, 0x26)
+        private const val KB_WAIT = 650L // the longest the splash waits for the keyboard (1.14.0)
         private val MIME = mapOf(
             "html" to "text/html", "js" to "text/javascript", "css" to "text/css", "json" to "application/json",
             "woff2" to "font/woff2", "woff" to "font/woff", "ttf" to "font/ttf", "otf" to "font/otf",
@@ -124,12 +130,13 @@ class MainActivity : Activity() {
         if (Build.VERSION.SDK_INT >= 31) {
             splashScreen.setOnExitAnimationListener { v -> if (covered) cover = v else fadeAway(v) }
         } else {
-            val c = View(this)
+            val c = FrameLayout(this)
             c.setBackgroundColor(BAR)
             root.addView(c, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
             cover = c
         }
         root.postDelayed({ reveal() }, 2500) // never longer than this, whatever the page does
+        root.postDelayed({ if (covered) waiting() }, 700) // taking a while: the cover shows it is working
 
         web.settings.apply {
             javaScriptEnabled = true
@@ -177,31 +184,94 @@ class MainActivity : Activity() {
                 val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
                 val ime = insets.getInsets(WindowInsets.Type.ime())
                 v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+                // the keyboard up with no slide to wait for (animations off): the page has a moment to fit, then the cover goes
+                if (covered && kbBehind != 0L && !imeSliding && insets.isVisible(WindowInsets.Type.ime())) v.postDelayed({ keyboardUp() }, 120)
                 WindowInsets.CONSUMED
             }
+            // 1.14.0: the keyboard's slide followed, so the cover goes when it has finished (the page made shorter at its start)
+            root.setWindowInsetsAnimationCallback(object : android.view.WindowInsetsAnimation.Callback(DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
+                override fun onPrepare(a: android.view.WindowInsetsAnimation) {
+                    if (a.typeMask and WindowInsets.Type.ime() != 0) imeSliding = true
+                }
+                override fun onProgress(insets: WindowInsets, running: MutableList<android.view.WindowInsetsAnimation>) = insets
+                override fun onEnd(a: android.view.WindowInsetsAnimation) {
+                    if (a.typeMask and WindowInsets.Type.ime() == 0) return
+                    imeSliding = false
+                    if (covered && kbBehind != 0L) root.postDelayed({ keyboardUp() }, 34)
+                }
+            })
         } else {
             window.statusBarColor = BAR
             window.navigationBarColor = BAR
             root.fitsSystemWindows = true // with adjustResize: the keyboard pushes the page up
+            // 1.14.0: the page made shorter by the keyboard: once its slide is over, the cover goes
+            root.addOnLayoutChangeListener { v, _, t, _, b, _, ot, _, ob ->
+                if (covered && kbBehind != 0L && ob - ot > 0 && b - t < ob - ot) v.postDelayed({ keyboardUp() }, 260)
+            }
         }
     }
 
-    /** The journal is in place: the cover fades into it, and the keyboard (if the page asked for it) comes up. */
+    /**
+     * The opening, from the tap on the icon to typing (1.14.0, user: "Add a smooth transition when opening it"): the splash
+     * stays while the page starts and puts the cursor where you go on writing; the keyboard the page asks for then slides up
+     * behind it, while the page finishes drawing; when both are done the splash fades into the journal, the keyboard already
+     * up, so nothing moves after it. (1.13.0 brought the keyboard up after the fade, and the page's bottom bar jumped up
+     * before the keyboard got there.) The keyboard is waited for at most [KB_WAIT] ms, the whole opening at most 2.5 s.
+     */
+    private fun revealSoon() {
+        if (!covered || !saidReady) return
+        if (kbBehind == 0L || kbUp) { reveal(); return }
+        val left = kbBehind + KB_WAIT - android.os.SystemClock.uptimeMillis()
+        if (left <= 0) reveal() else web.postDelayed({ revealSoon() }, left)
+    }
+
+    private fun keyboardUp() {
+        if (kbUp) return
+        kbUp = true
+        revealSoon()
+    }
+
+    /** The journal is in place: the cover fades into it. */
     private fun reveal() {
         if (!covered) return
         covered = false
+        pulse?.cancel()
+        pulse = null
         cover?.let { fadeAway(it) }
         cover = null
-        if (kbAfterCover) {
-            kbAfterCover = false
-            web.postDelayed({ showKeyboard() }, 80)
-        }
+        if (kbWanted && hasWindowFocus()) showKeyboard()
     }
 
     private fun fadeAway(v: View) {
-        v.animate().alpha(0f).setDuration(240).withEndAction {
+        val ease = android.view.animation.DecelerateInterpolator(1.6f)
+        if (Build.VERSION.SDK_INT >= 31 && v is SplashScreenView) v.iconView?.let { ic ->
+            ic.animate().cancel()
+            ic.animate().alpha(0f).scaleX(1.08f).scaleY(1.08f).setDuration(220).setInterpolator(ease).start()
+        }
+        v.animate().alpha(0f).setDuration(260).setInterpolator(ease).withEndAction {
             if (Build.VERSION.SDK_INT >= 31 && v is SplashScreenView) v.remove() else (v.parent as? ViewGroup)?.removeView(v)
         }.start()
+    }
+
+    /** Opening takes a while (a big journal, a slow phone): the splash's icon breathes, or a small spinner turns, until it is in. */
+    private fun waiting() {
+        val c = cover ?: return
+        if (Build.VERSION.SDK_INT >= 31 && c is SplashScreenView) {
+            val ic = c.iconView ?: return
+            pulse = android.animation.ObjectAnimator.ofFloat(ic, View.ALPHA, 1f, 0.55f).apply {
+                duration = 650
+                repeatMode = android.animation.ValueAnimator.REVERSE
+                repeatCount = android.animation.ValueAnimator.INFINITE
+                start()
+            }
+        } else if (c is FrameLayout) {
+            val p = android.widget.ProgressBar(this)
+            p.indeterminateTintList = android.content.res.ColorStateList.valueOf(Color.rgb(0xA8, 0x82, 0xFF))
+            p.alpha = 0f
+            val d = (36 * resources.displayMetrics.density).toInt()
+            c.addView(p, FrameLayout.LayoutParams(d, d, android.view.Gravity.CENTER))
+            p.animate().alpha(1f).setDuration(200).start()
+        }
     }
 
     /** Back: the page closes what is open (a menu, the sections, a zoomed-in item, a note); else Journal steps back. */
@@ -250,7 +320,8 @@ class MainActivity : Activity() {
      */
     private fun showKeyboard() {
         web.requestFocus()
-        if (covered) { kbAfterCover = true; return } // once the cover has gone (1.13.0)
+        // 1.14.0: asked for while the splash is still up, it comes up behind it, and the splash waits for it ([revealSoon])
+        if (covered && kbBehind == 0L) kbBehind = android.os.SystemClock.uptimeMillis()
         if (!hasWindowFocus()) { kbWanted = true; return }
         kbWanted = false
         val imm = getSystemService(InputMethodManager::class.java)
@@ -771,7 +842,7 @@ class MainActivity : Activity() {
         @JavascriptInterface fun keyboard() = runOnUiThread { showKeyboard() }
 
         /** 1.13.0: the journal is in place (where you go on writing, drawn): the opening's cover goes. */
-        @JavascriptInterface fun ready() = runOnUiThread { reveal() }
+        @JavascriptInterface fun ready() = runOnUiThread { saidReady = true; revealSoon() }
 
         // ---- the sync folder (1.9.0): a folder Syncthing shares with the PC (Sync.kt) ----
         /** A call on the folder; if it met a document that went meanwhile (Syncthing moved it), it is tried once more. */
@@ -835,6 +906,9 @@ class MainActivity : Activity() {
         @JavascriptInterface fun mediaPlay(path: String, title: String) = runOnUiThread {
             try {
                 startActivity(Intent(this@MainActivity, Player::class.java).putExtra(Player.PATH, path).putExtra(Player.TITLE, title))
+                // it fades in over the journal (1.14.0); Android 14 and newer take this from the player itself
+                @Suppress("DEPRECATION")
+                if (Build.VERSION.SDK_INT < 34) overridePendingTransition(R.anim.pl_in, R.anim.pl_hold)
             } catch (e: Exception) {
                 say("The video could not be opened")
             }

@@ -73,12 +73,12 @@
             android:theme="@style/Theme.Journal.Clip"
             android:windowSoftInputMode="stateUnchanged|adjustNothing" />
 
-        <!-- A video in the journal, played full screen (Player.kt, 1.12.0) -->
+        <!-- A video in the journal, played full screen (Player.kt, 1.12.0; new player with loop in 1.14.0) -->
         <activity
             android:name=".Player"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection"
             android:exported="false"
-            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+            android:theme="@style/Theme.Journal.Player" />
 
         <!-- A transcript's audio playing (AuService.kt): Journal kept running with the player's notification -->
         <service
