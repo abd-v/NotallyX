@@ -1,0 +1,183 @@
+[
+ {
+  "check": "calibration",
+  "dpr": 2.625,
+  "off": {
+   "x": -0.00002288818359375,
+   "y": 127.99999523162842
+  },
+  "sawTap": true
+ },
+ {
+  "check": "opened",
+  "head": 2239,
+  "anchor": 2239,
+  "empty": true,
+  "line": 20,
+  "col": 21,
+  "lineText": "Shop family week coffee plan notes lines",
+  "focus": true,
+  "ih": 530,
+  "vvh": 530,
+  "top": 1556,
+  "docLen": 871514,
+  "menu": false,
+  "side": false,
+  "nav": false
+ },
+ {
+  "check": "back-hides-keyboard",
+  "ihBefore": 530,
+  "ihAfter": 842,
+  "focus": true,
+  "side": false,
+  "nav": false
+ },
+ {
+  "check": "tap-low-keyboard-up",
+  "want": 2692,
+  "got": 2692,
+  "off": 0,
+  "ihAfter": 530,
+  "cursorY": 401,
+  "cursorVisible": true,
+  "scrolled": 120
+ },
+ {
+  "check": "bar-undo",
+  "typed": 9,
+  "undone": 9,
+  "kbStill": true,
+  "focus": true,
+  "button": {
+   "x": 37.681549072265625,
+   "y": 500.2857360839844,
+   "w": 67.36309814453125,
+   "h": 56
+  }
+ },
+ {
+  "check": "bar-buttons",
+  "buttons": [
+   [
+    "undo",
+    67,
+    56
+   ],
+   [
+    "redo",
+    67,
+    56
+   ],
+   [
+    "sec",
+    67,
+    56
+   ],
+   [
+    "pic",
+    67,
+    56
+   ],
+   [
+    "rec",
+    67,
+    56
+   ],
+   [
+    "more",
+    67,
+    56
+   ]
+  ]
+ },
+ {
+  "check": "long-press-word",
+  "selected": true,
+  "from": 2573,
+  "to": 2580,
+  "want": 2575,
+  "menu": false
+ },
+ {
+  "check": "scroll-flick",
+  "scrolled": 180,
+  "headSame": true,
+  "kbSame": true,
+  "selection": false
+ },
+ {
+  "check": "scroll-slow",
+  "scrolled": 95,
+  "headSame": true,
+  "selection": false
+ },
+ {
+  "check": "swipe-right",
+  "side": false,
+  "nav": false,
+  "scrolled": 831,
+  "selection": false,
+  "headSame": false,
+  "kbBefore": 530,
+  "kbAfter": 530,
+  "focus": true,
+  "trace": null
+ },
+ {
+  "check": "swipe-right-2",
+  "nav": false,
+  "headSame": false,
+  "trace": null
+ },
+ {
+  "check": "after-close",
+  "side": false,
+  "nav": false,
+  "ih": 530
+ },
+ {
+  "check": "swipe-left",
+  "side": false,
+  "nav": false,
+  "selection": false,
+  "headSame": true,
+  "trace": null
+ },
+ {
+  "check": "tap-date",
+  "moved": 114,
+  "lineFrom": 21,
+  "lineTo": 25,
+  "lineText": "Made-up list friends week book list thou",
+  "scrolled": 87,
+  "menu": false,
+  "kbAfter": 530
+ },
+ {
+  "check": "tap-section-name",
+  "moved": -853,
+  "lineFrom": 25,
+  "lineTo": 16,
+  "lineText": "### {o} Reading",
+  "scrolled": 0,
+  "menu": false,
+  "kbAfter": 530
+ },
+ {
+  "check": "tap-picture",
+  "onScreen": false
+ },
+ {
+  "check": "tap-folded-bar",
+  "onScreen": false
+ },
+ {
+  "check": "tap-chips",
+  "onScreen": false
+ },
+ {
+  "check": "new-controls",
+  "present": false
+ }
+]
