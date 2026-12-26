@@ -562,6 +562,7 @@ body.phone .trp .trw{width:auto;margin:0 10px}
 <script src="cm.js"></script>
 <script src="jsec.js"></script>
 <script src="jmedia.js"></script>
+<script src="jctl.js"></script>
 <script>
 'use strict';
 const {undo,redo,EditorSelection,RangeSetBuilder,ViewPlugin,codeFolding,foldEffect,unfoldEffect,foldedRanges,foldService,foldable,EditorState,Prec,StateField,StateEffect,Facet,Compartment,EditorView,Decoration,WidgetType,keymap,placeholder,history,historyKeymap,defaultKeymap,indentMore,indentLess,insertNewline,markdown,markdownLanguage,markdownKeymap,syntaxTree,ensureSyntaxTree,indentUnit,Strikethrough,TaskList,search,searchKeymap,highlightSelectionMatches,closeBrackets,closeBracketsKeymap}=CM;
@@ -1636,7 +1637,7 @@ async function boot(){JSEC.init();let text='',canvas='';try{if(J.host){const r=a
   // ready to write: on today's entry if there is one, else on the empty line at the top
   const TE=PHONE?null:entries(J.view.state.doc).find(x=>x.date===dayOf(new Date()));if(TE)J.view.dispatch({selection:{anchor:TE.to},effects:EditorView.scrollIntoView(TE.to,{y:'center'})});
   let kept=null;try{kept=JSON.parse(localStorage.getItem('journal.tabs')||'null')}catch(x){}T.restoring=true;
-  T.list=[{id:++T.seq,path:JMD,kind:'journal'}];tabAct(T.list[0],{focus:false});wireVault();wireCal();phoneInit();JMED.init();foldRestore(J.view,JMD);
+  T.list=[{id:++T.seq,path:JMD,kind:'journal'}];tabAct(T.list[0],{focus:false});wireVault();wireCal();phoneInit();JMED.init();window.JCTL&&JCTL.init();foldRestore(J.view,JMD);
   if(!PHONE)J.view.focus();else if(J.view.state.doc.toString()!==J.saved)saveSoon();sideDraw();setInterval(()=>topDraw(),60000);await vList();await tabsRestore(kept);J.booted=true;JSEC.opened();window.kbEarlyDone&&kbEarlyDone();JMED.ready();if(!KX.asked)setTimeout(kxLoad,300);if(PHONE){requestAnimationFrame(()=>requestAnimationFrame(snapDone));setTimeout(()=>{const v=J.view;if(v&&!v.hasFocus&&v.state.selection.main.head===0)snapTake()},1500)}}
 /* ==================== the clipboard page (Journal for Android): everything copied, in Journal or (with the copy
    catcher on) in any app, newest first, by day. A tap copies one again; ⋮ or a long press: show it whole (to copy a

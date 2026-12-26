@@ -38,6 +38,12 @@
   if (A.keyboard) window.jHost.keyboard = () => { try { A.keyboard() } catch (x) {} };
   // 1.13.0: the journal is in place; the phone's opening cover (its splash) fades into it
   if (A.ready) window.jHost.ready = () => { try { A.ready() } catch (x) {} };
+  // 1.16.0: the keyboard down, the cursor kept (the bar's keyboard button, the cursor pad); the cursor pad's copy and paste
+  if (A.keyboardHide) window.jHost.keyboardHide = () => { try { A.keyboardHide() } catch (x) {} };
+  if (A.copyText) Object.assign(window.jHost, {
+    copyText: (t) => { try { A.copyText(String(t)) } catch (x) {} },
+    pasteText: () => { try { return Promise.resolve(String(A.pasteText() || '')) } catch (x) { return Promise.resolve('') } },
+  });
   // a transcript made on the PC, brought in as a page (Vault.kt bringInTranscript; the page hears back through jTrIn)
   if (A.importTranscript) Object.assign(window.jHost, {
     importTranscript: () => { try { A.importTranscript() } catch (x) {} },

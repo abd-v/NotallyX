@@ -230,5 +230,5 @@ class Sync(private val ctx: Context, private val vault: Vault) {
 
 /** The app's version, for the sync file (as in app/build.gradle.kts). */
 object BuildConfigVersion {
-    const val NAME = "1.15.1"
+    const val NAME = "1.16.0"
 }

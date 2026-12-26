@@ -4,6 +4,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Intent
@@ -353,6 +354,14 @@ class MainActivity : Activity() {
         imm?.showSoftInput(web, InputMethodManager.SHOW_IMPLICIT)
         // once more a moment later: the page's editor may only just have taken the focus
         web.postDelayed({ if (web.hasFocus()) imm?.showSoftInput(web, InputMethodManager.SHOW_IMPLICIT) }, 220)
+    }
+
+    /** 1.16.0: the keyboard down without leaving the writing: the page keeps its focus and cursor, and a tap on the text
+     * brings the keyboard back (the bar's keyboard button, the cursor pad, a side panel opened by a swipe). */
+    private fun hideKeyboard() {
+        kbWanted = false
+        if (Build.VERSION.SDK_INT >= 30) web.windowInsetsController?.hide(WindowInsets.Type.ime())
+        getSystemService(InputMethodManager::class.java)?.hideSoftInputFromWindow(web.windowToken, 0)
     }
 
     /** The audio's notification tapped while Journal is open: its transcript is shown. */
@@ -870,6 +879,19 @@ class MainActivity : Activity() {
 
         /** 1.11.0: the keyboard up, for the cursor the page has just put where you go on writing. */
         @JavascriptInterface fun keyboard() = runOnUiThread { showKeyboard() }
+
+        // 1.16.0: the keyboard down with the cursor kept where it is (the bar's keyboard button, the cursor pad)
+        @JavascriptInterface fun keyboardHide() = runOnUiThread { hideKeyboard() }
+
+        // 1.16.0: the cursor pad's Copy, Cut and Paste, as plain text
+        @JavascriptInterface fun copyText(text: String) = runOnUiThread {
+            try { clips?.setPrimaryClip(ClipData.newPlainText("Journal", text)) } catch (e: Exception) { }
+        }
+
+        @JavascriptInterface fun pasteText(): String = try {
+            val c = clips?.primaryClip
+            if (c != null && c.itemCount > 0) c.getItemAt(0).coerceToText(this@MainActivity)?.toString() ?: "" else ""
+        } catch (e: Exception) { "" }
 
         /** 1.13.0: the journal is in place (where you go on writing, drawn): the opening's cover goes. */
         @JavascriptInterface fun ready() = runOnUiThread { perf("ready"); saidReady = true; revealSoon() }
