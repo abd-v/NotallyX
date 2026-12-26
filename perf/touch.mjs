@@ -119,10 +119,36 @@ if (await ev('return !!window.JCTL')) {
   h0 = await hideNow(); await ev('JCTL.padOpen();return 1'); await sleep(1500); const hp = (await S()).ih;
   { const r = await ev(`const b=document.querySelector('#jpad [data-p=r]');const r=b.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}`); await tapCss(r.x, r.y, 1500) }
   log('pad-key-after-hide', { hidden: h0, padOpened: hp, afterKey: (await S()).ih }); await ev('JCTL.padClose(false);return 1');
+  // the keyboard lab: what a tool's tap can do to the keyboard. A test spot over the text whose touchstart is cancelled (as the
+  // bar's) runs one way of hiding or showing at its lift; the page's height over time and Android's own keyboard log show
+  // whether the keyboard went, came back, or never moved, and who asked
+  const imeLog = () => { try { return sh(`adb logcat -d -v time`).split('\n').filter(l => /ImeTracker|InputMethodManager|SoftInput|ImeInsets|ImeFocus|IMMS/i.test(l)).slice(-30).map(l => l.slice(19, 230)) } catch (e) { return ['logcat failed ' + e] } };
+  await ev(`window.__labMode='';const b=document.createElement('div');b.id='klab';b.style.cssText='position:fixed;right:10px;top:260px;width:90px;height:80px;background:rgba(255,0,0,.25);z-index:99999';document.body.append(b);
+    b.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+    b.addEventListener('touchend',()=>{const m=window.__labMode,h=J.host;window.__labRan=m;
+      if(m==='hide-now')h.keyboardHide();else if(m==='hide-300')setTimeout(()=>h.keyboardHide(),300);else if(m==='hide-jctl')JCTL.kbHideNow&&JCTL.kbHideNow();
+      else if(m==='blur')J.view.contentDOM.blur();else if(m==='show-now')h.keyboard();else if(m==='show-300')setTimeout(()=>h.keyboard(),300);
+      else if(m==='focus-show'){J.view.focus();h.keyboard()}},{passive:true});
+    window.__ihrec=()=>{const a=[],t0=performance.now();let last=-1;const id=setInterval(()=>{if(innerHeight!==last){last=innerHeight;a.push([Math.round(performance.now()-t0),innerHeight])}},25);setTimeout(()=>clearInterval(id),3200);window.__iha=a;return 1};return 1`);
+  const labSpot = await ev(`const r=document.getElementById('klab').getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}`);
+  const labRun = async (mode, want) => {
+    if (want === 'up') { await ev('J.view.focus();J.host.keyboard();return 1'); await sleep(1700) }
+    else if (want === 'down-focused') { await ev('J.view.focus();J.host.keyboardHide();return 1'); await sleep(1700) }
+    else if (want === 'down-blurred') { await ev('J.view.contentDOM.blur();return 1'); await sleep(1700) }
+    const a = await S(); try { sh('adb logcat -c') } catch (e) { }
+    await ev(`window.__labMode='${mode}';window.__labRan='';__ihrec();return 1`); await tapCss(labSpot.x, labSpot.y, 3300);
+    const b = await S(); log('lab-' + mode, { start: a.ih, end: b.ih, focusEnd: b.focus, ran: await ev('return window.__labRan'), heights: await ev('return window.__iha'), ime: imeLog() });
+  };
+  await labRun('hide-now', 'up'); await labRun('hide-300', 'up'); await labRun('blur', 'up');
+  await labRun('show-now', 'down-focused'); await labRun('show-300', 'down-focused'); await labRun('focus-show', 'down-blurred');
+  await ev(`document.getElementById('klab').remove();return 1`);
+  // the same log around the real buttons below
+  const realLog = async (name, fn) => { try { sh('adb logcat -c') } catch (e) { } await ev('__ihrec();return 1'); await fn(); log(name + '-diag', { heights: await ev('return window.__iha'), ime: imeLog(), jlog: await ev('return JCTL.LOG.slice(-8)') }) };
   T = await targets(); if (T[2]) await tapCss(T[2].x, T[2].y, 1800);
+  if ((await S()).ih > 700) { await ev('J.view.focus();J.host.keyboard();return 1'); await sleep(1700) }
   a = await S();
   // the keyboard button: the keyboard goes, the cursor and focus stay; a tap on the text brings it back
-  let k = await keyAt('#kb .kbpin'); await tapCss(k.x, k.y, 1600); b = await S();
+  let k = await keyAt('#kb .kbpin'); await realLog('kb-button-hides', () => tapCss(k.x, k.y, 3000)); b = await S();
   log('kb-button-hides', { ihBefore: a.ih, ihAfter: b.ih, hidden: b.ih > a.ih + 100, headSame: b.head === a.head, focus: b.focus, label: await ev(`return document.querySelector('#kb .kbpin').getAttribute('aria-label')`) }); shot('kb-hidden');
   // with the keyboard down: a tool on the bar (Redo, nothing to redo) leaves it down; a finger along the bar scrolls it
   { const r = await keyAt('#kb [data-k=redo]'); if (r) { await tapCss(r.x, r.y, 1500); log('tool-keeps-keyboard-down', { ih: (await S()).ih, down: (await S()).ih > 700 }) }
@@ -131,10 +157,11 @@ if (await ev('return !!window.JCTL')) {
     await ev(`document.querySelector('#kb .kbrow').scrollLeft=0;return 1`) }
   T = await targets(); if (T[1]) { await tapCss(T[1].x, T[1].y, 1800); const c = await S(); log('tap-brings-keyboard', { ih: c.ih, up: c.ih < b.ih - 100, head: c.head, want: T[1].p, off: c.head - T[1].p }) }
   // the keyboard button again, then itself again: the keyboard comes back
-  k = await keyAt('#kb .kbpin'); await tapCss(k.x, k.y, 1500); a = await S(); k = await keyAt('#kb .kbpin'); await tapCss(k.x, k.y, 1800); b = await S();
+  k = await keyAt('#kb .kbpin'); await realLog('kb-button-again', () => tapCss(k.x, k.y, 3000)); a = await S(); k = await keyAt('#kb .kbpin'); await realLog('kb-button-shows', () => tapCss(k.x, k.y, 3000)); b = await S();
   log('kb-button-shows', { ihHidden: a.ih, ihAfter: b.ih, up: b.ih < a.ih - 100, focus: b.focus });
   // the cursor pad: the keyboard gives way to it; → moves one letter; Word / line, Copy, Paste on the phone's clipboard
-  a = await S(); k = await keyAt('#kb [data-k=pad]'); await tapCss(k.x, k.y, 1800); b = await S();
+  if ((await S()).ih > 700) { await ev('J.view.focus();J.host.keyboard();return 1'); await sleep(1700) }
+  a = await S(); k = await keyAt('#kb [data-k=pad]'); await realLog('pad-opens', () => tapCss(k.x, k.y, 3000)); b = await S();
   const padR = await ev(`const p=document.getElementById('jpad');if(!p)return null;const r=p.getBoundingClientRect();return{top:Math.round(r.top),h:Math.round(r.height),shown:getComputedStyle(p).display!=='none'}`);
   log('pad-opens', { pad: padR, ihBefore: a.ih, ihAfter: b.ih, kbGone: b.ih > a.ih + 100, headSame: b.head === a.head, focus: b.focus }); shot('pad');
   const padKey = async (p, wait = 700) => { const r = await ev(`const b=document.querySelector('#jpad [data-p=${p}]');if(!b||!b.offsetWidth)return null;const r=b.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}`); if (r) await tapCss(r.x, r.y, wait); return r };
@@ -145,7 +172,7 @@ if (await ev('return !!window.JCTL')) {
   if (after > before) await ev('undo(J.view);return 1');
   // Back closes the pad (the keyboard stays down); the bar's pad button again and Keyboard: the keyboard returns
   adb('shell input keyevent 4'); await sleep(1200); b = await S(); log('pad-back', { padOpen: await ev('return JCTL.pad'), ih: b.ih });
-  if (!(await ev('return JCTL.pad'))) { k = await keyAt('#kb [data-k=pad]'); await tapCss(k.x, k.y, 1500) } const pr = await padKey('done', 1800); b = await S(); log('pad-keyboard', { tapped: !!pr, padOpen: await ev('return JCTL.pad'), ih: b.ih, kbUp: b.ih < 700, focus: b.focus });
+  if (!(await ev('return JCTL.pad'))) { k = await keyAt('#kb [data-k=pad]'); await tapCss(k.x, k.y, 1500) } let pr = null; await realLog('pad-keyboard', async () => { pr = await padKey('done', 3000) }); b = await S(); log('pad-keyboard', { tapped: !!pr, padOpen: await ev('return JCTL.pad'), ih: b.ih, kbUp: b.ih < 700, focus: b.focus });
   await closeAll();
   // pull down at the top: the commands
   await ev(`document.getElementById('col').scrollTop=0;return 1`); await sleep(700); a = await S();
