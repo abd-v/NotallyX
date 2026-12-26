@@ -1,0 +1,18 @@
+{"check":"targets","list":[["page","https://journal.local/index.html","Journal"]]}
+{"check":"booted","v":true}
+{"check":"calibration","dpr":2.625,"off":{"x":-0.00002288818359375,"y":127.99999523162842},"sawTap":true}
+{"check":"opened","head":2093,"anchor":2093,"empty":true,"line":19,"col":61,"lineText":"List made-up made-up much squats much li","focus":true,"ih":530,"vvh":530,"top":1475,"docLen":871514,"menu":false,"side":false,"nav":false}
+{"check":"tap-word","want":2237,"wantLine":20,"got":2237,"gotLine":20,"off":0,"scrolled":0,"kbBefore":530,"kbAfter":530,"focus":true}
+{"check":"back-hides-keyboard","ihBefore":530,"ihAfter":842,"focus":true,"side":false,"nav":false}
+{"check":"tap-low-keyboard-up","want":2575,"got":2575,"off":0,"ihAfter":530,"cursorY":401,"cursorVisible":true,"scrolled":129}
+{"check":"bar-undo","typed":9,"undone":9,"kbStill":true,"focus":true,"button":{"x":37.681549072265625,"y":500.2857360839844,"w":67.36309814453125,"h":56}}
+{"check":"bar-buttons","buttons":[["undo",67,56],["redo",67,56],["sec",67,56],["pic",67,56],["rec",67,56],["more",67,56]]}
+{"check":"scroll-flick","scrolled":368,"headSame":true,"kbSame":true,"selection":false}
+{"check":"scroll-slow","scrolled":93,"headSame":true,"selection":false}
+{"check":"swipe-right","side":false,"nav":false,"scrolled":0,"selection":false,"headSame":false}
+{"check":"swipe-left","side":false,"nav":false,"selection":false,"headSame":false}
+{"check":"tap-date","onScreen":false}
+{"check":"tap-section-name","moved":0,"lineFrom":27,"lineTo":27,"lineText":"Sun list week chapter walked morning fam","scrolled":0,"menu":false,"kbAfter":842}
+{"check":"tap-picture","onScreen":false}
+{"check":"tap-folded-bar","onScreen":false}
+{"check":"tap-chips","onScreen":false}
