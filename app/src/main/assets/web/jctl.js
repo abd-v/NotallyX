@@ -43,7 +43,8 @@ const JCTL = window.JCTL = (() => {
   function kbHide() {
     LOG.push('kb-hide'); KBOFF = true; const h = H();
     const go = () => { if (h.keyboardHide) h.keyboardHide(); else if (navigator.virtualKeyboard) try { navigator.virtualKeyboard.hide() } catch (x) { } };
-    go(); setTimeout(() => { if ((KBOFF || PAD.on) && kbUp()) go() }, 260);
+    // asked after the tap is over: hidden while the finger's tap was still being handled, it came back (emulator)
+    setTimeout(go, 280); setTimeout(() => { if ((KBOFF || PAD.on) && kbUp()) go() }, 750);
   }
   function kbAllow() { KBOFF = false }
   function kbShow() {
@@ -200,7 +201,7 @@ const JCTL = window.JCTL = (() => {
   }
   const TR = []; function tr(s) { TR.push(Math.round(now()) + ' ' + s); if (TR.length > 40) TR.shift() }   // the last gestures (read by the tests)
   function gEnd(cancel) {
-    const k = G.k; G.k = null;
+    const k = G.k; G.k = null; const G0 = { sel: G.sel };
     if (k === 'drawer') {
       const sgn = G.which === 'nav' ? 1 : -1, fling = sgn * G.vx;                  // px per ms, towards opening
       const open = !cancel && (G.opening ? (G.p > 0.4 || (fling > 0.3 && G.p > 0.08)) : !(G.p < 0.6 || fling < -0.3));
@@ -214,7 +215,7 @@ const JCTL = window.JCTL = (() => {
         if (G.which === 'nav') navShow(open); else sideShow(open);
       }
       LOG.push('swipe-' + G.which + '-' + (open ? 'open' : 'closed'));
-    } else if (k === 'pull') { const full = !cancel && G.pull >= PULL; ringHide(full); if (full) { LOG.push('pull'); setTimeout(cmdOpen, 30);
+    } else if (k === 'pull') { const full = !cancel && G.pull >= PULL; ringHide(full); if (full) { LOG.push('pull'); setTimeout(() => { cmdOpen(); if (G0.sel) CMD.sel = G0.sel }, 30);
       for (const ms of [160, 360]) setTimeout(() => { const i = cmdEl && cmdEl.classList.contains('on') && cmdEl.querySelector('input'); if (i && document.activeElement !== i) { tr('refocus'); i.focus(); const h = H(); if (h.keyboard) h.keyboard() } }, ms) } }
     // a swipe is not a tap: if it moved the cursor (the emulator showed it lands where the finger lifts), it goes back
     const v = G.v, sel = G.sel, doc = G.doc;
@@ -288,10 +289,17 @@ const JCTL = window.JCTL = (() => {
   }
   function cmdOpen() {
     if (!cmdEl) cmdMake(); if (typeof menuOff === 'function') menuOff(); tipOff();
-    CMD.v = view(); cmdEl.classList.add('on'); const inp = cmdEl.querySelector('input'); inp.value = ''; cmdSel = 0; cmdDraw(); inp.focus(); LOG.push('cmd-open');
+    CMD.v = view(); CMD.at = now(); CMD.sel = CMD.v && CMD.v.state.selection; cmdEl.classList.add('on'); const inp = cmdEl.querySelector('input'); inp.value = ''; cmdSel = 0; cmdDraw(); inp.focus(); LOG.push('cmd-open');
     const h = H(); if (h.keyboard) setTimeout(() => { if (document.activeElement === inp) h.keyboard() }, 60);   // the phone's keyboard for it, also when opened by a pull
   }
-  const CMD = { v: null };
+  const CMD = { v: null, at: 0, sel: null };
+  // the writing taking the focus right after the commands opened (the pull's lift on Android): the box takes it back, and the
+  // writing's cursor goes back where it was
+  document.addEventListener('focusin', e => {
+    if (!cmdEl || !cmdEl.classList.contains('on') || now() - CMD.at > 2000 || !e.target.closest || !e.target.closest('.cm-content')) return;
+    tr('focus back to the commands'); const i = cmdEl.querySelector('input'), v = CMD.v, sel = CMD.sel;
+    setTimeout(() => { i.focus(); if (v && sel && !v.state.selection.eq(sel)) try { v.dispatch({ selection: sel }) } catch (x) { } }, 0);
+  }, true);
   function cmdClose(back) { if (!cmdEl || !cmdEl.classList.contains('on')) return; cmdEl.classList.remove('on'); if (document.activeElement === cmdEl.querySelector('input')) document.activeElement.blur(); if (back && CMD.v && writing()) CMD.v.focus() }
   function cmdRun(i) {
     const c = cmdItems[i]; if (!c) return; const rec = load('journal.cmdrecent', []).filter(x => x !== c.id); rec.unshift(c.id); store('journal.cmdrecent', rec.slice(0, 5));
@@ -332,7 +340,7 @@ const JCTL = window.JCTL = (() => {
     const v = view(); if (v && !v.hasFocus) v.focus();
     PAD.on = true; PAD.at = now(); B.classList.add('jpad'); padSel(false); LOG.push('pad-open');
     const r = row && row.querySelector('[data-k=pad]'); if (r) r.classList.add('on');
-    setTimeout(() => { const k = KBOFF; kbHide(); KBOFF = k }, 30); if (v) for (const t of [80, 360]) setTimeout(() => keepCursor(v), t);
+    { const k = KBOFF; kbHide(); KBOFF = k } if (v) for (const t of [120, 420, 900]) setTimeout(() => keepCursor(v), t);
   }
   function padClose(kb) { if (!PAD.on) return; PAD.on = false; padStop(); B.classList.remove('jpad'); const r = row && row.querySelector('[data-k=pad]'); if (r) r.classList.remove('on'); LOG.push('pad-close'); if (kb) kbShow() }
   function padToggle() { if (PAD.on) padClose(true); else padOpen() }

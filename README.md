@@ -311,7 +311,9 @@ files is used. The icons are Lucide's (ISC licence; the ones derived from Feathe
   first (Paste when a picture is copied), then Today's section, the cursor pad, Commands, and every writing tool that was
   under More (heading, bold, italic, highlight, lists, task, link, colour, in/out, move up/down, fold, zoom). Each is 50×48.
   A long press on a tool says its name. The **keyboard button** is pinned at the right end: it hides the keyboard and keeps
-  the cursor where it is; tapped again (or a tap on the text) the keyboard comes back. More and its second row are gone
+  the cursor where it is; tapped again (or a tap on the text) the keyboard comes back. The bar takes the finger itself (it
+  scrolls by hand): on Android's WebView a tap that reaches the page brings the keyboard back up while the writing has the
+  focus, which would undo the keyboard button and open the pad over the keyboard. More and its second row are gone
   because every one of their tools is in the row.
 - **Swipes**: a sideways swipe on the writing opens the files (to the right) or the calendar and the entries (to the left),
   following the finger; a swipe back, the dark area or Back closes them. While a panel is open the keyboard is down; it
@@ -322,8 +324,8 @@ files is used. The icons are Lucide's (ISC licence; the ones derived from Feathe
   search as you type; the last used come first. Also on the bar.
 - **The cursor pad** (after Obsidian 1.16's Markdown gamepad): in the keyboard's place, big keys for ← ↑ ↓ →, a word left
   or right, the line's start and end, Select (the arrows then choose), the word then the line, in and out a level, the line
-  up or down, Delete, Copy, Cut, Paste, All, and Keyboard to go back. Holding an arrow repeats. Taps on the text move the
-  cursor while it is open; Back closes it.
+  up or down, Delete, Copy, Cut, Paste, All, and Keyboard to go back. Holding an arrow repeats. Copy and Paste use the phone's
+  clipboard. A tap on the text brings the keyboard back and the pad gives way; Back closes it.
 - **Arranging the bar** (Obsidian's "Manage toolbar options"): Settings › Controls › Arrange, or the command. Drag to change
   the order, the eye to take a tool off the bar (it stays in the commands); Reset. Settings also has the controls in a few
   words.
