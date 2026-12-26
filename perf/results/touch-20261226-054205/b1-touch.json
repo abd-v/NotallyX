@@ -1,0 +1,442 @@
+[
+ {
+  "check": "calibration",
+  "dpr": 2.625,
+  "off": {
+   "x": -0.00002288818359375,
+   "y": 127.99999523162842
+  },
+  "sawTap": true
+ },
+ {
+  "check": "opened",
+  "head": 2239,
+  "anchor": 2239,
+  "empty": true,
+  "line": 20,
+  "col": 21,
+  "lineText": "Shop family week coffee plan notes lines",
+  "focus": true,
+  "ih": 530,
+  "vvh": 530,
+  "top": 1556,
+  "docLen": 871514,
+  "menu": false,
+  "side": false,
+  "nav": false
+ },
+ {
+  "check": "back-hides-keyboard",
+  "ihBefore": 530,
+  "ihAfter": 842,
+  "focus": true,
+  "side": false,
+  "nav": false
+ },
+ {
+  "check": "tap-low-keyboard-up",
+  "want": 2692,
+  "got": 2692,
+  "off": 0,
+  "ihAfter": 530,
+  "cursorY": 419,
+  "cursorVisible": true,
+  "scrolled": 102
+ },
+ {
+  "check": "bar-undo",
+  "typed": 9,
+  "undone": 9,
+  "kbStill": true,
+  "focus": true,
+  "button": {
+   "x": 29,
+   "y": 503.66668701171875,
+   "w": 50,
+   "h": 48
+  }
+ },
+ {
+  "check": "bar-buttons",
+  "buttons": [
+   [
+    "undo",
+    50,
+    48
+   ],
+   [
+    "redo",
+    50,
+    48
+   ],
+   [
+    "sec",
+    50,
+    48
+   ],
+   [
+    "pic",
+    50,
+    48
+   ],
+   [
+    "rec",
+    50,
+    48
+   ],
+   [
+    "entry",
+    50,
+    48
+   ],
+   [
+    "pad",
+    50,
+    48
+   ],
+   [
+    "cmd",
+    50,
+    48
+   ],
+   [
+    "h",
+    50,
+    48
+   ],
+   [
+    "b",
+    50,
+    48
+   ],
+   [
+    "i",
+    50,
+    48
+   ],
+   [
+    "hl",
+    50,
+    48
+   ],
+   [
+    "ul",
+    50,
+    48
+   ],
+   [
+    "ol",
+    50,
+    48
+   ],
+   [
+    "task",
+    50,
+    48
+   ],
+   [
+    "link",
+    50,
+    48
+   ],
+   [
+    "col",
+    50,
+    48
+   ],
+   [
+    "in",
+    50,
+    48
+   ],
+   [
+    "out",
+    50,
+    48
+   ],
+   [
+    "up",
+    50,
+    48
+   ],
+   [
+    "down",
+    50,
+    48
+   ],
+   [
+    "fold",
+    50,
+    48
+   ],
+   [
+    "zoom",
+    50,
+    48
+   ],
+   [
+    "kbd",
+    56,
+    53
+   ]
+  ]
+ },
+ {
+  "check": "scroll-flick",
+  "scrolled": 179,
+  "headSame": true,
+  "kbSame": true,
+  "selection": false
+ },
+ {
+  "check": "scroll-slow",
+  "scrolled": 86,
+  "headSame": true,
+  "selection": false
+ },
+ {
+  "check": "swipe-right",
+  "side": false,
+  "nav": true,
+  "scrolled": 0,
+  "selection": false,
+  "headSame": true,
+  "kbBefore": 530,
+  "kbAfter": 842,
+  "focus": false,
+  "trace": [
+   "29341 start 200,344 cm-line jsb",
+   "29734 done dx=0 dy=-33 dt=393",
+   "30468 end done pull=0 p=0.00",
+   "32213 start 70,265 cm-line jsb",
+   "32252 drawer nav open",
+   "33493 end drawer pull=0 p=0.76"
+  ]
+ },
+ {
+  "check": "swipe-right-2",
+  "nav": false,
+  "headSame": true,
+  "trace": [
+   "32213 start 70,265 cm-line jsb",
+   "32252 drawer nav open",
+   "33493 end drawer pull=0 p=0.76",
+   "36831 start 130,212 cm-line jsh",
+   "37933 done dx=115 dy=0 dt=1102",
+   "38068 end done pull=0 p=0.00"
+  ]
+ },
+ {
+  "check": "after-close",
+  "side": false,
+  "nav": false,
+  "ih": 530
+ },
+ {
+  "check": "swipe-left",
+  "side": true,
+  "nav": false,
+  "selection": false,
+  "headSame": true,
+  "trace": [
+   "36831 start 130,212 cm-line jsh",
+   "37933 done dx=115 dy=0 dt=1102",
+   "38068 end done pull=0 p=0.00",
+   "40309 start 340,265 cm-line jsb",
+   "40351 drawer side open",
+   "41045 end drawer pull=0 p=0.76"
+  ]
+ },
+ {
+  "check": "swipe-closes",
+  "navBefore": true,
+  "navAfter": false,
+  "trace": [
+   "40309 start 340,265 cm-line jsb",
+   "40351 drawer side open",
+   "41045 end drawer pull=0 p=0.76",
+   "48146 start 300,265 ntree open=nav",
+   "48249 drawer nav close",
+   "48567 end drawer pull=0 p=0.27"
+  ]
+ },
+ {
+  "check": "tap-date",
+  "moved": 0,
+  "lineFrom": 26,
+  "lineTo": 26,
+  "lineText": "Much chapter study thought walked list e",
+  "scrolled": 208,
+  "menu": false,
+  "kbAfter": 530
+ },
+ {
+  "check": "tap-section-name",
+  "moved": -970,
+  "lineFrom": 26,
+  "lineTo": 16,
+  "lineText": "### {o} Reading",
+  "scrolled": 0,
+  "menu": false,
+  "kbAfter": 530
+ },
+ {
+  "check": "tap-picture",
+  "onScreen": false
+ },
+ {
+  "check": "tap-folded-bar",
+  "onScreen": false
+ },
+ {
+  "check": "tap-chips",
+  "moved": -841,
+  "lineFrom": 16,
+  "lineTo": 11,
+  "lineText": "",
+  "scrolled": -1021,
+  "menu": false,
+  "kbAfter": 530
+ },
+ {
+  "check": "kb-bridge",
+  "A": "object",
+  "hide": "function",
+  "hostHide": "function",
+  "copy": "function"
+ },
+ {
+  "check": "kb-bridge-hide",
+  "before": 530,
+  "after": 842,
+  "hidden": true,
+  "focus": true
+ },
+ {
+  "check": "kb-bridge-show",
+  "ih": 530
+ },
+ {
+  "check": "kb-inputmode-none",
+  "before": 530,
+  "after": 530,
+  "hidden": false,
+  "focus": true
+ },
+ {
+  "check": "kb-inputmode-back",
+  "ih": 530,
+  "up": true
+ },
+ {
+  "check": "tap-plain-after-hide",
+  "hidden": 842,
+  "after": 842
+ },
+ {
+  "check": "tap-touchend-cancelled",
+  "hidden": 842,
+  "after": 530
+ },
+ {
+  "check": "tap-touchstart-cancelled",
+  "hidden": 842,
+  "after": 842
+ },
+ {
+  "check": "pad-key-after-hide",
+  "hidden": 842,
+  "padOpened": 842,
+  "afterKey": 842
+ },
+ {
+  "check": "kb-button-hides",
+  "ihBefore": 842,
+  "ihAfter": 530,
+  "hidden": false,
+  "headSame": true,
+  "focus": true,
+  "label": "Hide the keyboard"
+ },
+ {
+  "check": "kb-button-shows",
+  "ihHidden": 530,
+  "ihAfter": 530,
+  "up": false,
+  "focus": true
+ },
+ {
+  "check": "pad-opens",
+  "pad": {
+   "top": 218,
+   "h": 312,
+   "shown": true
+  },
+  "ihBefore": 530,
+  "ihAfter": 530,
+  "kbGone": false,
+  "headSame": true,
+  "focus": true
+ },
+ {
+  "check": "pad-right",
+  "moved": 1,
+  "ih": 530,
+  "kbStillGone": true
+ },
+ {
+  "check": "pad-copy-paste",
+  "word": "### {b} Study",
+  "chosen": true,
+  "pasted": 13,
+  "sameLength": true
+ },
+ {
+  "check": "pad-back",
+  "padOpen": true,
+  "ih": 842
+ },
+ {
+  "check": "pad-keyboard",
+  "tapped": true,
+  "padOpen": false,
+  "ih": 842,
+  "kbUp": false,
+  "focus": true
+ },
+ {
+  "check": "pull-down",
+  "open": true,
+  "scrolledFirst": 0,
+  "ih": 530,
+  "side": false,
+  "nav": false,
+  "trace": [
+   "86734 tool kbd",
+   "88298 tool kbd",
+   "90185 tool pad",
+   "103075 start 200,108 jdd top",
+   "103121 pull",
+   "103887 end pull pull=248 p=0.00"
+  ]
+ },
+ {
+  "check": "commands-type",
+  "items": 31,
+  "first": "Bold",
+  "boxHadFocus": true,
+  "journalUnchanged": true,
+  "trace": [
+   "86734 tool kbd",
+   "88298 tool kbd",
+   "90185 tool pad",
+   "103075 start 200,108 jdd top",
+   "103121 pull",
+   "103887 end pull pull=248 p=0.00"
+  ]
+ },
+ {
+  "check": "commands-back",
+  "open": false
+ }
+]
