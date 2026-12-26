@@ -124,6 +124,11 @@ if (await ev('return !!window.JCTL')) {
   // the keyboard button: the keyboard goes, the cursor and focus stay; a tap on the text brings it back
   let k = await keyAt('#kb .kbpin'); await tapCss(k.x, k.y, 1600); b = await S();
   log('kb-button-hides', { ihBefore: a.ih, ihAfter: b.ih, hidden: b.ih > a.ih + 100, headSame: b.head === a.head, focus: b.focus, label: await ev(`return document.querySelector('#kb .kbpin').getAttribute('aria-label')`) }); shot('kb-hidden');
+  // with the keyboard down: a tool on the bar (Redo, nothing to redo) leaves it down; a finger along the bar scrolls it
+  { const r = await keyAt('#kb [data-k=redo]'); if (r) { await tapCss(r.x, r.y, 1500); log('tool-keeps-keyboard-down', { ih: (await S()).ih, down: (await S()).ih > 700 }) }
+    const row = await ev(`const r=document.querySelector('#kb .kbrow');r.scrollLeft=0;const b=r.getBoundingClientRect();return{x:b.left,y:b.top+b.height/2,w:b.width}`); await sleep(300);
+    await swipeCss(row.x + row.w - 30, row.y, row.x + 40, row.y, 300, 1500); log('bar-scrolls', { scrollLeft: await ev(`return Math.round(document.querySelector('#kb .kbrow').scrollLeft)`), ih: (await S()).ih });
+    await ev(`document.querySelector('#kb .kbrow').scrollLeft=0;return 1`) }
   T = await targets(); if (T[1]) { await tapCss(T[1].x, T[1].y, 1800); const c = await S(); log('tap-brings-keyboard', { ih: c.ih, up: c.ih < b.ih - 100, head: c.head, want: T[1].p, off: c.head - T[1].p }) }
   // the keyboard button again, then itself again: the keyboard comes back
   k = await keyAt('#kb .kbpin'); await tapCss(k.x, k.y, 1500); a = await S(); k = await keyAt('#kb .kbpin'); await tapCss(k.x, k.y, 1800); b = await S();
