@@ -1,0 +1,29 @@
+{"check":"targets","list":[["page","https://journal.local/index.html","Journal"]]}
+{"check":"booted","v":true}
+{"check":"calibration","dpr":2.625,"off":{"x":-0.00002288818359375,"y":127.99999523162842},"sawTap":true}
+{"check":"opened","head":2093,"anchor":2093,"empty":true,"line":19,"col":61,"lineText":"List made-up made-up much squats much li","focus":true,"ih":530,"vvh":530,"top":1475,"docLen":871514,"menu":false,"side":false,"nav":false}
+{"check":"tap-word","want":2237,"wantLine":20,"got":2237,"gotLine":20,"off":0,"scrolled":0,"kbBefore":530,"kbAfter":530,"focus":true}
+{"check":"back-hides-keyboard","ihBefore":530,"ihAfter":842,"focus":true,"side":false,"nav":false}
+{"check":"tap-low-keyboard-up","want":2575,"got":2575,"off":0,"ihAfter":530,"cursorY":419,"cursorVisible":true,"scrolled":111}
+{"check":"bar-undo","typed":9,"undone":9,"kbStill":true,"focus":true,"button":{"x":29,"y":503.66668701171875,"w":50,"h":48}}
+{"check":"bar-buttons","buttons":[["undo",50,48],["redo",50,48],["sec",50,48],["pic",50,48],["rec",50,48],["entry",50,48],["pad",50,48],["cmd",50,48],["h",50,48],["b",50,48],["i",50,48],["hl",50,48],["ul",50,48],["ol",50,48],["task",50,48],["link",50,48],["col",50,48],["in",50,48],["out",50,48],["up",50,48],["down",50,48],["fold",50,48],["zoom",50,48],["kbd",56,53]]}
+{"check":"scroll-flick","scrolled":379,"headSame":true,"kbSame":true,"selection":false}
+{"check":"scroll-slow","scrolled":102,"headSame":true,"selection":false}
+{"check":"swipe-right","side":false,"nav":false,"scrolled":0,"selection":false,"headSame":true,"kbBefore":530,"kbAfter":530}
+{"check":"after-close","side":false,"nav":false,"ih":530}
+{"check":"swipe-left","side":true,"nav":false,"selection":false,"headSame":true}
+{"check":"swipe-closes","navBefore":true,"navAfter":false}
+{"check":"tap-date","moved":0,"lineFrom":25,"lineTo":25,"lineText":"Made-up list friends week book list thou","scrolled":136,"menu":false,"kbAfter":530}
+{"check":"tap-section-name","moved":-853,"lineFrom":25,"lineTo":16,"lineText":"### {o} Reading","scrolled":0,"menu":false,"kbAfter":530}
+{"check":"tap-picture","onScreen":false}
+{"check":"tap-folded-bar","onScreen":false}
+{"check":"tap-chips","moved":-841,"lineFrom":16,"lineTo":11,"lineText":"","scrolled":-1021,"menu":false,"kbAfter":530}
+{"check":"kb-button-hides","ihBefore":530,"ihAfter":530,"hidden":false,"headSame":true,"focus":true,"label":"Hide the keyboard"}
+{"check":"kb-button-shows","ihHidden":530,"ihAfter":530,"up":false,"focus":true}
+{"check":"pad-opens","pad":{"top":218,"h":312,"shown":true},"ihBefore":530,"ihAfter":530,"kbGone":false,"headSame":true,"focus":true}
+{"check":"pad-right","moved":1,"ih":530,"kbStillGone":true}
+{"check":"pad-copy-paste","word":"jpg","chosen":true,"pasted":3,"sameLength":true}
+{"check":"pad-back","padOpen":true,"ih":842}
+{"check":"pad-keyboard","padOpen":false,"ih":842,"kbUp":false}
+{"check":"pull-down","open":false,"scrolledFirst":0,"ih":842}
+{"check":"long-press-drag","chosen":0,"side":false,"nav":true}

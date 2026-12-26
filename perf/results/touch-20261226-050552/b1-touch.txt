@@ -1,0 +1,24 @@
+node:internal/errors:986
+  const err = new Error(message);
+              ^
+
+Error: Command failed: adb shell pidof com.abdulrahman.journal
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:1010:11)
+    at execSync (node:child_process:1082:15)
+    at sh (file:///home/runner/work/NotallyX/NotallyX/perf-branch/perf/touch.mjs:7:17)
+    at adb (file:///home/runner/work/NotallyX/NotallyX/perf-branch/perf/touch.mjs:8:18)
+    at file:///home/runner/work/NotallyX/NotallyX/perf-branch/perf/touch.mjs:10:13
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  status: 1,
+  signal: null,
+  output: [ null, Buffer(0) [Uint8Array] [], null ],
+  pid: 4673,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: null
+}
+
+Node.js v24.24.0
