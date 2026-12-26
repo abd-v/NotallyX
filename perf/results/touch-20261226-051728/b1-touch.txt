@@ -1,0 +1,23 @@
+{"check":"targets","list":[["page","https://journal.local/index.html","Journal"]]}
+{"check":"booted","v":true}
+{"check":"calibration","dpr":2.625,"off":{"x":0,"y":0},"sawTap":false}
+{"check":"opened","head":2460,"anchor":2460,"empty":true,"line":20,"col":242,"lineText":"Shop family week coffee plan notes lines","focus":true,"ih":842,"vvh":842,"top":1475,"docLen":871514,"menu":false,"side":false,"nav":false}
+{"check":"tap-word","want":2237,"wantLine":20,"got":2460,"gotLine":20,"off":223,"scrolled":0,"kbBefore":842,"kbAfter":842,"focus":true}
+{"check":"tap-word","want":2488,"wantLine":23,"got":2460,"gotLine":20,"off":-28,"scrolled":0,"kbBefore":842,"kbAfter":842,"focus":true}
+{"check":"tap-word","want":2575,"wantLine":25,"got":2557,"gotLine":24,"off":-18,"scrolled":0,"kbBefore":842,"kbAfter":842,"focus":true}
+{"check":"back-hides-keyboard","ihBefore":842,"ihAfter":842,"focus":true,"side":false,"nav":false}
+{"check":"tap-low-keyboard-up","want":2692,"got":2621,"off":-71,"ihAfter":530,"cursorY":401,"cursorVisible":true,"scrolled":50}
+{"check":"bar-undo","typed":9,"undone":0,"kbStill":true,"focus":true,"button":{"x":37.681549072265625,"y":500.2857360839844,"w":67.36309814453125,"h":56}}
+{"check":"bar-buttons","buttons":[["undo",67,56],["redo",67,56],["sec",67,56],["pic",67,56],["rec",67,56],["more",67,56]]}
+{"check":"scroll-flick","scrolled":140,"headSame":true,"kbSame":true,"selection":false}
+{"check":"scroll-slow","scrolled":86,"headSame":true,"selection":false}
+{"check":"swipe-right","side":false,"nav":false,"scrolled":831,"selection":false,"headSame":false,"kbBefore":530,"kbAfter":530,"focus":true,"trace":null}
+{"check":"swipe-right-2","nav":false,"headSame":true,"trace":null}
+{"check":"after-close","side":false,"nav":false,"ih":530}
+{"check":"swipe-left","side":false,"nav":false,"selection":false,"headSame":false,"trace":null}
+{"check":"tap-date","moved":-18,"lineFrom":23,"lineTo":22,"lineText":"## 2026-12-25","scrolled":718,"menu":false,"kbAfter":530}
+{"check":"tap-section-name","moved":-756,"lineFrom":22,"lineTo":15,"lineText":"Wrote week morning sun walked week made-","scrolled":-602,"menu":false,"kbAfter":530}
+{"check":"tap-picture","onScreen":false}
+{"check":"tap-folded-bar","onScreen":false}
+{"check":"tap-chips","onScreen":false}
+{"check":"new-controls","present":false}
