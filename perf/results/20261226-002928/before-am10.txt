@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.abdulrahman.journal.before/com.abdulrahman.journal.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.abdulrahman.journal.before/com.abdulrahman.journal.MainActivity
+TotalTime: 917
+WaitTime: 919
+Complete

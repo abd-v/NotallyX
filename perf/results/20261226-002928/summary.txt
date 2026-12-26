@@ -1,0 +1,14 @@
+== before (c8b39322b1e6d2e6aaf59357d19b114347596421)
+  steps (ms from process start, median): {'create': 160, 'shown': 3811, 'keyboard-asked': 2314, 'ready': 2689, 'page': 3672}
+  Displayed: 935 ms [2076, 917, 924, 1176, 1072, 1175, 918, 1072, 849, 935, 931], am TotalTime 935 ms
+  film before-rec1: settled 4440 ms after the tap
+  typing frames: ['Total frames rendered: 214', 'Janky frames: 211 (98.60%)', 'Janky frames (legacy): 213 (99.53%)', '50th percentile: 85ms', '90th percentile: 150ms', '95th percentile: 150ms', '99th percentile: 200ms']
+  scrolling frames: ['Total frames rendered: 139', 'Janky frames: 127 (91.37%)', 'Janky frames (legacy): 135 (97.12%)', '50th percentile: 97ms', '90th percentile: 150ms', '95th percentile: 150ms', '99th percentile: 150ms']
+  page: {'docKB': 851, 'keyWorkMedian': 27.4, 'keyWorkP90': 33.2, 'keyToSecondFrameMedian': 56.5, 'keyToSecondFrameP90': 64.8, 'moveWorkMedian': 10.8, 'domContentLoaded': 1817, 'load': 1920, 'paint': [['first-paint', 2859], ['first-contentful-paint', 2859]], 'ua': 'Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36'}
+== after (journal-speed)
+  steps (ms from process start, median): {'create': 194, 'web': 630, 'keyboard-asked': 1226, 'load-asked': 1451, 'load-done': 1452, 'shown': 3348, 'page': 3353, 'ready': 3298, 'keyboard-up': 4006}
+  Displayed: 1119 ms [1373, 1019, 1187, 1267, 1119, 1178, 1160, 1039, 1069, 1030, 928], am TotalTime 1119 ms
+  film after-rec1: settled 3980 ms after the tap
+  typing frames: ['Total frames rendered: 227', 'Janky frames: 224 (98.68%)', 'Janky frames (legacy): 227 (100.00%)', '50th percentile: 125ms', '90th percentile: 200ms', '95th percentile: 200ms', '99th percentile: 250ms']
+  scrolling frames: ['Total frames rendered: 121', 'Janky frames: 117 (96.69%)', 'Janky frames (legacy): 114 (94.21%)', '50th percentile: 77ms', '90th percentile: 150ms', '95th percentile: 150ms', '99th percentile: 150ms']
+  page: {'docKB': 851, 'keyWorkMedian': 7.3, 'keyWorkP90': 15.7, 'keyToSecondFrameMedian': 39.7, 'keyToSecondFrameP90': 39.8, 'moveWorkMedian': 1.7, 'domContentLoaded': 1296, 'load': 1301, 'paint': [['first-paint', 2233], ['first-contentful-paint', 2233]], 'ua': 'Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36'}
