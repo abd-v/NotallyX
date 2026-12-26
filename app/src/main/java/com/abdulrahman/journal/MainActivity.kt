@@ -889,8 +889,7 @@ class MainActivity : Activity() {
         }
 
         @JavascriptInterface fun pasteText(): String {
-            // read on the main thread, as Android's own paste does (read on this bridge thread it came back empty on the
-            // emulator, while the copy was on the clipboard); waited for at most 0.8 s
+            // read on the main thread, as Android's own paste does (checked on the emulator); waited for at most 0.8 s
             val got = arrayOfNulls<String>(1)
             val done = java.util.concurrent.CountDownLatch(1)
             runOnUiThread {
