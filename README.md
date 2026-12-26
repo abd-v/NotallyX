@@ -31,7 +31,8 @@ section ready for writing (written into Journal.md once you write in it); a tap 
 left off in that day; no pixel ripples. (Up to 1.10.0 the app opened at the top with the keyboard down; since 1.11.0 it
 opens where you can go on writing, with the keyboard up.) Since 1.6.0 it opens faster:
 a copy of the top of the journal (localStorage 'journal.snap') is shown at once while the editor starts, only the visible
-part is parsed first, and KaTeX loads after the first frame. Copying the desktop page over again would undo them.
+part is parsed first, and KaTeX loads after the first frame. Since 1.16.0 the phone's controls are `jctl.js`, put in by
+`tools/ctl_patch.py`. Copying the desktop page over again would undo them.
 
 ## The clipboard page (1.7.0)
 
@@ -298,3 +299,39 @@ equal a whole-journal drawing), `early.mjs`, `blocks.mjs`, and the earlier suite
 Your pick on the question asked with 1.15.0: the big date heading at the top of the phone's journal repeated today's box's
 own date right under it, so it is no longer shown on the phone (one CSS line, added by `speed/patch.py`'s phone part). A tap
 on today's box's date goes where you go on writing, as the heading's tap did. The PC keeps its heading.
+
+## Controls made after Obsidian's Android app (1.16.0)
+
+Asked for: "The mobile journal controls feel finnicky, make it like obsidian, in fact, take a lot from obsidian both UI and
+especially control wise." Obsidian's mobile controls were read from its public help pages and changelogs; none of its code or
+files is used. The icons are Lucide's (ISC licence; the ones derived from Feather, MIT), the set Obsidian itself uses:
+`assets/licenses/Lucide-LICENSE.txt`.
+
+- **One bar above the keyboard**, as Obsidian's: icons in one row that scrolls sideways, Undo, Redo, Section, Media, Voice
+  first (Paste when a picture is copied), then Today's section, the cursor pad, Commands, and every writing tool that was
+  under More (heading, bold, italic, highlight, lists, task, link, colour, in/out, move up/down, fold, zoom). Each is 50×48.
+  A long press on a tool says its name. The **keyboard button** is pinned at the right end: it hides the keyboard and keeps
+  the cursor where it is; tapped again (or a tap on the text) the keyboard comes back. More and its second row are gone
+  because every one of their tools is in the row.
+- **Swipes**: a sideways swipe on the writing opens the files (to the right) or the calendar and the entries (to the left),
+  following the finger; a swipe back, the dark area or Back closes them. While a panel is open the keyboard is down; it
+  comes back when the panel closes. Swipes that start on pictures, the section chips or anything else that moves sideways
+  are left to it. A swipe no longer moves the cursor (on 1.15.1 it landed where the finger lifted).
+- **Pull down at the top** of the journal or a note: a ring fills; let go when it is full and the **commands** open, a list
+  of every tool and place (search, open a file, the files, the calendar, settings, the keyboard, arranging the bar) that you
+  search as you type; the last used come first. Also on the bar.
+- **The cursor pad** (after Obsidian 1.16's Markdown gamepad): in the keyboard's place, big keys for ← ↑ ↓ →, a word left
+  or right, the line's start and end, Select (the arrows then choose), the word then the line, in and out a level, the line
+  up or down, Delete, Copy, Cut, Paste, All, and Keyboard to go back. Holding an arrow repeats. Taps on the text move the
+  cursor while it is open; Back closes it.
+- **Arranging the bar** (Obsidian's "Manage toolbar options"): Settings › Controls › Arrange, or the command. Drag to change
+  the order, the eye to take a tool off the bar (it stays in the commands); Reset. Settings also has the controls in a few
+  words.
+- The two top buttons are 48×48 (they were 40×40).
+
+Two fingers tap to undo and three to redo, as before; a tap on a day's date still goes to where you left off.
+
+How it is kept: `assets/web/jctl.js` (all of the above; the page calls `JCTL.init()` after `JMED.init()`), put into the
+page by `tools/ctl_patch.py`; `MainActivity.kt` `keyboardHide`, `copyText`, `pasteText`; `jhost-android.js`. Tests in the PC
+source: `test/ctl/ui.mjs` (Chrome as a phone, 84 checks), and the earlier suites. On an Android emulator
+(`journal-perf` branch, `.github/workflows/journal-touch.yml`, `perf/touch.mjs`): @EMU@
