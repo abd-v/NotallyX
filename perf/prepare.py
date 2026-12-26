@@ -6,6 +6,9 @@ d = pathlib.Path(sys.argv[1])
 g = d / 'app/build.gradle.kts'; s = g.read_text()
 if 'isDebuggable = true' not in s:
     s = s.replace('isMinifyEnabled = false', 'isMinifyEnabled = false\n            isDebuggable = true', 1)
+# "before" is installed beside "after" under its own id, so the two can be opened in turns on the same emulator
+if len(sys.argv) > 2 and sys.argv[2] == 'beside':
+    s = s.replace('applicationId = "com.abdulrahman.journal"', 'applicationId = "com.abdulrahman.journal.before"', 1)
 g.write_text(s)
 m = d / 'app/src/main/java/com/abdulrahman/journal/MainActivity.kt'; k = m.read_text()
 if 'fun perf(' not in k:

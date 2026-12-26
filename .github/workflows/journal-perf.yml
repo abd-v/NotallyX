@@ -39,7 +39,7 @@ jobs:
       - name: Build both (debuggable, so the journal can be put in and the page timed; the same for both)
         run: |
           for d in before after; do
-            python3 perf-branch/perf/prepare.py $d
+            python3 perf-branch/perf/prepare.py $d $([ $d = before ] && echo beside)
             (cd $d && chmod +x gradlew && ./gradlew --no-daemon -q assembleRelease)
             cp $d/app/build/outputs/apk/release/*.apk $d.apk
           done
@@ -66,6 +66,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           ram-size: 4096M
+          cores: 4
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
           script: bash perf-branch/perf/run.sh

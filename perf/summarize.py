@@ -12,7 +12,7 @@ for L in ('before', 'after'):
         for line in open(f, errors='replace'):
             m = re.search(r'JournalPerf[^:]*:\s*(\S+) (\d+)', line)
             if m and m.group(1) not in seen: seen[m.group(1)] = int(m.group(2))
-            m = re.search(r'Displayed com\.abdulrahman\.journal/\.MainActivity[^+]*\+(?:(\d+)s)?(\d+)ms', line)
+            m = re.search(r'Displayed com\.abdulrahman\.journal(?:\.before)?/(?:com\.abdulrahman\.journal)?\.MainActivity[^+]*\+(?:(\d+)s)?(\d+)ms', line)
             if m: disp.append(int(m.group(1) or 0) * 1000 + int(m.group(2)))
         for k, v in seen.items(): steps.setdefault(k, []).append(v)
     res[L]['steps_ms_from_process_start'] = {k: med(v) for k, v in steps.items()}
@@ -44,16 +44,16 @@ for L in ('before', 'after'):
             tap = ch[0]; settle = ch[-1] + 1
             key = os.path.basename(v)[:-4]
             res[L].setdefault('film', {})[key] = {'settled_ms_after_tap': int((settle - tap) * 20), 'changes': [int((c - tap) * 20) for c in ch[:400:1]]}
-            # a strip: every 100 ms from the tap, 30 frames, in rows of 10
+            # a strip: every 200 ms from the tap, 30 frames (6 s), in rows of 10
             big = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', v, '-vf', 'fps=50,scale=180:400', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
             m = len(big) // (180 * 400 * 3); B = np.frombuffer(big[:m * 180 * 400 * 3], np.uint8).reshape(m, 400, 180, 3)
-            idx = [min(m - 1, tap + 5 * k) for k in range(30)]
+            idx = [min(m - 1, tap + 10 * k) for k in range(30)]
             sheet = Image.new('RGB', (10 * 184, 3 * 420), (40, 40, 40))
             from PIL import ImageDraw
             dr = ImageDraw.Draw(sheet)
             for k, ii in enumerate(idx):
                 x, y = (k % 10) * 184, (k // 10) * 420
-                sheet.paste(Image.fromarray(B[ii]), (x + 2, y + 18)); dr.text((x + 4, y + 2), f'{k * 100} ms', fill=(255, 255, 0))
+                sheet.paste(Image.fromarray(B[ii]), (x + 2, y + 18)); dr.text((x + 4, y + 2), f'{k * 200} ms', fill=(255, 255, 0))
             sheet.save(f'{out}/{key}.png')
     except Exception as e:
         res[L]['film_error'] = str(e)
