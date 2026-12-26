@@ -99,6 +99,13 @@ if (await ev('return !!window.JCTL')) {
   const keyAt = k => ev(`const b=document.querySelector('${k}');if(!b)return null;b.scrollIntoView({inline:'center',block:'nearest'});const r=b.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}`);
   // the keyboard up on a word first
   T = await targets(); if (T[2]) await tapCss(T[2].x, T[2].y, 1800);
+  // what hides the keyboard on this WebView: the phone's hide alone, then inputmode none alone
+  log('kb-bridge', await ev(`return {A: typeof JournalAndroid, hide: typeof (window.JournalAndroid&&JournalAndroid.keyboardHide), hostHide: typeof (J.host&&J.host.keyboardHide), copy: typeof (J.host&&J.host.copyText)}`));
+  a = await S(); await ev('J.host.keyboardHide&&J.host.keyboardHide();return 1'); await sleep(1600); b = await S(); log('kb-bridge-hide', { before: a.ih, after: b.ih, hidden: b.ih > a.ih + 100, focus: b.focus });
+  await ev('J.host.keyboard();return 1'); await sleep(1600); b = await S(); log('kb-bridge-show', { ih: b.ih });
+  a = await S(); await ev(`J.view.contentDOM.setAttribute('inputmode','none');return 1`); await sleep(1600); b = await S(); log('kb-inputmode-none', { before: a.ih, after: b.ih, hidden: b.ih > a.ih + 100, focus: b.focus });
+  T = await targets(); if (T[1]) { await tapCss(T[1].x, T[1].y, 1600); const c = await S(); log('kb-inputmode-tap', { ih: c.ih, stillHidden: c.ih > 700, moved: c.head === T[1].p }) }
+  await ev(`J.view.contentDOM.removeAttribute('inputmode');J.host.keyboard();return 1`); await sleep(1600); b = await S(); log('kb-inputmode-back', { ih: b.ih, up: b.ih < 700 });
   a = await S();
   // the keyboard button: the keyboard goes, the cursor and focus stay; a tap on the text brings it back
   let k = await keyAt('#kb .kbpin'); await tapCss(k.x, k.y, 1600); b = await S();
