@@ -175,6 +175,8 @@ if (await ev('return !!window.JCTL')) {
   await padKey('wl'); await padKey('sw'); const sw = await S(); const word = await ev(`const r=J.view.state.selection.main;return J.view.state.sliceDoc(r.from,r.to)`);
   await padKey('copy', 900); await padKey('le'); const before = await ev('return J.view.state.doc.length'); await padKey('paste', 1500); const after = await ev('return J.view.state.doc.length');
   log('pad-copy-paste', { word, chosen: !sw.empty, pasted: after - before, sameLength: after - before === word.length }); shot('pad-pasted');
+  log('paste-source', { log: await ev(`return JCTL.LOG.filter(x=>/^paste/.test(x)).slice(-2)`), direct: await ev(`try{return JournalAndroid.pasteText()}catch(e){return 'err '+e}`), web: await ev(`try{return await Promise.race([navigator.clipboard.readText(),new Promise(r=>setTimeout(()=>r('(no answer)'),1500))])}catch(e){return 'err '+e}`),
+    clipLog: (() => { try { return sh('adb logcat -d -v brief').split('\n').filter(l => /ClipboardService|clipboard/i.test(l)).slice(-6).map(l => l.slice(0, 200)) } catch (e) { return [] } })() });
   if (after > before) await ev('undo(J.view);return 1');
   // Back closes the pad (the keyboard stays down); the bar's pad button again and Keyboard: the keyboard returns
   adb('shell input keyevent 4'); await sleep(1200); b = await S(); log('pad-back', { padOpen: await ev('return JCTL.pad'), ih: b.ih });
