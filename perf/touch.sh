@@ -11,6 +11,7 @@ for a in b*.apk; do
   adb shell "run-as $PKG sh -c 'mkdir -p files/Journal/attachments && cp /data/local/tmp/journal/Journal.md files/Journal/ && cp /data/local/tmp/journal/attachments/* files/Journal/attachments/'"
   adb shell input keyevent 3; sleep 2; adb shell am start -W -n $PKG/.MainActivity > /dev/null; sleep 14
   adb shell am force-stop $PKG; sleep 2; adb shell am start -W -n $PKG/.MainActivity > /dev/null; sleep 10
+  for i in 1 2 3 4 5; do adb shell pidof $PKG > /dev/null && break; echo "not running yet ($i)"; adb shell am start -W -n $PKG/.MainActivity > /dev/null; sleep 10; done
   (cd tools && timeout 600 node $P/touch.mjs $PKG $OUT $L > $OUT/$L-touch.txt 2>&1)
   adb shell am force-stop $PKG
 done
