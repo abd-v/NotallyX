@@ -37,10 +37,17 @@ const JCTL = window.JCTL = (() => {
   /* ---------- the keyboard: up when the page is shorter than it was at its tallest (the app resizes for it) ---------- */
   let maxH = innerHeight, maxW = innerWidth, kbH = 0, wasUp = false;
   const kbUp = () => innerHeight < maxH - 120;
-  function kbHide() { LOG.push('kb-hide'); const h = H(); if (h.keyboardHide) h.keyboardHide(); else if (navigator.virtualKeyboard) try { navigator.virtualKeyboard.hide() } catch (x) { } }
+  // the keyboard down with the cursor kept: the writing is marked as wanting no keyboard (inputmode none, which Android's WebView
+  // honours at once and keeps through taps), and the phone is asked to hide it too
+  let KBOFF = false;
+  function kbHide() {
+    LOG.push('kb-hide'); KBOFF = true; const v = view(); if (v) v.contentDOM.setAttribute('inputmode', 'none');
+    const h = H(); if (h.keyboardHide) h.keyboardHide(); else if (navigator.virtualKeyboard) try { navigator.virtualKeyboard.hide() } catch (x) { }
+  }
+  function kbAllow() { KBOFF = false; for (const el of document.querySelectorAll('.cm-content[inputmode=none]')) el.removeAttribute('inputmode') }
   function kbShow() {
-    LOG.push('kb-show'); const v = view(); if (v && !v.hasFocus) v.focus();
-    const h = H(); if (h.keyboard) h.keyboard(); else if (navigator.virtualKeyboard) try { navigator.virtualKeyboard.show() } catch (x) { }
+    LOG.push('kb-show'); kbAllow(); const v = view(); if (v && !v.hasFocus) v.focus();
+    const h = H(); if (h.keyboard) setTimeout(() => h.keyboard(), 30); else if (navigator.virtualKeyboard) try { navigator.virtualKeyboard.show() } catch (x) { }
   }
   function onResize() {
     if (Math.abs(innerWidth - maxW) > 40) { maxW = innerWidth; maxH = innerHeight }   // turned: measured anew
@@ -103,8 +110,8 @@ const JCTL = window.JCTL = (() => {
     const w = el.offsetWidth; el.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px'; el.style.top = (r.top - 40) + 'px'; tip.el = el; tip.used = true }
   function tipOff() { if (tip) { clearTimeout(tip.t); if (tip.el) tip.el.remove(); tip = null } }
   function barArrange() { if (!row) return; for (const k of order()) { const b = row.querySelector(`[data-k="${k}"]`); if (b) { row.append(b); b.classList.toggle('kbhid', isOff(k)) } } }
-  function pinDraw() { if (!pin) return; const up = kbUp(); pin.innerHTML = ico(up ? 'keyboard-off' : 'keyboard'); const n = up ? 'Hide the keyboard' : 'Show the keyboard'; pin.title = n; pin.dataset.n = n; pin.setAttribute('aria-label', n) }
-  function kbToggle() { if (PAD.on) { padClose(true); return } if (kbUp()) kbHide(); else kbShow() }
+  function pinDraw() { if (!pin) return; const up = kbUp() && !KBOFF; pin.innerHTML = ico(up ? 'keyboard-off' : 'keyboard'); const n = up ? 'Hide the keyboard' : 'Show the keyboard'; pin.title = n; pin.dataset.n = n; pin.setAttribute('aria-label', n) }
+  function kbToggle() { if (PAD.on) { padClose(true); return } if (kbUp() && !KBOFF) kbHide(); else kbShow(); pinDraw() }
   // a tool by its id, from the bar or the commands
   function runTool(k) {
     if (k === 'pad') return padToggle(); if (k === 'cmd') return cmdOpen(); if (k === 'kbd') return kbToggle();
@@ -127,6 +134,7 @@ const JCTL = window.JCTL = (() => {
   }
   function scrollerOf(t) { for (let el = t; el && el !== document.body; el = el.parentElement) { if (el.scrollHeight > el.clientHeight + 2) { const o = getComputedStyle(el).overflowY; if (o === 'auto' || o === 'scroll') return el } } return null }
   function onStart(e) {
+    if (KBOFF && !PAD.on && e.target && e.target.closest && e.target.closest('.cm-content')) kbAllow();
     if (e.touches.length !== 1) { if (G.k === 'drawer' || G.k === 'pull') gEnd(true); G.k = null; return }
     const t = e.touches[0], tg = e.target; if (!tg || !tg.closest) { G.k = null; return }
     if (document.querySelector('#jcmd.on,#jtbm.on,#qs.on,#set.on') || (typeof menuOn === 'function' && menuOn())) { G.k = null; return }
