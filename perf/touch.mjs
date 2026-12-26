@@ -30,8 +30,14 @@ await sleep(2500);
 const dpr = await ev('return devicePixelRatio');
 // calibration: a tap at a known spot on the screen, and where the page saw it
 const W = 1080, H = 2400;
-adb(`shell input tap 540 300`); await sleep(1200);
-const tt = await ev('return window.__tt[window.__tt.length-1]');
+// (a system dialog, such as "Pixel Launcher isn't responding", can take this tap: then every tap after it lands off by the
+// status bar, so dialogs are closed and the tap tried again)
+let tt = null;
+for (let i = 0; i < 4 && !tt; i++) {
+  try { adb('shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS') } catch (e) { } await sleep(i ? 1500 : 300);
+  const n0 = await ev('return window.__tt.length'); adb(`shell input tap 540 300`); await sleep(1200);
+  tt = await ev(`return window.__tt.length>${n0}?window.__tt[window.__tt.length-1]:null`);
+}
 const off = tt ? { x: 540 - tt[0] * dpr, y: 300 - tt[1] * dpr } : { x: 0, y: 0 };
 log('calibration', { dpr, off, sawTap: !!tt });
 const S = () => ev('return __st()');

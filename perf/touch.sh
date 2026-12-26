@@ -4,6 +4,7 @@ OUT=$PWD/out; mkdir -p $OUT; P=$PWD/perf-branch/perf; PKG=com.abdulrahman.journa
 adb shell settings put secure show_ime_with_hard_keyboard 1
 adb shell settings put system screen_off_timeout 1800000
 adb shell svc power stayon true
+adb shell settings put global hide_error_dialogs 1   # no "isn't responding" dialogs over the app (they take taps)
 adb push journal /data/local/tmp/journal > /dev/null; adb shell chmod -R 755 /data/local/tmp/journal
 for a in b*.apk; do
   L=$(basename $a .apk); echo "$L = $(cat $L.ref)" >> $OUT/builds.txt
@@ -12,6 +13,7 @@ for a in b*.apk; do
   adb shell input keyevent 3; sleep 2; adb shell am start -W -n $PKG/.MainActivity > /dev/null; sleep 14
   adb shell am force-stop $PKG; sleep 2; adb shell am start -W -n $PKG/.MainActivity > /dev/null; sleep 10
   for i in 1 2 3 4 5; do adb shell pidof $PKG > /dev/null && break; echo "not running yet ($i)"; adb shell am start -W -n $PKG/.MainActivity > /dev/null; sleep 10; done
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1
   (cd tools && timeout 600 node $P/touch.mjs $PKG $OUT $L > $OUT/$L-touch.txt 2>&1)
   adb shell am force-stop $PKG
 done
