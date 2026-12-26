@@ -10,9 +10,13 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const pid = adb(`shell pidof ${PKG}`).trim(); adb(`forward tcp:9222 localabstract:webview_devtools_remote_${pid}`);
 const list = await (await fetch('http://127.0.0.1:9222/json/list')).json();
 const t = list.find(p => p.type === 'page' && /journal/.test(p.url)) || list.find(p => p.type === 'page');
-const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((ok, bad) => { ws.on('open', ok); ws.on('error', bad) });
+console.log(JSON.stringify({ check: 'targets', list: list.map(p => [p.type, p.url, p.title]) }));
+const ws = new WebSocket(t.webSocketDebuggerUrl, { perMessageDeflate: false, maxPayload: 64 * 1024 * 1024 }); await new Promise((ok, bad) => { ws.on('open', ok); ws.on('error', bad) });
+ws.on('close', (c, r) => console.log(JSON.stringify({ check: 'devtools-closed', code: c, reason: String(r) })));
+ws.on('error', e => console.log(JSON.stringify({ check: 'devtools-error', e: String(e) })));
 let id = 0; const wait = new Map(); ws.on('message', m => { const d = JSON.parse(m); if (d.id && wait.has(d.id)) { wait.get(d.id)(d); wait.delete(d.id) } });
-const send = (method, params) => new Promise(ok => { const i = ++id; wait.set(i, ok); ws.send(JSON.stringify({ id: i, method, params })) });
+const send = (method, params) => new Promise(ok => { const i = ++id; const tm = setTimeout(() => { if (wait.has(i)) { wait.delete(i); console.log(JSON.stringify({ check: 'no-answer', method, expr: String(params && params.expression).slice(0, 80) })); ok({}) } }, 20000); wait.set(i, d => { clearTimeout(tm); ok(d) }); ws.send(JSON.stringify({ id: i, method, params })) });
+await send('Runtime.enable', {});
 const ev = async (expression) => { const r = await send('Runtime.evaluate', { expression: `(async()=>{${expression}})()`, awaitPromise: true, returnByValue: true }); if (r.result && r.result.exceptionDetails) return { err: r.result.exceptionDetails.exception && r.result.exceptionDetails.exception.description }; return r.result && r.result.result ? r.result.result.value : r };
 let n = 0; const shot = name => { try { sh(`adb exec-out screencap -p > ${OUT}/${LABEL}-${String(++n).padStart(2, '0')}-${name}.png`) } catch (e) { } };
 const res = []; const log = (k, o) => { const r = { check: k, ...o }; res.push(r); console.log(JSON.stringify(r)) };
@@ -20,7 +24,8 @@ const res = []; const log = (k, o) => { const r = { check: k, ...o }; res.push(r
 await ev(`window.__tt=[];document.addEventListener('touchstart',e=>{const t=e.touches[0];window.__tt.push([t.clientX,t.clientY,performance.now()])},{capture:true,passive:true});
   window.__st=()=>{const v=J.view,s=v.state.selection.main,D=v.state.doc,L=D.lineAt(s.head);return{head:s.head,anchor:s.anchor,empty:s.empty,line:L.number,col:s.head-L.from,lineText:L.text.slice(0,40),focus:v.hasFocus,ih:innerHeight,vvh:Math.round(visualViewport.height),top:Math.round(document.querySelector('#col').scrollTop),docLen:D.length,menu:!!document.querySelector('#menu.on,.menu.on,#jmmenu.on'),side:!document.body.classList.contains('noside'),nav:!document.body.classList.contains('nonav')}};
   window.__xy=p=>{const c=J.view.coordsAtPos(p);return c&&{x:(c.left+c.right)/2,y:(c.top+c.bottom)/2,top:c.top,bottom:c.bottom}};return 1`);
-for (let i = 0; i < 40 && !(await ev('return !!(window.J&&J.booted&&J.view)')); i++) await sleep(500);
+for (let i = 0; i < 40 && (await ev("return typeof J!=='undefined'&&!!(J.booted&&J.view)")) !== true; i++) await sleep(500);
+console.log(JSON.stringify({ check: 'booted', v: await ev("return typeof J!=='undefined'&&!!(J.booted&&J.view)") }));
 await sleep(2500);
 const dpr = await ev('return devicePixelRatio');
 // calibration: a tap at a known spot on the screen, and where the page saw it
