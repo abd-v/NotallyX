@@ -1,0 +1,66 @@
+# Journal's touch controls on an Android emulator (GitHub's runner): each build named in perf/refs-touch.txt is built, given a
+# made-up journal, and touched with adb as a finger would (taps, long presses, flicks, sideways swipes, the bar); what each
+# did is read back from the page (perf/touch.mjs). Results and screenshots are committed to perf/results/touch-*/.
+name: Journal touch (emulator)
+on:
+  push:
+    branches: [journal-perf]
+    paths: ['perf/touch.mjs', 'perf/touch.sh', 'perf/refs-touch.txt', '.github/workflows/journal-touch.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  touch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: perf-branch
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build each
+        run: |
+          i=0
+          for r in $(cat perf-branch/perf/refs-touch.txt); do
+            i=$((i+1)); git clone -q --no-checkout "https://github.com/${{ github.repository }}" b$i && (cd b$i && git checkout -q "$r")
+            python3 perf-branch/perf/prepare.py b$i
+            (cd b$i && chmod +x gradlew && ./gradlew --no-daemon -q assembleRelease)
+            cp b$i/app/build/outputs/apk/release/*.apk b$i.apk; echo "$r" > b$i.ref
+          done
+          ls -la *.apk
+      - name: A made-up journal
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null || true
+          python3 perf-branch/perf/make_journal.py journal touch
+      - name: Node tools
+        run: mkdir -p tools && cd tools && npm init -y > /dev/null && npm install -s ws@8 > /dev/null
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Touch on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          cores: 4
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
+          script: bash perf-branch/perf/touch.sh
+      - name: Keep the results on this branch
+        if: always()
+        run: |
+          R=perf-branch/perf/results/touch-$(date -u +%Y%m%d-%H%M%S)
+          mkdir -p $R && cp out/* $R/ 2>/dev/null || true
+          cd perf-branch
+          git config user.name "Journal touch"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add perf/results && git commit -q -m "Journal touch: results" && (git pull -q --rebase && git push) || true

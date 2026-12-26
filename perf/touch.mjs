@@ -1,0 +1,82 @@
+// Touch on a real Android WebView (the emulator): taps, long presses, swipes and the bar, sent with adb as a finger would,
+// and what each did read back from the page over its debugging connection. Prints one JSON line per check and takes
+// screenshots.   node touch.mjs <package> <out dir> <label>
+import { createRequire } from 'module'; import { execSync } from 'child_process'; import fs from 'fs';
+const require = createRequire(process.cwd() + '/'); const WebSocket = require('ws');
+const [PKG, OUT, LABEL] = process.argv.slice(2);
+const sh = c => execSync(c, { stdio: ['ignore', 'pipe', 'ignore'] }).toString();
+const adb = c => sh('adb ' + c);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const pid = adb(`shell pidof ${PKG}`).trim(); adb(`forward tcp:9222 localabstract:webview_devtools_remote_${pid}`);
+const list = await (await fetch('http://127.0.0.1:9222/json/list')).json();
+const t = list.find(p => p.type === 'page' && /journal/.test(p.url)) || list.find(p => p.type === 'page');
+const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((ok, bad) => { ws.on('open', ok); ws.on('error', bad) });
+let id = 0; const wait = new Map(); ws.on('message', m => { const d = JSON.parse(m); if (d.id && wait.has(d.id)) { wait.get(d.id)(d); wait.delete(d.id) } });
+const send = (method, params) => new Promise(ok => { const i = ++id; wait.set(i, ok); ws.send(JSON.stringify({ id: i, method, params })) });
+const ev = async (expression) => { const r = await send('Runtime.evaluate', { expression: `(async()=>{${expression}})()`, awaitPromise: true, returnByValue: true }); if (r.result && r.result.exceptionDetails) return { err: r.result.exceptionDetails.exception && r.result.exceptionDetails.exception.description }; return r.result && r.result.result ? r.result.result.value : r };
+let n = 0; const shot = name => { try { sh(`adb exec-out screencap -p > ${OUT}/${LABEL}-${String(++n).padStart(2, '0')}-${name}.png`) } catch (e) { } };
+const res = []; const log = (k, o) => { const r = { check: k, ...o }; res.push(r); console.log(JSON.stringify(r)) };
+// the page's helpers: state, where a position is drawn, the keyboard (the page is shorter while it is up)
+await ev(`window.__tt=[];document.addEventListener('touchstart',e=>{const t=e.touches[0];window.__tt.push([t.clientX,t.clientY,performance.now()])},{capture:true,passive:true});
+  window.__st=()=>{const v=J.view,s=v.state.selection.main,D=v.state.doc,L=D.lineAt(s.head);return{head:s.head,anchor:s.anchor,empty:s.empty,line:L.number,col:s.head-L.from,lineText:L.text.slice(0,40),focus:v.hasFocus,ih:innerHeight,vvh:Math.round(visualViewport.height),top:Math.round(document.querySelector('#col').scrollTop),docLen:D.length,menu:!!document.querySelector('#menu.on,.menu.on,#jmmenu.on'),side:!document.body.classList.contains('noside'),nav:!document.body.classList.contains('nonav')}};
+  window.__xy=p=>{const c=J.view.coordsAtPos(p);return c&&{x:(c.left+c.right)/2,y:(c.top+c.bottom)/2,top:c.top,bottom:c.bottom}};return 1`);
+for (let i = 0; i < 40 && !(await ev('return !!(window.J&&J.booted&&J.view)')); i++) await sleep(500);
+await sleep(2500);
+const dpr = await ev('return devicePixelRatio');
+// calibration: a tap at a known spot on the screen, and where the page saw it
+const W = 1080, H = 2400;
+adb(`shell input tap 540 300`); await sleep(1200);
+const tt = await ev('return window.__tt[window.__tt.length-1]');
+const off = tt ? { x: 540 - tt[0] * dpr, y: 300 - tt[1] * dpr } : { x: 0, y: 0 };
+log('calibration', { dpr, off, sawTap: !!tt });
+const S = () => ev('return __st()');
+const tapCss = async (x, y, wait = 1300) => { adb(`shell input tap ${Math.round(off.x + x * dpr)} ${Math.round(off.y + y * dpr)}`); await sleep(wait) };
+const pressCss = async (x, y, ms = 900, wait = 1300) => { const X = Math.round(off.x + x * dpr), Y = Math.round(off.y + y * dpr); adb(`shell input swipe ${X} ${Y} ${X} ${Y} ${ms}`); await sleep(wait) };
+const swipeCss = async (x1, y1, x2, y2, ms = 250, wait = 1300) => { adb(`shell input swipe ${Math.round(off.x + x1 * dpr)} ${Math.round(off.y + y1 * dpr)} ${Math.round(off.x + x2 * dpr)} ${Math.round(off.y + y2 * dpr)} ${ms}`); await sleep(wait) };
+// lines of plain text on screen (not dates, sections, pictures), with a spot in the middle of a word
+const targets = () => ev(`const v=J.view,out=[],vh=innerHeight;for(const c of v.contentDOM.querySelectorAll(':scope > .cm-line')){const r=c.getBoundingClientRect();if(r.top<70||r.bottom>vh-140)continue;
+  if(c.classList.contains('jh')||c.classList.contains('jsh')||!/[a-z]{4}/.test(c.textContent))continue;const p0=v.posAtDOM(c,0),L=v.state.doc.lineAt(p0),m=/\\b[a-z]{5,}\\b/i.exec(L.text.slice(8));if(!m)continue;
+  const p=L.from+8+m.index+2,xy=__xy(p);if(xy&&xy.y>70&&xy.y<vh-140)out.push({p,line:L.number,x:xy.x,y:xy.y})}return out`);
+let st0 = await S(); log('opened', st0); shot('opened');
+// 1. a tap in the middle of a word (keyboard up): the cursor goes there, the page does not move
+let T = await targets();
+for (const k of [0, Math.floor(T.length / 2), T.length - 1].filter((v, i, a) => T[v] && a.indexOf(v) === i)) {
+  const a = await S(), g = T[k]; await tapCss(g.x, g.y); const b = await S();
+  log('tap-word', { want: g.p, wantLine: g.line, got: b.head, gotLine: b.line, off: b.head - g.p, scrolled: b.top - a.top, kbBefore: a.ih, kbAfter: b.ih, focus: b.focus });
+}
+shot('after-taps');
+// 2. the keyboard down (Back), then a tap low on the screen: the keyboard comes up and the cursor stays in sight
+adb('shell input keyevent 4'); await sleep(1500); let a = await S(); log('back-hides-keyboard', { ihBefore: st0.ih, ihAfter: a.ih, focus: a.focus, side: a.side, nav: a.nav });
+T = await targets(); const low = T.filter(g => g.y > a.ih * .6).pop() || T[T.length - 1];
+if (low) { await tapCss(low.x, low.y, 2200); const b = await S(), xy = await ev(`return __xy(${'J.view.state.selection.main.head'})`);
+  log('tap-low-keyboard-up', { want: low.p, got: b.head, off: b.head - low.p, ihAfter: b.ih, cursorY: xy && Math.round(xy.y), cursorVisible: !!xy && xy.bottom < b.ih - 50 && xy.top > 0, scrolled: b.top - a.top }); shot('tap-low'); }
+// 3. the bar: Undo after typing keeps the keyboard and the cursor
+a = await S(); adb('shell input text madeupxyz'); await sleep(1500); const typed = await S();
+const ub = await ev(`const b=document.querySelector('#kb [data-k=undo]');if(!b)return null;const r=b.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height}`);
+if (ub) { await tapCss(ub.x, ub.y); const b = await S(); log('bar-undo', { typed: typed.docLen - a.docLen, undone: typed.docLen - b.docLen, kbStill: b.ih === typed.ih, focus: b.focus, button: ub }); }
+// every bar button's size
+log('bar-buttons', { buttons: await ev(`return [...document.querySelectorAll('#kb button')].filter(b=>b.offsetParent).map(b=>{const r=b.getBoundingClientRect();return [b.dataset.k,Math.round(r.width),Math.round(r.height)]})`) });
+// 4. a long press on a word: a word is selected (Android's handles), no menu of ours
+T = await targets(); if (T[1]) { const g = T[1]; await pressCss(g.x, g.y, 900, 1800); const b = await S(); log('long-press-word', { selected: !b.empty, from: Math.min(b.head, b.anchor), to: Math.max(b.head, b.anchor), want: g.p, menu: b.menu }); shot('long-press');
+  await tapCss(g.x, g.y, 1200); }
+// 5. a flick up and back: the cursor and keyboard stay as they were
+a = await S(); await swipeCss(200, a.ih * .7, 200, a.ih * .3, 220, 1600); let b = await S();
+log('scroll-flick', { scrolled: b.top - a.top, headSame: b.head === a.head, kbSame: b.ih === a.ih, selection: !b.empty });
+await swipeCss(200, a.ih * .3, 200, a.ih * .7, 220, 1600);
+// 6. a slow drag (reading speed): the page follows, nothing selected
+a = await S(); await swipeCss(200, a.ih * .65, 200, a.ih * .45, 900, 1600); b = await S();
+log('scroll-slow', { scrolled: b.top - a.top, headSame: b.head === a.head, selection: !b.empty });
+// 7. sideways swipes on the text (Obsidian opens its side panels this way)
+a = await S(); await swipeCss(40, a.ih * .5, 330, a.ih * .5, 250, 1500); b = await S(); log('swipe-right', { side: b.side, nav: b.nav, scrolled: b.top - a.top, selection: !b.empty, headSame: b.head === a.head }); shot('swipe-right');
+adb('shell input keyevent 4'); await sleep(1200);
+a = await S(); await swipeCss(330, a.ih * .5, 40, a.ih * .5, 250, 1500); b = await S(); log('swipe-left', { side: b.side, nav: b.nav, selection: !b.empty, headSame: b.head === a.head }); shot('swipe-left');
+adb('shell input keyevent 4'); await sleep(1200);
+// 8. taps on what is not plain text: a day's date, a section's name, a picture group, the earlier-paragraphs bar
+for (const [what, sel] of [['date', '.jh.jday .jdd, .jh.jday .jdate'], ['section-name', '.cm-line.jsh'], ['picture', '.jmg .jmgs'], ['folded-bar', '.jtidy'], ['chips', '.jschips button']]) {
+  const g = await ev(`const e=[...document.querySelectorAll('${sel}')].find(x=>{const r=x.getBoundingClientRect();return r.top>70&&r.bottom<innerHeight-140&&r.height>0});if(!e)return null;const r=e.getBoundingClientRect();return{x:r.left+Math.min(60,r.width/2),y:r.top+Math.min(r.height/2,30)}`);
+  if (!g) { log('tap-' + what, { onScreen: false }); continue }
+  a = await S(); await tapCss(g.x, g.y, 1500); b = await S(); log('tap-' + what, { moved: b.head - a.head, lineFrom: a.line, lineTo: b.line, lineText: b.lineText, scrolled: b.top - a.top, menu: b.menu, kbAfter: b.ih }); shot('tap-' + what);
+  if (b.menu) { adb('shell input keyevent 4'); await sleep(1000) }
+}
+fs.writeFileSync(`${OUT}/${LABEL}-touch.json`, JSON.stringify(res, null, 1));
+ws.close(); adb('forward --remove tcp:9222'); process.exit(0);

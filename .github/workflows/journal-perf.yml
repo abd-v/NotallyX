@@ -4,9 +4,6 @@
 # WebView's debugging connection. The results are committed to this branch under perf/results/.
 name: Journal speed (emulator)
 on:
-  push:
-    branches: [journal-perf]
-    paths-ignore: ['perf/results/**']
   workflow_dispatch:
 permissions:
   contents: write
