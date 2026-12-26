@@ -292,3 +292,9 @@ How it is kept: the page changes are `speed/patch.py` in the PC source (run once
 `build_page.py` runs it too), `jsec.js` (`next`, `front`), `jmedia.js` (the groups' spacing); `MainActivity.kt` (`early`,
 `plainStart`, `perf`). Tests: `test/speed/same.mjs` (160 random edits: what is kept equals a fresh read; the marks on screen
 equal a whole-journal drawing), `early.mjs`, `blocks.mjs`, and the earlier suites.
+
+## The big date at the top hidden on the phone (1.15.1)
+
+Your pick on the question asked with 1.15.0: the big date heading at the top of the phone's journal repeated today's box's
+own date right under it, so it is no longer shown on the phone (one CSS line, added by `speed/patch.py`'s phone part). A tap
+on today's box's date goes where you go on writing, as the heading's tap did. The PC keeps its heading.
