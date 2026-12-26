@@ -771,7 +771,7 @@ const JSEC = window.JSEC = (() => {
 .ed .jschips .jscn{--sc:var(--accent);background:transparent;box-shadow:inset 0 0 0 1px #ffffff1c;color:var(--faint)}
 body:not(.phone) .ed .jschips{opacity:.55;transition:opacity .15s}body:not(.phone) .ed .jschips:hover{opacity:1}
 /* the space around it is padding, not margin: CodeMirror measures a block's height without its margins, so a margin left its
-   heights short and every line below it a little off (taps, the day boxes, keeping the cursor in view) */
+   heights short and every line below it a little off (where a tap lands, the day boxes) */
 .ed .jtidy{display:block;padding:4px 0 6px;cursor:pointer;user-select:none}
 .ed .jtidyi{display:flex;align-items:baseline;gap:10px;padding:7px 12px;border-radius:8px;background:color-mix(in srgb,var(--sc,var(--accent)) 9%,#ffffff06);color:var(--muted);font:12.5px var(--font)}
 .ed .jtidy small{color:var(--faint);font-size:11.5px}.ed .jtidy:active .jtidyi,.ed .jtidy:hover .jtidyi{background:color-mix(in srgb,var(--sc,var(--accent)) 16%,#ffffff0a);color:var(--ink)}

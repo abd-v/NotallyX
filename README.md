@@ -259,3 +259,36 @@ How it is kept: `Player.kt`, `res/anim/pl_*.xml`, `res/drawable/pl_*.xml`, `Them
 opening); `jsec.js` (`underMedia`, Back), `jmedia.js` (Back, the dots), `media/patch.py`'s `patch3` (the outline, Settings, the
 files' hint). Tested in Chrome with made-up entries and the fake phone (`test/media/polish.mjs` and the earlier suites); the
 player and the opening compile against Android 15's API (kotlinc), but neither has been run on a real phone here.
+
+## Quicker typing and opening, measured on an Android emulator (1.15.0, PC 1.9.0)
+
+Asked for: "The mobile journal still has lag, and is unpolished, it doesnt open quickly".
+
+- **Typing**: each key made the page work out every mark (bold, links, maths, tags, headings…) of the *whole* journal again,
+  and read every day's text, words and tags again; so did every move of the cursor. Now the marks are worked out only for the
+  days on and around the screen (again as you scroll), and a key reads again only the day it was typed in. The colour sections
+  are kept the same way. Short texts (under 30 000 characters) are drawn whole, as before.
+- **Opening**: the journal file is read while the WebView starts (`MainActivity.early`), so the page's first ask finds it
+  ready; the page reads each day's text only when it needs it, draws the 8 000 characters around the cursor first, and puts the
+  cursor and the folds in place in one step instead of two. KaTeX (maths) loads after the journal is in place unless maths
+  is near the top. When started from the icon, the keyboard is asked for as soon as the page starts (a hidden box holds the
+  cursor until the journal takes it; anything typed into it goes into the journal), so its slide happens while the page
+  starts instead of after.
+- **Polish**: picture groups and the "⋯ earlier paragraphs" bar had margins, which CodeMirror leaves out of its heights; every
+  line below a group was drawn up to ~24 px from where CodeMirror thought it was, so a tap near the top of a line could put the
+  cursor on the line below it. Their spacing is now inside them. A day's box also ended across its row
+  of section chips; it now takes the row in.
+
+Measured, with a made-up 365-day journal (851 KB, pictures, a video, a voice note, three sections a day):
+- On an **Android 14 emulator** on GitHub (`journal-perf` branch: `.github/workflows/journal-perf.yml`, `perf/`), inside
+  the app's WebView: a key's work 27–33 ms in 1.14.0, 7–8 ms now; a cursor move 11–13 ms, now 2 ms. The emulator draws in
+  software (no GPU), so every frame is slow for both versions and its opening times are too noisy to compare (11 cold
+  starts each, in turns): no opening figure is claimed from it.
+- In **Chrome** (the phone page, CPU slowed 6x): the journal in place in 900 ms (median of 9) against 1.14.0's 1155 ms; on
+  the phone the splash then no longer waits up to 0.65 s for the keyboard.
+- Not measured on a real phone. Each opening's steps are logged (logcat tag `JournalPerf`), so a phone on USB can show them.
+
+How it is kept: the page changes are `speed/patch.py` in the PC source (run once on 1.14.0's page here; the PC's
+`build_page.py` runs it too), `jsec.js` (`next`, `front`), `jmedia.js` (the groups' spacing); `MainActivity.kt` (`early`,
+`plainStart`, `perf`). Tests: `test/speed/same.mjs` (160 random edits: what is kept equals a fresh read; the marks on screen
+equal a whole-journal drawing), `early.mjs`, `blocks.mjs`, and the earlier suites.

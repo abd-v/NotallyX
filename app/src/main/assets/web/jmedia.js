@@ -613,7 +613,7 @@ const JMED = window.JMED = (() => {
   /* ---------- the look ---------- */
   const CSSX = `
 /* the space above and below is a clear border, not margin: CodeMirror measures a block's height without its margins, so a margin
-   left every line below a group a little off (taps, the day boxes, keeping the cursor in view). The corners' heights take in the
+   left every line below a group a little off (where a tap lands, the day boxes). The corners' heights take in the
    border, so the inside keeps its round 12px corners. */
 .ed .jmg{--gh:min(62vh,400px);position:relative;display:block;margin:0;border:solid transparent;border-width:6px 0 8px;background-clip:padding-box;border-radius:12px 12px 12px 12px / 18px 18px 20px 20px;background-color:#ffffff08;overflow:hidden;user-select:none;-webkit-user-select:none}
 .ed .jmgs{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;height:var(--gh)}
