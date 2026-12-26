@@ -1,0 +1,6 @@
+Warning: Detected unsettled top-level await at file:///home/runner/work/NotallyX/NotallyX/perf-branch/perf/touch.mjs:23
+for (let i = 0; i < 40 && !(await ev('return !!(window.J&&J.booted&&J.view)')); i++) await sleep(500);
+                            ^
+
+
+
