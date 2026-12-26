@@ -309,11 +309,14 @@ const JCTL = window.JCTL = (() => {
 
   /* ---------- the cursor pad, in the keyboard's place ---------- */
   const PAD = { on: false, sel: false, at: 0, rep: null };
+  const SYSCOPY = /Android (1[3-9]|[2-9]\d)/.test(navigator.userAgent);   // Android 13+ says "copied" itself
   const PADK = [
     ['ls', 'Line start', 'arrow-left-to-line', 1], ['wl', 'Word', 'chevrons-left', 1], ['u', '', 'arrow-up', 1, 'Up'], ['wr', 'Word', 'chevrons-right', 1], ['le', 'Line end', 'arrow-right-to-line', 1],
     ['sel', 'Select', 'text-cursor', 0], ['l', '', 'arrow-left', 1, 'Left'], ['d', '', 'arrow-down', 1, 'Down'], ['r', '', 'arrow-right', 1, 'Right'], ['sw', 'Word / line', 'text-select', 0, 'Select the word, then the line'],
-    ['out', 'Out', 'indent-decrease', 0, 'Out a level'], ['in', 'In', 'indent-increase', 0, 'In a level'], ['mu', 'Line up', 'move-up', 1, 'Move the line up'], ['md', 'Line down', 'move-down', 1, 'Move the line down'], ['bs', 'Delete', 'arrow-left', 1, 'Delete'],
-    ['copy', 'Copy', 'copy', 0], ['cut', 'Cut', 'scissors', 0], ['paste', 'Paste', 'clipboard-paste', 0], ['all', 'All', 'scan-text', 0, 'Select all'], ['done', 'Keyboard', 'keyboard', 0, 'Back to the keyboard'],
+    // Copy, Cut and Paste not on the bottom row: Android 13+ shows its own "copied" preview over the bottom left for a few
+    // seconds after a copy, and it took the tap meant for Paste (seen on the emulator)
+    ['copy', 'Copy', 'copy', 0], ['cut', 'Cut', 'scissors', 0], ['paste', 'Paste', 'clipboard-paste', 0], ['all', 'All', 'scan-text', 0, 'Select all'], ['bs', 'Delete', 'arrow-left', 1, 'Delete'],
+    ['out', 'Out', 'indent-decrease', 0, 'Out a level'], ['in', 'In', 'indent-increase', 0, 'In a level'], ['mu', 'Line up', 'move-up', 1, 'Move the line up'], ['md', 'Line down', 'move-down', 1, 'Move the line down'], ['done', 'Keyboard', 'keyboard', 0, 'Back to the keyboard'],
   ];
   let padEl = null;
   function padMake() {
@@ -375,7 +378,7 @@ const JCTL = window.JCTL = (() => {
     if (r.empty) { const L = st.doc.lineAt(r.head); from = L.from; to = Math.min(st.doc.length, L.to + 1) }      // nothing chosen: the line
     const text = st.sliceDoc(from, to); clipWrite(text);
     if (cut) v.dispatch({ changes: { from, to }, selection: { anchor: from }, userEvent: 'delete.cut', scrollIntoView: true });
-    padSel(false); if (typeof toast === 'function') toast(cut ? 'Cut' : 'Copied');
+    padSel(false); if (typeof toast === 'function' && !SYSCOPY) toast(cut ? 'Cut' : 'Copied');
   }
   function clipWrite(text) { LOG.push('copy'); const h = H(); if (h.copyText) h.copyText(text); else if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => { }) ; JCTL.clip = text }
   async function padPaste(v) {
