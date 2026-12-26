@@ -87,14 +87,26 @@ const JCTL = window.JCTL = (() => {
       const k = b.dataset.k; if (k === 'kbd') kbToggle(); else if (k === 'pad') padToggle(); else if (k === 'cmd') cmdOpen();
     }, true);
     kb.addEventListener('contextmenu', e => e.preventDefault());
-    // on a phone a tool is run here, as the finger lifts, and the tap itself is cancelled: a tap that reaches the page makes
-    // Android's WebView bring the keyboard back whenever the writing has the focus (so the keyboard button could not hide it,
-    // and the cursor pad would open over the keyboard). A finger that moves scrolls the bar instead.
-    let tt = null;
-    kb.addEventListener('touchstart', e => { const b = e.target.closest('button'); tt = b && e.touches.length === 1 ? { b, x: e.touches[0].clientX, y: e.touches[0].clientY, moved: false } : null }, { passive: true });
-    kb.addEventListener('touchmove', e => { const t = e.touches[0]; if (tt && t && Math.hypot(t.clientX - tt.x, t.clientY - tt.y) > 10) tt.moved = true }, { passive: true });
-    kb.addEventListener('touchend', e => { const t = tt; tt = null; if (!t || t.moved || !e.cancelable) return; e.preventDefault(); TOUCHED = now(); if (tip && tip.used) return; tr('tool ' + t.b.dataset.k); toolTap(t.b);
-      if (t.b.dataset.k !== 'kbd' && t.b.dataset.k !== 'pad' && (KBOFF || PAD.on)) setTimeout(() => { if ((KBOFF || PAD.on) && kbUp()) { const h = H(); if (h.keyboardHide) h.keyboardHide() } }, 260) }, { passive: false });
+    // on a phone the bar takes the finger itself (its touchstart is cancelled): a tap that reaches the page as a tap, or one
+    // whose touchend is cancelled, makes Android's WebView bring the keyboard back while the writing has the focus (seen on
+    // the emulator), so the keyboard button could not hide it and the cursor pad opened over it. A tap runs the tool as the
+    // finger lifts; a finger that moves scrolls the row, and a quick one lets it glide on.
+    let tt = null, glide = 0;
+    const glideStop = () => { if (glide) { cancelAnimationFrame(glide); glide = 0 } };
+    kb.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) { tt = null; return } if (e.cancelable) e.preventDefault(); glideStop();
+      const t = e.touches[0]; tt = { b: e.target.closest('button'), x: t.clientX, y: t.clientY, sl: row.scrollLeft, moved: false, lx: t.clientX, lt: now(), v: 0, inRow: !!e.target.closest('.kbrow') };
+    }, { passive: false });
+    kb.addEventListener('touchmove', e => {
+      const t = e.touches[0]; if (!tt || !t) return; const dx = t.clientX - tt.x;
+      if (!tt.moved && Math.hypot(dx, t.clientY - tt.y) > 8) { tt.moved = true; if (tip) { clearTimeout(tip.t); if (tip.el) { tip.el.remove(); tip.el = null } } }
+      if (tt.moved && tt.inRow) { row.scrollLeft = tt.sl - dx; const T = now(); if (T > tt.lt) { tt.v = .6 * tt.v + .4 * (t.clientX - tt.lx) / (T - tt.lt); tt.lx = t.clientX; tt.lt = T } }
+    }, { passive: true });
+    kb.addEventListener('touchend', () => {
+      const t = tt; tt = null; if (!t) return; TOUCHED = now();
+      if (t.moved) { if (t.inRow && Math.abs(t.v) > .15 && now() - t.lt < 80) { let v = -t.v * 16, last = now(); const step = T => { const d = Math.min(40, T - last); last = T; row.scrollLeft += v * d / 16; v *= Math.pow(.94, d / 16); glide = Math.abs(v) > .4 ? requestAnimationFrame(step) : 0 }; glide = requestAnimationFrame(step) } return }
+      if (tip && tip.used) return; if (!t.b) return; tr('tool ' + t.b.dataset.k); t.b.classList.add('hit'); setTimeout(() => t.b.classList.remove('hit'), 140); toolTap(t.b);
+    }, { passive: true });
     kb.addEventListener('touchcancel', () => { tt = null }, { passive: true });
     // a long press on a tool says its name (the bar has no words, as Obsidian's)
     kb.addEventListener('pointerdown', e => {
@@ -177,7 +189,7 @@ const JCTL = window.JCTL = (() => {
     } else if (G.k === 'pull') { G.pull = Math.max(0, dy - 12); ringDraw(G.pull) }
   }
   function onEnd(e) {
-    if ((G.k === 'drawer' || G.k === 'pull') && e && e.cancelable) e.preventDefault();
+    if (G.k === 'pull' && e && e.cancelable) e.preventDefault();   // its lift is not a tap (it took the focus from the commands)
     const t = e && e.changedTouches && e.changedTouches[0];
     if (t && G.k === 'pull') { G.pull = Math.max(G.pull, t.clientY - G.y - 12) }
     else if (t && G.k === 'wait' && G.top && t.clientY - G.y > 12 + PULL && t.clientY - G.y > 1.6 * Math.abs(t.clientX - G.x)) { G.k = 'pull'; G.pull = t.clientY - G.y - 12; ringShow() }   // a pull whose moves came late
@@ -432,7 +444,7 @@ body.phone #kb.kb3 .kbrow{flex:1;min-width:0;display:flex;align-items:center;gap
 body.phone #kb.kb3 .kbrow::-webkit-scrollbar{display:none}
 body.phone #kb.kb3 button{flex:none;width:50px;min-width:0;height:48px;padding:0;margin:0;border-radius:10px;display:grid;place-items:center;color:var(--ink);background:transparent;-webkit-tap-highlight-color:transparent}
 body.phone #kb.kb3 button svg{width:23px;height:23px}
-body.phone #kb.kb3 button:active,body.phone #kb.kb3 button.on{background:#ffffff1c}
+body.phone #kb.kb3 button:active,body.phone #kb.kb3 button.on,body.phone #kb.kb3 button.hit{background:#ffffff1c}
 body.phone #kb.kb3 button.on{color:var(--accent)}
 body.phone #kb.kb3 .kbhid{display:none}
 body.phone #kb.kb3 [data-k=paste]{display:none;background:color-mix(in srgb,var(--accent) 22%,transparent)}body.phone.jm-clip #kb.kb3 [data-k=paste]:not(.kbhid){display:grid}
