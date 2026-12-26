@@ -1,0 +1,38 @@
+{"check":"targets","list":[["page","https://journal.local/index.html","Journal"]]}
+{"check":"booted","v":true}
+{"check":"calibration","dpr":2.625,"off":{"x":-0.00002288818359375,"y":127.99999523162842},"sawTap":true}
+{"check":"opened","head":2239,"anchor":2239,"empty":true,"line":20,"col":21,"lineText":"Shop family week coffee plan notes lines","focus":true,"ih":530,"vvh":530,"top":1556,"docLen":871514,"menu":false,"side":false,"nav":false}
+{"check":"back-hides-keyboard","ihBefore":530,"ihAfter":842,"focus":true,"side":false,"nav":false}
+{"check":"tap-low-keyboard-up","want":2692,"got":2692,"off":0,"ihAfter":530,"cursorY":419,"cursorVisible":true,"scrolled":102}
+{"check":"bar-undo","typed":9,"undone":9,"kbStill":true,"focus":true,"button":{"x":29,"y":503.66668701171875,"w":50,"h":48}}
+{"check":"bar-buttons","buttons":[["undo",50,48],["redo",50,48],["sec",50,48],["pic",50,48],["rec",50,48],["entry",50,48],["pad",50,48],["cmd",50,48],["h",50,48],["b",50,48],["i",50,48],["hl",50,48],["ul",50,48],["ol",50,48],["task",50,48],["link",50,48],["col",50,48],["in",50,48],["out",50,48],["up",50,48],["down",50,48],["fold",50,48],["zoom",50,48],["kbd",56,53]]}
+{"check":"scroll-flick","scrolled":195,"headSame":true,"kbSame":true,"selection":false}
+{"check":"scroll-slow","scrolled":90,"headSame":true,"selection":false}
+{"check":"swipe-right","side":false,"nav":true,"scrolled":0,"selection":false,"headSame":true,"kbBefore":530,"kbAfter":842,"focus":false,"trace":["28970 start 200,344 cm-line jsb","29347 done dx=0 dy=-24 dt=377","30013 end done pull=0 p=0.00","31671 start 70,265 cm-line jsb","31705 drawer nav open","32789 end drawer pull=0 p=0.69"]}
+{"check":"swipe-right-2","nav":false,"headSame":true,"trace":["31671 start 70,265 cm-line jsb","31705 drawer nav open","32789 end drawer pull=0 p=0.69","36268 start 130,337 cm-line jsb","36500 drawer nav open","36509 end drawer pull=0 p=0.05"]}
+{"check":"after-close","side":false,"nav":false,"ih":530}
+{"check":"swipe-left","side":true,"nav":false,"selection":false,"headSame":true,"trace":["36268 start 130,337 cm-line jsb","36500 drawer nav open","36509 end drawer pull=0 p=0.05","38794 start 340,265 cm-line jsb","38851 drawer side open","39072 end drawer pull=0 p=0.69"]}
+{"check":"swipe-closes","navBefore":true,"navAfter":false,"trace":["38794 start 340,265 cm-line jsb","38851 drawer side open","39072 end drawer pull=0 p=0.69","44963 start 300,265 ntree open=nav","45333 drawer nav close","45709 end drawer pull=0 p=0.30"]}
+{"check":"tap-date","moved":0,"lineFrom":26,"lineTo":26,"lineText":"Much chapter study thought walked list e","scrolled":208,"menu":false,"kbAfter":530}
+{"check":"tap-section-name","moved":-142,"lineFrom":26,"lineTo":24,"lineText":"### {g} Health & gym","scrolled":0,"menu":false,"kbAfter":530}
+{"check":"tap-picture","onScreen":false}
+{"check":"tap-folded-bar","onScreen":false}
+{"check":"tap-chips","onScreen":false}
+{"check":"kb-bridge","A":"object","hide":"function","hostHide":"function","copy":"function"}
+{"check":"kb-bridge-hide","before":530,"after":842,"hidden":true,"focus":true}
+{"check":"kb-bridge-show","ih":530}
+{"check":"kb-inputmode-none","before":530,"after":530,"hidden":false,"focus":true}
+{"check":"kb-inputmode-tap","ih":530,"stillHidden":false,"moved":true}
+{"check":"kb-inputmode-back","ih":530,"up":true}
+{"check":"kb-button-hides","ihBefore":530,"ihAfter":530,"hidden":false,"headSame":true,"focus":true,"label":"Show the keyboard"}
+{"check":"tap-brings-keyboard","ih":530,"up":false,"head":2575,"want":2575,"off":0}
+{"check":"kb-button-shows","ihHidden":530,"ihAfter":530,"up":false,"focus":true}
+{"check":"pad-opens","pad":{"top":218,"h":312,"shown":true},"ihBefore":530,"ihAfter":530,"kbGone":false,"headSame":true,"focus":true}
+{"check":"pad-right","moved":1,"ih":530,"kbStillGone":true}
+{"check":"pad-copy-paste","word":"friends","chosen":true,"pasted":7,"sameLength":true}
+{"check":"pad-back","padOpen":true,"ih":842}
+{"check":"pad-keyboard","tapped":true,"padOpen":false,"ih":842,"kbUp":false,"focus":true}
+{"check":"pull-down","open":true,"scrolledFirst":0,"ih":530,"side":false,"nav":false,"trace":["69502 tool kbd","71346 tool pad","84057 start 200,108 jdd top","84109 pull","84779 end pull pull=248 p=0.00","85029 refocus"]}
+{"check":"commands-type","items":31,"first":"Bold","boxHadFocus":true,"journalUnchanged":true,"trace":["69502 tool kbd","71346 tool pad","84057 start 200,108 jdd top","84109 pull","84779 end pull pull=248 p=0.00","85029 refocus"]}
+{"check":"commands-back","open":false}
+{"check":"long-press-drag","chosen":17,"side":false,"nav":false,"trace":["71346 tool pad","84057 start 200,108 jdd top","84109 pull","84779 end pull pull=248 p=0.00","85029 refocus","92664 start 129,290 cm-line"]}
