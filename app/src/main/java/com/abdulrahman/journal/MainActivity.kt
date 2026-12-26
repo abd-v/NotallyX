@@ -74,6 +74,17 @@ class MainActivity : Activity() {
     private var imeSliding = false
     private var pulse: android.animation.Animator? = null
     private var plain = false // 1.15.0: started from the icon (not a transcript, a share or the audio's notification)
+    /** 1.15.0: the journal read, and the page's answer made, on a thread of its own while the WebView starts; the page's first
+     *  ask (load) takes it if the files have not changed since. The key is the journal's and the canvas's times and sizes. */
+    @Volatile private var early: java.util.concurrent.FutureTask<Pair<String, String>>? = null
+    private fun filesKey() = "${vault.journal.lastModified()}:${vault.journal.length()}:${vault.canvas.lastModified()}:${vault.canvas.length()}"
+    private fun journalAnswer(): String = try {
+        JSONObject().put("ok", true).put("v", JSONObject().put("path", vault.journal.path).put("dir", "vault")
+            .put("text", vault.readJournal()).put("canvas", vault.readCanvas())).toString()
+    } catch (e: Throwable) {
+        vault.log("bridge: $e")
+        JSONObject().put("ok", false).put("e", e.message ?: e.toString()).toString()
+    }
 
     // the transcript audio player (AuService.kt) telling the page what it does
     private val auTell: (String) -> Unit = { s -> web.evaluateJavascript("window.jAu&&jAu($s)", null) }
@@ -120,6 +131,7 @@ class MainActivity : Activity() {
         perf("create")
         plain = intent?.action == null || intent?.action == Intent.ACTION_MAIN
         vault = Vault(File(filesDir, "Journal"))
+        early = java.util.concurrent.FutureTask { val k = filesKey(); k to journalAnswer() }.also { Thread(it, "journal-read").start() }
         sync = Sync(this, vault)
         if ((applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true)
 
@@ -782,8 +794,13 @@ class MainActivity : Activity() {
         }
 
         @JavascriptInterface
-        fun load(): String = answer {
-            JSONObject().put("path", vault.journal.path).put("dir", "vault").put("text", vault.readJournal()).put("canvas", vault.readCanvas())
+        fun load(): String {
+            perf("load-asked")
+            val f = early; early = null
+            val r = f?.let { try { it.get() } catch (e: Exception) { null } }
+            val s = if (r != null && r.first == filesKey()) r.second else journalAnswer()
+            perf("load-done")
+            return s
         }
 
         @JavascriptInterface fun save(text: String): String = answer { vault.saveJournal(text) }

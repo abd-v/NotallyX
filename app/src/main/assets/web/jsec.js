@@ -155,7 +155,7 @@ const JSEC = window.JSEC = (() => {
       const o = this.o, e = document.createElement('div');
       if (o.t === 'tidy') {
         e.className = 'jtidy'; if (o.c) e.style.setProperty('--sc', cvar(o.c));
-        e.innerHTML = `<span>⋯ ${o.n} earlier paragraph${o.n === 1 ? '' : 's'}</span><small>${PHONE ? 'tap' : 'click'} to show</small>`;
+        e.innerHTML = `<div class="jtidyi"><span>⋯ ${o.n} earlier paragraph${o.n === 1 ? '' : 's'}</span><small>${PHONE ? 'tap' : 'click'} to show</small></div>`;
         e.addEventListener('mousedown', ev => { ev.preventDefault(); ev.stopPropagation(); S.reveal.add(o.p); redraw() });
       } else {
         e.className = 'jsoth'; e.textContent = o.n ? `⋯ ${o.n} word${o.n === 1 ? '' : 's'} of other writing` : '⋯';
@@ -305,7 +305,7 @@ const JSEC = window.JSEC = (() => {
       });
       return e;
     }
-    get estimatedHeight() { return 36 }
+    get estimatedHeight() { return PHONE ? 50 : 36 }
     ignoreEvent() { return true }
   }
   function chipsDeco(D, P, E0, out, R) {
@@ -348,7 +348,7 @@ const JSEC = window.JSEC = (() => {
   function land(pos, o) {
     o = o || {}; const v = view(); if (!v) return;
     if (!o.insert) { const u = underMedia(v.state.doc, pos); if (u && u.insert) o = { ...o, insert: u.insert }; else if (u) pos = u.pos }
-    const fx = []; if (typeof focF !== 'undefined' && v.state.field(focF, false)) fx.push(FOC.of(null));
+    const fx = [...(o.fx || [])]; if (typeof focF !== 'undefined' && v.state.field(focF, false)) fx.push(FOC.of(null));
     const tr = { selection: { anchor: pos }, effects: [...fx, EditorView.scrollIntoView(pos, { y: o.y || 'center', yMargin: o.ym != null ? o.ym : 80 })] };
     if (o.insert) Object.assign(tr, { changes: o.insert, selection: { anchor: o.insert.from + o.insert.insert.length } });
     v.dispatch(tr); v.focus(); if (o.kb !== false) keyboard(); if (o.flash !== false) flash(v, v.state.selection.main.head); sideSoon();
@@ -662,9 +662,10 @@ const JSEC = window.JSEC = (() => {
     S.frontAt = Date.now(); S.frontRec = sp.r || null; S.moved = false; S.quietTill = Date.now() + 900; S.pending = false;
     // on the phone the line goes about a quarter of the way down (1.13.0), so the keyboard coming up does not move the page
     const col = $('#col'), top0 = col ? col.scrollTop : 0, at = PHONE ? { y: 'start', ym: Math.round(innerHeight * .26) } : { y: 'center' };
-    if (sp.add) land(0, { insert: { from: sp.pos, insert: '\n' }, ...at, flash: false });
-    else land(sp.pos, { ...at, flash: why !== 'open' || !PHONE });
-    redraw();
+    // the folds worked out above are drawn in the same step as the move (1.15.0: one drawing of the journal, not two)
+    const fx = [REDRAW.of(null)];
+    if (sp.add) land(0, { insert: { from: sp.pos, insert: '\n' }, ...at, flash: false, fx });
+    else land(sp.pos, { ...at, flash: why !== 'open' || !PHONE, fx });
     // coming back to the phone after a while: if the page moved to where you go on, it fades in there instead of jumping
     if (PHONE && why === 'back' && col && col.animate) requestAnimationFrame(() => { if (Math.abs(col.scrollTop - top0) > 40) col.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }) });
     return true;
@@ -769,8 +770,11 @@ const JSEC = window.JSEC = (() => {
 .ed .jschips button:hover,.ed .jschips button:active{color:var(--ink);background:color-mix(in srgb,var(--sc,#888) 26%,transparent)}
 .ed .jschips .jscn{--sc:var(--accent);background:transparent;box-shadow:inset 0 0 0 1px #ffffff1c;color:var(--faint)}
 body:not(.phone) .ed .jschips{opacity:.55;transition:opacity .15s}body:not(.phone) .ed .jschips:hover{opacity:1}
-.ed .jtidy{display:flex;align-items:baseline;gap:10px;margin:4px 0 6px;padding:7px 12px;border-radius:8px;background:color-mix(in srgb,var(--sc,var(--accent)) 9%,#ffffff06);color:var(--muted);font:12.5px var(--font);cursor:pointer;user-select:none}
-.ed .jtidy small{color:var(--faint);font-size:11.5px}.ed .jtidy:active,.ed .jtidy:hover{background:color-mix(in srgb,var(--sc,var(--accent)) 16%,#ffffff0a);color:var(--ink)}
+/* the space around it is padding, not margin: CodeMirror measures a block's height without its margins, so a margin left its
+   heights short and every line below it a little off (taps, the day boxes, keeping the cursor in view) */
+.ed .jtidy{display:block;padding:4px 0 6px;cursor:pointer;user-select:none}
+.ed .jtidyi{display:flex;align-items:baseline;gap:10px;padding:7px 12px;border-radius:8px;background:color-mix(in srgb,var(--sc,var(--accent)) 9%,#ffffff06);color:var(--muted);font:12.5px var(--font)}
+.ed .jtidy small{color:var(--faint);font-size:11.5px}.ed .jtidy:active .jtidyi,.ed .jtidy:hover .jtidyi{background:color-mix(in srgb,var(--sc,var(--accent)) 16%,#ffffff0a);color:var(--ink)}
 .ed .jsoth{display:block;padding:4px 0 6px;font:11.5px var(--mono);color:var(--faint);cursor:pointer;user-select:none;opacity:.8}
 .cm-line.jland{animation:jland 1s ease-out;border-radius:4px}
 @keyframes jland{0%{background:color-mix(in srgb,var(--accent) 24%,transparent)}100%{background:transparent}}

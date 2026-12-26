@@ -612,7 +612,10 @@ const JMED = window.JMED = (() => {
 
   /* ---------- the look ---------- */
   const CSSX = `
-.ed .jmg{--gh:min(62vh,400px);position:relative;display:block;margin:6px 0 8px;border-radius:12px;background:#ffffff08;overflow:hidden;user-select:none;-webkit-user-select:none}
+/* the space above and below is a clear border, not margin: CodeMirror measures a block's height without its margins, so a margin
+   left every line below a group a little off (taps, the day boxes, keeping the cursor in view). The corners' heights take in the
+   border, so the inside keeps its round 12px corners. */
+.ed .jmg{--gh:min(62vh,400px);position:relative;display:block;margin:0;border:solid transparent;border-width:6px 0 8px;background-clip:padding-box;border-radius:12px 12px 12px 12px / 18px 18px 20px 20px;background-color:#ffffff08;overflow:hidden;user-select:none;-webkit-user-select:none}
 .ed .jmgs{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;height:var(--gh)}
 .ed .jmgs::-webkit-scrollbar{display:none}
 .ed .jmgi{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;background:#0000001f}
@@ -635,7 +638,7 @@ const JMED = window.JMED = (() => {
 .ed .jmgp{position:absolute;top:calc(var(--gh) / 2 - 18px);width:36px;height:36px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#000a;color:#fff;cursor:pointer;opacity:0;transition:opacity .15s}
 .ed .jmgl{left:8px}.ed .jmgr{right:8px}.ed .jmg:hover .jmgp{opacity:.85}.ed .jmg.at0 .jmgl,.ed .jmg.atn .jmgr{display:none}
 body.phone .ed .jmgp{display:none}
-body.phone .ed .jmg{margin:6px -6px 8px}body.phone .ed .jmg{--gh:min(52vh,330px)}body.phone .ed .jmg.one{--gh:min(46vh,290px)}
+body.phone .ed .jmg{margin:0 -6px}body.phone .ed .jmg{--gh:min(52vh,330px)}body.phone .ed .jmg.one{--gh:min(46vh,290px)}
 .ed .jmv{display:inline-flex;align-items:center;gap:10px;width:min(100%,420px);margin:3px 0;padding:6px 12px 6px 6px;border-radius:2em;background:color-mix(in srgb,var(--accent) 12%,#ffffff06);vertical-align:middle;user-select:none;-webkit-user-select:none;cursor:default}
 .ed .jmv .jmvp{flex:none;width:34px;height:34px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#141414;cursor:pointer}
 .ed .jmv .jmvp svg{width:16px;height:16px}.ed .jmv .jmvp[data-s=play] svg{margin-left:2px}
@@ -696,7 +699,7 @@ body:not(.phone) .ed .jmip:hover .jmmo{opacity:.85}
 .ed .jmcap b{display:block;font:600 15px/1.35 var(--font);color:var(--ink)}
 .ed .jmcap span{display:block;margin-top:2px;font:14px/1.45 var(--font);color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
 .ed .jmsel,.ed .jmp.jmsel .jmpi{outline:2.5px solid var(--accent);outline-offset:2px}.ed .jmp.jmsel{outline:0}
-.ed .jmg.jmsel{outline-offset:-2px}
+.ed .jmg.jmsel{outline:0}.ed .jmg.jmsel::after{content:'';position:absolute;inset:0;border:2.5px solid var(--accent);border-radius:12px;pointer-events:none;z-index:4}
 #jmcapm{position:fixed;inset:0;z-index:88;display:none;background:#0009;align-items:flex-start;justify-content:center;padding-top:16vh}
 #jmcapm.on{display:flex}
 #jmcapm .jmcb{width:min(460px,calc(100vw - 24px));display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:var(--bg3,#2a2a2a);box-shadow:0 0 0 1px #444,0 16px 40px #000b}

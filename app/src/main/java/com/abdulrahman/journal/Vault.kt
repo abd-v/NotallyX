@@ -24,7 +24,7 @@ import java.util.zip.ZipOutputStream
  */
 class Vault(val dir: File) {
     val journal = File(dir, "Journal.md")
-    private val canvas = File(dir, "Journal.canvas")
+    val canvas = File(dir, "Journal.canvas")
     private val shown = setOf("md", "canvas", "png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "transcript")
     private val fontExt = setOf("ttf", "otf", "woff", "woff2")
 

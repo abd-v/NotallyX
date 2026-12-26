@@ -584,8 +584,15 @@ const longDate=s=>{const d=dateObj(s);return `${d.getDate()} ${MO[d.getMonth()]}
 const TAGRE=/(^|[\s(])#([\p{L}\p{N}_\/-]*[\p{L}_\/-][\p{L}\p{N}_\/-]*)/gu;
 /* ---------- the entries: read from the text (each from its date line to the next) ---------- */
 const ENTC=new WeakMap();
-function entries(D){const was=ENTC.get(D);if(was)return was;const out=[];for(let i=1;i<=D.lines;i++){const L=D.line(i);if(!L.text.startsWith('## '))continue;const m=HEAD.exec(L.text);if(m)out.push({line:i,from:L.from,hto:L.to,date:m[1],time:m[2]||'',c:COL[m[3]]?m[3]:'',title:(m[4]||'').trim()})}
-  for(let k=0;k<out.length;k++){const e=out[k],nx=out[k+1];e.to=nx?nx.from-1:D.length;e.body=e.hto<e.to?D.sliceString(e.hto+1,e.to):'';e.words=(e.body.match(/[\p{L}\p{N}'’]+/gu)||[]).length;e.tags=[...new Set([...e.body.matchAll(TAGRE)].map(m=>m[2].toLowerCase()))]}
+// 1.15.0: an entry's text, words and tags are read when first asked for, and kept (the opening needs only a few days')
+class JEnt{constructor(D,o){Object.assign(this,o);this.D=D}
+  get body(){return this._b!==undefined?this._b:(this._b=this.hto<this.to?this.D.sliceString(this.hto+1,this.to):'')}set body(v){this._b=v}
+  get words(){return this._w!==undefined?this._w:(this._w=(this.body.match(/[\p{L}\p{N}'’]+/gu)||[]).length)}set words(v){this._w=v}
+  get tags(){return this._t!==undefined?this._t:(this._t=[...new Set([...this.body.matchAll(TAGRE)].map(m=>m[2].toLowerCase()))])}set tags(v){this._t=v}
+  moved(D,d,dl){const n=Object.assign(Object.create(JEnt.prototype),this);n.D=D;if(d||dl){n.line+=dl;n.from+=d;n.hto+=d;n.to+=d}return n}}
+function entries(D){const was=ENTC.get(D);if(was)return was;const out=[];let i=0,pos=0;
+  for(const t of D.iterLines()){i++;if(t.startsWith('## ')){const m=HEAD.exec(t);if(m)out.push(new JEnt(D,{line:i,from:pos,hto:pos+t.length,date:m[1],time:m[2]||'',c:COL[m[3]]?m[3]:'',title:(m[4]||'').trim()}))}pos+=t.length+1}
+  for(let k=0;k<out.length;k++){const e=out[k],nx=out[k+1];e.to=nx?nx.from-1:D.length}
   ENTC.set(D,out);return out}
 const entryAt=(D,pos)=>{let r=null;for(const e of entries(D)){if(e.from<=pos)r=e;else break}return r};
 const shown=e=>JSEC.shown(e)&&(!J.filter.c||e.c===J.filter.c)&&(!J.filter.tag||e.tags.includes(J.filter.tag))&&(!J.filter.q||(e.date+' '+e.title+' '+e.body).toLowerCase().includes(J.filter.q.toLowerCase()));
@@ -617,15 +624,17 @@ const colMatches=t=>{const out=[];for(const m of t.matchAll(/\*([a-z]):((?:[^*\n
 const CALLOUT={note:'#5aa9ff',info:'#5aa9ff',todo:'#5aa9ff',abstract:'#53dfdd',summary:'#53dfdd',tip:'#53dfdd',hint:'#53dfdd',important:'#53dfdd',success:'#44cf6e',check:'#44cf6e',done:'#44cf6e',question:'#e9973f',help:'#e9973f',faq:'#e9973f',warning:'#e9973f',caution:'#e9973f',attention:'#e9973f',failure:'#fb464c',fail:'#fb464c',missing:'#fb464c',danger:'#fb464c',error:'#fb464c',bug:'#fb464c',example:'#a882ff',quote:'#9e9e9e',cite:'#9e9e9e'};
 // 1.15.0: the part of the journal whose marks are drawn (on and around the screen), kept by the view as it moves
 const VPE=StateEffect.define(),WIN_ALL=30000;
-const VPW=StateField.define({create:()=>null,update:(v,tr)=>{for(const e of tr.effects)if(e.is(VPE))return e.value;return v&&tr.docChanged?{from:tr.changes.mapPos(v.from,-1),to:tr.changes.mapPos(v.to,1)}:v}});
+const VPW_AROUND=8000,vpAround=st=>{const D=st.doc,h=st.selection.main.head;return D.length<=WIN_ALL?null:{from:Math.max(0,h-VPW_AROUND),to:Math.min(D.length,h+VPW_AROUND)}};
+const VPW=StateField.define({create:vpAround,update:(v,tr)=>{for(const e of tr.effects)if(e.is(VPE))return e.value;if(v&&tr.docChanged)v={from:tr.changes.mapPos(v.from,-1),to:tr.changes.mapPos(v.to,1)};
+  if(tr.selection||!v){const h=tr.state.selection.main.head;if(!v||h<v.from||h>v.to)return vpAround(tr.state)}return v}});
 const vpWatch=ViewPlugin.fromClass(class{constructor(v){this.v=v;this.raf=0;this.check()}
   update(u){if(u.viewportChanged||u.docChanged)this.check()}
   check(){const v=this.v,st=v.state,D=st.doc;if(D.length<=WIN_ALL||!st.facet(MAINF)||this.raf)return;const w=st.field(VPW,false),{from,to}=v.viewport,s=Math.max(8000,(to-from)*1.5);
     if(w&&w.from<=Math.max(0,from-s*.4)&&w.to>=Math.min(D.length,to+s*.4))return;
     this.raf=requestAnimationFrame(()=>{this.raf=0;const D2=this.v.state.doc,vp=this.v.viewport;this.v.dispatch({effects:VPE.of({from:Math.max(0,vp.from-s),to:Math.min(D2.length,vp.to+s)})})})}
   destroy(){if(this.raf)cancelAnimationFrame(this.raf)}});
-function winOf(st,main){const D=st.doc;if(D.length<=WIN_ALL||!main)return{from:0,to:D.length};const w=st.field(VPW,false),h=st.selection.main.head;
-  let a=Math.max(0,w?w.from:h-15000),b=Math.min(D.length,w?w.to:h+15000),s=0,z=D.length;
+function winOf(st,main){const D=st.doc;if(D.length<=WIN_ALL||!main)return{from:0,to:D.length};const w=st.field(VPW,false)||vpAround(st);
+  let a=w.from,b=w.to,s=0,z=D.length;
   for(const e of entries(D)){if(e.from<=a)s=e.from;else if(e.from>b){z=e.from-1;break}}   // whole days: a $$ … $$ is never cut in two
   return{from:s,to:Math.max(s,z)}}
 // 1.15.0: a key typed reads again only the day it was typed in (the later days moved), unless a date line was touched
@@ -635,8 +644,8 @@ function entriesNext(tr){const D0=tr.startState.doc,D=tr.state.doc,P=ENTC.get(D0
     for(let n=D.lineAt(fB).number,z=D.lineAt(tB).number;n<=z;n++)if(D.line(n).text.startsWith('## ')){ok=false;return}});
   if(!ok)return;let k=-1;for(let i=0;i<P.length;i++){if(P[i].from<=a)k=i;else break}
   if(k>=0&&b>P[k].to)return;
-  const d=D.length-D0.length,dl=D.lines-D0.lines,out=P.map((e,i)=>i<=k?{...e}:{...e,line:e.line+dl,from:e.from+d,hto:e.hto+d,to:e.to+d});
-  if(k>=0){const e=out[k];e.to=P[k].to+d;e.body=e.hto<e.to?D.sliceString(e.hto+1,e.to):'';e.words=(e.body.match(/[\p{L}\p{N}'’]+/gu)||[]).length;e.tags=[...new Set([...e.body.matchAll(TAGRE)].map(m=>m[2].toLowerCase()))]}
+  const d=D.length-D0.length,dl=D.lines-D0.lines,out=P.map((e,i)=>i<=k?e.moved(D,0,0):e.moved(D,d,dl));
+  if(k>=0){const e=out[k];e.to=P[k].to+d;e._b=e._w=e._t=undefined}   // the day typed in: its text, words and tags read again when asked for
   ENTC.set(D,out)}
 function decos(st){const D=st.doc,main=st.facet(MAINF),reading=st.facet(READF),W=winOf(st,main),tree=ensureSyntaxTree(st,Math.min(D.length,W.to+2000),PHONE?60:300)||syntaxTree(st),out=[],R=reading?[]:st.selection.ranges,code=[];
   const on=(a,b)=>R.some(r=>r.from<=b&&r.to>=a),curL=new Set();for(const r of R){const a=D.lineAt(r.from).number,b=D.lineAt(r.to).number;for(let i=a;i<=b;i++)curL.add(i)}
@@ -679,7 +688,7 @@ function decos(st){const D=st.doc,main=st.facet(MAINF),reading=st.facet(READF),W
   E.forEach((e,k)=>{if(!shown(e)){grp=null;if(run&&run.to===e.from-1){run.to=e.to;run.n++}else{run={from:e.from,to:e.to,n:1};hidR.push(run)}return}
     const f=J.fold.has(ekey(e))&&e.to>e.hto+1&&!R.some(r=>r.from>e.hto&&r.from<=e.to),nx=E[k+1],sub=!!(PHONE&&grp&&grp.date===e.date),cont=!!(PHONE&&nx&&nx.date===e.date&&shown(nx));
     if(PHONE){if(sub){grp.to=e.to;if(!grp.c)grp.c=e.c}else{grp={date:e.date,from:e.from,to:e.to,c:e.c};BX.push(grp)}}
-    line(e.from,'jh'+(sub?' jsub':PHONE?' jday':'')+(k===0?' jfirst':'')+(curL.has(e.line)?' jh-raw':''));if(!curL.has(e.line))out.push(wid('date',{date:e.date,time:e.time,c:e.c,title:e.title,words:e.words,pos:e.from,k:ekey(e),f,...(sub?{sub:1}:{}),...(PHONE&&e.date===td?{td:1}:{})}).range(e.from,e.hto));
+    line(e.from,'jh'+(sub?' jsub':PHONE?' jday':'')+(k===0?' jfirst':'')+(curL.has(e.line)?' jh-raw':''));if(!curL.has(e.line))out.push(wid('date',{date:e.date,time:e.time,c:e.c,title:e.title,words:PHONE?0:e.words,pos:e.from,k:ekey(e),f,...(sub?{sub:1}:{}),...(PHONE&&e.date===td?{td:1}:{})}).range(e.from,e.hto));
     if(f){out.push(wid('fold',{n:e.words,k:ekey(e)},true).range(e.hto+1,e.to));folded.push([e.hto+1,e.to])}else if(e.to>e.hto)line(e.to,cont?'jpart':'jend');else line(e.from,cont?'jpart':'jend')});
   if(PHONE&&main&&E.some(e=>e.date===td)&&!D.line(1).text.trim()&&D.lines>1)line(0,'jlead');
   if(PHONE&&main&&!E.some(e=>e.date===td)&&!D.line(1).text.trim()){out.push(Decoration.widget({widget:new JW('ghost',{date:td}),block:true,side:-1}).range(0));line(0,'jghost');BX.unshift({date:td,from:0,to:D.line(1).to,c:''})}
@@ -1563,7 +1572,9 @@ const BOXP=ViewPlugin.fromClass(class{
   constructor(v){this.v=v;this.dom=document.createElement('div');this.dom.className='jboxes';this.dom.setAttribute('aria-hidden','true');v.scrollDOM.insertBefore(this.dom,v.contentDOM);this.m={key:this,read:()=>this.read(),write:r=>this.write(r)};v.requestMeasure(this.m)}
   update(u){u.view.requestMeasure(this.m)}
   read(){const v=this.v,B=J.boxes||[],vp=v.viewport,sr=v.scrollDOM.getBoundingClientRect(),cr=v.contentDOM.getBoundingClientRect(),top=v.documentTop-sr.top+v.scrollDOM.scrollTop,x=cr.left-sr.left+BXI,w=cr.width-2*BXI,td=dayOf(new Date()),out=[];
-    for(const b of B){if(b.to<vp.from||b.from>vp.to)continue;const a=v.lineBlockAt(b.from),z=v.lineBlockAt(b.to);out.push({y:Math.round(top+a.top+BXG),h:Math.round(z.bottom-a.top-BXG),x,w,c:b.c,t:b.date===td})}
+    for(const b of B){if(b.to<vp.from||b.from>vp.to)continue;const a=v.lineBlockAt(b.from),z=v.lineBlockAt(b.to);let bot=top+z.bottom;
+      if(b.to<=vp.to){try{let n=v.domAtPos(b.to).node;n=(n.nodeType===1?n:n.parentElement).closest('.cm-line');if(n&&n.parentElement===v.contentDOM){while(n.nextElementSibling&&!n.nextElementSibling.classList.contains('cm-line')&&n.nextElementSibling.offsetHeight)n=n.nextElementSibling;bot=n.getBoundingClientRect().bottom-sr.top+v.scrollDOM.scrollTop}}catch(e){}}
+      out.push({y:Math.round(top+a.top+BXG),h:Math.round(bot-top-a.top-BXG),x,w,c:b.c,t:b.date===td})}
     return out}
   write(R){const d=this.dom;while(d.children.length>R.length)d.lastChild.remove();while(d.children.length<R.length)d.append(document.createElement('div'));
     R.forEach((r,i)=>{const e=d.children[i];e.className='jbox'+(r.t?' jt':'');e.style.cssText=`top:${r.y}px;left:${r.x}px;width:${r.w}px;height:${Math.max(0,r.h)}px${r.c?`;--bc:var(--c-${r.c})`:''}`})}
@@ -1620,12 +1631,12 @@ async function boot(){JSEC.init();let text='',canvas='';try{if(J.host){const r=a
   text=text.replace(/\r\n?/g,'\n');if(!text.startsWith('\n')&&text.trim())text='\n'+text;   // line 1: the empty line on top, where a new entry begins
   J.saved=text;try{const f=+localStorage.getItem('journal.fs');if(f)document.documentElement.style.setProperty('--fs',f+'px');if(localStorage.getItem('journal.side')==='0')document.body.classList.add('noside');if(localStorage.getItem('journal.nav')!=='1'||PHONE)document.body.classList.add('nonav');if(PHONE)document.body.classList.add('noside');for(const [k,vr] of [['journal.navw','--navw'],['journal.sidew','--sidew']]){const w=+localStorage.getItem(k);if(w)$('#app').style.setProperty(vr,w+'px')}}catch(x){}setApply();if(ZM!==1)appZoom(ZM,true);
   try{CV.data=cvNorm(canvas?JSON.parse(canvas):null);CV.saved=canvas}catch(x){toast('The canvas could not be read; it is kept as it was');CV.data={nodes:[],edges:[]};CV.saved=canvas;CV.broken=true}CV.loaded=!CV.broken;cvApply();
-  J.view=new EditorView({state:mainState(text),parent:$('#ed')});requestAnimationFrame(()=>setTimeout(kxLoad,0));
+  J.view=new EditorView({state:mainState(text),parent:$('#ed')});if(!PHONE||text.slice(0,40000).includes('$'))requestAnimationFrame(()=>setTimeout(kxLoad,0));
   // ready to write: on today's entry if there is one, else on the empty line at the top
   const TE=PHONE?null:entries(J.view.state.doc).find(x=>x.date===dayOf(new Date()));if(TE)J.view.dispatch({selection:{anchor:TE.to},effects:EditorView.scrollIntoView(TE.to,{y:'center'})});
   let kept=null;try{kept=JSON.parse(localStorage.getItem('journal.tabs')||'null')}catch(x){}T.restoring=true;
   T.list=[{id:++T.seq,path:JMD,kind:'journal'}];tabAct(T.list[0],{focus:false});wireVault();wireCal();phoneInit();JMED.init();foldRestore(J.view,JMD);
-  if(!PHONE)J.view.focus();else if(J.view.state.doc.toString()!==J.saved)saveSoon();sideDraw();setInterval(()=>topDraw(),60000);await vList();await tabsRestore(kept);J.booted=true;JSEC.opened();window.kbEarlyDone&&kbEarlyDone();JMED.ready();if(PHONE){requestAnimationFrame(()=>requestAnimationFrame(snapDone));setTimeout(()=>{const v=J.view;if(v&&!v.hasFocus&&v.state.selection.main.head===0)snapTake()},1500)}}
+  if(!PHONE)J.view.focus();else if(J.view.state.doc.toString()!==J.saved)saveSoon();sideDraw();setInterval(()=>topDraw(),60000);await vList();await tabsRestore(kept);J.booted=true;JSEC.opened();window.kbEarlyDone&&kbEarlyDone();JMED.ready();if(!KX.asked)setTimeout(kxLoad,300);if(PHONE){requestAnimationFrame(()=>requestAnimationFrame(snapDone));setTimeout(()=>{const v=J.view;if(v&&!v.hasFocus&&v.state.selection.main.head===0)snapTake()},1500)}}
 /* ==================== the clipboard page (Journal for Android): everything copied, in Journal or (with the copy
    catcher on) in any app, newest first, by day. A tap copies one again; ⋮ or a long press: show it whole (to copy a
    part), open its link, delete it (Undo brings it back); search finds any. The phone keeps the list (see Clips.kt). ==================== */
