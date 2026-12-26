@@ -888,10 +888,20 @@ class MainActivity : Activity() {
             try { clips?.setPrimaryClip(ClipData.newPlainText("Journal", text)) } catch (e: Exception) { }
         }
 
-        @JavascriptInterface fun pasteText(): String = try {
-            val c = clips?.primaryClip
-            if (c != null && c.itemCount > 0) c.getItemAt(0).coerceToText(this@MainActivity)?.toString() ?: "" else ""
-        } catch (e: Exception) { "" }
+        @JavascriptInterface fun pasteText(): String {
+            // read on the main thread, as Android's own paste does (read on this bridge thread it came back empty on the
+            // emulator, while the copy was on the clipboard); waited for at most 0.8 s
+            val got = arrayOfNulls<String>(1)
+            val done = java.util.concurrent.CountDownLatch(1)
+            runOnUiThread {
+                got[0] = try {
+                    val c = clips?.primaryClip
+                    if (c != null && c.itemCount > 0) c.getItemAt(0).coerceToText(this@MainActivity)?.toString() ?: "" else ""
+                } catch (e: Exception) { "" }
+                done.countDown()
+            }
+            return try { if (done.await(800, java.util.concurrent.TimeUnit.MILLISECONDS)) got[0] ?: "" else "" } catch (e: InterruptedException) { "" }
+        }
 
         /** 1.13.0: the journal is in place (where you go on writing, drawn): the opening's cover goes. */
         @JavascriptInterface fun ready() = runOnUiThread { perf("ready"); saidReady = true; revealSoon() }

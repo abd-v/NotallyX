@@ -335,5 +335,5 @@ Two fingers tap to undo and three to redo, as before; a tap on a day's date stil
 
 How it is kept: `assets/web/jctl.js` (all of the above; the page calls `JCTL.init()` after `JMED.init()`), put into the
 page by `tools/ctl_patch.py`; `MainActivity.kt` `keyboardHide`, `copyText`, `pasteText`; `jhost-android.js`. Tests in the PC
-source: `test/ctl/ui.mjs` (Chrome as a phone, 84 checks), and the earlier suites. On an Android emulator
+source: `test/ctl/ui.mjs` (Chrome as a phone, 88 checks), and the earlier suites. On an Android emulator
 (`journal-perf` branch, `.github/workflows/journal-touch.yml`, `perf/touch.mjs`): @EMU@

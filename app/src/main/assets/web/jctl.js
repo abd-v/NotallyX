@@ -379,9 +379,11 @@ const JCTL = window.JCTL = (() => {
   }
   function clipWrite(text) { LOG.push('copy'); const h = H(); if (h.copyText) h.copyText(text); else if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => { }) ; JCTL.clip = text }
   async function padPaste(v) {
-    let text = ''; const h = H();
-    try { text = h.pasteText ? await h.pasteText() : navigator.clipboard ? await navigator.clipboard.readText() : '' } catch (x) { text = '' }
-    if (!text && JCTL.clip && !h.pasteText) text = JCTL.clip;
+    let text = '', src = ''; const h = H();
+    if (h.pasteText) try { text = await h.pasteText(); src = 'phone' } catch (x) { text = '' }
+    if (!text && navigator.clipboard) try { text = await navigator.clipboard.readText(); src = 'web' } catch (x) { text = '' }   // the WebView's own read
+    if (!text && JCTL.clip && !h.pasteText) { text = JCTL.clip; src = 'pad' }                                                   // no phone: what the pad copied
+    LOG.push('paste:' + (text ? src : 'none'));
     if (!text) { if (B.classList.contains('jm-clip') && window.JMED) JMED.clipIn(); else if (typeof toast === 'function') toast('Nothing to paste'); return }
     const r = v.state.selection.main; v.dispatch({ changes: { from: r.from, to: r.to, insert: text }, selection: { anchor: r.from + text.length }, userEvent: 'input.paste', scrollIntoView: true }); padSel(false);
   }
