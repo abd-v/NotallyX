@@ -139,8 +139,8 @@ if (await ev('return !!window.JCTL')) {
     await ev(`window.__labMode='${mode}';window.__labRan='';__ihrec();return 1`); await tapCss(labSpot.x, labSpot.y, 3300);
     const b = await S(); log('lab-' + mode, { start: a.ih, end: b.ih, focusEnd: b.focus, ran: await ev('return window.__labRan'), heights: await ev('return window.__iha'), ime: imeLog() });
   };
-  await labRun('hide-now', 'up'); await labRun('hide-300', 'up'); await labRun('blur', 'up');
-  await labRun('show-now', 'down-focused'); await labRun('show-300', 'down-focused'); await labRun('focus-show', 'down-blurred');
+  if (process.env.LAB) { await labRun('hide-now', 'up'); await labRun('hide-300', 'up'); await labRun('blur', 'up');
+  await labRun('show-now', 'down-focused'); await labRun('show-300', 'down-focused'); await labRun('focus-show', 'down-blurred'); }   // (2026-12-26: every way worked from such a tap; the real buttons had never reached the phone)
   await ev(`document.getElementById('klab').remove();return 1`);
   // the same log around the real buttons below
   const realLog = async (name, fn) => { try { sh('adb logcat -c') } catch (e) { } await ev('__ihrec();return 1'); await fn(); log(name + '-diag', { heights: await ev('return window.__iha'), ime: imeLog(), jlog: await ev('return JCTL.LOG.slice(-8)') }) };
