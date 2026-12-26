@@ -71,17 +71,68 @@ await swipeCss(200, a.ih * .3, 200, a.ih * .7, 220, 1600);
 // 6. a slow drag (reading speed): the page follows, nothing selected
 a = await S(); await swipeCss(200, a.ih * .65, 200, a.ih * .45, 900, 1600); b = await S();
 log('scroll-slow', { scrolled: b.top - a.top, headSame: b.head === a.head, selection: !b.empty });
-// 7. sideways swipes on the text (Obsidian opens its side panels this way)
-a = await S(); await swipeCss(40, a.ih * .5, 330, a.ih * .5, 250, 1500); b = await S(); log('swipe-right', { side: b.side, nav: b.nav, scrolled: b.top - a.top, selection: !b.empty, headSame: b.head === a.head }); shot('swipe-right');
-adb('shell input keyevent 4'); await sleep(1200);
-a = await S(); await swipeCss(330, a.ih * .5, 40, a.ih * .5, 250, 1500); b = await S(); log('swipe-left', { side: b.side, nav: b.nav, selection: !b.empty, headSame: b.head === a.head }); shot('swipe-left');
-adb('shell input keyevent 4'); await sleep(1200);
+// 7. sideways swipes on the text (Obsidian opens its side panels this way); started in from the edge, where Android's own
+// back gesture is
+const closeAll = async () => { await ev(`if(window.JCTL){JCTL.cmdClose&&JCTL.cmdClose(false);JCTL.padClose&&JCTL.padClose(false)}typeof phoneClose==='function'&&phoneClose();return 1`); await sleep(600) };
+a = await S(); await swipeCss(70, a.ih * .5, 340, a.ih * .5, 250, 1500); b = await S(); log('swipe-right', { side: b.side, nav: b.nav, scrolled: b.top - a.top, selection: !b.empty, headSame: b.head === a.head, kbBefore: a.ih, kbAfter: b.ih }); shot('swipe-right');
+await closeAll(); b = await S(); log('after-close', { side: b.side, nav: b.nav, ih: b.ih });
+a = await S(); await swipeCss(340, a.ih * .5, 70, a.ih * .5, 250, 1500); b = await S(); log('swipe-left', { side: b.side, nav: b.nav, selection: !b.empty, headSame: b.head === a.head }); shot('swipe-left');
+await closeAll();
+// a swipe back closes an open panel (1.16.0)
+if (await ev('return !!window.JCTL')) {
+  await ev('navShow(true);return 1'); await sleep(700); a = await S(); await swipeCss(300, a.ih * .5, 40, a.ih * .5, 250, 1500); b = await S(); log('swipe-closes', { navBefore: a.nav, navAfter: b.nav });
+  await closeAll();
+}
 // 8. taps on what is not plain text: a day's date, a section's name, a picture group, the earlier-paragraphs bar
 for (const [what, sel] of [['date', '.jh.jday .jdd, .jh.jday .jdate'], ['section-name', '.cm-line.jsh'], ['picture', '.jmg .jmgs'], ['folded-bar', '.jtidy'], ['chips', '.jschips button']]) {
+  await ev(`const e=document.querySelector('${sel}');if(e)e.scrollIntoView({block:'center'});return 1`); await sleep(700);
   const g = await ev(`const e=[...document.querySelectorAll('${sel}')].find(x=>{const r=x.getBoundingClientRect();return r.top>70&&r.bottom<innerHeight-140&&r.height>0});if(!e)return null;const r=e.getBoundingClientRect();return{x:r.left+Math.min(60,r.width/2),y:r.top+Math.min(r.height/2,30)}`);
   if (!g) { log('tap-' + what, { onScreen: false }); continue }
   a = await S(); await tapCss(g.x, g.y, 1500); b = await S(); log('tap-' + what, { moved: b.head - a.head, lineFrom: a.line, lineTo: b.line, lineText: b.lineText, scrolled: b.top - a.top, menu: b.menu, kbAfter: b.ih }); shot('tap-' + what);
   if (b.menu) { adb('shell input keyevent 4'); await sleep(1000) }
 }
+// 9. the 1.16.0 controls, on a real Android WebView (only where the build has them)
+if (await ev('return !!window.JCTL')) {
+  const kbUpNow = async () => { const st = await S(); return st.ih < 700 };
+  const keyAt = k => ev(`const b=document.querySelector('${k}');if(!b)return null;b.scrollIntoView({inline:'center',block:'nearest'});const r=b.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}`);
+  // the keyboard up on a word first
+  T = await targets(); if (T[2]) await tapCss(T[2].x, T[2].y, 1800);
+  a = await S();
+  // the keyboard button: the keyboard goes, the cursor and focus stay; a tap on the text brings it back
+  let k = await keyAt('#kb .kbpin'); await tapCss(k.x, k.y, 1600); b = await S();
+  log('kb-button-hides', { ihBefore: a.ih, ihAfter: b.ih, hidden: b.ih > a.ih + 100, headSame: b.head === a.head, focus: b.focus, label: await ev(`return document.querySelector('#kb .kbpin').getAttribute('aria-label')`) }); shot('kb-hidden');
+  T = await targets(); if (T[1]) { await tapCss(T[1].x, T[1].y, 1800); const c = await S(); log('tap-brings-keyboard', { ih: c.ih, up: c.ih < b.ih - 100, head: c.head, want: T[1].p, off: c.head - T[1].p }) }
+  // the keyboard button again, then itself again: the keyboard comes back
+  k = await keyAt('#kb .kbpin'); await tapCss(k.x, k.y, 1500); a = await S(); k = await keyAt('#kb .kbpin'); await tapCss(k.x, k.y, 1800); b = await S();
+  log('kb-button-shows', { ihHidden: a.ih, ihAfter: b.ih, up: b.ih < a.ih - 100, focus: b.focus });
+  // the cursor pad: the keyboard gives way to it; → moves one letter; Word / line, Copy, Paste on the phone's clipboard
+  a = await S(); k = await keyAt('#kb [data-k=pad]'); await tapCss(k.x, k.y, 1800); b = await S();
+  const padR = await ev(`const p=document.getElementById('jpad');if(!p)return null;const r=p.getBoundingClientRect();return{top:Math.round(r.top),h:Math.round(r.height),shown:getComputedStyle(p).display!=='none'}`);
+  log('pad-opens', { pad: padR, ihBefore: a.ih, ihAfter: b.ih, kbGone: b.ih > a.ih + 100, headSame: b.head === a.head, focus: b.focus }); shot('pad');
+  const padKey = async (p, wait = 700) => { const r = await ev(`const b=document.querySelector('#jpad [data-p=${p}]');if(!b)return null;const r=b.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}`); if (r) await tapCss(r.x, r.y, wait); return r };
+  a = await S(); await padKey('r'); b = await S(); log('pad-right', { moved: b.head - a.head, ih: b.ih, kbStillGone: b.ih >= a.ih - 20 });
+  await padKey('wl'); await padKey('sw'); const sw = await S(); const word = await ev(`const r=J.view.state.selection.main;return J.view.state.sliceDoc(r.from,r.to)`);
+  await padKey('copy', 900); await padKey('le'); const before = await ev('return J.view.state.doc.length'); await padKey('paste', 1500); const after = await ev('return J.view.state.doc.length');
+  log('pad-copy-paste', { word, chosen: !sw.empty, pasted: after - before, sameLength: after - before === word.length }); shot('pad-pasted');
+  if (after > before) await ev('undo(J.view);return 1');
+  // Back closes the pad (the keyboard stays down); the bar's pad button again and Keyboard: the keyboard returns
+  adb('shell input keyevent 4'); await sleep(1200); b = await S(); log('pad-back', { padOpen: await ev('return JCTL.pad'), ih: b.ih });
+  k = await keyAt('#kb [data-k=pad]'); await tapCss(k.x, k.y, 1500); await padKey('done', 1800); b = await S(); log('pad-keyboard', { padOpen: await ev('return JCTL.pad'), ih: b.ih, kbUp: b.ih < 700 });
+  // pull down at the top: the commands
+  await ev(`document.getElementById('col').scrollTop=0;return 1`); await sleep(700); a = await S();
+  const y0 = await ev(`return document.getElementById('col').getBoundingClientRect().top+60`);
+  await swipeCss(200, y0, 200, y0 + 260, 700, 1600); b = await S();
+  const cmd = await ev(`const c=document.getElementById('jcmd');return !!c&&c.classList.contains('on')`); log('pull-down', { open: cmd, scrolledFirst: a.top, ih: b.ih }); shot('commands');
+  if (cmd) { const items = await ev(`return document.querySelectorAll('#jcmd .jci').length`); adb('shell input text bold'); await sleep(900);
+    const first = await ev(`const e=document.querySelector('#jcmd .jci .jcn');return e&&e.textContent`); log('commands-type', { items, first });
+    for (let i = 0; i < 3 && await ev(`return document.getElementById('jcmd').classList.contains('on')`); i++) { adb('shell input keyevent 4'); await sleep(900) }
+    log('commands-back', { open: await ev(`return document.getElementById('jcmd').classList.contains('on')`) }) }
+  // a long press on a word, then dragging on: more is chosen (Android's selection, with the page's sideways swipes in place)
+  T = await targets(); const g = T[Math.floor(T.length / 2)];
+  if (g) { const X = Math.round(off.x + g.x * dpr), Y = Math.round(off.y + g.y * dpr);
+    try { adb(`shell input motionevent DOWN ${X} ${Y}`); await sleep(900); for (let i = 1; i <= 6; i++) { adb(`shell input motionevent MOVE ${X + i * 40} ${Y}`); await sleep(60) } adb(`shell input motionevent UP ${X + 240} ${Y}`); await sleep(1200);
+      b = await S(); log('long-press-drag', { chosen: Math.abs(b.head - b.anchor), side: b.side, nav: b.nav }); shot('long-press-drag') } catch (e) { log('long-press-drag', { err: String(e).slice(0, 120) }) }
+    await tapCss(g.x, g.y, 1200) }
+} else log('new-controls', { present: false });
 fs.writeFileSync(`${OUT}/${LABEL}-touch.json`, JSON.stringify(res, null, 1));
 ws.close(); adb('forward --remove tcp:9222'); process.exit(0);
