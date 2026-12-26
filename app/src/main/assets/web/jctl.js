@@ -162,7 +162,7 @@ const JCTL = window.JCTL = (() => {
         else if (!G.open && dx > 0) which = 'nav'; else if (!G.open && dx < 0 && sideAllowed()) which = 'side';
         if (!which) { G.k = 'done'; return }
         const el = document.getElementById(which); if (!el) { G.k = 'done'; return }
-        Object.assign(G, { k: 'drawer', which, opening, panel: el, w: el.offsetWidth || 320, x0: t.clientX }); tr('drawer ' + which + (opening ? ' open' : ' close'));
+        Object.assign(G, { k: 'drawer', which, opening, panel: el, w: el.offsetWidth || 320, x0: G.x + (dx > 0 ? 12 : -12) }); tr('drawer ' + which + (opening ? ' open' : ' close'));   // from where the finger began
         el.style.transition = 'none'; el.style.visibility = 'visible'; B.classList.add('jswipe');
         const sc = document.getElementById('scrim'); if (sc) { sc.style.transition = 'none'; sc.style.display = 'block' }
       } else if (G.top && dy > 12 && dy > 1.6 * Math.abs(dx)) { G.k = 'pull'; ringShow(); tr('pull') }
