@@ -79,6 +79,14 @@ const JCTL = window.JCTL = (() => {
       const k = b.dataset.k; if (k === 'kbd') kbToggle(); else if (k === 'pad') padToggle(); else if (k === 'cmd') cmdOpen();
     }, true);
     kb.addEventListener('contextmenu', e => e.preventDefault());
+    // on a phone a tool is run here, as the finger lifts, and the tap itself is cancelled: a tap that reaches the page makes
+    // Android's WebView bring the keyboard back whenever the writing has the focus (so the keyboard button could not hide it,
+    // and the cursor pad would open over the keyboard). A finger that moves scrolls the bar instead.
+    let tt = null;
+    kb.addEventListener('touchstart', e => { const b = e.target.closest('button'); tt = b && e.touches.length === 1 ? { b, x: e.touches[0].clientX, y: e.touches[0].clientY, moved: false } : null }, { passive: true });
+    kb.addEventListener('touchmove', e => { const t = e.touches[0]; if (tt && t && Math.hypot(t.clientX - tt.x, t.clientY - tt.y) > 10) tt.moved = true }, { passive: true });
+    kb.addEventListener('touchend', e => { const t = tt; tt = null; if (!t || t.moved || !e.cancelable) return; e.preventDefault(); if (tip && tip.used) return; tr('tool ' + t.b.dataset.k); toolTap(t.b) }, { passive: false });
+    kb.addEventListener('touchcancel', () => { tt = null }, { passive: true });
     // a long press on a tool says its name (the bar has no words, as Obsidian's)
     kb.addEventListener('pointerdown', e => {
       const b = e.target.closest('button'); if (!b) return; tipOff();
@@ -90,6 +98,7 @@ const JCTL = window.JCTL = (() => {
     kb.addEventListener('pointermove', e => { if (tip && !tip.el && Math.hypot(e.clientX - tip.x, e.clientY - tip.y) > 10) clearTimeout(tip.t) });
     row.addEventListener('scroll', () => { if (tip && !tip.el) clearTimeout(tip.t) }, { passive: true });
   }
+  function toolTap(b) { const k = b.dataset.k; if (k === 'kbd') kbToggle(); else if (k === 'pad') padToggle(); else if (k === 'cmd') cmdOpen(); else kbRun(k) }
   function tipShow(b) { if (!tip) return; const r = b.getBoundingClientRect(), el = document.createElement('div'); el.className = 'jtip'; el.textContent = b.dataset.n || b.title; document.body.append(el);
     const w = el.offsetWidth; el.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px'; el.style.top = (r.top - 40) + 'px'; tip.el = el; tip.used = true }
   function tipOff() { if (tip) { clearTimeout(tip.t); if (tip.el) tip.el.remove(); tip = null } }
@@ -125,26 +134,29 @@ const JCTL = window.JCTL = (() => {
     const inMain = !!tg.closest('#main,#tabs') && !tg.closest('#kb');
     const inPanel = open && !!(tg.closest('#' + open) || tg.closest('#scrim'));
     if (!(inMain && !open) && !inPanel) { G.k = null; return }
-    if (sideways(tg, inPanel ? document.getElementById(open) : document.getElementById('main'))) { G.k = null; return }
+    const noX = sideways(tg, inPanel ? document.getElementById(open) : document.getElementById('main'));   // no panel swipe from there
     const sc = inMain && !open ? scrollerOf(tg) : null, v = view();
-    Object.assign(G, { k: 'wait', x: t.clientX, y: t.clientY, t: now(), lx: t.clientX, lt: now(), vx: 0, open, top: inMain && !open && (!sc || sc.scrollTop <= 0) && writing(),
+    const top = inMain && !open && (!sc || sc.scrollTop <= 0) && writing() && !tg.closest('#cv,#jpad');
+    tr('start ' + Math.round(t.clientX) + ',' + Math.round(t.clientY) + ' ' + (tg.className && tg.className.baseVal == null ? String(tg.className).slice(0, 24) : tg.tagName) + (noX ? ' noX' : '') + (top ? ' top' : '') + (open ? ' open=' + open : ''));
+    if (noX && !top) { G.k = null; return }
+    Object.assign(G, { k: 'wait', noX, x: t.clientX, y: t.clientY, t: now(), lx: t.clientX, lt: now(), vx: 0, open, top,
       v, sel: v && v.state.selection, doc: v && v.state.doc, panel: null, w: 0, p: 0, pull: 0, kb: kbUp() });
   }
   function onMove(e) {
     if (!G.k || G.k === 'done') return; const t = e.touches[0]; if (!t) return;
     const dx = t.clientX - G.x, dy = t.clientY - G.y, T = now();
     if (G.k === 'wait') {
-      if (Math.abs(dx) > 16 && Math.abs(dx) > 1.7 * Math.abs(dy) && T - G.t < 450) {
+      if (!G.noX && Math.abs(dx) > 16 && Math.abs(dx) > 1.7 * Math.abs(dy) && T - G.t < 450) {
         let which = null, opening = true;
         if (G.open === 'nav' && dx < 0) { which = 'nav'; opening = false } else if (G.open === 'side' && dx > 0) { which = 'side'; opening = false }
         else if (!G.open && dx > 0) which = 'nav'; else if (!G.open && dx < 0 && sideAllowed()) which = 'side';
         if (!which) { G.k = 'done'; return }
         const el = document.getElementById(which); if (!el) { G.k = 'done'; return }
-        Object.assign(G, { k: 'drawer', which, opening, panel: el, w: el.offsetWidth || 320, x0: t.clientX });
+        Object.assign(G, { k: 'drawer', which, opening, panel: el, w: el.offsetWidth || 320, x0: t.clientX }); tr('drawer ' + which + (opening ? ' open' : ' close'));
         el.style.transition = 'none'; el.style.visibility = 'visible'; B.classList.add('jswipe');
         const sc = document.getElementById('scrim'); if (sc) { sc.style.transition = 'none'; sc.style.display = 'block' }
-      } else if (G.top && dy > 12 && dy > 1.6 * Math.abs(dx)) { G.k = 'pull'; ringShow() }
-      else if (Math.abs(dy) > 14 || Math.abs(dx) > 16 || T - G.t > 450) { G.k = 'done'; return }
+      } else if (G.top && dy > 12 && dy > 1.6 * Math.abs(dx)) { G.k = 'pull'; ringShow(); tr('pull') }
+      else if (Math.abs(dy) > 14 || Math.abs(dx) > 16 || T - G.t > 450) { tr('done dx=' + Math.round(dx) + ' dy=' + Math.round(dy) + ' dt=' + Math.round(T - G.t)); G.k = 'done'; return }
     }
     if (G.k === 'drawer') {
       const d = t.clientX - G.x0, w = G.w, sgn = G.which === 'nav' ? 1 : -1;
@@ -154,10 +166,16 @@ const JCTL = window.JCTL = (() => {
       const sc = document.getElementById('scrim'); if (sc) sc.style.opacity = String(p);
     } else if (G.k === 'pull') { G.pull = Math.max(0, dy - 12); ringDraw(G.pull) }
   }
-  function onEnd() {
+  function onEnd(e) {
+    const t = e && e.changedTouches && e.changedTouches[0];
+    if (t && G.k === 'pull') { G.pull = Math.max(G.pull, t.clientY - G.y - 12) }
+    else if (t && G.k === 'wait' && G.top && t.clientY - G.y > 12 + PULL && t.clientY - G.y > 1.6 * Math.abs(t.clientX - G.x)) { G.k = 'pull'; G.pull = t.clientY - G.y - 12; ringShow() }   // a pull whose moves came late
+    else if (t && G.k === 'drawer') { onMove({ touches: [t] }) }
+    if (G.k) tr('end ' + G.k + ' pull=' + Math.round(G.pull || 0) + ' p=' + (G.p || 0).toFixed(2));
     if (G.k === 'drawer' || G.k === 'pull') gEnd(false);
     else G.k = null;
   }
+  const TR = []; function tr(s) { TR.push(Math.round(now()) + ' ' + s); if (TR.length > 40) TR.shift() }   // the last gestures (read by the tests)
   function gEnd(cancel) {
     const k = G.k; G.k = null;
     if (k === 'drawer') {
@@ -168,7 +186,8 @@ const JCTL = window.JCTL = (() => {
       B.classList.remove('jswipe');
       const was = G.which === 'nav' ? navOpen() : sideOpen();
       if (open !== was) {
-        if (open && G.kb) { REKB = true; kbHide() }                                      // as Obsidian: the keyboard goes while a panel is open
+        // as Obsidian: the keyboard goes while a panel is open (the writing lets go of the focus; it comes back on closing)
+        if (open && G.v && G.v.hasFocus) { REKB = G.kb ? ((typeof T !== 'undefined' && T.cur) || true) : false; try { G.v.contentDOM.blur() } catch (x) { } }
         if (G.which === 'nav') navShow(open); else sideShow(open);
       }
       LOG.push('swipe-' + G.which + '-' + (open ? 'open' : 'closed'));
@@ -181,7 +200,7 @@ const JCTL = window.JCTL = (() => {
   // a panel closed: the keyboard comes back if it was up when the swipe opened the panel
   function panelsWatch() {
     let was = navOpen() || sideOpen();
-    new MutationObserver(() => { const o = navOpen() || sideOpen(); if (was && !o && REKB) { REKB = false; const v = view(); if (v && writing()) setTimeout(kbShow, 60) } if (o && !was) tipOff(); was = o })
+    new MutationObserver(() => { const o = navOpen() || sideOpen(); if (was && !o && REKB) { const same = REKB === true || (typeof T !== 'undefined' && T.cur === REKB); REKB = false; const v = view(); if (v && writing() && same) setTimeout(kbShow, 60) } if (o && !was) tipOff(); was = o })
       .observe(B, { attributes: true, attributeFilter: ['class'] });
   }
 
@@ -246,6 +265,7 @@ const JCTL = window.JCTL = (() => {
   function cmdOpen() {
     if (!cmdEl) cmdMake(); if (typeof menuOff === 'function') menuOff(); tipOff();
     CMD.v = view(); cmdEl.classList.add('on'); const inp = cmdEl.querySelector('input'); inp.value = ''; cmdSel = 0; cmdDraw(); inp.focus(); LOG.push('cmd-open');
+    const h = H(); if (h.keyboard) setTimeout(() => { if (document.activeElement === inp) h.keyboard() }, 60);   // the phone's keyboard for it, also when opened by a pull
   }
   const CMD = { v: null };
   function cmdClose(back) { if (!cmdEl || !cmdEl.classList.contains('on')) return; cmdEl.classList.remove('on'); if (document.activeElement === cmdEl.querySelector('input')) document.activeElement.blur(); if (back && CMD.v && writing()) CMD.v.focus() }
@@ -270,6 +290,7 @@ const JCTL = window.JCTL = (() => {
     padEl.innerHTML = PADK.map(([k, lab, ic, , aria]) => `<button type="button" data-p="${k}" class="${['u', 'd', 'l', 'r'].includes(k) ? 'ar' : ''}${k === 'bs' ? ' bs' : ''}" aria-label="${esc(aria || lab)}">${k === 'bs' ? ICBS : ico(ic, ['u', 'd', 'l', 'r'].includes(k) ? 26 : 21)}${lab ? `<span>${esc(lab)}</span>` : ''}</button>`).join('');
     document.body.append(padEl);
     padEl.addEventListener('mousedown', e => e.preventDefault());
+    padEl.addEventListener('touchstart', e => { if (e.cancelable) e.preventDefault() }, { passive: false });   // no tap: the keyboard stays away
     padEl.addEventListener('contextmenu', e => e.preventDefault());
     padEl.addEventListener('pointerdown', e => {
       const b = e.target.closest('button'); if (!b) return; e.preventDefault(); padStop();
@@ -467,10 +488,10 @@ body.phone.jpad.k-journal #jpad,body.phone.jpad.k-note #jpad{display:grid}
     document.addEventListener('touchstart', onStart, { passive: true, capture: true });
     document.addEventListener('touchmove', onMove, { passive: true, capture: true });
     document.addEventListener('touchend', onEnd, { passive: true, capture: true });
-    document.addEventListener('touchcancel', () => { if (G.k === 'drawer' || G.k === 'pull') gEnd(true); G.k = null }, { passive: true, capture: true });
+    document.addEventListener('touchcancel', () => { tr('cancel ' + G.k); if (G.k === 'drawer') gEnd(true); else if (G.k === 'pull') gEnd(false); G.k = null }, { passive: true, capture: true });
     panelsWatch(); setHook(); backHook();
     // leaving the journal or a note for a page with no writing: the pad closes
     new MutationObserver(() => { if (PAD.on && !writing()) padClose(false) }).observe(B, { attributes: true, attributeFilter: ['class'] });
   }
-  return { init, LOG, kbUp, cmdOpen, cmdClose, padOpen, padClose, tbmOpen, runTool, commands, get pad() { return PAD.on }, clip: '' };
+  return { init, LOG, TR, kbUp, cmdOpen, cmdClose, padOpen, padClose, tbmOpen, runTool, commands, get pad() { return PAD.on }, clip: '' };
 })();
