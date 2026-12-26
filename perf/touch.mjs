@@ -106,6 +106,20 @@ if (await ev('return !!window.JCTL')) {
   a = await S(); await ev(`J.view.contentDOM.setAttribute('inputmode','none');return 1`); await sleep(1600); b = await S(); log('kb-inputmode-none', { before: a.ih, after: b.ih, hidden: b.ih > a.ih + 100, focus: b.focus });
   T = await targets(); if (T[1]) { await tapCss(T[1].x, T[1].y, 1600); const c = await S(); log('kb-inputmode-tap', { ih: c.ih, stillHidden: c.ih > 700, moved: c.head === T[1].p }) }
   await ev(`J.view.contentDOM.removeAttribute('inputmode');J.host.keyboard();return 1`); await sleep(1600); b = await S(); log('kb-inputmode-back', { ih: b.ih, up: b.ih < 700 });
+  // which taps bring the keyboard back after the phone hid it: a plain tap on the top bar; one whose touchend is cancelled;
+  // one whose touchstart is cancelled; a key of the open cursor pad
+  const hideNow = async () => { await ev('J.view.focus();J.host.keyboardHide();return 1'); await sleep(1500); return (await S()).ih };
+  const spot = await ev(`const t=document.querySelector('#tabs');const r=t.getBoundingClientRect();return{x:r.right-110,y:r.top+r.height/2}`);
+  let h0 = await hideNow(); await tapCss(spot.x, spot.y, 1500); log('tap-plain-after-hide', { hidden: h0, after: (await S()).ih });
+  await ev(`window.__te=e=>{if(e.cancelable)e.preventDefault()};document.getElementById('tabs').addEventListener('touchend',__te,{passive:false});return 1`);
+  h0 = await hideNow(); await tapCss(spot.x, spot.y, 1500); log('tap-touchend-cancelled', { hidden: h0, after: (await S()).ih });
+  await ev(`document.getElementById('tabs').removeEventListener('touchend',__te);document.getElementById('tabs').addEventListener('touchstart',__te,{passive:false});return 1`);
+  h0 = await hideNow(); await tapCss(spot.x, spot.y, 1500); log('tap-touchstart-cancelled', { hidden: h0, after: (await S()).ih });
+  await ev(`document.getElementById('tabs').removeEventListener('touchstart',__te);return 1`);
+  h0 = await hideNow(); await ev('JCTL.padOpen();return 1'); await sleep(1500); const hp = (await S()).ih;
+  { const r = await ev(`const b=document.querySelector('#jpad [data-p=r]');const r=b.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}`); await tapCss(r.x, r.y, 1500) }
+  log('pad-key-after-hide', { hidden: h0, padOpened: hp, afterKey: (await S()).ih }); await ev('JCTL.padClose(false);return 1');
+  T = await targets(); if (T[2]) await tapCss(T[2].x, T[2].y, 1800);
   a = await S();
   // the keyboard button: the keyboard goes, the cursor and focus stay; a tap on the text brings it back
   let k = await keyAt('#kb .kbpin'); await tapCss(k.x, k.y, 1600); b = await S();
