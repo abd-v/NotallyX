@@ -82,7 +82,7 @@ a = await S(); await swipeCss(340, a.ih * .5, 70, a.ih * .5, 250, 1500); b = awa
 await closeAll();
 // a swipe back closes an open panel (1.16.0)
 if (await ev('return !!window.JCTL')) {
-  await ev('navShow(true);return 1'); await sleep(700); a = await S(); await swipeCss(300, a.ih * .5, 40, a.ih * .5, 250, 1500); b = await S(); log('swipe-closes', { navBefore: a.nav, navAfter: b.nav });
+  await ev('navShow(true);return 1'); await sleep(700); a = await S(); await swipeCss(300, a.ih * .5, 40, a.ih * .5, 250, 1500); b = await S(); log('swipe-closes', { navBefore: a.nav, navAfter: b.nav, trace: await trace() });
   await closeAll();
 }
 // 8. taps on what is not plain text: a day's date, a section's name, a picture group, the earlier-paragraphs bar
@@ -133,8 +133,8 @@ if (await ev('return !!window.JCTL')) {
   const y0 = await ev(`return document.getElementById('col').getBoundingClientRect().top+60`);
   await swipeCss(200, y0, 200, y0 + 260, 700, 1600); b = await S();
   const cmd = await ev(`const c=document.getElementById('jcmd');return !!c&&c.classList.contains('on')`); log('pull-down', { open: cmd, scrolledFirst: a.top, ih: b.ih, side: a.side, nav: a.nav, trace: await trace() }); shot('commands');
-  if (cmd) { const items = await ev(`return document.querySelectorAll('#jcmd .jci').length`); adb('shell input text bold'); await sleep(900);
-    const first = await ev(`const e=document.querySelector('#jcmd .jci .jcn');return e&&e.textContent`); log('commands-type', { items, first });
+  if (cmd) { const items = await ev(`return document.querySelectorAll('#jcmd .jci').length`); const foc = await ev(`return document.activeElement===document.querySelector('#jcmd input')`); const len0 = await ev('return J.view.state.doc.length'); adb('shell input text bold'); await sleep(900);
+    const first = await ev(`const e=document.querySelector('#jcmd .jci .jcn');return e&&e.textContent`); log('commands-type', { items, first, boxHadFocus: foc, journalUnchanged: (await ev('return J.view.state.doc.length')) === len0, trace: await trace() });
     for (let i = 0; i < 3 && await ev(`return document.getElementById('jcmd').classList.contains('on')`); i++) { adb('shell input keyevent 4'); await sleep(900) }
     log('commands-back', { open: await ev(`return document.getElementById('jcmd').classList.contains('on')`) }) }
   // a long press on a word, then dragging on: more is chosen (Android's selection, with the page's sideways swipes in place)
