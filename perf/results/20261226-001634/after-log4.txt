@@ -1,0 +1,15 @@
+--------- beginning of system
+12-26 00:15:08.108 W/ActivityTaskManager(  521): callingPackage for (uid=2000, pid=7967) has no WPC
+12-26 00:15:08.118 I/ActivityTaskManager(  521): START u0 {flg=0x10000000 cmp=com.abdulrahman.journal/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-26 00:15:08.418 W/ActivityTaskManager(  521): takeTaskSnapshot: taskId=20 not found or not visible
+--------- beginning of main
+12-26 00:15:08.707 I/JournalPerf( 7970): create 156
+12-26 00:15:09.127 I/JournalPerf( 7970): web 575
+12-26 00:15:09.418 I/ActivityTaskManager(  521): Displayed com.abdulrahman.journal/.MainActivity for user 0: +1s305ms
+12-26 00:15:10.093 I/JournalPerf( 7970): keyboard-asked 1542
+12-26 00:15:10.849 I/JournalPerf( 7970): load-asked 2298
+12-26 00:15:10.920 I/JournalPerf( 7970): load-done 2369
+12-26 00:15:12.400 I/JournalPerf( 7970): shown 3849
+12-26 00:15:12.401 I/JournalPerf( 7970): page 3850
+12-26 00:15:12.402 I/ActivityTaskManager(  521): Fully drawn com.abdulrahman.journal/.MainActivity: +4s292ms
+12-26 00:15:13.487 I/JournalPerf( 7970): ready 4936

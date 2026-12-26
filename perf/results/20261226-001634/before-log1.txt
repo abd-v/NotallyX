@@ -1,0 +1,7 @@
+--------- beginning of system
+12-26 00:11:59.658 W/ActivityTaskManager(  521): callingPackage for (uid=2000, pid=4687) has no WPC
+12-26 00:11:59.698 I/ActivityTaskManager(  521): START u0 {flg=0x10000000 cmp=com.abdulrahman.journal/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+--------- beginning of main
+12-26 00:12:00.926 I/JournalPerf( 4698): create 188
+12-26 00:12:02.160 I/ActivityTaskManager(  521): Displayed com.abdulrahman.journal/.MainActivity for user 0: +2s499ms
+12-26 00:12:05.240 I/JournalPerf( 4698): shown 4502
