@@ -10,7 +10,7 @@ adb shell settings put global hide_error_dialogs 1
 adb push journal /data/local/tmp/journal > /dev/null; adb shell chmod -R 755 /data/local/tmp/journal
 look() { (cd tools && timeout 120 node $P/quick.mjs $PKG "$@") >> $OUT/$L-quick.txt 2>&1; }
 shot() { adb exec-out screencap -p > $OUT/$L-$1.png 2>/dev/null; }
-prefs() { adb shell "run-as $PKG sh -c 'cat shared_prefs/quick.xml 2>/dev/null'" | head -c 1500 > $OUT/$L-$1.xml; }
+prefs() { adb shell "run-as $PKG sh -c 'cat shared_prefs/quick.xml 2>/dev/null'" > $OUT/$L-$1.xml; }
 cold() { adb shell am force-stop $PKG; adb shell input keyevent 3; sleep 3; adb logcat -c; }
 for a in b*.apk; do
   L=$(basename $a .apk); echo "$L = $(cat $L.ref)" >> $OUT/builds.txt
@@ -23,16 +23,17 @@ for a in b*.apk; do
   # (A) from cold, typed into at once
   cold
   adb shell "screenrecord --time-limit 9 --size 540x1200 --bit-rate 6000000 /sdcard/q.mp4" & REC=$!; sleep 1.2
-  adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 0.6; shot A1-early
-  adb shell input text "quick%stest%sone"; sleep 0.4; shot A2-typed
-  sleep 5; shot A3-later
+  adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 0.6
+  adb shell input text "quick%stest%sone"; sleep 2; shot A2-typed
+  sleep 3.5; shot A3-later
   adb shell input text "%stwo"; sleep 1.5; shot A4-after
   wait $REC; adb pull /sdcard/q.mp4 $OUT/$L-A.mp4 > /dev/null 2>&1
   adb logcat -d -v time -s JournalPerf:I ImeTracker:I > $OUT/$L-A-log.txt
   look A "quick test one two" "quick test one"
-  # (B) typed into and left at once (before the page took over); opened again
+  # (B) typed into, left and the app killed at once (maybe before the page took over or saved); opened again
   adb shell input keyevent 3; sleep 3; cold
-  adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 0.5; adb shell input text "kept%sacross"; adb shell input keyevent 3; sleep 2.5
+  adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 2.5; adb shell input text "kept%sacross"; sleep 0.3
+  adb shell input keyevent 3; sleep 0.15; adb shell am force-stop $PKG
   prefs B-left; adb logcat -d -v time -s JournalPerf:I > $OUT/$L-B1-log.txt
   cold; adb shell am start -W -n $PKG/.MainActivity > /dev/null; sleep 10; shot B2-again
   adb logcat -d -v time -s JournalPerf:I > $OUT/$L-B2-log.txt
