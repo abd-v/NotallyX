@@ -410,8 +410,9 @@ everything the page has is there once it takes over, typically within a second.
   journal is still the same (checked with the text around it); if it changed meanwhile (a sync from the PC), what was typed is
   added where you left off and a note says so. Handing the same text over again changes nothing, so nothing is added twice. The
   kept copy is let go of only after the page's save of it is written.
-- **The handover** happens in a pause of typing (0.22 s, at most 3 s of following the box); a key that reached the box during
-  the switch is passed on to the page. If the page does not answer (it should in well under a second), it is shown as it is
+- **The handover** happens in a pause of typing (0.45 s; if you keep typing, after at most 5 s). A key that reached the box
+  during the switch is passed on to the page; Android can drop a key pressed in the very moment the keyboard moves to the page
+  (a few hundredths of a second), which is why the switch waits for a pause. If the page does not answer (it should in well under a second), it is shown as it is
   after 6 s (or 15 s if it never says it is ready) and what was typed is kept for the next opening, saying so.
 - **Settings › Opening times** shows the new steps: Text shown (the box on the screen), First key, and Editor took over.
 

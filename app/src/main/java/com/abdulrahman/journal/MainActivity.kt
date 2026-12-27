@@ -118,7 +118,10 @@ class MainActivity : Activity() {
         private const val MIC = 7
         private val BAR = Color.rgb(0x26, 0x26, 0x26)
         private const val KB_WAIT = 650L // the longest the splash waits for the keyboard (1.14.0)
-        private const val QUICK_PAUSE = 220L // 1.18.0: the quick box is let go of in a pause in typing at least this long
+        // 1.18.0: the quick box is let go of in a pause in typing at least this long (a key the keyboard sends in the moment
+        // the page takes the keyboard can be dropped by Android, so it is done where a key is least likely), at most this late
+        private const val QUICK_PAUSE = 450L
+        private const val QUICK_FOLLOW = 5000L
         // 1.17.0: the threads that write the journal and do sync's work in the shared folder (one each, for the whole app)
         private val SAVER = java.util.concurrent.Executors.newSingleThreadExecutor()
         private val SYNCER = java.util.concurrent.Executors.newSingleThreadExecutor()
@@ -534,10 +537,10 @@ class MainActivity : Activity() {
         q.given(at)
         if (q.changedSinceSent()) { qlog("changed ${q.changeInfo()}"); quickSend(); return }
         if (!saidReady) return // taken at the page's boot: the box goes once the page is drawn (ready(), [quickBegin])
-        // a pause in typing before the page takes the keyboard (at most 3 s of following the box)
+        // a pause in typing before the page takes the keyboard (at most 5 s of following the box)
         val now = android.os.SystemClock.uptimeMillis()
         val quiet = now - q.lastChange
-        if (quiet < QUICK_PAUSE && now - q.since < 3000) {
+        if (quiet < QUICK_PAUSE && now - q.since < QUICK_FOLLOW) {
             qlog("wait quiet=$quiet")
             web.postDelayed({ if (quick === q) { if (q.changedSinceSent()) quickSend() else quickAcked(q.seq, true, at) } }, QUICK_PAUSE - quiet)
             return
