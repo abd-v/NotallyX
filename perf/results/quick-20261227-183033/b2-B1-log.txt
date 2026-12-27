@@ -1,0 +1,38 @@
+--------- beginning of main
+12-27 18:28:33.130 I/JournalPerf( 9042): create 209
+12-27 18:28:34.110 I/JournalPerf( 9042): quick 1189
+12-27 18:28:34.387 I/JournalPerf( 9042): web 1466
+12-27 18:28:35.032 I/JournalPerf( 9042): keyboard-up 2111
+12-27 18:28:35.323 I/JournalPerf( 9042): load-asked 2402
+12-27 18:28:35.330 I/JournalPerf( 9042): load-done 2409
+12-27 18:28:35.400 I/JournalPerf( 9042): typed 2479
+12-27 18:28:35.697 I/JournalQuick( 9042): take 1
+12-27 18:28:35.900 I/JournalQuick( 9042): ack 1/1 true at=1727
+12-27 18:28:36.043 I/JournalQuick( 9042): take 2
+12-27 18:28:38.637 I/JournalQuick( 9042): ack 2/2 true at=1727
+12-27 18:28:38.644 I/JournalQuick( 9042): changed len 754->755 same=false sel 754,754->755,755
+12-27 18:28:38.645 I/JournalQuick( 9042): send 3
+12-27 18:28:38.711 I/JournalPerf( 9042): ready 5790
+12-27 18:28:38.711 I/JournalQuick( 9042): begin acks=2 changed=true quiet=14
+12-27 18:28:38.711 I/JournalQuick( 9042): send 4
+12-27 18:28:38.715 I/JournalPerf( 9042): page 5794
+12-27 18:28:38.822 I/JournalQuick( 9042): ack 3/4 true at=1727
+12-27 18:28:38.850 I/JournalQuick( 9042): ack 4/4 true at=1727
+12-27 18:28:38.852 I/JournalQuick( 9042): wait quiet=155
+12-27 18:28:39.292 I/JournalQuick( 9042): send 5
+12-27 18:28:39.379 I/JournalQuick( 9042): ack 5/5 true at=1727
+12-27 18:28:39.385 I/JournalQuick( 9042): changed len 758->759 same=false sel 758,758->759,759
+12-27 18:28:39.385 I/JournalQuick( 9042): send 6
+12-27 18:28:39.640 I/JournalQuick( 9042): ack 6/6 true at=1727
+12-27 18:28:39.644 I/JournalQuick( 9042): changed len 759->760 same=false sel 759,759->760,760
+12-27 18:28:39.647 I/JournalQuick( 9042): send 7
+12-27 18:28:39.855 I/JournalQuick( 9042): ack 7/7 true at=1727
+12-27 18:28:39.869 I/JournalQuick( 9042): changed len 760->761 same=false sel 760,760->761,761
+12-27 18:28:39.878 I/JournalQuick( 9042): send 8
+12-27 18:28:39.923 I/JournalQuick( 9042): ack 8/8 true at=1727
+12-27 18:28:39.931 I/JournalQuick( 9042): wait quiet=97
+12-27 18:28:40.285 I/JournalQuick( 9042): send 9
+12-27 18:28:40.319 I/JournalQuick( 9042): ack 9/9 true at=1727
+12-27 18:28:40.324 I/JournalQuick( 9042): wait quiet=282
+12-27 18:28:40.530 I/JournalQuick( 9042): ack 9/9 true at=1727
+12-27 18:28:40.539 I/JournalPerf( 9042): handover 7618

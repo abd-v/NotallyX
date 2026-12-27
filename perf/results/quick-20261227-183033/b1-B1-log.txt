@@ -1,0 +1,32 @@
+--------- beginning of main
+12-27 18:25:47.317 I/JournalPerf( 6542): create 241
+12-27 18:25:48.398 I/JournalPerf( 6542): quick 1321
+12-27 18:25:48.497 I/JournalPerf( 6542): web 1420
+12-27 18:25:49.506 I/JournalPerf( 6542): keyboard-up 2429
+12-27 18:25:49.906 I/JournalPerf( 6542): typed 2830
+12-27 18:25:50.141 I/JournalPerf( 6542): load-asked 3065
+12-27 18:25:50.142 I/JournalPerf( 6542): load-done 3065
+12-27 18:25:50.745 I/JournalQuick( 6542): take 1
+12-27 18:25:51.092 I/JournalQuick( 6542): ack 1/1 true at=1727
+12-27 18:25:51.096 I/JournalQuick( 6542): changed len 754->756 same=false sel 754,754->756,756
+12-27 18:25:51.097 I/JournalQuick( 6542): send 2
+12-27 18:25:51.560 I/JournalQuick( 6542): take 3
+12-27 18:25:54.201 I/JournalQuick( 6542): ack 2/3 true at=1727
+12-27 18:25:54.214 I/JournalQuick( 6542): ack 3/3 true at=1727
+12-27 18:25:54.257 I/JournalPerf( 6542): ready 7180
+12-27 18:25:54.257 I/JournalQuick( 6542): begin acks=3 changed=true quiet=5
+12-27 18:25:54.258 I/JournalQuick( 6542): send 4
+12-27 18:25:54.414 I/JournalPerf( 6542): page 7337
+12-27 18:25:54.417 I/JournalQuick( 6542): ack 4/4 true at=1727
+12-27 18:25:54.421 I/JournalQuick( 6542): wait quiet=168
+12-27 18:25:54.821 I/JournalQuick( 6542): send 5
+12-27 18:25:54.924 I/JournalQuick( 6542): ack 5/5 true at=1727
+12-27 18:25:54.927 I/JournalQuick( 6542): changed len 760->761 same=false sel 760,760->761,761
+12-27 18:25:54.927 I/JournalQuick( 6542): send 6
+12-27 18:25:55.139 I/JournalQuick( 6542): ack 6/6 true at=1727
+12-27 18:25:55.141 I/JournalQuick( 6542): changed len 761->762 same=false sel 761,761->762,762
+12-27 18:25:55.142 I/JournalQuick( 6542): send 7
+12-27 18:25:55.174 I/JournalQuick( 6542): ack 7/7 true at=1727
+12-27 18:25:55.176 I/JournalQuick( 6542): wait quiet=187
+12-27 18:25:55.442 I/JournalQuick( 6542): ack 7/7 true at=1727
+12-27 18:25:55.443 I/JournalPerf( 6542): handover 8366
