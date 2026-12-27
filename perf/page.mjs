@@ -18,9 +18,12 @@ const r = await ev(`(async () => {
   for (let i = 0; i < 30; i++) { const a = performance.now(); key(); out.push(performance.now() - a) }
   for (let i = 0; i < 20; i++) { await new Promise(r => setTimeout(r, 60)); const a = performance.now(); key(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); fr.push(performance.now() - a) }
   for (let i = 0; i < 30; i++) { const a = performance.now(), h = v.state.selection.main.head; v.dispatch({ selection: { anchor: Math.max(0, h - 1 - (i % 5)) } }); mv.push(performance.now() - a) }
+  // how long the page waits when it saves the whole journal (1.17.0 answers at once and writes on the phone's own thread)
+  const sv = []; for (let i = 0; i < 6; i++) { const t = v.state.doc.toString(); const a = performance.now(); try { await J.host.save(t) } catch (x) { } sv.push(performance.now() - a); await new Promise(r => setTimeout(r, 400)) }
+  const timings = J.host.timingsList ? J.host.timingsList() : null;
   const s = a => a.sort((x, y) => x - y), q = (a, p) => +s(a)[Math.min(a.length - 1, Math.floor(a.length * p))].toFixed(1);
   return { docKB: Math.round(v.state.doc.length / 1024), keyWorkMedian: q(out, .5), keyWorkP90: q(out, .9), keyToSecondFrameMedian: q(fr, .5), keyToSecondFrameP90: q(fr, .9),
-    moveWorkMedian: q(mv, .5), domContentLoaded: Math.round(nav.domContentLoadedEventEnd || 0), load: Math.round(nav.loadEventEnd || 0), paint, ua: navigator.userAgent };
+    moveWorkMedian: q(mv, .5), saveWaitMedian: q(sv, .5), saveWaitMax: q(sv, 1), timings, domContentLoaded: Math.round(nav.domContentLoadedEventEnd || 0), load: Math.round(nav.loadEventEnd || 0), paint, ua: navigator.userAgent };
 })()`);
 console.log(JSON.stringify(r));
 ws.close(); process.exit(0);
