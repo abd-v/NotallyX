@@ -88,7 +88,9 @@ a = await S(); await swipeCss(340, a.ih * .5, 70, a.ih * .5, 250, 1500); b = awa
 await closeAll();
 // a swipe back closes an open panel (1.16.0)
 if (await ev('return !!window.JCTL')) {
-  await ev('navShow(true);return 1'); await sleep(700); a = await S(); await swipeCss(300, a.ih * .5, 40, a.ih * .5, 250, 1500); b = await S(); log('swipe-closes', { navBefore: a.nav, navAfter: b.nav, trace: await trace() });
+  // (the panel puts the keyboard down; the swipe waits until it is down, so the page is not resized under the finger)
+  await ev('navShow(true);return 1'); await sleep(700); a = await S(); for (let k = 0; k < 10; k++) { await sleep(300); const c = await S(); if (c.ih === a.ih) break; a = c }
+  await swipeCss(300, a.ih * .5, 40, a.ih * .5, 250, 1500); b = await S(); log('swipe-closes', { navBefore: a.nav, navAfter: b.nav, trace: await trace() });
   await closeAll();
 }
 // 8. taps on what is not plain text: a day's date, a section's name, a picture group, the earlier-paragraphs bar
