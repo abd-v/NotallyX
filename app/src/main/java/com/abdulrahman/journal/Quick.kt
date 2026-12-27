@@ -52,6 +52,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
     private var sentB = -1
     var lastChange = 0L
     var since = 0L // when the handover began
+    var acks = 0 // the page's answers that it has the text
     var active = true
     private val prefs = act.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     private val look = snap.optJSONObject("look") ?: JSONObject()
@@ -178,7 +179,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
         seq++
         val t = edit.text.toString()
         sentText = t; sentA = edit.selectionStart; sentB = edit.selectionEnd
-        val o = JSONObject(snap, arrayOf("mode", "from", "orig", "pre", "post")).put("text", t).put("sel", JSONArray().put(maxOf(0, sentA)).put(maxOf(0, sentB))).put("seq", seq)
+        val o = JSONObject(snap, arrayOf("mode", "from", "orig", "pre", "post", "given")).put("text", t).put("sel", JSONArray().put(maxOf(0, sentA)).put(maxOf(0, sentB))).put("seq", seq)
         if (!o.has("orig")) o.put("orig", "")
         return o.toString()
     }
@@ -207,8 +208,8 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
         val raw = prefs.getString("pending", null) ?: return
         try {
             val o = JSONObject(raw)
-            if (o.optString("text") != edit.text.toString()) return
-            if (at >= 0 && o.optString("mode") != "region") o.put("mode", "region").put("from", at).put("orig", "")
+            if (o.optString("text") != edit.text.toString() || o.has("given")) return
+            o.put("given", at)
             prefs.edit().putString("pending", o.toString()).apply()
         } catch (e: Exception) { }
     }

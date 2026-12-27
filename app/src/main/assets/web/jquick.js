@@ -114,6 +114,8 @@
       return { from: v.state.selection.main.head, len: 0, only: o.orig };   // changed meanwhile: only what was typed, where the cursor is
     }
     if (!o.text) return null;   // a new day or an empty place, nothing typed yet: the page stays as it opened
+    // given to the page by an opening that was left before it finished: if it is in the journal already, nothing is added
+    if (o.given != null && o.given >= 0 && o.text.length >= 6) { const s = D.toString(), i = s.indexOf(o.text); if (i >= 0 && s.indexOf(o.text, i + 1) < 0) return { from: i, len: o.text.length } }
     if (o.mode === 'new') dayGo('');
     return { from: v.state.selection.main.head, len: 0 };
   }

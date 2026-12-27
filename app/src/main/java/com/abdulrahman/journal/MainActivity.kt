@@ -82,6 +82,8 @@ class MainActivity : Activity() {
     private var quickKbSeen = false
     private var quickImeSeen = false
     private var quickHanded = 0L // when the page took over from the quick box (0: not in this run)
+    private var quickDrawn = false // the quick box's first frame is drawn and on its way to the screen
+    private var quickWebAsked = false // the page's WebView is started (once)
     private val webOn get() = this::web.isInitialized
     /** 1.15.0: the journal read, and the page's answer made, on a thread of its own while the WebView starts; the page's first
      *  ask (load) takes it if the files have not changed since. The key is the journal's and the canvas's times and sizes. */
@@ -234,10 +236,16 @@ class MainActivity : Activity() {
             setContentView(root)
             fitBars(root)
             q.edit.requestFocus()
+            // the WebView is made (≈0.15 s of this thread on a phone) once the box is drawn and the window has the focus, so
+            // neither the box's showing nor the keyboard's coming up waits for it ([quickWeb]); at most 0.4 s after the box
             android.view.Choreographer.getInstance().postFrameCallback {
-                perf("quick")
-                root.post { makeWeb(root); loadWeb() }
+                if (Build.VERSION.SDK_INT >= 29) {
+                    root.viewTreeObserver.registerFrameCommitCallback { perf("quick"); quickDrawn = true; quickWeb(false) }
+                } else root.post { perf("quick"); quickDrawn = true; quickWeb(false) }
+                root.postDelayed({ quickWeb(true) }, 400)
             }
+            // the page never said it was ready (it should in about a second): it is shown as it is, what was typed kept
+            root.postDelayed({ if (quick === q && !saidReady) quickFinish(q, keep = true) }, 15000)
         } else {
             makeWeb(root)
             setContentView(root)
@@ -269,6 +277,15 @@ class MainActivity : Activity() {
         }
     }
 
+    /** The quick opening's page started: after the box's first frame and the window's focus (the keyboard asked for), or [now]. */
+    private fun quickWeb(now: Boolean) {
+        if (quickWebAsked) return
+        if (!now && !(quickDrawn && hasWindowFocus())) return
+        val root = quickRoot ?: return
+        quickWebAsked = true
+        root.postDelayed({ makeWeb(root); loadWeb() }, if (now) 0L else 16L)
+    }
+
     /** The page's WebView, under anything already on [root] (1.18.0: made after the quick opening's box is drawn). */
     private fun makeWeb(root: FrameLayout) {
         web = JWeb(this)
@@ -290,6 +307,9 @@ class MainActivity : Activity() {
             displayZoomControls = false
             textZoom = 100
             setSupportMultipleWindows(false)
+            // 1.18.0: given the focus (the quick box's handover, the keyboard's), the page's own cursor keeps it; by default a
+            // WebView out of touch mode (a key typed on a hardware keyboard) moves it to the page's first button
+            setNeedInitialFocus(false)
         }
         web.isVerticalScrollBarEnabled = false
         web.overScrollMode = View.OVER_SCROLL_NEVER
@@ -458,6 +478,7 @@ class MainActivity : Activity() {
         if (hasFocus) clipTell()
         if (hasFocus && kbWanted) showKeyboard()
         if (hasFocus) quick?.let { q -> if (q.active) quickKeyboard(q) }
+        if (hasFocus && quick != null) quickWeb(false)
     }
 
     /* ---------- 1.18.0: the quick opening's handover ---------- */
@@ -475,11 +496,14 @@ class MainActivity : Activity() {
         val q = quick ?: return
         if (q.since == 0L) q.since = android.os.SystemClock.uptimeMillis()
         quickSend()
+        // no answer from the page (it should take a moment): the page is let have the keyboard, what was typed is kept
+        web.postDelayed({ if (quick === q && q.acks == 0) quickAcked(q.seq, false, -1) }, 6000)
     }
 
     private fun quickSend() {
         val q = quick ?: return
-        if (!webOn || !pageReady) return
+        // the page has said ready(): it can be spoken to (its load event, [pageReady], may come later than that)
+        if (!webOn || !saidReady) return
         val st = q.state()
         web.evaluateJavascript("window.jQuick?jQuick($st):JournalAndroid.quickAck(${q.seq},false,-1)", null)
     }
@@ -494,6 +518,7 @@ class MainActivity : Activity() {
 
     private fun quickAcked(seq: Int, ok: Boolean, at: Int) {
         val q = quick ?: return
+        if (ok) q.acks++
         if (seq != q.seq) return
         if (!ok) {
             // the page could not take it: the box stays, and what is typed is kept for the next opening
@@ -521,7 +546,7 @@ class MainActivity : Activity() {
         perf("handover")
         if (!keep) quickHanded = android.os.SystemClock.uptimeMillis()
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
-        showKeyboard()
+        if (webOn) showKeyboard()
         q.edit.isFocusable = false
         // what was typed stays kept until the page has saved it and kept the next opening's part (quickKeep)
         try { reportFullyDrawn() } catch (e: Exception) { }
@@ -1134,7 +1159,8 @@ class MainActivity : Activity() {
         @JavascriptInterface fun quickKeep(json: String) = runOnUiThread {
             Quick.keepSnap(this@MainActivity, json)
             // the page took over from the box in this run and has saved since: what was typed there need not be kept
-            if (quick == null && quickHanded != 0L) Quick.clearPending(this@MainActivity)
+            // (cleared on the save thread, after the page's last save is written: one is always asked for before this)
+            if (quick == null && quickHanded != 0L) { val c = applicationContext; SAVER.execute { Quick.clearPending(c) } }
         }
 
         /** 1.18.0: the page has put the quick box's text in the journal (or could not: [ok] false). */
