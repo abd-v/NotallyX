@@ -22,13 +22,14 @@ for a in b*.apk; do
   adb shell input keyevent 3; sleep 3; prefs prefs0
   # (A) from cold, typed into at once
   cold
-  adb shell "screenrecord --time-limit 9 --size 540x1200 --bit-rate 6000000 /sdcard/q.mp4" & REC=$!; sleep 1.2
+  adb shell "screenrecord --time-limit 16 --size 540x1200 --bit-rate 6000000 /sdcard/q.mp4" & REC=$!; sleep 1.2
   adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 0.6
   adb shell input text "quick%stest%sone"; sleep 2; shot A2-typed
-  sleep 3.5; shot A3-later
+  # typed into again once the page has taken over (1.18.0; 1.17.0 has no handover: after 12 s)
+  for i in $(seq 1 24); do adb logcat -d -s JournalPerf:I | grep -q " handover " && break; sleep 0.5; done; sleep 1; shot A3-later
   adb shell input text "%stwo"; sleep 1.5; shot A4-after
-  wait $REC; adb pull /sdcard/q.mp4 $OUT/$L-A.mp4 > /dev/null 2>&1
   adb logcat -d -v time -s JournalPerf:I ImeTracker:I > $OUT/$L-A-log.txt
+  wait $REC; adb pull /sdcard/q.mp4 $OUT/$L-A.mp4 > /dev/null 2>&1
   look A "quick test one two" "quick test one"
   # (B) typed into, left and the app killed at once (maybe before the page took over or saved); opened again
   adb shell input keyevent 3; sleep 3; cold
