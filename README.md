@@ -337,3 +337,41 @@ How it is kept: `assets/web/jctl.js` (all of the above; the page calls `JCTL.ini
 page by `tools/ctl_patch.py`; `MainActivity.kt` `keyboardHide`, `copyText`, `pasteText`; `jhost-android.js`. Tests in the PC
 source: `test/ctl/ui.mjs` (Chrome as a phone, 88 checks), and the earlier suites. On an Android emulator
 (`journal-perf` branch, `.github/workflows/journal-touch.yml`, `perf/touch.mjs`): on Android 14 (Pixel 6 profile) with a made-up journal, against 1.15.1. Seen working there: a tap puts the cursor on the letter tapped and Undo on the bar works (as in 1.15.1); a sideways swipe opens the files or the calendar and leaves the cursor and the scroll where they were (1.15.1 opened nothing, and its swipe moved the cursor and scrolled the journal); a swipe back closes; the keyboard button puts the keyboard down with the cursor kept and brings it back; a tool on the bar leaves a hidden keyboard down; a finger along the bar scrolls it; a tap on the text brings the keyboard back on the letter tapped; the cursor pad takes the keyboard's place, its arrows move the cursor, Copy and Paste go through the phone's clipboard, Back closes it and Keyboard brings the keyboard back; pulling down at the top opens the commands and typing goes into their box (the journal unchanged), Back closes them; a long press chooses a word and dragging on chooses more. Android 13 and later show their own "copied" preview over the bottom left for a few seconds after a copy and it takes taps there, so Copy, Cut and Paste are not on the pad's bottom row. Not tried on a real phone.
+
+## Less freezing while writing and syncing, Clipboard links, opening times (1.17.0)
+
+Asked for: "Theres still lag overall, especially in the start. Polish and fix everything", then "when you press the copyboard
+links, they open, you don't have to go through the menu".
+
+- **Saving**: half a second after you stop typing, the page handed the whole journal to the phone and *waited* while it was
+  written, a daily copy made and the file flushed to the disk (`fd.sync()`); the page could not draw or take keys meanwhile.
+  The phone now writes it on a thread of its own (`MainActivity.saveLatest`, one thread for the app) and answers at once; if
+  writes queue up only the latest text is written. Anything that reads the files (every other bridge call, export, import,
+  leaving the app) first waits, at most 3 s, for a write still going. A failed write says "Not saved: …" and the next save
+  writes it again.
+- **Sync with the PC**: every 2.5 s, sync's reads and writes in the shared folder (Android's document provider) were done on the
+  page's own thread, so the page froze while the folder was read and written. They now run on a thread of the phone's
+  (`syncLater`; the page hears back through `jHostDone`). Each look also turned the whole journal into JSON twice only to
+  see that nothing had changed; it now compares the texts directly (with a made-up 871 KB journal in Chrome, CPU slowed 6x:
+  a look with nothing new 32 ms → 16 ms; after a typed word 117 ms → 100 ms).
+- **Typing**: each key re-read the whole journal to find picture lines (`jmedia.js`'s list of groups); the list is now
+  carried from one change to the next and only the changed lines are read again (400 random edits compared with a full read:
+  the same). The page's work for a key, Chrome with the CPU slowed 6x, made-up 871 KB journal, median of 80 keys over 3 runs:
+  39 ms → 30 ms (90th percentile 58 → 42 ms).
+- **Opening**: KaTeX's styles are asked for with KaTeX (the page waited for them before running anything), and sync
+  (`jsync.js`) starts once the journal is in place instead of before the first frame. In Chrome (6x) the journal is in place
+  at about the same time as 1.16.0 (≈1.2 s, within the noise); what is left there is the editor itself. A real phone may
+  differ, hence:
+- **Settings › Opening times**: each of the last 8 openings' steps (the app started, the WebView, the page's code, the journal
+  read, the editor, the cursor placed, in place, shown, the keyboard), in seconds from the tap, with the journal's size,
+  Android's and the WebView's versions and how long the last save took. No journal text is in them, so a screenshot can show
+  what is slow on a given phone. Kept in the app's own settings (`timings`), from `perf()` and the page's marks (`jfast.js`).
+- **Clipboard page**: a tap on a link in a copy opens it (links are underlined); a tap anywhere else on the card still copies
+  it, and the ⋮ menu and long press keep everything they had.
+
+How it is kept: `tools/fast_patch.py` (run once on 1.16.0's page: KaTeX's styles, sync and `jfast.js` loaded later, the
+page's step marks, the Clipboard link tap), `jfast.js`, `jmedia.js` (`scanMoved`), `jsync.js` (`docText`, `sameAs`; the same
+file goes to the PC source), `jhost-android.js` (`jSaveFailed`, `later`), `MainActivity.kt` (`SAVER`, `SYNCER`,
+`flushSaves`, `syncLater`, `keepTimings`), `Sync.kt` (its folder ids kept safe across threads). Tests in the PC source:
+`test/fast/host.mjs` (28 checks with a fake phone: saves answered at once and a failed one written again, sync answered later,
+the link tap, the opening times), `test/fast/scan.mjs`, and every earlier suite (all pass).

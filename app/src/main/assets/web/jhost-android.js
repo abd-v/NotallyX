@@ -34,6 +34,29 @@
     importFile: () => { try { localStorage.removeItem('journal.snap') } catch (x) {} A.importFile() },
     log: (msg) => { try { A.log(String(msg)) } catch (x) {} },
   };
+  // 1.17.0: the phone writes the journal on a thread of its own and answers at once (the page waited for each write and
+  // its flush to the disk); a write that fails says so here, and the next save writes it again
+  window.jSaveFailed = (m) => { try { J.saved = null } catch (x) {} try { toast('Not saved: ' + m) } catch (x) {} };
+  // 1.17.0: the opening's steps, for Settings › Opening times (jfast.js)
+  if (A.timings) Object.assign(window.jHost, {
+    timings: (json) => { try { A.timings(String(json)) } catch (x) {} },
+    timingsList: () => { try { return String(A.timingsList() || '[]') } catch (x) { return '[]' } },
+  });
+  // 1.17.0: sync's reads and writes in the shared folder are done on a thread of the phone's, which says when (jHostDone):
+  // done on the page's own, they held it (typing, scrolling) while the folder was read and written
+  const waits = new Map(); let wid = 0;
+  window.jHostDone = (id) => {
+    const w = waits.get(id); if (!w) return; waits.delete(id);
+    let r; try { r = JSON.parse(A.laterTake(id)) } catch (x) { w.rej(x); return }
+    if (r.ok) w.res(r.v); else w.rej(new Error(r.e || 'it did not work'));
+  };
+  const later = (name, old, ...args) => {
+    if (!A.syncLater) return call(old, ...args);
+    return new Promise((res, rej) => {
+      const id = ++wid; waits.set(id, { res, rej });
+      try { A.syncLater(id, name, String(args[0] == null ? '' : args[0]), String(args[1] == null ? '' : args[1])) } catch (x) { waits.delete(id); rej(x) }
+    });
+  };
   // 1.11.0: the keyboard up for the cursor (opening where you go on writing)
   if (A.keyboard) window.jHost.keyboard = () => { try { A.keyboard() } catch (x) {} };
   // 1.13.0: the journal is in place; the phone's opening cover (its splash) fades into it
@@ -59,12 +82,12 @@
       pick: () => new Promise((res) => { picked = res; A.syncPick() }),
       on: () => window.jHost.sync.pick(),
       off: () => call('syncOff'),
-      ls: (dir) => call('syncLs', String(dir || '')),
-      read: (name) => call('syncRead', String(name)),
-      write: (name, text) => call('syncWrite', String(name), String(text)),
-      put: (path, name) => call('syncPut', String(path), String(name)),
-      take: (name, path) => call('syncTake', String(name), String(path)),
-      del: (name) => call('syncDel', String(name)),
+      ls: (dir) => later('ls', 'syncLs', String(dir || '')),
+      read: (name) => later('read', 'syncRead', String(name)),
+      write: (name, text) => later('write', 'syncWrite', String(name), String(text)),
+      put: (path, name) => later('put', 'syncPut', String(path), String(name)),
+      take: (name, path) => later('take', 'syncTake', String(name), String(path)),
+      del: (name) => later('del', 'syncDel', String(name)),
     };
   }
   // a transcript's audio, played by the phone (AuService.kt): on with the screen off and in other apps; it tells the page

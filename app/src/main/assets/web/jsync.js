@@ -156,11 +156,14 @@ const JSY = (() => {
   const skip = p => p.split('/').some(s => s.startsWith('.'));
   const myName = () => `${SY.info.label}-${SY.info.id}.jsync`;
   const norm = s => String(s == null ? '' : s).replace(/\r\n?/g, '\n');
+  // 1.17.0 (phone) / the next PC build: a document's text, made once for each state of it (each look asked for the whole
+  // journal's text three or four times)
+  const DS = new WeakMap(), docText = v => { const D = v.state.doc; let s = DS.get(D); if (s === undefined) { s = D.toString(); DS.set(D, s) } return s };
 
   async function textOf(f) {
     const p = f.p;
-    if (p === JMD) return J.view.state.doc.toString();
-    const t = T.list.find(x => x.path === p && x.view); if (t) return t.view.state.doc.toString();
+    if (p === JMD) return docText(J.view);
+    const t = T.list.find(x => x.path === p && x.view); if (t) return docText(t.view);
     if (CV.path === p && CV.loaded) return CV.saved;
     const o = CVS.get(p); if (o && o.loaded) return o.saved;
     const c = SY.cache.get(p); if (c && f.m && c.m === f.m) return c.t;
@@ -178,7 +181,7 @@ const JSY = (() => {
       const a = f.p.split('/'); for (let i = 1; i < a.length; i++) dirs.add(a.slice(0, i).join('/'));
     }
     for (const f of files) if (f.d && !files.some(g => g.p.startsWith(f.p + '/'))) dirs.add(f.p);   // empty folders too
-    text[JMD] = J.view.state.doc.toString();
+    text[JMD] = docText(J.view);
     return { text, bin, dirs: [...dirs].sort() };
   }
 
@@ -223,7 +226,7 @@ const JSY = (() => {
       const bt = b.text[p], tt = th.text[p]; if (tt === bt) continue;
       if (p === JMD) {
         if (tt === undefined) continue;
-        const cur = J.view.state.doc.toString(); if (tt === cur) continue;
+        const cur = docText(J.view); if (tt === cur) continue;
         const r = jMerge(bt, cur, tt, o.phone, o.tf);
         if (r.text !== cur && applyDoc(J.view, r.text)) { n += r.n || 1; await saveNow(); try { localStorage.removeItem('journal.snap') } catch (x) { } }
         continue;
@@ -284,11 +287,18 @@ const JSY = (() => {
     }
     for (const p of was.keys()) if (!need.includes(p)) { try { await S().del(`files/${me.id}/${p}`) } catch (x) { } }
     const left = window.JSEC ? JSEC.lastw() : null;   // 1.5.0: where you last wrote here, so the other device can open there
-    const body = JSON.stringify({ text: mine.text, bin: mine.bin, dirs: mine.dirs, out: need, left });
-    if (prev && JSON.stringify({ text: prev.text, bin: prev.bin, dirs: prev.dirs, out: prev.out, left: prev.left || null }) === body) return false;
+    // nothing new since this device's file was written: nothing written (1.17.0: compared piece by piece; the whole journal
+    // was turned into JSON twice at every look only to see that)
+    if (prev && sameAs(prev, mine, need, left)) return false;
     const st = { 'journal-sync': 1, id: me.id, label: me.label, rev: ((prev && prev.rev) || 0) + 1, made: Date.now(), app: me.app || '', text: mine.text, bin: mine.bin, dirs: mine.dirs, out: need, left };
     await S().write(myName(), JSON.stringify(st));
     SY.prev = st; return true;
+  }
+
+  function sameAs(prev, mine, need, left) {
+    const J1 = JSON.stringify, a = prev.text || {}, ka = Object.keys(a), kb = Object.keys(mine.text);
+    if (ka.length !== kb.length || kb.some(k => a[k] !== mine.text[k])) return false;
+    return J1(prev.bin || {}) === J1(mine.bin) && J1(prev.dirs || []) === J1(mine.dirs) && J1(prev.out || []) === J1(need) && J1(prev.left || null) === J1(left || null);
   }
 
   async function tick(force) {
@@ -386,7 +396,7 @@ const JSY = (() => {
   }
   function hookLife() {
     // typing: the next sync waits until a pause, so a file is not sent at every word
-    const sv = window.saveNow; window.saveNow = function () { if (J.view && J.view.state.doc.toString() !== J.saved) SY.edit = Date.now(); return sv.apply(this, arguments) };
+    const sv = window.saveNow; window.saveNow = function () { if (J.view && docText(J.view) !== J.saved) SY.edit = Date.now(); return sv.apply(this, arguments) };
     const nv = window.noteSaveNow; window.noteSaveNow = function (t) { if (t && t.view && t.view.state.doc.toString() !== t.saved) SY.edit = Date.now(); return nv.apply(this, arguments) };
     // leaving or quitting: what is written goes out first
     for (const n of ['jClose', 'jQuit', 'jAway']) { const f = window[n]; if (typeof f !== 'function') continue;

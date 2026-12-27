@@ -61,6 +61,7 @@ class MainActivity : Activity() {
     private val io = Executors.newSingleThreadExecutor()
     private var clips: ClipboardManager? = null
     private var pageReady = false // the page has loaded: what is said to it before then waits ([js])
+    private val syncAnswers = java.util.concurrent.ConcurrentHashMap<Int, String>() // sync's answers waiting to be taken (1.17.0)
     private val later = mutableListOf<String>()
     private var kbWanted = false // the page asked for the keyboard (1.11.0: opening where you go on typing)
     private var rec: Media.Rec? = null // a voice note being recorded (1.12.0)
@@ -108,6 +109,13 @@ class MainActivity : Activity() {
         private const val MIC = 7
         private val BAR = Color.rgb(0x26, 0x26, 0x26)
         private const val KB_WAIT = 650L // the longest the splash waits for the keyboard (1.14.0)
+        // 1.17.0: the threads that write the journal and do sync's work in the shared folder (one each, for the whole app)
+        private val SAVER = java.util.concurrent.Executors.newSingleThreadExecutor()
+        private val SYNCER = java.util.concurrent.Executors.newSingleThreadExecutor()
+        private val SAVE_NEXT = java.util.concurrent.atomic.AtomicReference<String?>(null)
+        @Volatile private var saveWriting = false
+        @Volatile private var lastSaveMs = -1L
+        private var started = false // an opening of the app before this one, in the same run
         private val MIME = mapOf(
             "html" to "text/html", "js" to "text/javascript", "css" to "text/css", "json" to "application/json",
             "woff2" to "font/woff2", "woff" to "font/woff", "ttf" to "font/ttf", "otf" to "font/otf",
@@ -123,12 +131,71 @@ class MainActivity : Activity() {
 
     /** 1.15.0: how long the opening's steps take, from the process starting (logcat tag JournalPerf; measured on an emulator). */
     private fun perf(what: String) {
-        android.util.Log.i("JournalPerf", "$what ${android.os.SystemClock.uptimeMillis() - android.os.Process.getStartUptimeMillis()}")
+        val now = android.os.SystemClock.uptimeMillis()
+        android.util.Log.i("JournalPerf", "$what ${now - android.os.Process.getStartUptimeMillis()}")
+        // 1.17.0: also kept for Settings › Opening times (from the start of the app, or of this opening when the app was
+        // already running); no journal text in them
+        if (steps.length() < 24) try { steps.put(what, now - t0) } catch (e: Exception) { }
+    }
+    private var t0 = android.os.SystemClock.uptimeMillis()
+    private var steps = JSONObject()
+    private var cold = false
+
+    /** 1.17.0: this opening's steps (the phone's and the page's), kept with the last few for Settings › Opening times. */
+    private fun keepTimings(page: JSONObject?) {
+        try {
+            val o = JSONObject().put("at", System.currentTimeMillis()).put("cold", cold).put("steps", steps)
+            if (page != null) {
+                // the page's marks are from its own start: put on the same clock
+                val origin = page.optDouble("origin", 0.0)
+                val startWall = System.currentTimeMillis() - (android.os.SystemClock.uptimeMillis() - t0)
+                val marks = page.optJSONObject("marks")
+                if (origin > 0 && marks != null) {
+                    val pm = JSONObject()
+                    for (k in marks.keys()) pm.put(k, Math.round(origin + marks.getDouble(k) - startWall))
+                    o.put("page", pm)
+                }
+                for (k in listOf("kb", "ua")) if (page.has(k)) o.put(k, page.get(k))
+            }
+            o.put("journalKB", vault.journalSize() / 1024).put("android", Build.VERSION.SDK_INT).put("saveMs", lastSaveMs)
+            val p = getSharedPreferences("timings", MODE_PRIVATE)
+            val all = try { org.json.JSONArray(p.getString("all", "[]")) } catch (e: Exception) { org.json.JSONArray() }
+            val out = org.json.JSONArray().put(o)
+            for (i in 0 until minOf(all.length(), 7)) out.put(all.get(i))
+            p.edit().putString("all", out.toString()).apply()
+        } catch (e: Exception) { }
+    }
+
+    /** 1.17.0: the journal written on a thread of its own, the page going on at once (it waited for each write and its flush
+     * to the disk: a freeze after each pause in typing). If writes queue up, only the latest text is written. */
+    private fun saveLatest() {
+        saveWriting = true
+        try {
+            val t = SAVE_NEXT.getAndSet(null) ?: return
+            val a = android.os.SystemClock.uptimeMillis()
+            try {
+                vault.saveJournal(t)
+            } catch (e: Throwable) {
+                vault.log("save: $e")
+                js("window.jSaveFailed&&jSaveFailed(${JSONObject.quote(e.message ?: e.toString())})")
+            }
+            lastSaveMs = android.os.SystemClock.uptimeMillis() - a
+        } finally {
+            saveWriting = false
+        }
+    }
+
+    /** Waits (at most 3 s) for a save still being written, before anything else reads or copies the files. */
+    private fun flushSaves() {
+        if (SAVE_NEXT.get() == null && !saveWriting) return
+        try { SAVER.submit {}.get(3, java.util.concurrent.TimeUnit.SECONDS) } catch (e: Exception) { }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        cold = !started; started = true
+        t0 = if (cold) android.os.Process.getStartUptimeMillis() else android.os.SystemClock.uptimeMillis()
         perf("create")
         plain = intent?.action == null || intent?.action == Intent.ACTION_MAIN
         vault = Vault(File(filesDir, "Journal"))
@@ -320,6 +387,12 @@ class MainActivity : Activity() {
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         web.onPause()
         super.onPause()
+    }
+
+    // 1.17.0: a save still being written finishes before Journal is out of sight (it is written on a thread of its own)
+    override fun onStop() {
+        flushSaves()
+        super.onStop()
     }
 
     override fun onResume() {
@@ -617,6 +690,7 @@ class MainActivity : Activity() {
                 io.execute {
                     try {
                         Thread.sleep(400) // the page's last save lands first
+                        flushSaves() // and is written (1.17.0: saves are written on a thread of their own)
                         contentResolver.openOutputStream(uri)?.use { vault.zipTo(it) }
                         say("A copy of everything is saved")
                     } catch (e: Exception) {
@@ -648,6 +722,7 @@ class MainActivity : Activity() {
                             bringInTranscript(uri)
                             return@execute
                         }
+                        flushSaves() // a save still being written lands before what is brought in
                         val done = contentResolver.openInputStream(uri)?.use { vault.bringIn(name, it) } ?: "Nothing was read"
                         runOnUiThread {
                             pageReady = false
@@ -795,6 +870,7 @@ class MainActivity : Activity() {
      *  Each answer is JSON: {"ok":true,"v":…} or {"ok":false,"e":"…"}. */
     inner class Bridge {
         private fun answer(f: () -> Any?): String = try {
+            flushSaves()
             val v = f()
             JSONObject().put("ok", true).put("v", if (v == null || v == Unit) JSONObject.NULL else v).toString()
         } catch (e: Throwable) {
@@ -812,7 +888,38 @@ class MainActivity : Activity() {
             return s
         }
 
-        @JavascriptInterface fun save(text: String): String = answer { vault.saveJournal(text) }
+        @JavascriptInterface fun save(text: String): String {
+            if (SAVE_NEXT.getAndSet(text) == null) SAVER.execute { saveLatest() }
+            return "{\"ok\":true,\"v\":null}"
+        }
+
+        /** 1.17.0: sync's reads and writes in the shared folder on their own thread; the page is told when one is done
+         * (jHostDone) and takes its answer ([laterTake]). They held the page while the shared folder was read and written. */
+        @JavascriptInterface fun syncLater(id: Int, name: String, a: String, b: String) {
+            SYNCER.execute {
+                val r = synced {
+                    when (name) {
+                        "ls" -> sync.ls(a)
+                        "read" -> sync.read(a)
+                        "write" -> sync.write(a, b)
+                        "put" -> sync.put(a, b)
+                        "take" -> sync.take(a, b)
+                        "del" -> sync.del(a)
+                        else -> throw IllegalArgumentException("sync $name")
+                    }
+                }
+                syncAnswers[id] = r
+                runOnUiThread { if (!isDestroyed) web.evaluateJavascript("window.jHostDone&&jHostDone($id)", null) }
+            }
+        }
+
+        @JavascriptInterface fun laterTake(id: Int): String = syncAnswers.remove(id) ?: "{\"ok\":false,\"e\":\"no answer\"}"
+
+        /** 1.17.0: the page's own opening steps (marks from its start), kept with the phone's for Settings › Opening times. */
+        @JavascriptInterface fun timings(json: String) = runOnUiThread { keepTimings(try { JSONObject(json) } catch (e: Exception) { null }) }
+
+        /** The last openings' steps, newest first (Settings › Opening times). */
+        @JavascriptInterface fun timingsList(): String = getSharedPreferences("timings", MODE_PRIVATE).getString("all", "[]") ?: "[]"
 
         @JavascriptInterface fun saveCanvas(text: String): String = answer { vault.saveCanvas(text) }
 

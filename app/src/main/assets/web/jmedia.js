@@ -59,21 +59,45 @@ const JMED = window.JMED = (() => {
   /* ---------- the groups, read from the text ---------- */
   // every line that is only a picture, video or voice note: pictures and videos next to each other make a group; one on its
   // own is drawn here too (1.13.0: a picture on its own too, so it has the same menu, title and description)
-  let C = null;
-  function scan(D) {
-    if (C && C.D === D) return C;
-    const text = D.toString(), re = /^!\[(?:[^\]\\\n]|\\.)*\]\([^)\s\n]+(?:[ \t]+"(?:[^"\\\n]|\\.)*")?\)[ \t]*$/gm, runs = [], at = new Map(), one = [];
-    let g = null;
-    for (let m; (m = re.exec(text));) {
-      const from = m.index, to = from + m[0].length; const q = EMB.exec(m[0]); if (!q) continue; const it = { from, to, alt: unesc(q[1]), desc: unesc(q[3]), src: q[2], k: kind(q[2]) };
+  // 1.17.0: read again only the lines a change touched (it read the whole journal on every key: a string of all of it and a
+  // search through it); the rest is carried over, moved by the change. The changes are noted as each transaction is made.
+  const LINE = /^!\[(?:[^\]\\\n]|\\.)*\]\([^)\s\n]+(?:[ \t]+"(?:[^"\\\n]|\\.)*")?\)[ \t]*$/;
+  const SCANS = new WeakMap(), PEND = new WeakMap();
+  // (a filter, at the lowest precedence so it is the first to see the transaction: other filters read the new state, which
+  // draws, before an extender would be called)
+  const noteChanges = CM.Prec.lowest(CM.EditorState.transactionFilter.of(tr => { if (tr.docChanged) PEND.set(tr.newDoc, { prev: tr.startState.doc, ch: tr.changes }); return tr }));
+  function itemAt(text, from) { const q = EMB.exec(text); return q ? { from, to: from + text.length, alt: unesc(q[1]), desc: unesc(q[3]), src: q[2], k: kind(q[2]) } : null }
+  function scanAll(D) {
+    const text = D.toString(), re = new RegExp(LINE.source, 'gm'), items = [];
+    for (let m; (m = re.exec(text));) { const it = itemAt(m[0], m.index); if (it) items.push(it) }
+    return items;
+  }
+  function scanMoved(prev, ch, D) {
+    const R = []; ch.iterChangedRanges((fA, tA, fB, tB) => R.push([fA, tA, fB, tB]));
+    const items = [];
+    for (const it of prev.items) { if (R.some(([fA, tA]) => it.from <= tA && it.to >= fA)) continue; const f = ch.mapPos(it.from); items.push({ ...it, from: f, to: f + (it.to - it.from) }) }
+    const seen = new Set();
+    for (const [, , fB, tB] of R) for (let n = D.lineAt(fB).number, z = D.lineAt(Math.min(tB, D.length)).number; n <= z; n++) {
+      const L = D.line(n); if (seen.has(L.from)) continue; seen.add(L.from);
+      if (L.text.startsWith('![') && LINE.test(L.text)) { const it = itemAt(L.text, L.from); if (it) items.push(it) }
+    }
+    return items.sort((a, b) => a.from - b.from);
+  }
+  function scan(D, depth = 0) {
+    const had = SCANS.get(D); if (had) return had;
+    let items = null; const p = PEND.get(D);
+    if (p) { const pr = SCANS.get(p.prev) || (depth < 6 && PEND.has(p.prev) ? scan(p.prev, depth + 1) : null); if (pr) items = scanMoved(pr, p.ch, D); PEND.delete(D) }
+    if (!items) items = scanAll(D);
+    const runs = [], at = new Map(), one = []; let g = null;
+    for (const it of items) {
       if (it.k === 'aud') { g = null; one.push(it); continue }
-      if (g && g.to + 1 === from) { g.to = to; g.items.push(it) } else { g = { from, to, items: [it] }; runs.push(g) }
+      if (g && g.to + 1 === it.from) { g.to = it.to; g.items.push(it) } else { g = { from: it.from, to: it.to, items: [it] }; runs.push(g) }
     }
     const G = [];
     for (const r of runs) { if (r.items.length > 1) { G.push(r); for (const it of r.items) at.set(it.from, r) } else one.push(r.items[0]) }
     for (const it of one) at.set(it.from, it);
     one.sort((a, b) => a.from - b.from);
-    return (C = { D, G, one, at });
+    const res = { D, G, one, at, items }; SCANS.set(D, res); return res;
   }
   // the group (or the file on its own) a place is in
   function groupAt(D, pos) { const L = D.lineAt(pos), x = scan(D).at.get(L.from); return x ? (x.items ? x : { from: x.from, to: x.to, items: [x], single: true }) : null }
@@ -371,6 +395,7 @@ const JMED = window.JMED = (() => {
       CM.Prec.highest(CM.keymap.of([{ key: 'Backspace', run: bsKey }])),
       CM.EditorView.inputHandler.of(typeGuard),
       CM.EditorView.updateListener.of(u => { if (S.bs && S.bs.view === u.view && (u.selectionSet || u.docChanged || u.focusChanged)) bsClear() }),
+      noteChanges,
     ];
   }
 
@@ -748,7 +773,7 @@ body.phone #jmcapm button{height:44px;padding:0 20px;font-size:15px}
     }
   }
 
-  return { init, ready, img, deco, ext, paste, add, insert, mediaIn, info, clipHas, clipIn, rec, recState, scan, kind, landed, landedIndex, attachFile, lineOf, EMB, capEdit, S, V };
+  return { init, ready, img, deco, ext, paste, add, insert, mediaIn, info, clipHas, clipIn, rec, recState, scan, scanAll, kind, landed, landedIndex, attachFile, lineOf, EMB, capEdit, S, V };
 })();
 // the phone talking back (MainActivity): files brought in, a video's first frame, the clipboard, the recorder
 window.jMediaIn = o => JMED.mediaIn(o);

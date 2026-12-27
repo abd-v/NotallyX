@@ -36,7 +36,7 @@ const JCTL = window.JCTL = (() => {
   const isOff = k => !!(TB && Array.isArray(TB.off) && TB.off.includes(k));
 
   /* ---------- the keyboard: up when the page is shorter than it was at its tallest (the app resizes for it) ---------- */
-  let maxH = innerHeight, maxW = innerWidth, kbH = 0, wasUp = false;
+  let maxH = 0, maxW = 0, kbH = 0, wasUp = false;   // measured at the first frame (1.17.0: reading them while the page loaded made it lay itself out early)
   const kbUp = () => innerHeight < maxH - 120;
   // the keyboard down with the cursor kept (the phone hides it; the writing keeps its focus and cursor).
   let KBOFF = false;
@@ -55,7 +55,7 @@ const JCTL = window.JCTL = (() => {
     if (innerHeight > maxH) maxH = innerHeight;
     const up = kbUp(); if (up) kbH = maxH - innerHeight;
     if (up !== wasUp) {
-      wasUp = up; B.classList.toggle('jkb', up); pinDraw();
+      wasUp = up; B.classList.toggle('jkb', up); pinDraw(false);
       if (up && PAD.on && now() - PAD.at > 450) padClose(false);                       // typing again: the pad gives way
       if (up) { const v = view(); if (v && v.hasFocus) for (const t of [60, 320]) setTimeout(() => keepCursor(v), t) }
     }
@@ -79,7 +79,7 @@ const JCTL = window.JCTL = (() => {
     for (const c of [...kb.children]) if (c !== row) c.remove();                     // the old two rows (More's row) go: their buttons are all in the one row
     B.classList.remove('kb-more');
     pin = document.createElement('button'); pin.type = 'button'; pin.className = 'kbpin'; pin.dataset.k = 'kbd';
-    kb.append(row, pin); kb.classList.remove('kb2'); kb.classList.add('kb3'); barArrange(); pinDraw();
+    kb.append(row, pin); kb.classList.remove('kb2'); kb.classList.add('kb3'); barArrange(); pinDraw(false);
     // our own buttons (the page's go to kbRun through its own listener on the bar)
     kb.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
@@ -124,7 +124,8 @@ const JCTL = window.JCTL = (() => {
     const w = el.offsetWidth; el.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px'; el.style.top = (r.top - 40) + 'px'; tip.el = el; tip.used = true }
   function tipOff() { if (tip) { clearTimeout(tip.t); if (tip.el) tip.el.remove(); tip = null } }
   function barArrange() { if (!row) return; for (const k of order()) { const b = row.querySelector(`[data-k="${k}"]`); if (b) { row.append(b); b.classList.toggle('kbhid', isOff(k)) } } }
-  function pinDraw() { if (!pin) return; const up = kbUp() && !KBOFF; pin.innerHTML = ico(up ? 'keyboard-off' : 'keyboard'); const n = up ? 'Hide the keyboard' : 'Show the keyboard'; pin.title = n; pin.dataset.n = n; pin.setAttribute('aria-label', n) }
+  // (measure false: the last known state, so that drawing it at the opening does not make the page lay itself out early)
+  function pinDraw(measure) { if (!pin) return; const up = (measure === false ? wasUp : kbUp()) && !KBOFF; pin.innerHTML = ico(up ? 'keyboard-off' : 'keyboard'); const n = up ? 'Hide the keyboard' : 'Show the keyboard'; pin.title = n; pin.dataset.n = n; pin.setAttribute('aria-label', n) }
   function kbToggle() { if (PAD.on) { padClose(true); return } if (kbUp() && !KBOFF) kbHide(); else kbShow(); pinDraw() }
   // a tool by its id, from the bar or the commands
   function runTool(k) {
@@ -520,7 +521,7 @@ body.phone.jpad.k-journal #jpad,body.phone.jpad.k-note #jpad{display:grid}
     barBuild();
     const tl = document.querySelector('#tabs .tl'), tr = document.querySelector('#tabs .tr');
     if (tl) tl.innerHTML = ico('panel-left'); if (tr) tr.innerHTML = ico('calendar');
-    addEventListener('resize', onResize); if (window.visualViewport) visualViewport.addEventListener('resize', onResize); onResize();
+    addEventListener('resize', onResize); if (window.visualViewport) visualViewport.addEventListener('resize', onResize); requestAnimationFrame(onResize);   // 1.17.0: measured with the first frame, not during the opening
     document.addEventListener('touchstart', onStart, { passive: true, capture: true });
     document.addEventListener('touchmove', onMove, { passive: true, capture: true });
     document.addEventListener('touchend', onEnd, { passive: false, capture: true });

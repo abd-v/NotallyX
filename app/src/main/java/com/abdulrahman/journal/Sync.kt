@@ -20,7 +20,9 @@ import java.io.IOException
 class Sync(private val ctx: Context, private val vault: Vault) {
     private val prefs = ctx.getSharedPreferences("sync", Context.MODE_PRIVATE)
     private val cr: ContentResolver get() = ctx.contentResolver
-    private val ids = HashMap<String, String>() // a path in the folder -> its document id, found once
+    // a path in the folder -> its document id, found once (1.17.0: sync's work is done on a thread of its own, while turning
+    // sync off or picking a folder comes from the page's)
+    private val ids: MutableMap<String, String> = java.util.Collections.synchronizedMap(HashMap())
 
     val tree: Uri? get() = prefs.getString("tree", null)?.let { Uri.parse(it) }
 
@@ -230,5 +232,5 @@ class Sync(private val ctx: Context, private val vault: Vault) {
 
 /** The app's version, for the sync file (as in app/build.gradle.kts). */
 object BuildConfigVersion {
-    const val NAME = "1.16.0"
+    const val NAME = "1.17.0"
 }
