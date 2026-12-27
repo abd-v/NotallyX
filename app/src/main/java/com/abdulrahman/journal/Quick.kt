@@ -233,7 +233,8 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
         // a tap on the bars does nothing until the page has them (the pictures are only pictures)
         topBar.isClickable = true
         bottomBar.isClickable = true
-        bars(act) { t, b -> if (active) { if (t != null) topBar.setImageBitmap(t); if (b != null) bottomBar.setImageBitmap(b) } }
+        dbg("q-views")
+        bars(act) { t, b -> dbg("q-bars"); if (active) { if (t != null) topBar.setImageBitmap(t); if (b != null) bottomBar.setImageBitmap(b) } }
         // what was typed in a quick opening that was left before the page took over, else the journal as it was
         val pend = pending(act)
         val text = if (pend != null) pend.optString("text", orig) else if (mode == "region") orig else ""
@@ -244,12 +245,22 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
         edit.setSelection(a, b)
         style(edit.text)
         noteNow()
+        dbg("q-text")
+        // (timing, for the emulator check only: logcat)
+        view.viewTreeObserver.addOnGlobalLayoutListener(object : android.view.ViewTreeObserver.OnGlobalLayoutListener {
+            override fun onGlobalLayout() { dbg("q-layout"); view.viewTreeObserver.removeOnGlobalLayoutListener(this) }
+        })
+        view.viewTreeObserver.addOnDrawListener(object : android.view.ViewTreeObserver.OnDrawListener {
+            var n = 0
+            override fun onDraw() { if (n++ < 2) dbg("q-draw$n") }
+        })
         // the cursor where the page will put it when it opens (a quarter down), set before the box is first drawn
         view.viewTreeObserver.addOnPreDrawListener(object : android.view.ViewTreeObserver.OnPreDrawListener {
             override fun onPreDraw(): Boolean {
                 if (placed) { view.viewTreeObserver.removeOnPreDrawListener(this); return true }
                 if (edit.layout == null || view.height == 0) return true
                 placed = true
+                dbg("q-pre")
                 place()
                 view.viewTreeObserver.removeOnPreDrawListener(this)
                 return true
@@ -396,6 +407,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
 
     companion object {
         const val PREFS = "quick"
+        fun dbg(w: String) = android.util.Log.i("JournalPerf", "$w ${android.os.SystemClock.uptimeMillis() - android.os.Process.getStartUptimeMillis()}")
         private val BOLD = Regex("\\*\\*[^*\\n]+\\*\\*")
         private val ITAL = Regex("(?<![*\\w])([*_][^*_\\s][^*_\\n]*[*_])(?![*\\w])")
         private val HIGH = Regex("==[^=\\n]+==")

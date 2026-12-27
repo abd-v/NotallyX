@@ -232,12 +232,15 @@ class MainActivity : Activity() {
         if (plan != null) {
             covered = false
             window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
+            Quick.dbg("q-new")
             val q = Quick(this, plan) { b -> quickTyped(b) }
+            Quick.dbg("q-made")
             quick = q
             quickRoot = root
             root.addView(q.view, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
             setContentView(root)
             fitBars(root)
+            Quick.dbg("q-set")
             q.edit.requestFocus()
             // the WebView is made (≈0.15 s of this thread on a phone) once the box is drawn and the window has the focus, so
             // neither the box's showing nor the keyboard's coming up waits for it ([quickWeb]); at most 0.4 s after the box

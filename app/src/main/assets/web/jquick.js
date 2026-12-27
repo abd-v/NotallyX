@@ -105,6 +105,13 @@
     let b = 0; while (b < m - a && orig.charCodeAt(orig.length - 1 - b) === now.charCodeAt(now.length - 1 - b)) b++;
     return now.slice(a, now.length - b);
   }
+  // a is b with one stretch of it left out (as a text is on the way to b while b is typed in one place)
+  function within(a, b) {
+    if (a.length > b.length) return false;
+    let p = 0; const m = a.length; while (p < m && a.charCodeAt(p) === b.charCodeAt(p)) p++;
+    let q = 0; while (q < m - p && a.charCodeAt(a.length - 1 - q) === b.charCodeAt(b.length - 1 - q)) q++;
+    return p + q >= m;
+  }
   function change(D, from, len, text) {
     const old = D.sliceString(from, from + len); if (old === text) return null;
     let a = 0; const m = Math.min(old.length, text.length);
@@ -121,6 +128,18 @@
       const at = (f, t) => f >= pre.length && f + t.length + post.length <= D.length && D.sliceString(f - pre.length, f + t.length + post.length) === pre + t + post;
       if (at(o.from, o.orig)) return { from: o.from, len: o.orig.length };
       if (o.text !== o.orig && at(o.from, o.text)) return { from: o.from, len: o.text.length };
+      // 1.18.1: a step on the way saved there (Journal closed while the box's last keys were still being saved: the
+      // emulator once got "kepkept across"): the part between the text before and after it is replaced by the box's text.
+      // If it has more than the box (typed in the page after it took over, and saved), it stays as it is, and only what is
+      // typed in the box from now on goes in where the cursor is
+      if (o.text !== o.orig && o.from >= pre.length && D.sliceString(o.from - pre.length, o.from) === pre) {
+        const s = D.toString(), k = post ? s.indexOf(post, o.from) : D.length;
+        if (k >= o.from && k - o.from <= Math.max(o.orig.length, o.text.length) + 4000) {
+          const S = s.slice(o.from, k);
+          if (within(S, o.text) && within(o.orig, S)) return { from: o.from, len: S.length };
+          if (within(o.text, S)) return { from: v.state.selection.main.head, len: 0, only: o.text, quiet: true };
+        }
+      }
       const s = D.toString(), once = t => { const w = pre + t + post; if (w.length < 16) return -1; const i = s.indexOf(w); return i >= 0 && s.indexOf(w, i + 1) < 0 ? i + pre.length : -1 };
       let i = once(o.orig); if (i >= 0) return { from: i, len: o.orig.length };
       if (o.text !== o.orig) { i = once(o.text); if (i >= 0) return { from: i, len: o.text.length } }
@@ -149,6 +168,7 @@
     if ((o.seq | 0) > 0 && (o.seq | 0) <= top) return true;
     if ((o.seq | 0) > 0) top = o.seq | 0;
     let ok = true; const cy = +o.cy || 0;
+    if (typeof LATE !== 'undefined' && (o.late || (Q && o.text !== o.orig))) LATE.key = performance.now();   // typing in the box: the page's later loads wait
     try {
       const v = J.view; if (!v) throw new Error('no editor yet');
       if (typeof T !== 'undefined' && T.cur !== T.list[0]) tabAct(T.list[0], { focus: false });
@@ -172,7 +192,7 @@
         // places, and nothing moves when the box goes); without it, a quarter of the way down as before
         const ym = cy > 0 ? Math.max(0, Math.round(cy - topOf(v) - lineH() / 2)) : Math.round(innerHeight * .26);
         v.dispatch({ changes: ch || [], selection: { anchor: Q.from + s0, head }, effects: EditorView.scrollIntoView(head, { y: 'start', yMargin: ym }), userEvent: 'input.type' });
-        if (Q.only != null && want && !told) { told = true; toast('The journal changed while it opened: what you typed is where you left off') }
+        if (Q.only != null && want && !told && !Q.quiet) { told = true; toast('The journal changed while it opened: what you typed is where you left off') }
       }
       if (cy > 0) alignTo(v, cy);
       v.focus();
