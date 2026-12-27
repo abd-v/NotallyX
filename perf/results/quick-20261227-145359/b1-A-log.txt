@@ -1,0 +1,37 @@
+--------- beginning of main
+12-27 14:49:04.331 I/JournalPerf( 5334): create 663
+12-27 14:49:04.867 I/JournalPerf( 5334): web 1200
+12-27 14:49:05.800 I/ImeTracker( 1194): com.google.android.apps.nexuslauncher:eaa5ae52: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-27 14:49:05.812 I/ImeTracker(  547): com.google.android.apps.nexuslauncher:eaa5ae52: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 14:49:06.001 I/ImeTracker(  547): com.abdulrahman.journal:f889aab6: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-27 14:49:06.001 I/ImeTracker(  547): com.abdulrahman.journal:f889aab6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 14:49:06.045 I/JournalPerf( 5334): keyboard-asked 2377
+12-27 14:49:06.084 I/ImeTracker( 5334): com.abdulrahman.journal:ef3d8532: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 14:49:06.113 I/ImeTracker( 5334): com.abdulrahman.journal:3db44d4e: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 14:49:06.247 I/ImeTracker( 5334): com.abdulrahman.journal:401796e9: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 14:49:06.344 I/ImeTracker( 5334): com.abdulrahman.journal:540cf94a: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 14:49:06.587 I/JournalPerf( 5334): load-asked 2920
+12-27 14:49:06.591 I/JournalPerf( 5334): load-done 2924
+12-27 14:49:06.749 I/ImeTracker(  547): com.abdulrahman.journal:401796e9: onFailed at PHASE_WM_SHOW_IME_RUNNER
+12-27 14:49:09.766 I/ImeTracker(  547): com.abdulrahman.journal:bb8c3265: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+12-27 14:49:09.802 I/ImeTracker( 5334): com.abdulrahman.journal:88518b2a: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 14:49:09.861 I/ImeTracker( 5334): com.abdulrahman.journal:3db44d4e: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 14:49:09.861 I/ImeTracker( 5334): com.abdulrahman.journal:540cf94a: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 14:49:10.135 I/JournalPerf( 5334): shown 6467
+12-27 14:49:10.152 I/ImeTracker( 5334): com.abdulrahman.journal:b271ebb7: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 14:49:10.152 I/ImeTracker( 5334): com.abdulrahman.journal:b271ebb7: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 14:49:10.153 I/ImeTracker( 5334): com.abdulrahman.journal:ab5228b3: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 14:49:10.154 I/JournalPerf( 5334): ready 6486
+12-27 14:49:12.065 I/ImeTracker( 5334): com.abdulrahman.journal:af74027: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-27 14:49:12.090 I/ImeTracker( 5334): com.abdulrahman.journal:ef3d8532: onShown
+12-27 14:49:12.446 I/ImeTracker( 5334): com.abdulrahman.journal:c96bc071: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 14:49:12.538 I/JournalPerf( 5334): page 8870
+12-27 14:49:12.547 I/ImeTracker( 5334): com.abdulrahman.journal:bb8c3265: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 14:49:12.547 I/ImeTracker( 5334): com.abdulrahman.journal:88518b2a: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 14:49:12.547 I/ImeTracker( 5334): com.abdulrahman.journal:ab5228b3: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 14:49:15.495 I/ImeTracker( 5334): com.abdulrahman.journal:e13b2814: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-27 14:49:15.499 I/ImeTracker( 5334): com.abdulrahman.journal:af74027: onHidden
+12-27 14:49:15.775 I/ImeTracker( 5334): com.abdulrahman.journal:c96bc071: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+12-27 14:49:16.354 I/ImeTracker( 5334): com.abdulrahman.journal:35d0aac: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-27 14:49:16.357 I/ImeTracker(  547): com.abdulrahman.journal:35d0aac: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 14:49:16.358 I/ImeTracker( 5334): com.abdulrahman.journal:e13b2814: onHidden
