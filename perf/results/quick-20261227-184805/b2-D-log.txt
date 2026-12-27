@@ -1,0 +1,27 @@
+--------- beginning of main
+12-27 18:47:50.888 I/JournalPerf(10161): create 405
+12-27 18:47:51.369 I/JournalPerf(10161): q-new 886
+12-27 18:47:51.412 I/JournalPerf(10161): q-views 930
+12-27 18:47:51.421 I/JournalPerf(10161): q-text 938
+12-27 18:47:51.422 I/JournalPerf(10161): q-made 939
+12-27 18:47:51.430 I/JournalPerf(10161): q-set 947
+12-27 18:47:51.530 I/JournalPerf(10161): q-bars 1047
+12-27 18:47:51.629 I/JournalPerf(10161): q-layout 1146
+12-27 18:47:51.645 I/JournalPerf(10161): q-pre 1162
+12-27 18:47:51.647 I/JournalPerf(10161): q-draw1 1164
+12-27 18:47:52.483 I/JournalPerf(10161): quick 2000
+12-27 18:47:52.510 I/JournalPerf(10161): q-draw2 2027
+12-27 18:47:52.659 I/JournalPerf(10161): typed 2176
+12-27 18:47:53.017 I/JournalPerf(10161): web 2534
+12-27 18:47:53.579 I/JournalPerf(10161): keyboard-up 3096
+12-27 18:47:54.753 I/JournalPerf(10161): load-asked 4270
+12-27 18:47:54.754 I/JournalPerf(10161): load-done 4271
+12-27 18:47:55.383 I/JournalQuick(10161): take 1
+12-27 18:47:57.156 I/JournalQuick(10161): ack 1/1 true at=1727
+12-27 18:47:57.443 I/JournalQuick(10161): take 2
+12-27 18:47:57.509 I/JournalQuick(10161): ack 2/2 true at=1727
+12-27 18:47:57.518 I/JournalPerf(10161): ready 7035
+12-27 18:47:57.518 I/JournalQuick(10161): begin acks=2 changed=false quiet=4009
+12-27 18:47:57.518 I/JournalQuick(10161): ack 2/2 true at=1727
+12-27 18:47:57.521 I/JournalPerf(10161): handover 7038
+12-27 18:48:00.189 I/JournalPerf(10161): page 9706

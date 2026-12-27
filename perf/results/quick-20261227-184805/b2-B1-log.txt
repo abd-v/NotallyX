@@ -1,0 +1,20 @@
+--------- beginning of main
+12-27 18:46:05.526 I/JournalPerf( 9076): create 277
+12-27 18:46:05.862 I/JournalPerf( 9076): q-new 613
+12-27 18:46:05.894 I/JournalPerf( 9076): q-views 645
+12-27 18:46:05.900 I/JournalPerf( 9076): q-text 650
+12-27 18:46:05.901 I/JournalPerf( 9076): q-made 651
+12-27 18:46:05.903 I/JournalPerf( 9076): q-set 653
+12-27 18:46:05.942 I/JournalPerf( 9076): q-bars 693
+12-27 18:46:06.014 I/JournalPerf( 9076): q-layout 764
+12-27 18:46:06.014 I/JournalPerf( 9076): q-pre 764
+12-27 18:46:06.017 I/JournalPerf( 9076): q-draw1 768
+12-27 18:46:06.632 I/JournalPerf( 9076): quick 1380
+12-27 18:46:06.652 I/JournalPerf( 9076): q-draw2 1403
+12-27 18:46:06.883 I/JournalPerf( 9076): web 1633
+12-27 18:46:07.619 I/JournalPerf( 9076): keyboard-up 2370
+12-27 18:46:07.830 I/JournalPerf( 9076): typed 2580
+12-27 18:46:08.318 I/JournalPerf( 9076): load-asked 3068
+12-27 18:46:08.318 I/JournalPerf( 9076): load-done 3069
+12-27 18:46:10.070 I/JournalQuick( 9076): take 1
+12-27 18:46:10.375 I/JournalQuick( 9076): ack 1/1 true at=1727

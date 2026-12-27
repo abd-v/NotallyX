@@ -1,0 +1,20 @@
+--------- beginning of main
+12-27 18:46:14.814 I/JournalPerf( 9226): create 185
+12-27 18:46:15.375 I/JournalPerf( 9226): q-new 746
+12-27 18:46:15.401 I/JournalPerf( 9226): q-views 772
+12-27 18:46:15.406 I/JournalPerf( 9226): q-text 777
+12-27 18:46:15.406 I/JournalPerf( 9226): q-made 778
+12-27 18:46:15.407 I/JournalPerf( 9226): q-set 779
+12-27 18:46:15.425 I/JournalPerf( 9226): q-bars 796
+12-27 18:46:15.515 I/JournalPerf( 9226): q-layout 886
+12-27 18:46:15.516 I/JournalPerf( 9226): q-pre 887
+12-27 18:46:15.533 I/JournalPerf( 9226): q-draw1 904
+12-27 18:46:16.104 I/JournalPerf( 9226): quick 1476
+12-27 18:46:16.187 I/JournalPerf( 9226): q-draw2 1558
+12-27 18:46:16.340 I/JournalPerf( 9226): web 1711
+12-27 18:46:17.124 I/JournalPerf( 9226): keyboard-up 2495
+12-27 18:46:17.536 I/JournalPerf( 9226): load-asked 2907
+12-27 18:46:17.536 I/JournalPerf( 9226): load-done 2908
+12-27 18:46:18.864 I/JournalPerf( 9226): ready 4235
+12-27 18:46:18.892 I/JournalPerf( 9226): handover 4263
+12-27 18:46:21.370 I/JournalPerf( 9226): page 6742
