@@ -561,12 +561,15 @@ class MainActivity : Activity() {
         if (quickDrawSeq == q.seq) return
         quickDrawSeq = q.seq
         val seq = q.seq
+        val t0 = android.os.SystemClock.uptimeMillis()
         var done = false
         val go = { how: String ->
             if (!done && quick === q && q.seq == seq) {
                 done = true
-                qlog("drawn $how")
-                if (q.changedSinceSent()) quickSend() else quickFinish(q, keep = false)
+                qlog("drawn $how ${android.os.SystemClock.uptimeMillis() - t0} ms")
+                // typed into meanwhile: given again (and after 5 s of following the box, the page takes over with it at once)
+                if (!q.changedSinceSent()) quickFinish(q, keep = false)
+                else { quickSend(); if (android.os.SystemClock.uptimeMillis() - q.since >= QUICK_FOLLOW) quickFinish(q, keep = false) }
             }
         }
         if (webOn) try {

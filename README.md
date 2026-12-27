@@ -433,3 +433,42 @@ has the focus, `quickBegin`/`quickSend`/`quickAcked`/`quickFinish`, the bridge's
 WebView's `setNeedInitialFocus(false)` so a key from a hardware keyboard does not move the page's focus to its first button),
 `jfast.js` (the new steps). Test in the PC source: `test/quick/page.mjs` (35 checks: what is kept, the handover, more typing, a
 late key, a changed journal, a new day, nothing added twice, the text taken at the page's boot, an older state coming late).
+
+## The quick opening's switch made seamless, a quicker side panel, quieter loading (1.18.1)
+
+Asked for: "I whish for you to work on it more, I dont want to ask you to do it again" (the phone journal's speed and
+polish). No features were added or removed; this is what was still slow or rough, found by measuring and filming.
+
+- **The switch from the quick box to the full editor.** The box is now laid out exactly like the page: the same margins, the
+  same day box and section block (their corners, padding and gaps), the same label and date sizes, the same 24 px lines with
+  no extra font spacing, the same simple line breaking. The page then scrolls so the cursor sits at the same height as it did
+  in the box (`cy`, measured to within 1.5 px in the test), so the text lines stay where they were when the page takes over.
+  The box's two bars are pictures of the page's real bars, taken just after each switch (`files/quick`, only when nothing is
+  over them and the screen width is the same), so after the first opening nothing changes there either; the very first time
+  the box shows plain bars of the same colours. The switch also waits until the page's own picture is up to date: covered by
+  the box, the WebView could still show an old picture (the page before the journal was in it), which the emulator showed
+  through the fade for a moment.
+- **The side panel** (swipe from the left) did about 6400 elements' worth of layout and style work every time it opened or
+  closed, and again when going back to the journal from a note. It now builds the first rows at once and the rest a moment later,
+  and the browser skips months that are off the screen. Chrome with the CPU slowed 6x, made-up 871 KB journal: opening
+  836–1079 ms → 156–192 ms, back to the journal after a note 476–518 ms → 48–54 ms, closing about 226 ms → 30 ms of work. The
+  colour sections under each day in the list are drawn with the rows instead of afterwards.
+- **Loading after the opening.** The maths renderer (KaTeX), sync and the opening timings used to load right after the journal
+  was in place, which on a slow CPU took about 0.3 s of the page's thread while you were already typing. They now wait for a
+  0.7 s pause in typing (maths at most 1.5 s if the journal has `$` in it, else 4 s; sync and timings at most 5 s), and the
+  journal is no longer redrawn for the maths when it has none.
+- **A doubled text after a half-finished save.** If Android closed the app in the moment the page was saving what the box had
+  handed over, the next opening could add those words again (the emulator showed it once; 1.18.0 had it too). The page now
+  sees that the journal already holds part or all of it and replaces or keeps it instead of adding it twice.
+
+On the **Android 14 emulator** (`perf/quick.sh`, made-up journal, 1.18.0 against 1.18.1): RESULTS_HERE
+
+Unchanged: per-key typing cost, and scrolling, where CodeMirror redraws the lines coming into view in short bursts (50–90 ms
+at a 6x slowed CPU); making that smaller would mean changing the editor itself. Only a real phone can show how the switch
+looks there (Samsung's own font may wrap lines differently from the emulator's), and Settings › Opening times gives the
+real times.
+
+How it is kept: `Quick.kt` (layout, `keepIme`, `keepBar`, `bars`), `MainActivity.kt` (`quickBars`, `quickWhenDrawn`),
+`assets/web/jquick.js` (`alignTo`, `within`), `assets/web/index.html` (`sideDraw` in parts, `sideFlush`, `lateRun`),
+`assets/web/jsec.js` (the sections' rows drawn with the list). Test in the PC source: `test/quick/page.mjs` (51 checks; new:
+the bars' and box's measures, the cursor's height, a half-saved text, more saved than the box).
