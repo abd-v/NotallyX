@@ -149,14 +149,16 @@
     return ok;
   };
 
-  // the box's text taken as soon as the journal is in place (the page's boot, before its first frames and its later
-  // loads), so the phone need not wait for its turn on the page to hand it over: the box goes once the page is drawn
+  // the box's text taken by the page itself: as soon as its journal is in place (its boot), and again in the same moment
+  // it says it is drawn (ready), so the phone never waits for a turn on the page (busy then with its later loads) to hand
+  // it over, and the box can go at once
+  function take() {
+    try { if (PHONE) { const s = A.quickTake(); if (s) window.jQuick(JSON.parse(s)) } } catch (x) { try { A.log('quickTake: ' + x) } catch (y) { } }
+  }
   if (A.quickTake) {
     const early = window.kbEarlyDone;
-    window.kbEarlyDone = function () {
-      const r = early && early.apply(this, arguments);
-      try { if (PHONE) { const s = A.quickTake(); if (s) window.jQuick(JSON.parse(s)) } } catch (x) { try { A.log('quickTake: ' + x) } catch (y) { } }
-      return r;
-    };
+    window.kbEarlyDone = function () { const r = early && early.apply(this, arguments); take(); return r };
+    const H = window.jHost;
+    if (H && H.ready) { const r0 = H.ready; H.ready = function () { take(); return r0.apply(this, arguments) } }
   }
 })();
