@@ -1,4 +1,4 @@
-// Journal for Android 1.18.0: the page's side of the quick opening.
+// Journal for Android 1.18.0 (1.18.1): the page's side of the quick opening.
 // User, 2026-12-27: "Is it possible to make it much quicker, much more? Like notally". On their phone (Settings › Opening
 // times) the app itself is up at 0.07 s, but the web editor's code takes until 0.6–1.0 s, and the keyboard comes after. So
 // the phone now opens with its own native text box (Quick.kt): the part of the journal where the cursor will land, the
@@ -22,6 +22,19 @@
     const o = { bg: cv('--bg'), bar: cv('--bg2'), ink: cv('--ink'), muted: cv('--muted'), faint: cv('--faint'), accent: cv('--accent'), line: cv('--line') };
     o.fs = parseFloat(cv('--fs')) || 16;
     try { const L = J.view.contentDOM.querySelector('.cm-line:not(.jh):not(.jlead)'); const lh = L && parseFloat(getComputedStyle(L).lineHeight); if (lh > 0) o.lh = lh } catch (x) { }
+    // 1.18.1: the bars' heights, and where a day's box, a section's block and their writing are drawn across the width (from
+    // the left and right edges), so the phone's box is laid out the same: its lines wrap where these do
+    try {
+      const W = innerWidth, r1 = x => Math.round(x * 10) / 10, t = document.getElementById('tabs'), k = document.getElementById('kb');
+      if (t && t.offsetHeight) o.tabsH = r1(t.getBoundingClientRect().height);
+      if (k && k.offsetHeight) o.kbH = r1(k.getBoundingClientRect().height);
+      const side = e => { const r = e.getBoundingClientRect(); return [r1(r.left), r1(W - r.right)] };
+      const text = e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return [r1(r.left + parseFloat(cs.paddingLeft)), r1(W - r.right + parseFloat(cs.paddingRight))] };
+      const C = J.view.contentDOM, g = {}, dl = C.querySelector('.cm-line:not(.jh):not(.jlead):not(.jsb):not(.jsh):not(.jend)'), sl = C.querySelector('.cm-line.jsb');
+      if (dl) g.dt = text(dl); if (sl) g.st = text(sl);
+      const b = document.querySelector('#col .jbox'), sb = document.querySelector('#col .jsbox'); if (b) g.bx = side(b); if (sb) g.sx = side(sb);
+      o.g = g; o.w = W;
+    } catch (x) { }
     return o;
   }
   function label(date) {
@@ -119,12 +132,23 @@
     if (o.mode === 'new') dayGo('');
     return { from: v.state.selection.main.head, len: 0 };
   }
+  // the page's scrolling box (on the phone the column around the editor), its top, and a line's height
+  const scrollerOf = v => { for (let e = v.scrollDOM; e && e !== document.body; e = e.parentElement) { if (e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(e).overflowY)) return e } return document.scrollingElement };
+  const topOf = v => { const s = scrollerOf(v); return s === document.scrollingElement ? 0 : s.getBoundingClientRect().top };
+  const lineH = () => { try { const L = J.view.contentDOM.querySelector('.cm-line:not(.jh):not(.jlead)'); return parseFloat(getComputedStyle(L).lineHeight) || 24 } catch (x) { return 24 } };
+  // the cursor's line put exactly at cy (px from the top): measured once it is drawn, and again a frame later
+  function alignTo(v, cy) {
+    const go = () => v.requestMeasure({ key: 'jquick-align',
+      read: v => { const c = v.coordsAtPos(v.state.selection.main.head); return c ? (c.top + c.bottom) / 2 : null },
+      write: m => { if (m == null) return; const d = Math.round(m - cy); if (d) scrollerOf(v).scrollTop += d } });
+    go(); requestAnimationFrame(() => requestAnimationFrame(go));
+  }
   window.jQuick = (o) => {
     // the box as it was before a state already put here (the phone's call waited for its turn on the page, while the page
     // took a later one itself): nothing to do, or it would undo the keys typed since
     if ((o.seq | 0) > 0 && (o.seq | 0) <= top) return true;
     if ((o.seq | 0) > 0) top = o.seq | 0;
-    let ok = true;
+    let ok = true; const cy = +o.cy || 0;
     try {
       const v = J.view; if (!v) throw new Error('no editor yet');
       if (typeof T !== 'undefined' && T.cur !== T.list[0]) tabAct(T.list[0], { focus: false });
@@ -144,9 +168,13 @@
         Q.len = want.length;
         const s0 = Q.only != null ? want.length : Math.max(0, Math.min(want.length, o.sel[0] | 0)), s1 = Q.only != null ? want.length : Math.max(0, Math.min(want.length, o.sel[1] | 0));
         const head = Q.from + s1;
-        v.dispatch({ changes: ch || [], selection: { anchor: Q.from + s0, head }, effects: EditorView.scrollIntoView(head, { y: 'start', yMargin: Math.round(innerHeight * .26) }), userEvent: 'input.type' });
+        // 1.18.1: where the phone's box has its cursor (cy), there (the page under it then shows the same lines in the same
+        // places, and nothing moves when the box goes); without it, a quarter of the way down as before
+        const ym = cy > 0 ? Math.max(0, Math.round(cy - topOf(v) - lineH() / 2)) : Math.round(innerHeight * .26);
+        v.dispatch({ changes: ch || [], selection: { anchor: Q.from + s0, head }, effects: EditorView.scrollIntoView(head, { y: 'start', yMargin: ym }), userEvent: 'input.type' });
         if (Q.only != null && want && !told) { told = true; toast('The journal changed while it opened: what you typed is where you left off') }
       }
+      if (cy > 0) alignTo(v, cy);
       v.focus();
     } catch (x) { ok = false; try { A.log('jQuick: ' + (x && x.stack || x)) } catch (y) { } }
     try { A.quickAck(o.seq | 0, ok, Q ? Q.from : -1) } catch (x) { }

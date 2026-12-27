@@ -339,6 +339,8 @@ class MainActivity : Activity() {
                 val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
                 val ime = insets.getInsets(WindowInsets.Type.ime())
                 if (quick != null && !quickImeSeen && insets.isVisible(WindowInsets.Type.ime())) { quickImeSeen = true; perf("keyboard-up") }
+                // 1.18.1: how much the keyboard takes, so the next quick box puts its cursor where the page will before it is up
+                if (insets.isVisible(WindowInsets.Type.ime())) Quick.keepIme(this, ime.bottom - bars.bottom)
                 v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
                 // the keyboard up with no slide to wait for (animations off): the page has a moment to fit, then the cover goes
                 if (covered && kbBehind != 0L && !imeSliding && insets.isVisible(WindowInsets.Type.ime())) v.postDelayed({ keyboardUp() }, 120)
@@ -562,7 +564,38 @@ class MainActivity : Activity() {
         q.edit.isFocusable = false
         // what was typed stays kept until the page has saved it and kept the next opening's part (quickKeep)
         try { reportFullyDrawn() } catch (e: Exception) { }
-        q.fadeOut { quickRoot?.removeView(q.view) }
+        q.fadeOut { quickRoot?.removeView(q.view); if (!keep) web.postDelayed({ quickBars() }, 300) }
+    }
+
+    /**
+     * 1.18.1: pictures of the page's two bars as they look now (just after the page took over), for the next quick box to
+     * show in their place, so nothing changes there when the page takes over. Only when nothing is over them (a message, the
+     * cursor pad) and the journal is the page shown.
+     */
+    private fun quickBars() {
+        if (Build.VERSION.SDK_INT < 26 || !webOn || isFinishing) return
+        web.evaluateJavascript("(function(){var B=document.body,t=document.getElementById('tabs'),k=document.getElementById('kb'),o=document.getElementById('toast');" +
+            "if(!t||!k||!k.offsetHeight||!B.classList.contains('k-journal')||B.classList.contains('jpad')||(o&&o.classList.contains('on'))||(typeof menuOn==='function'&&menuOn()))return '';" +
+            "var a=t.getBoundingClientRect(),b=k.getBoundingClientRect();return [a.top,a.bottom,b.top,b.bottom,innerWidth].join(',')})()") { r ->
+            val p = (r ?: "").trim('"').split(',').mapNotNull { it.toFloatOrNull() }
+            if (p.size != 5 || p[4] <= 0f || web.width <= 0) return@evaluateJavascript
+            val at = IntArray(2)
+            web.getLocationInWindow(at)
+            val k = web.width / p[4]
+            val sw = resources.displayMetrics.widthPixels
+            fun copy(top: Float, bottom: Float, name: String) {
+                val r = android.graphics.Rect(at[0], at[1] + Math.round(top * k), at[0] + web.width, at[1] + Math.round(bottom * k))
+                if (r.height() <= 0 || r.height() > web.height / 3) return
+                val bm = android.graphics.Bitmap.createBitmap(r.width(), r.height(), android.graphics.Bitmap.Config.ARGB_8888)
+                try {
+                    android.view.PixelCopy.request(window, r, bm, { res ->
+                        if (res == android.view.PixelCopy.SUCCESS) { val c = applicationContext; Thread { Quick.keepBar(c, name, bm, sw) }.start() }
+                    }, android.os.Handler(mainLooper))
+                } catch (e: Exception) { }
+            }
+            copy(p[0], p[1], "top")
+            copy(p[2], p[3], "bottom")
+        }
     }
 
     /**

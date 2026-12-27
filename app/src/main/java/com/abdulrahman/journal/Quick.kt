@@ -2,6 +2,8 @@ package com.abdulrahman.journal
 
 import android.app.Activity
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -23,10 +25,13 @@ import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.ScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -73,86 +78,128 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
     private val accent = col(look.optString("accent"), Color.rgb(0xa8, 0x82, 0xff))
     private val mine = ArrayList<Any>() // the spans this box put on its text (the keyboard's own are left alone)
 
+    // 1.18.1: the page's bars and where it draws across the width (CSS px, the same as this box's dp; jquick.js look()), so
+    // the box's lines wrap where the page's will, and the page puts its cursor where the box had it (no jump at the switch)
+    private val tabsH = look.optDouble("tabsH", 48.0).toFloat()
+    private val kbH = look.optDouble("kbH", 54.0).toFloat()
+    private val geo = look.optJSONObject("g") ?: JSONObject()
+    private fun pair(k: String, l: Float, r: Float): FloatArray {
+        val a = geo.optJSONArray(k) ?: return floatArrayOf(l, r)
+        val x = a.optDouble(0, Double.NaN).toFloat(); val y = a.optDouble(1, Double.NaN).toFloat()
+        return if (a.length() == 2 && x.isFinite() && y.isFinite() && x >= 0 && y >= 0) floatArrayOf(x, y) else floatArrayOf(l, r)
+    }
+    private val dt = pair("dt", 30f, 30f) // a day's writing
+    private val bx = pair("bx", dt[0] - 20, dt[1] - 20) // its box
+    private val st = pair("st", dt[0] + 14, dt[1] + 10) // a section's writing
+    private val sx = pair("sx", dt[0] - 8, dt[1] - 2) // its block
+    private val scroll: ScrollView
+    private val column: LinearLayout
+    private val lhPx: Float
+    @Volatile private var nowCy = -1f // the cursor line's middle, CSS px from the top (for the page: [stateOf])
+    private var placed = false
+    val topBar: ImageView
+    val bottomBar: ImageView
+
     init {
         val bg = col(look.optString("bg"), Color.rgb(0x1e, 0x1e, 0x1e))
         val bar = col(look.optString("bar"), Color.rgb(0x26, 0x26, 0x26))
+        val line = col(look.optString("line"), Color.rgb(0x33, 0x33, 0x33))
         val fs = look.optDouble("fs", 16.0).toFloat()
+        val W = ViewGroup.LayoutParams.MATCH_PARENT
+        val WR = ViewGroup.LayoutParams.WRAP_CONTENT
         view = FrameLayout(act)
         view.setBackgroundColor(bg)
         view.isClickable = true
-        val column = LinearLayout(act).apply { orientation = LinearLayout.VERTICAL }
-        view.addView(column, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-        // the top bar, as the page draws it (its buttons come with the page)
-        val top = TextView(act).apply {
-            text = "Journal"
-            setTextColor(ink)
-            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15f)
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(px(64f), 0, 0, 0)
-            setBackgroundColor(bar)
+        // the writing, between the page's two bars; it scrolls as the page does (the day's header goes up with the text)
+        scroll = object : ScrollView(act) {
+            // shorter (the keyboard came up): a ScrollView would bring the top of the whole text box into view; here the
+            // cursor only stays in view
+            override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) { if (oh > 0 && h != oh) post { keepCursorIn() } }
         }
-        column.addView(top, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, px(48f)))
-        // the day's box: today's colour, its date on top
+        scroll.isVerticalScrollBarEnabled = false
+        scroll.overScrollMode = View.OVER_SCROLL_NEVER
+        view.addView(scroll, FrameLayout.LayoutParams(W, W).apply { topMargin = px(tabsH); bottomMargin = px(kbH) })
+        column = LinearLayout(act).apply { orientation = LinearLayout.VERTICAL }
+        scroll.addView(column, ViewGroup.LayoutParams(W, WR))
+        // the day's box, as the page draws it (17 px under its bar, the day and date above the writing)
         val today = snap.optBoolean("today", true)
         val box = LinearLayout(act).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(px(14f), px(22f), px(14f), px(10f))
+            setPadding(0, px(16f), 0, px(18f))
             background = GradientDrawable().apply {
                 cornerRadius = 16 * dp
                 setColor(mix(accent, 0.05f, Color.rgb(0x20, 0x20, 0x20)))
                 setStroke(px(1f), if (today) mix(accent, 0.4f, bg) else mix(accent, 0.14f, Color.rgb(0x2a, 0x2a, 0x2a)))
             }
         }
-        column.addView(box, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f).apply { setMargins(px(10f), px(12f), px(10f), px(8f)) })
+        column.addView(box, LinearLayout.LayoutParams(W, WR).apply { setMargins(px(bx[0]), px(17f), px(bx[1]), 0) })
+        val inDay = LinearLayout.LayoutParams(W, WR).apply { setMargins(px(dt[0] - bx[0]), 0, px(dt[1] - bx[1]), 0) }
         box.addView(TextView(act).apply {
             text = snap.optString("dayText", "Today").uppercase(Locale.getDefault())
-            setTextColor(if (today) accent else muted)
+            setTextColor(if (today) accent else faint)
             setTextSize(TypedValue.COMPLEX_UNIT_DIP, 11f)
             letterSpacing = 0.12f
             typeface = Typeface.DEFAULT_BOLD
-            setPadding(px(8f), 0, 0, px(2f))
-        })
+            includeFontPadding = false
+            gravity = Gravity.CENTER_VERTICAL
+            maxLines = 1
+        }, LinearLayout.LayoutParams(inDay).apply { height = px(11f); bottomMargin = px(4f) })
         box.addView(TextView(act).apply {
             text = snap.optString("dateText", "")
             setTextColor(ink)
-            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 24f)
+            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 19f)
             typeface = Typeface.DEFAULT_BOLD
-            setPadding(px(8f), 0, 0, px(14f))
-        })
-        // the section it is in, drawn as the page draws it: a tinted block with its colour down the left
+            includeFontPadding = false
+            gravity = Gravity.CENTER_VERTICAL
+            maxLines = 1
+        }, LinearLayout.LayoutParams(inDay).apply { height = px(22.8f); bottomMargin = px(12f) })
+        // the section it is in, drawn as the page draws it: a tinted block with its colour down the left, its name with a dot
         val sec = snap.optJSONObject("sec")
         var holder: LinearLayout = box
+        var editAt = inDay
         if (sec != null) {
             val sc = col(sec.optString("color"), accent)
             val block = LinearLayout(act).apply {
                 orientation = LinearLayout.VERTICAL
-                setPadding(px(18f), px(12f), px(14f), px(6f))
+                setPadding(px(st[0] - sx[0]), 0, px(st[1] - sx[1]), px(12f))
                 background = android.graphics.drawable.LayerDrawable(arrayOf(
                     GradientDrawable().apply { cornerRadius = 12 * dp; setColor(mix(sc, 0.09f, Color.rgb(0x1f, 0x1f, 0x1f))); setStroke(px(1f), mix(sc, 0.3f, bg)) },
                     GradientDrawable().apply { cornerRadius = 12 * dp; setColor(mix(sc, 0.75f, bg)) },
                 )).apply { setLayerInset(1, 0, 0, 0, 0); setLayerWidth(1, px(3f)); setLayerGravity(1, Gravity.START or Gravity.FILL_VERTICAL) }
             }
-            box.addView(block, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+            box.addView(block, LinearLayout.LayoutParams(W, WR).apply { setMargins(px(sx[0] - bx[0]), px(8.2f), px(sx[1] - bx[1]), 0) })
             block.addView(TextView(act).apply {
-                text = "●  " + sec.optString("name", "")
+                text = sec.optString("name", "")
                 setTextColor(sc)
-                setTextSize(TypedValue.COMPLEX_UNIT_DIP, fs * 1.05f)
+                setTextSize(TypedValue.COMPLEX_UNIT_DIP, fs * 1.08f)
                 typeface = Typeface.DEFAULT_BOLD
-                setPadding(0, 0, 0, px(6f))
-            })
+                includeFontPadding = false
+                gravity = Gravity.CENTER_VERTICAL
+                maxLines = 1
+                compoundDrawablePadding = px(7f)
+                setCompoundDrawablesRelativeWithIntrinsicBounds(GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(sc); setSize(px(12f), px(12f)) }, null, null, null)
+            }, LinearLayout.LayoutParams(W, px(fs * 1.08f * 1.35f)).apply { topMargin = px(9.8f); bottomMargin = px(4f) })
             holder = block
+            editAt = LinearLayout.LayoutParams(W, WR)
         }
-        // the writing itself
+        // the writing itself: its lines as the page's (the same size, line height and width, wrapped the way a browser does)
+        val lh = look.optDouble("lh", fs * 1.5).toFloat()
+        lhPx = lh * dp
         edit = EditText(act).apply {
             background = null
-            setPadding(if (sec == null) px(8f) else 0, 0, 0, px(24f))
             gravity = Gravity.TOP or Gravity.START
             setTextColor(ink)
             setHintTextColor(faint)
             hint = "Start writing…"
             setTextSize(TypedValue.COMPLEX_UNIT_DIP, fs)
-            val lh = look.optDouble("lh", fs * 1.6)
-            if (Build.VERSION.SDK_INT >= 28) setLineHeight((lh * dp).toInt()) else setLineSpacing(0f, (lh / (fs * 1.17)).toFloat().coerceIn(1f, 2f))
+            includeFontPadding = false
+            if (Build.VERSION.SDK_INT >= 28) { setLineHeight(Math.round(lh * dp)); isFallbackLineSpacing = false }
+            else setLineSpacing(0f, (lh / (fs * 1.17f)).coerceIn(1f, 2f))
+            breakStrategy = android.text.Layout.BREAK_STRATEGY_SIMPLE
+            hyphenationFrequency = android.text.Layout.HYPHENATION_FREQUENCY_NONE
+            // the page's lines have their extra height half above the letters, half below (CSS); here it all goes below
+            val fm = paint.fontMetrics
+            setPadding(0, Math.round(((lh * dp) - (fm.descent - fm.ascent)) / 2f).coerceAtLeast(0), 0, 0)
             // as the page's editor asks the keyboard for, so it stays the same keyboard when the page takes over
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or InputType.TYPE_TEXT_FLAG_AUTO_CORRECT
             imeOptions = EditorInfo.IME_FLAG_NO_FULLSCREEN or EditorInfo.IME_FLAG_NO_EXTRACT_UI
@@ -162,7 +209,31 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
                 highlightColor = mix(accent, 0.33f, bg)
             }
         }
-        holder.addView(edit, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        holder.addView(edit, editAt)
+        // room under the writing, so its last line can go up to where the page would show it
+        column.addView(View(act), LinearLayout.LayoutParams(W, act.resources.displayMetrics.heightPixels))
+        // the page's bars: as they looked the last time the page took over (pictures of them, [keepBar]); until those are
+        // read, or if there are none, plain ones of the same size and colour
+        val topPlain = FrameLayout(act).apply { setBackgroundColor(bar) }
+        topPlain.addView(View(act).apply { setBackgroundColor(line) }, FrameLayout.LayoutParams(W, px(1f), Gravity.BOTTOM))
+        topPlain.addView(TextView(act).apply {
+            text = "Journal"
+            setTextColor(ink)
+            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f)
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(px(33f), 0, px(14f), 0)
+            background = GradientDrawable().apply { val r = 8 * dp; cornerRadii = floatArrayOf(r, r, r, r, 0f, 0f, 0f, 0f); setColor(bg) }
+        }, FrameLayout.LayoutParams(WR, px(38f), Gravity.BOTTOM or Gravity.START).apply { leftMargin = px(56f) })
+        view.addView(topPlain, FrameLayout.LayoutParams(W, px(tabsH), Gravity.TOP))
+        view.addView(View(act).apply { setBackgroundColor(bar) }, FrameLayout.LayoutParams(W, px(kbH), Gravity.BOTTOM))
+        topBar = ImageView(act).apply { scaleType = ImageView.ScaleType.FIT_XY }
+        bottomBar = ImageView(act).apply { scaleType = ImageView.ScaleType.FIT_XY }
+        view.addView(topBar, FrameLayout.LayoutParams(W, px(tabsH), Gravity.TOP))
+        view.addView(bottomBar, FrameLayout.LayoutParams(W, px(kbH), Gravity.BOTTOM))
+        // a tap on the bars does nothing until the page has them (the pictures are only pictures)
+        topBar.isClickable = true
+        bottomBar.isClickable = true
+        bars(act) { t, b -> if (active) { if (t != null) topBar.setImageBitmap(t); if (b != null) bottomBar.setImageBitmap(b) } }
         // what was typed in a quick opening that was left before the page took over, else the journal as it was
         val pend = pending(act)
         val text = if (pend != null) pend.optString("text", orig) else if (mode == "region") orig else ""
@@ -173,6 +244,19 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
         edit.setSelection(a, b)
         style(edit.text)
         noteNow()
+        // the cursor where the page will put it when it opens (a quarter down), set before the box is first drawn
+        view.viewTreeObserver.addOnPreDrawListener(object : android.view.ViewTreeObserver.OnPreDrawListener {
+            override fun onPreDraw(): Boolean {
+                if (placed) { view.viewTreeObserver.removeOnPreDrawListener(this); return true }
+                if (edit.layout == null || view.height == 0) return true
+                placed = true
+                place()
+                view.viewTreeObserver.removeOnPreDrawListener(this)
+                return true
+            }
+        })
+        scroll.setOnScrollChangeListener { _, _, _, _, _ -> noteCy() }
+        view.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> noteCy() }
         // the cursor moved without typing (a tap, the keyboard's cursor keys): noted too
         edit.text.setSpan(object : android.text.SpanWatcher {
             override fun onSpanAdded(t: Spannable, what: Any, s: Int, e: Int) { if (what === Selection.SELECTION_START || what === Selection.SELECTION_END) noteNow() }
@@ -193,12 +277,52 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
     }
 
     /** The box as it is now, for [takeState] (on this, the UI thread). */
-    private fun noteNow() { val t = edit.text.toString(); val a = edit.selectionStart; val b = edit.selectionEnd; synchronized(lock) { nowText = t; nowA = a; nowB = b } }
+    private fun noteNow() { val t = edit.text.toString(); val a = edit.selectionStart; val b = edit.selectionEnd; synchronized(lock) { nowText = t; nowA = a; nowB = b }; noteCy() }
+
+    /** The middle of the cursor's line, in px from the top of the scrolled writing (null before the box is laid out). */
+    private fun cursorMid(): Float? {
+        val l = edit.layout ?: return null
+        var y = 0f
+        var v: View = edit
+        while (v !== column) { y += v.top; v = (v.parent as? View) ?: return null }
+        val line = l.getLineForOffset(maxOf(0, edit.selectionEnd))
+        val fm = edit.paint.fontMetrics
+        return y + edit.totalPaddingTop + l.getLineBaseline(line) + (fm.ascent + fm.descent) / 2f
+    }
+
+    /** Where the cursor's line is now, for the page to put its own there (CSS px from the top of the box, as the page's). */
+    private fun noteCy() {
+        val m = cursorMid() ?: return
+        nowCy = (px(tabsH) + m - scroll.scrollY) / dp
+    }
+
+    /** The box placed as the page places its cursor when it opens: a quarter of the way down the page with the keyboard up
+     * (jquick.js, jQuick), the keyboard's height as it was the last time ([keepIme]). */
+    private fun place() {
+        val m = cursorMid() ?: return
+        val h = view.height
+        val ime = prefs.getInt("ime", 0)
+        val inner = if (ime in 1 until h) h - ime else (h * 0.6f).toInt()
+        val target = Math.round(inner / dp * 0.26f) * dp + lhPx / 2f
+        scroll.scrollTo(0, maxOf(0, Math.round(m - target)))
+        noteCy()
+    }
+
+    /** The box shorter (the keyboard up): if the cursor went out of sight under it, the writing goes up just enough. */
+    private fun keepCursorIn() {
+        val m = cursorMid() ?: return
+        val y = m - scroll.scrollY
+        if (y + lhPx > scroll.height) scroll.scrollBy(0, Math.round(y + lhPx - scroll.height))
+        else if (y < lhPx / 2f) scroll.scrollBy(0, Math.round(y - lhPx))
+        noteCy()
+    }
 
     private fun stateOf(t: String, a: Int, b: Int): String {
         seq++
         sentText = t; sentA = a; sentB = b
         val o = JSONObject(snap, arrayOf("mode", "from", "orig", "pre", "post", "given")).put("text", t).put("sel", JSONArray().put(maxOf(0, a)).put(maxOf(0, b))).put("seq", seq)
+        val cy = nowCy
+        if (cy > 0f) o.put("cy", Math.round(cy * 10) / 10.0)
         if (!o.has("orig")) o.put("orig", "")
         return o.toString()
     }
@@ -294,8 +418,45 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
 
         fun clearPending(ctx: Context) { ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove("pending").apply() }
 
+        /** 1.18.1: how much shorter the keyboard makes the page (px), for placing the next box's cursor before it is up. */
+        fun keepIme(ctx: Context, px: Int) {
+            val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            if (px > 0 && p.getInt("ime", 0) != px) p.edit().putInt("ime", px).apply()
+        }
+
+        /** 1.18.1: a picture of one of the page's bars ("top", "bottom"), as it looked when the page took over, shown by the
+         * next box in its place (in the app's own files, out of the journal's folder and of Android's backup). */
+        fun keepBar(ctx: Context, name: String, bm: Bitmap, screenW: Int) {
+            try {
+                val d = File(ctx.filesDir, "quick"); d.mkdirs()
+                val tmp = File(d, "$name.png.tmp")
+                tmp.outputStream().use { bm.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                if (!tmp.renameTo(File(d, "$name.png"))) tmp.delete()
+                ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("barsW", screenW).apply()
+            } catch (e: Exception) { }
+        }
+
+        /** The bars' pictures, read on a thread of their own (the box is drawn without waiting for them). */
+        private fun bars(act: Activity, done: (Bitmap?, Bitmap?) -> Unit) {
+            val w = act.resources.displayMetrics.widthPixels
+            if (act.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt("barsW", 0) != w) return
+            val d = File(act.filesDir, "quick")
+            Thread {
+                fun read(n: String): Bitmap? = try { val f = File(d, "$n.png"); if (f.exists()) BitmapFactory.decodeFile(f.path) else null } catch (e: Throwable) { null }
+                val t = read("top"); val b = read("bottom")
+                if (t != null || b != null) act.runOnUiThread { done(t, b) }
+            }.start()
+        }
+
         /** Forgets all (the journal replaced by one brought in). */
-        fun forget(ctx: Context) { ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().clear().apply() }
+        fun forget(ctx: Context) {
+            val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val ime = p.getInt("ime", 0); val bw = p.getInt("barsW", 0)
+            val e = p.edit().clear()
+            if (ime > 0) e.putInt("ime", ime)
+            if (bw > 0) e.putInt("barsW", bw)
+            e.apply()
+        }
 
         /**
          * What this opening shows: what was typed in a quick opening left before the page took over; else the part kept

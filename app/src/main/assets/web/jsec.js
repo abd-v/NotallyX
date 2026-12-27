@@ -531,7 +531,18 @@ const JSEC = window.JSEC = (() => {
   function askName(title, value, cb) { pickOpen({ mode: 'name', title, value, cb }); setTimeout(() => { if (S.pick) S.pick.inp.select() }, 0) }
 
   /* ---------- the right section: the kinds, and each day's sections under it ---------- */
-  function sideAfter() {
+  // 1.18.1: a day's sections are written into the list with its row (one parse of the whole list, not one per day)
+  function sideCtx() {
+    const v = view(); if (!v || !T.cur || T.cur.kind !== 'journal') return null;
+    if (PHONE && document.body.classList.contains('noside')) return null;
+    const D = v.state.doc; return { D, P: parse(D), curS: sectionAt(D, v.state.selection.main.head), used: false };
+  }
+  function sideRowHtml(c, e) {
+    c.used = true; const D = c.D, curS = c.curS;
+    const secs = (c.P.byE.get(e.from) || []).filter(s => !S.filter || s.key === S.filter); if (!secs.length) return '';
+    return '<div class="sses">' + secs.map(s => { const a = about(D, s); return `<button type="button" class="sse${curS && curS.from === s.from ? ' cur' : ''}" data-s="${s.from}" style="--sc:${cvar(s.c || 'n')}" title="${esc(s.name)} · ${a.words} word${a.words === 1 ? '' : 's'} · a ${PHONE ? 'tap' : 'click'}: go on writing in it"><i></i><span class="ssn">${esc(s.name)}</span><span class="sst">${esc(a.first.slice(0, 70))}</span></button>` }).join('') + '</div>';
+  }
+  function sideAfter(c) {
     const v = view(); if (!v || !T.cur || T.cur.kind !== 'journal') return;
     if (PHONE && document.body.classList.contains('noside')) return;
     const D = v.state.doc, P = parse(D), kinds = [...P.kinds.values()];
@@ -545,13 +556,17 @@ const JSEC = window.JSEC = (() => {
       + `<button type="button" data-a="new" class="ssnew" title="A colour section in the day${PHONE ? '' : ' (Alt+S)'}">${kinds.length ? '+' : '+ Colour sections'}</button>`;
     // each day's sections, under its entry in the list
     const list = $('#side .stl'); if (!list) return;
+    if (!(c && c.used && c.D === D)) {
+    if (typeof sideFlush === 'function') sideFlush();
     const curS = sectionAt(D, v.state.selection.main.head);
+    const byFrom = new Map(P.E.map(x => [x.from, x]));
     for (const b of [...list.querySelectorAll('.se')]) {
-      const e = P.E.find(x => x.from === +b.dataset.p); if (!e) continue;
+      const e = byFrom.get(+b.dataset.p); if (!e || (b.nextElementSibling && b.nextElementSibling.classList.contains('sses'))) continue;
       const secs = (P.byE.get(e.from) || []).filter(s => !S.filter || s.key === S.filter); if (!secs.length) continue;
       const box = document.createElement('div'); box.className = 'sses';
       box.innerHTML = secs.map(s => { const a = about(D, s); return `<button type="button" class="sse${curS && curS.from === s.from ? ' cur' : ''}" data-s="${s.from}" style="--sc:${cvar(s.c || 'n')}" title="${esc(s.name)} · ${a.words} word${a.words === 1 ? '' : 's'} · a ${PHONE ? 'tap' : 'click'}: go on writing in it"><i></i><span class="ssn">${esc(s.name)}</span><span class="sst">${esc(a.first.slice(0, 70))}</span></button>` }).join('');
       b.after(box);
+    }
     }
     if (S.filter) { const k = P.kinds.get(S.filter), h = $('#side .sj .sh'); if (h && !h.querySelector('.jsfl') && k) { const t = document.createElement('button'); t.type = 'button'; t.className = 'jsfl'; t.style.setProperty('--sc', cvar(k.c || 'n')); t.innerHTML = `<i></i>${esc(k.name)} only ✕`; t.title = 'Show everything'; t.addEventListener('click', ev => { ev.stopPropagation(); setFilter(null) }); h.insertBefore(t, h.querySelector('.ssort')) } }
     else { const t = $('#side .sj .sh .jsfl'); if (t) t.remove() }
@@ -846,7 +861,12 @@ body.phone .ed .jschips button{flex:none;padding:7px 13px 7px 10px;font-size:13.
       if (S.filter) { setFilter(null); return true }
       return false;
     };
-    const sd = window.sideDraw; window.sideDraw = function () { const r = sd.apply(this, arguments); try { sideAfter() } catch (x) { console.warn('sections side', x) } return r };
+    const sd = window.sideDraw; window.sideDraw = function () {
+      let c = null; try { c = sideCtx() } catch (x) { console.warn('sections side', x) }
+      window.sideRow = c ? (e => { try { return sideRowHtml(c, e) } catch (x) { c.bad = true; return '' } }) : null;
+      let r; try { r = sd.apply(this, arguments) } finally { window.sideRow = null }
+      if (c && c.bad) c.used = false;
+      try { sideAfter(c) } catch (x) { console.warn('sections side', x) } return r };
     const cd = window.calDraw; window.calDraw = function () { const r = cd.apply(this, arguments); try { calAfter() } catch (x) { console.warn('sections calendar', x) } return r };
     // the PC: when the window went away (its ✕ hides it in the tray)
     const jc = window.jClose; if (typeof jc === 'function') window.jClose = function () { S.awayAt = Date.now(); return jc.apply(this, arguments) };

@@ -86,7 +86,7 @@ body.noside #side,body.cvon #side{display:none}
 #side .sh{display:flex;align-items:center;padding:10px 14px 4px;font:600 10px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 #side .sh button{margin-left:auto;border:0;background:transparent;color:var(--faint);font:11px var(--font);cursor:pointer;letter-spacing:0;text-transform:none;padding:2px 5px;border-radius:4px}#side .sh button:hover{color:var(--ink);background:#ffffff10}
 #side .stl{flex:1;overflow-y:auto;padding:0 6px 10px;scrollbar-width:thin;scrollbar-color:#444 transparent}
-#side .sm{padding:10px 8px 3px;font:600 11px var(--font);color:var(--faint)}
+#side .sm{padding:10px 8px 3px;font:600 11px var(--font);color:var(--faint)}#side .smo{content-visibility:auto;contain-intrinsic-size:auto 900px}
 #side .se{display:flex;align-items:baseline;gap:7px;width:100%;padding:3px 8px;border:0;border-radius:5px;background:transparent;color:var(--muted);font:12.5px var(--font);text-align:left;cursor:pointer}
 #side .se:hover{background:#ffffff0c;color:var(--ink)}#side .se.cur{background:#ffffff14;color:var(--ink)}
 #side .se .sd{flex:none;width:7px;height:7px;border-radius:50%;background:var(--dc,#4a4a4a);align-self:center}
@@ -771,15 +771,23 @@ function sortEntries(){const v=J.view,D=v.state.doc,E=entries(D);if(E.length<2){
   const txt=pre+parts.map(p=>p.t).join('\n')+'\n';if(txt===D.toString()){toast('Already in order: newest at the top');return}v.dispatch({changes:{from:0,to:D.length,insert:txt}});toast('In order: newest at the top · Ctrl+Z: as it was')}
 /* ---------- the side: search, colours, tags, the entries by month ---------- */
 let sideT=0;const sideSoon=()=>{clearTimeout(sideT);sideT=setTimeout(sideDraw,160)};
+const SIDE_FIRST=40,SREST={f:null,t:0};function sideFlush(){clearTimeout(SREST.t);const f=SREST.f;if(!f)return;SREST.f=null;const el=$('#side .stl');if(el)el.insertAdjacentHTML('beforeend',f())}
 function tagFilter(t){J.filter.tag=J.filter.tag===t?null:t;redraw();sideDraw();if(J.filter.tag)toast('#'+t+' · its entries only (again: all)')}
 // an entry's first line as words, for the outline: Markdown's marks taken off, the words themselves left whole (1.14.0)
 function plainFirst(b){for(const l of String(b||'').split('\n')){const t=l.replace(/!\[((?:[^\]\\]|\\.)*)\]\([^)]*\)/g,'$1').replace(/\[\[([^\]|]*)(?:\|([^\]]*))?\]\]/g,(m,a,c)=>c||a).replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/^\s*(?:#{1,6}\s+(?:\{[a-z]\}\s*)?|>\s*|[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+)/,'').replace(/\*\*|__|~~|==|`/g,'').replace(/(^|\s)[*_](?=\S)/g,'$1').replace(/(\S)[*_](?=\s|[.,;:!?]|$)/g,'$1').replace(/\\([\\\[\]*_`#>!-])/g,'$1').trim();if(t)return t}return ''}
 function sideDraw(){if(PHONE&&document.body.classList.contains('noside')){if(J.view)topDraw();return}if(T.cur&&T.cur.kind==='note'){noteSide(T.cur);return}if(T.cur&&T.cur.kind!=='journal')return;const v=J.view;if(!v)return;const D=v.state.doc,E=entries(D),cur=entryAt(D,v.state.selection.main.head),used=new Map(),tags=new Map();for(const e of E){if(e.c)used.set(e.c,(used.get(e.c)||0)+1);for(const t of e.tags)tags.set(t,(tags.get(t)||0)+1)}
   $('#side .scols').innerHTML=CK.map(c=>`<button type="button" data-c="${c}" style="--dc:${cvar(c)}" class="${used.has(c)?'used':''}${J.filter.c===c?' on':''}" title="${COL[c]}${used.has(c)?': '+used.get(c):''}"></button>`).join('');
   $('#side .stags').innerHTML=[...tags].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,30).map(([t,n])=>`<button type="button" data-t="${esc(t)}" class="${J.filter.tag===t?'on':''}" title="${n} entr${n===1?'y':'ies'}">#${esc(t)}</button>`).join('');
-  let h='',mo='';for(const e of E){if(!shown(e))continue;const d=dateObj(e.date),m=MO[d.getMonth()]+' '+d.getFullYear();if(m!==mo){mo=m;h+=`<div class="sm">${m}</div>`}
+  // 1.18.1: each month in a box of its own that the browser draws only near the screen (a long journal's list was
+  // thousands of rows laid out whenever the panel opened or the page changed)
+  // and the first months are written and put in at once, the rest a moment later (after the panel's slide)
+  const L=E.filter(shown),SROW=typeof window.sideRow==='function'?window.sideRow:null;let cut=L.length;
+  if(cut>SIDE_FIRST){cut=SIDE_FIRST;const mk=e=>e.date.slice(0,7);while(cut<L.length&&mk(L[cut])===mk(L[cut-1]))cut++}
+  const rowsOf=(a,b)=>{let h='',mo='';for(let i=a;i<b;i++){const e=L[i],d=dateObj(e.date),m=MO[d.getMonth()]+' '+d.getFullYear();if(m!==mo){if(mo)h+='</div>';h+=`<div class="smo"><div class="sm">${m}</div>`;mo=m}
     const first=(e.title||plainFirst(e.body)||'').trim();
-    h+=`<button type="button" class="se${cur===e?' cur':''}" data-p="${e.from}" style="${e.c?'--dc:'+cvar(e.c):''}" title="${esc(longDate(e.date)+(e.time?' · '+e.time:'')+' · '+e.words+' words')}"><span class="sd"></span><span class="sn">${WD[d.getDay()].slice(0,3)} ${d.getDate()}</span><span class="stt">${esc(first.slice(0,80))||'<i style="color:#555">empty</i>'}</span></button>`}
+    h+=`<button type="button" class="se${cur===e?' cur':''}" data-p="${e.from}" style="${e.c?'--dc:'+cvar(e.c):''}" title="${esc(longDate(e.date)+(e.time?' · '+e.time:'')+' · '+e.words+' words')}"><span class="sd"></span><span class="sn">${WD[d.getDay()].slice(0,3)} ${d.getDate()}</span><span class="stt">${esc(first.slice(0,80))||'<i style="color:#555">empty</i>'}</span></button>${SROW?SROW(e):''}`}
+    return mo?h+'</div>':h};
+  const h=rowsOf(0,cut);clearTimeout(SREST.t);SREST.f=null;if(cut<L.length){SREST.f=()=>rowsOf(cut,L.length);SREST.t=setTimeout(sideFlush,260)}
   $('#side .stl').innerHTML=h||`<div class="sm" style="font-weight:400">${E.length?'None shown':'No entries yet · Shift+→ begins one'}</div>`;
   const tw=E.reduce((s,e)=>s+e.words,0);$('#side .ss').textContent=`${E.length} entr${E.length===1?'y':'ies'} · ${tw} words`;topDraw(E);calDraw(E)}
 $('#side .scols').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;J.filter.c=J.filter.c===b.dataset.c?null:b.dataset.c;redraw();sideDraw()});
@@ -1448,7 +1456,7 @@ function wireVault(){
    Shift+click: another that day. Ctrl+Shift+D gives it the keys: arrows, PageUp/PageDown, Home, Enter, Esc ---------- */
 const CAL={y:0,m:0,k:null,last:null,at:null,lastCur:null};
 const WKS=()=>[0,1,6].includes(+SET.wk)?+SET.wk:0;
-function calGo(y,m,quiet){const d=new Date(y,m,1);CAL.y=d.getFullYear();CAL.m=d.getMonth();calDraw();if(quiet)return;const lab=MO[CAL.m]+' '+CAL.y,s=[...document.querySelectorAll('#side .stl .sm')].find(x=>x.textContent===lab);if(s)s.scrollIntoView({block:'start'})}
+function calGo(y,m,quiet){const d=new Date(y,m,1);CAL.y=d.getFullYear();CAL.m=d.getMonth();calDraw();if(quiet)return;sideFlush();const lab=MO[CAL.m]+' '+CAL.y,s=[...document.querySelectorAll('#side .stl .sm')].find(x=>x.textContent===lab);if(s)s.scrollIntoView({block:'start'})}
 function calDraw(E){const el=$('#side .cal');if(!el||!J.view)return;E=E||entries(J.view.state.doc);const now=new Date(),today=dayOf(now);if(!CAL.y){CAL.y=now.getFullYear();CAL.m=now.getMonth()}
   const ce=entryAt(J.view.state.doc,J.view.state.selection.main.head),ck=ce?ekey(ce):null;if(ck!==CAL.lastCur){CAL.lastCur=ck;if(ce)calAt(ce.date)}
   if(CAL.at&&CAL.at!==CAL.last&&document.activeElement!==el){CAL.last=CAL.at;const d=dateObj(CAL.at);CAL.y=d.getFullYear();CAL.m=d.getMonth()}const cur=CAL.at?{date:CAL.at}:null;
