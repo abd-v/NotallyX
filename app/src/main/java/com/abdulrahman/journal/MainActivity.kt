@@ -496,6 +496,7 @@ class MainActivity : Activity() {
         val q = quick ?: return
         if (q.since == 0L) q.since = android.os.SystemClock.uptimeMillis()
         // the page took the box's text at its boot ([Bridge.quickTake]) and nothing was typed since: no need to ask again
+        qlog("begin acks=${q.acks} changed=${q.changedSinceSent()} quiet=${android.os.SystemClock.uptimeMillis() - q.lastChange}")
         if (q.acks > 0 && !q.changedSinceSent()) quickAcked(q.seq, true, q.lastAt) else quickSend()
         // no answer from the page (it should take a moment): the page is let have the keyboard, what was typed is kept
         web.postDelayed({ if (quick === q && q.acks == 0) quickAcked(q.seq, false, -1) }, 6000)
@@ -506,6 +507,7 @@ class MainActivity : Activity() {
         // the page has said ready() or taken the box's text: it can be spoken to (its load event, [pageReady], may come later)
         if (!webOn || !(saidReady || q.pulled)) return
         val st = q.state()
+        qlog("send ${q.seq}")
         web.evaluateJavascript("window.jQuick?jQuick($st):JournalAndroid.quickAck(${q.seq},false,-1)", null)
     }
 
@@ -519,6 +521,7 @@ class MainActivity : Activity() {
 
     private fun quickAcked(seq: Int, ok: Boolean, at: Int) {
         val q = quick ?: return
+        qlog("ack $seq/${q.seq} $ok at=$at")
         if (ok) { q.acks++; q.lastAt = at }
         if (seq != q.seq) return
         if (!ok) {
@@ -535,11 +538,15 @@ class MainActivity : Activity() {
         val now = android.os.SystemClock.uptimeMillis()
         val quiet = now - q.lastChange
         if (quiet < QUICK_PAUSE && now - q.since < 3000) {
+            qlog("wait quiet=$quiet")
             web.postDelayed({ if (quick === q) { if (q.changedSinceSent()) quickSend() else quickAcked(q.seq, true, at) } }, QUICK_PAUSE - quiet)
             return
         }
         quickFinish(q, keep = false)
     }
+
+    /** The quick opening's steps, in the phone's log only (no journal text): `adb logcat -s JournalQuick`. */
+    private fun qlog(m: String) { android.util.Log.i("JournalQuick", m) }
 
     /** The page takes over: its cursor has the keyboard, the box fades away. */
     private fun quickFinish(q: Quick, keep: Boolean) {
@@ -1170,7 +1177,7 @@ class MainActivity : Activity() {
 
         /** 1.18.0: the quick box as it is now, for the page as soon as its journal is in place ('' when there is no box). */
         @JavascriptInterface fun quickTake(): String {
-            val f = java.util.concurrent.FutureTask { val q = quick; if (q == null || !q.active) "" else { q.pulled = true; q.state().toString() } }
+            val f = java.util.concurrent.FutureTask { val q = quick; if (q == null || !q.active) "" else { q.pulled = true; q.state().also { qlog("take ${q.seq}") } } }
             runOnUiThread(f)
             return try { f.get(500, java.util.concurrent.TimeUnit.MILLISECONDS) } catch (e: Exception) { "" }
         }
