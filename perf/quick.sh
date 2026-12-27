@@ -1,7 +1,8 @@
 #!/bin/bash
 # Inside the emulator step: the quick opening (phone 1.18.0) for each build named in perf/refs-quick.txt, with the same
 # made-up journal: (A) opened from cold and typed into at once, then after the page took over; (B) typed into and left before
-# the page took over, opened again; (C) five cold openings timed (logcat JournalPerf). Screenshots, a film of (A), logs.
+# the page took over, opened again; (C) five cold openings timed (logcat JournalPerf); (D) filmed again (1.18.1: with the
+# bars' pictures kept). Screenshots, films of (A) and (D), logs.
 OUT=$PWD/out; mkdir -p $OUT; P=$PWD/perf-branch/perf; PKG=com.abdulrahman.journal
 adb shell settings put secure show_ime_with_hard_keyboard 1
 adb shell settings put system screen_off_timeout 1800000
@@ -42,6 +43,17 @@ for a in b*.apk; do
   adb shell input keyevent 3; sleep 3; prefs B-after
   # (C) five cold openings, timed
   for i in 1 2 3 4 5; do cold; adb shell am start -W -n $PKG/.MainActivity > $OUT/$L-C$i-am.txt; sleep 8; adb logcat -d -v time -s JournalPerf:I > $OUT/$L-C$i-log.txt; adb shell input keyevent 3; sleep 2; done
+  # (D) 1.18.1: filmed again from cold once the page has taken over before (the bars' pictures kept), typed into at once
+  adb shell "run-as $PKG sh -c 'ls -la files/quick 2>/dev/null'" > $OUT/$L-D-files.txt
+  for n in top bottom; do adb exec-out "run-as $PKG cat files/quick/$n.png" > $OUT/$L-D-bar-$n.png 2>/dev/null; done
+  cold
+  adb shell "screenrecord --time-limit 12 --size 540x1200 --bit-rate 6000000 /sdcard/d.mp4" & REC=$!; sleep 1.2
+  adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 0.8
+  adb shell input text "dee"; sleep 1
+  for i in $(seq 1 20); do adb logcat -d -s JournalPerf:I | grep -q " handover " && break; sleep 0.5; done; sleep 1.5; shot D3-later
+  adb logcat -d -v time -s JournalPerf:I JournalQuick:I > $OUT/$L-D-log.txt
+  wait $REC; adb pull /sdcard/d.mp4 $OUT/$L-D.mp4 > /dev/null 2>&1
+  adb shell input keyevent 3; sleep 2
   # each opening's steps as the app keeps them (Settings › Opening times: the page's own marks too)
   adb shell "run-as $PKG sh -c 'cat shared_prefs/timings.xml 2>/dev/null'" > $OUT/$L-timings.xml
   adb shell am force-stop $PKG
