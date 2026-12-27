@@ -1,0 +1,29 @@
+--------- beginning of main
+12-27 19:04:40.431 I/JournalPerf( 8856): create 146
+12-27 19:04:41.457 I/JournalPerf( 8856): quick 1172
+12-27 19:04:41.496 I/JournalPerf( 8856): web 1212
+12-27 19:04:42.208 I/JournalPerf( 8856): keyboard-up 1923
+12-27 19:04:42.433 I/JournalPerf( 8856): load-asked 2149
+12-27 19:04:42.434 I/JournalPerf( 8856): load-done 2149
+12-27 19:04:42.843 I/JournalPerf( 8856): typed 2558
+12-27 19:04:43.058 I/JournalQuick( 8856): take 1
+12-27 19:04:43.397 I/JournalQuick( 8856): ack 1/1 true at=1727
+12-27 19:04:43.416 I/JournalQuick( 8856): changed len 754->756 same=false sel 754,754->756,756
+12-27 19:04:43.418 I/JournalQuick( 8856): send 2
+12-27 19:04:43.566 I/JournalPerf( 8856): page 3282
+12-27 19:04:43.658 I/JournalQuick( 8856): ack 2/2 true at=1727
+12-27 19:04:43.665 I/JournalQuick( 8856): changed len 756->757 same=false sel 756,756->757,757
+12-27 19:04:43.665 I/JournalQuick( 8856): send 3
+12-27 19:04:43.894 I/JournalQuick( 8856): ack 3/3 true at=1727
+12-27 19:04:43.901 I/JournalQuick( 8856): changed len 757->759 same=false sel 757,757->759,759
+12-27 19:04:43.902 I/JournalQuick( 8856): send 4
+12-27 19:04:44.170 I/JournalQuick( 8856): ack 4/4 true at=1727
+12-27 19:04:44.196 I/JournalQuick( 8856): changed len 759->762 same=false sel 759,759->762,762
+12-27 19:04:44.196 I/JournalQuick( 8856): send 5
+12-27 19:04:44.401 I/JournalQuick( 8856): ack 5/5 true at=1727
+12-27 19:04:44.404 I/JournalQuick( 8856): take 6
+12-27 19:04:44.410 I/JournalQuick( 8856): ack 6/6 true at=1727
+12-27 19:04:44.413 I/JournalPerf( 8856): ready 4128
+12-27 19:04:44.422 I/JournalQuick( 8856): begin acks=6 changed=false quiet=258
+12-27 19:04:44.422 I/JournalQuick( 8856): ack 6/6 true at=1727
+12-27 19:04:44.424 I/JournalQuick( 8856): wait quiet=260

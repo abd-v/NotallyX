@@ -1,0 +1,41 @@
+--------- beginning of main
+12-27 19:01:33.040 I/JournalPerf( 5291): create 405
+12-27 19:01:34.324 I/JournalPerf( 5291): quick 1689
+12-27 19:01:34.571 I/JournalPerf( 5291): web 1937
+12-27 19:01:34.917 I/ImeTracker( 5291): com.abdulrahman.journal:46e0328b: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 19:01:34.917 I/ImeTracker( 5291): com.abdulrahman.journal:46e0328b: onFailed at PHASE_CLIENT_REQUEST_IME_SHOW
+12-27 19:01:34.918 I/ImeTracker( 5291): com.abdulrahman.journal:1ea13f46: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 19:01:34.918 I/ImeTracker( 5291): com.abdulrahman.journal:1ea13f46: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-27 19:01:34.947 I/ImeTracker(  547): com.abdulrahman.journal:f9ae64e: onRequestShow at ORIGIN_SERVER_START_INPUT reason SHOW_STATE_ALWAYS_VISIBLE
+12-27 19:01:34.989 I/ImeTracker( 1187): com.google.android.apps.nexuslauncher:39e890d7: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-27 19:01:34.989 I/ImeTracker( 1187): com.google.android.apps.nexuslauncher:39e890d7: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-27 19:01:35.004 I/ImeTracker(  547): com.abdulrahman.journal:198e26ea: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+12-27 19:01:35.263 I/JournalPerf( 5291): typed 2628
+12-27 19:01:35.331 I/ImeTracker( 5291): com.abdulrahman.journal:39e2e495: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 19:01:35.534 I/ImeTracker(  547): com.abdulrahman.journal:f9ae64e: onFailed at PHASE_WM_SHOW_IME_RUNNER
+12-27 19:01:35.714 I/ImeTracker(  547): com.abdulrahman.journal:198e26ea: onFailed at PHASE_WM_SHOW_IME_RUNNER
+12-27 19:01:35.853 I/ImeTracker( 1187): com.google.android.apps.nexuslauncher:51e66b4c: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-27 19:01:35.853 I/ImeTracker( 1187): com.google.android.apps.nexuslauncher:51e66b4c: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-27 19:01:35.977 I/JournalPerf( 5291): load-asked 3342
+12-27 19:01:35.977 I/JournalPerf( 5291): load-done 3342
+12-27 19:01:36.322 I/ImeTracker( 1187): com.google.android.apps.nexuslauncher:927f1b23: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-27 19:01:36.322 I/ImeTracker( 1187): com.google.android.apps.nexuslauncher:927f1b23: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-27 19:01:36.735 I/JournalQuick( 5291): take 1
+12-27 19:01:37.307 I/JournalQuick( 5291): ack 1/1 true at=1727
+12-27 19:01:37.510 I/JournalPerf( 5291): page 4876
+12-27 19:01:37.708 I/JournalQuick( 5291): take 2
+12-27 19:01:37.921 I/JournalPerf( 5291): keyboard-up 5286
+12-27 19:01:39.553 I/JournalQuick( 5291): ack 2/2 true at=1727
+12-27 19:01:39.576 I/JournalPerf( 5291): ready 6941
+12-27 19:01:39.576 I/JournalQuick( 5291): begin acks=2 changed=false quiet=1956
+12-27 19:01:39.576 I/JournalQuick( 5291): ack 2/2 true at=1727
+12-27 19:01:39.580 I/JournalPerf( 5291): handover 6946
+12-27 19:01:39.595 I/ImeTracker( 5291): com.abdulrahman.journal:df535cd4: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 19:01:39.596 I/ImeTracker( 5291): com.abdulrahman.journal:df535cd4: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 19:01:39.604 I/ImeTracker( 5291): com.abdulrahman.journal:88ec3753: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 19:01:39.611 I/ImeTracker(  547): com.abdulrahman.journal:5c6a9ec7: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+12-27 19:01:39.747 I/ImeTracker(  547): com.abdulrahman.journal:5c6a9ec7: onFailed at PHASE_WM_SHOW_IME_RUNNER
+12-27 19:01:39.981 I/ImeTracker( 5291): com.abdulrahman.journal:39e2e495: onShown
+12-27 19:01:40.073 I/ImeTracker( 5291): com.abdulrahman.journal:88ec3753: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 19:01:40.075 I/ImeTracker( 5291): com.abdulrahman.journal:a8b66b8f: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 19:01:40.228 I/ImeTracker( 5291): com.abdulrahman.journal:a8b66b8f: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
