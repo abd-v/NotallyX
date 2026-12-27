@@ -1,0 +1,40 @@
+--------- beginning of main
+12-27 15:31:12.360 I/JournalPerf( 8883): create 202
+12-27 15:31:13.091 I/JournalPerf( 8883): quick 934
+12-27 15:31:13.303 I/JournalPerf( 8883): web 1146
+12-27 15:31:13.812 I/JournalPerf( 8883): keyboard-up 1654
+12-27 15:31:14.262 I/JournalPerf( 8883): load-asked 2104
+12-27 15:31:14.263 I/JournalPerf( 8883): load-done 2105
+12-27 15:31:14.629 I/JournalPerf( 8883): typed 2471
+12-27 15:31:14.806 I/JournalQuick( 8883): take 1
+12-27 15:31:14.955 I/JournalQuick( 8883): ack 1/1 true at=1727
+12-27 15:31:14.976 I/JournalQuick( 8883): send 2
+12-27 15:31:17.974 I/JournalQuick( 8883): ack 2/2 true at=1727
+12-27 15:31:17.977 I/JournalQuick( 8883): send 3
+12-27 15:31:17.977 I/JournalQuick( 8883): take 4
+12-27 15:31:17.978 I/JournalPerf( 8883): ready 5820
+12-27 15:31:17.978 I/JournalQuick( 8883): begin acks=2 changed=false quiet=33
+12-27 15:31:17.978 I/JournalQuick( 8883): ack 4/4 true at=1727
+12-27 15:31:17.979 I/JournalQuick( 8883): wait quiet=35
+12-27 15:31:17.980 I/JournalPerf( 8883): page 5822
+12-27 15:31:18.158 I/JournalQuick( 8883): ack 3/4 true at=1727
+12-27 15:31:18.377 I/JournalQuick( 8883): send 5
+12-27 15:31:18.514 I/JournalQuick( 8883): ack 5/5 true at=1727
+12-27 15:31:18.521 I/JournalQuick( 8883): wait quiet=150
+12-27 15:31:18.661 I/JournalQuick( 8883): send 6
+12-27 15:31:18.767 I/JournalQuick( 8883): ack 6/6 true at=1727
+12-27 15:31:18.772 I/JournalQuick( 8883): send 7
+12-27 15:31:18.962 I/JournalQuick( 8883): ack 7/7 true at=1727
+12-27 15:31:18.970 I/JournalQuick( 8883): send 8
+12-27 15:31:19.032 I/JournalQuick( 8883): ack 8/8 true at=1727
+12-27 15:31:19.035 I/JournalQuick( 8883): wait quiet=193
+12-27 15:31:19.140 I/JournalQuick( 8883): send 9
+12-27 15:31:19.295 I/JournalQuick( 8883): ack 9/9 true at=1727
+12-27 15:31:19.303 I/JournalQuick( 8883): wait quiet=170
+12-27 15:31:19.452 I/JournalQuick( 8883): send 10
+12-27 15:31:19.589 I/JournalQuick( 8883): ack 10/10 true at=1727
+12-27 15:31:19.599 I/JournalQuick( 8883): send 11
+12-27 15:31:19.669 I/JournalQuick( 8883): ack 11/11 true at=1727
+12-27 15:31:19.671 I/JournalQuick( 8883): wait quiet=101
+12-27 15:31:19.790 I/JournalQuick( 8883): ack 11/11 true at=1727
+12-27 15:31:19.792 I/JournalPerf( 8883): handover 7634

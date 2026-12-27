@@ -1,0 +1,33 @@
+--------- beginning of main
+12-27 15:28:06.470 I/JournalPerf( 5550): create 270
+12-27 15:28:07.665 I/JournalPerf( 5550): web 1465
+12-27 15:28:08.300 I/ImeTracker( 3774): com.google.android.apps.nexuslauncher:fe8c9c0d: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-27 15:28:08.303 I/ImeTracker(  543): com.google.android.apps.nexuslauncher:fe8c9c0d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 15:28:08.613 I/ImeTracker(  543): com.abdulrahman.journal:a2532b77: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-27 15:28:08.614 I/ImeTracker(  543): com.abdulrahman.journal:a2532b77: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 15:28:08.852 I/JournalPerf( 5550): keyboard-asked 2653
+12-27 15:28:08.889 I/ImeTracker( 5550): com.abdulrahman.journal:c7f5133e: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 15:28:08.961 I/ImeTracker( 5550): com.abdulrahman.journal:109a77e2: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 15:28:09.142 I/ImeTracker(  543): com.abdulrahman.journal:c7f5133e: onFailed at PHASE_WM_SHOW_IME_RUNNER
+12-27 15:28:09.210 I/ImeTracker( 5550): com.abdulrahman.journal:97e3b17c: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 15:28:09.252 I/JournalPerf( 5550): load-asked 3052
+12-27 15:28:09.252 I/JournalPerf( 5550): load-done 3052
+12-27 15:28:09.415 I/ImeTracker(  543): com.abdulrahman.journal:109a77e2: onFailed at PHASE_WM_SHOW_IME_RUNNER
+12-27 15:28:13.056 I/ImeTracker(  543): com.abdulrahman.journal:46486112: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+12-27 15:28:13.221 I/ImeTracker( 5550): com.abdulrahman.journal:71814f05: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 15:28:13.238 I/ImeTracker( 5550): com.abdulrahman.journal:eb4a15a7: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 15:28:13.266 I/JournalPerf( 5550): ready 7066
+12-27 15:28:13.268 I/JournalPerf( 5550): shown 7069
+12-27 15:28:15.545 I/ImeTracker( 5550): com.abdulrahman.journal:8e93f32e: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-27 15:28:15.663 I/ImeTracker( 5550): com.abdulrahman.journal:753c1cc5: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 15:28:15.673 I/ImeTracker( 5550): com.abdulrahman.journal:46486112: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 15:28:15.673 I/JournalPerf( 5550): page 9474
+12-27 15:28:16.852 I/ImeTracker( 5550): com.abdulrahman.journal:71814f05: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 15:28:16.852 I/ImeTracker( 5550): com.abdulrahman.journal:eb4a15a7: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 15:28:16.861 I/ImeTracker( 5550): com.abdulrahman.journal:97e3b17c: onShown
+12-27 15:28:17.294 I/ImeTracker( 5550): com.abdulrahman.journal:8e93f32e: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+12-27 15:28:17.968 I/ImeTracker( 5550): com.abdulrahman.journal:753c1cc5: onShown
+12-27 15:28:18.449 I/ImeTracker( 1943): com.google.android.googlequicksearchbox:search:98040e56: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-27 15:28:18.449 I/ImeTracker( 1943): com.google.android.googlequicksearchbox:search:98040e56: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-27 15:28:18.474 I/ImeTracker( 3774): com.google.android.apps.nexuslauncher:2ae435a6: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-27 15:28:18.485 I/ImeTracker( 3774): com.google.android.apps.nexuslauncher:2ae435a6: onFailed at PHASE_CLIENT_VIEW_SERVED

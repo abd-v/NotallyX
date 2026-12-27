@@ -1,0 +1,2 @@
+{"check":"A","booted":true,"head":2461,"focus":false,"ih":530,"docLen":871515,"lineAtHead":" sun squats family evening thought chapter chapter thought. ","found":[{"w":"quick test one two","n":0,"at":-1,"around":null},{"w":"quick test one","n":0,"at":-1,"around":null}]}
+{"check":"B","booted":true,"head":2462,"focus":false,"ih":530,"docLen":871516,"lineAtHead":"sun squats family evening thought chapter chapter thought. e","found":[{"w":"kept across","n":0,"at":-1,"around":null},{"w":"quick test one two","n":0,"at":-1,"around":null}]}
