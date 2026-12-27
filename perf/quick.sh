@@ -28,14 +28,14 @@ for a in b*.apk; do
   # typed into again once the page has taken over (1.18.0; 1.17.0 has no handover: after 12 s)
   for i in $(seq 1 24); do adb logcat -d -s JournalPerf:I | grep -q " handover " && break; sleep 0.5; done; sleep 1; shot A3-later
   adb shell input text "%stwo"; sleep 1.5; shot A4-after
-  adb logcat -d -v time -s JournalPerf:I ImeTracker:I > $OUT/$L-A-log.txt
+  adb logcat -d -v time -s JournalPerf:I JournalQuick:I ImeTracker:I > $OUT/$L-A-log.txt
   wait $REC; adb pull /sdcard/q.mp4 $OUT/$L-A.mp4 > /dev/null 2>&1
   look A "quick test one two" "quick test one"
   # (B) typed into, left and the app killed at once (maybe before the page took over or saved); opened again
   adb shell input keyevent 3; sleep 3; cold
   adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 2.5; adb shell input text "kept%sacross"; sleep 0.3
   adb shell input keyevent 3; sleep 0.15; adb shell am force-stop $PKG
-  prefs B-left; adb logcat -d -v time -s JournalPerf:I > $OUT/$L-B1-log.txt
+  prefs B-left; adb logcat -d -v time -s JournalPerf:I JournalQuick:I > $OUT/$L-B1-log.txt
   cold; adb shell am start -W -n $PKG/.MainActivity > /dev/null; sleep 10; shot B2-again
   adb logcat -d -v time -s JournalPerf:I > $OUT/$L-B2-log.txt
   look B "kept across" "quick test one two"
