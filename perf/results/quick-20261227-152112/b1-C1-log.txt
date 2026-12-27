@@ -1,0 +1,10 @@
+--------- beginning of main
+12-27 15:17:41.446 I/JournalPerf( 7391): create 304
+12-27 15:17:41.742 I/JournalPerf( 7391): web 601
+12-27 15:17:42.230 I/JournalPerf( 7391): keyboard-asked 1088
+12-27 15:17:42.529 I/JournalPerf( 7391): load-asked 1388
+12-27 15:17:42.529 I/JournalPerf( 7391): load-done 1388
+12-27 15:17:45.274 I/JournalPerf( 7391): page 4132
+12-27 15:17:45.337 I/JournalPerf( 7391): ready 4196
+12-27 15:17:45.337 I/JournalPerf( 7391): shown 4196
+12-27 15:17:45.344 I/JournalPerf( 7391): keyboard-up 4203
