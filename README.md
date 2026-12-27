@@ -416,9 +416,20 @@ everything the page has is there once it takes over, typically within a second.
   after 6 s (or 15 s if it never says it is ready) and what was typed is kept for the next opening, saying so.
 - **Settings › Opening times** shows the new steps: Text shown (the box on the screen), First key, and Editor took over.
 
+On the **Android 14 emulator** (`journal-perf` branch, `perf/quick.sh`, made-up 871 KB journal; it draws in software and is
+several times slower than a phone, so the order of things says more than the times): opened from cold with words typed 0.6 s
+after the tap, 1.18.0 had today's text on the screen at a median of 0.96 s from the app's start and the keyboard up at 1.78 s;
+1.17.0 showed the journal at 3.82 s and had the keyboard up at 4.27 s (medians of 5 openings). The early words went in once,
+where the cursor was, and words typed after the switch followed them; 1.17.0 lost the early words there. Typed into, left with
+Home and the app killed at once, then opened again: the words were in the journal once. The full editor took over later than
+1.17.0 showed it there (median 5.18 s against 3.82 s): its WebView now starts just after the box, and the emulator also draws
+the keyboard in software meanwhile. On a phone making the WebView took about 0.15 s, so the delay there should be small, but
+that is an expectation, not a measurement; Settings › Opening times shows it. The touch checks (`perf/touch.mjs`) on the quick
+opening give the same results as 1.17.0. Not tried on a real phone.
+
 How it is kept: `Quick.kt` (the box), `assets/web/jquick.js` (the page's side; added to the page by `tools/quick_patch.py`, run
 once on 1.17.0's page), `MainActivity.kt` (the quick start in `onCreate`, the WebView made once the box is drawn and the window
 has the focus, `quickBegin`/`quickSend`/`quickAcked`/`quickFinish`, the bridge's `quickKeep`, `quickAck` and `quickTake`, the
 WebView's `setNeedInitialFocus(false)` so a key from a hardware keyboard does not move the page's focus to its first button),
-`jfast.js` (the new steps). Test in the PC source: `test/quick/page.mjs` (34 checks: what is kept, the handover, more typing, a
-late key, a changed journal, a new day, nothing added twice, the text taken at the page's boot).
+`jfast.js` (the new steps). Test in the PC source: `test/quick/page.mjs` (35 checks: what is kept, the handover, more typing, a
+late key, a changed journal, a new day, nothing added twice, the text taken at the page's boot, an older state coming late).
