@@ -1,0 +1,17 @@
+--------- beginning of main
+12-27 19:25:55.342 I/JournalPerf( 9346): create 124
+12-27 19:25:56.399 I/JournalPerf( 9346): quick 1181
+12-27 19:25:56.481 I/JournalPerf( 9346): web 1263
+12-27 19:25:57.387 I/JournalPerf( 9346): keyboard-up 2169
+12-27 19:25:57.554 I/JournalPerf( 9346): load-asked 2336
+12-27 19:25:57.555 I/JournalPerf( 9346): load-done 2337
+12-27 19:25:58.069 I/JournalQuick( 9346): take 1
+12-27 19:25:58.240 I/JournalQuick( 9346): take 2
+12-27 19:25:58.269 I/JournalQuick( 9346): ack 1/2 true at=1727
+12-27 19:26:01.032 I/JournalQuick( 9346): ack 2/2 true at=1727
+12-27 19:26:01.032 I/JournalPerf( 9346): ready 5814
+12-27 19:26:01.035 I/JournalQuick( 9346): begin acks=2 changed=false quiet=301392
+12-27 19:26:01.035 I/JournalQuick( 9346): ack 2/2 true at=1727
+12-27 19:26:01.090 I/JournalPerf( 9346): page 5872
+12-27 19:26:01.222 I/JournalQuick( 9346): drawn page 187 ms
+12-27 19:26:01.223 I/JournalPerf( 9346): handover 6005

@@ -1,0 +1,65 @@
+--------- beginning of main
+12-27 19:24:49.764 I/JournalPerf( 8420): create 181
+12-27 19:24:50.906 I/JournalPerf( 8420): quick 1323
+12-27 19:24:50.944 I/ImeTracker( 8420): com.abdulrahman.journal:11808d8f: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 19:24:50.945 I/ImeTracker( 8420): com.abdulrahman.journal:11808d8f: onFailed at PHASE_CLIENT_REQUEST_IME_SHOW
+12-27 19:24:50.945 I/ImeTracker( 8420): com.abdulrahman.journal:edb74bb7: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 19:24:50.946 I/ImeTracker( 8420): com.abdulrahman.journal:edb74bb7: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-27 19:24:50.979 I/ImeTracker(  543): com.abdulrahman.journal:c24553d3: onRequestShow at ORIGIN_SERVER_START_INPUT reason SHOW_STATE_ALWAYS_VISIBLE
+12-27 19:24:50.985 I/ImeTracker(  543): com.abdulrahman.journal:83715641: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+12-27 19:24:51.145 I/JournalPerf( 8420): typed 1562
+12-27 19:24:51.322 I/JournalPerf( 8420): web 1739
+12-27 19:24:51.600 I/ImeTracker( 1191): com.google.android.apps.nexuslauncher:b2efce4f: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-27 19:24:51.600 I/ImeTracker( 1191): com.google.android.apps.nexuslauncher:b2efce4f: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-27 19:24:51.709 I/ImeTracker( 8420): com.abdulrahman.journal:dde14df5: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 19:24:52.065 I/ImeTracker( 8420): com.abdulrahman.journal:dde14df5: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 19:24:52.066 I/JournalPerf( 8420): keyboard-up 2483
+12-27 19:24:52.542 I/JournalPerf( 8420): load-asked 2959
+12-27 19:24:52.542 I/JournalPerf( 8420): load-done 2959
+12-27 19:24:52.952 I/JournalQuick( 8420): take 1
+12-27 19:24:55.062 I/ImeTracker( 8420): com.abdulrahman.journal:83715641: onShown
+12-27 19:24:55.089 I/JournalQuick( 8420): take 2
+12-27 19:24:55.094 I/JournalQuick( 8420): ack 1/2 true at=1727
+12-27 19:24:56.323 I/JournalQuick( 8420): ack 2/2 true at=1727
+12-27 19:24:56.332 I/JournalQuick( 8420): changed len 738->739 same=false sel 738,738->739,739
+12-27 19:24:56.332 I/JournalQuick( 8420): send 3
+12-27 19:24:56.332 I/JournalPerf( 8420): ready 6750
+12-27 19:24:56.333 I/JournalQuick( 8420): begin acks=2 changed=false quiet=93
+12-27 19:24:56.333 I/JournalQuick( 8420): ack 3/3 true at=1727
+12-27 19:24:56.334 I/JournalQuick( 8420): wait quiet=94
+12-27 19:24:56.335 I/JournalPerf( 8420): page 6752
+12-27 19:24:56.506 I/JournalQuick( 8420): ack 3/3 true at=1727
+12-27 19:24:56.508 I/JournalQuick( 8420): wait quiet=268
+12-27 19:24:56.776 I/JournalQuick( 8420): send 4
+12-27 19:24:56.780 I/JournalQuick( 8420): ack 4/4 true at=1727
+12-27 19:24:56.786 I/JournalQuick( 8420): wait quiet=27
+12-27 19:24:57.184 I/JournalQuick( 8420): ack 4/4 true at=1727
+12-27 19:24:57.200 I/JournalQuick( 8420): changed len 741->742 same=false sel 741,741->742,742
+12-27 19:24:57.205 I/JournalQuick( 8420): send 5
+12-27 19:24:57.260 I/JournalQuick( 8420): ack 5/5 true at=1727
+12-27 19:24:57.264 I/JournalQuick( 8420): wait quiet=159
+12-27 19:24:57.420 I/JournalQuick( 8420): ack 5/5 true at=1727
+12-27 19:24:57.448 I/JournalQuick( 8420): changed len 742->743 same=false sel 742,742->743,743
+12-27 19:24:57.449 I/JournalQuick( 8420): send 6
+12-27 19:24:57.654 I/JournalQuick( 8420): send 7
+12-27 19:24:57.662 I/JournalQuick( 8420): ack 6/7 true at=1727
+12-27 19:24:57.995 I/JournalQuick( 8420): ack 7/7 true at=1727
+12-27 19:24:58.001 I/JournalQuick( 8420): changed len 744->746 same=false sel 744,744->746,746
+12-27 19:24:58.001 I/JournalQuick( 8420): send 8
+12-27 19:24:58.463 I/JournalQuick( 8420): ack 8/8 true at=1727
+12-27 19:24:58.470 I/JournalQuick( 8420): changed len 746->747 same=false sel 746,746->747,747
+12-27 19:24:58.471 I/JournalQuick( 8420): send 9
+12-27 19:24:58.627 I/JournalQuick( 8420): ack 9/9 true at=1727
+12-27 19:24:58.629 I/JournalQuick( 8420): wait quiet=200
+12-27 19:24:58.881 I/JournalQuick( 8420): ack 9/9 true at=1727
+12-27 19:24:58.892 I/JournalQuick( 8420): drawn page 6 ms
+12-27 19:24:58.892 I/JournalPerf( 8420): handover 9310
+12-27 19:24:58.894 I/ImeTracker( 8420): com.abdulrahman.journal:49bd8af0: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 19:24:58.899 I/ImeTracker( 8420): com.abdulrahman.journal:49bd8af0: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 19:24:58.901 I/ImeTracker( 8420): com.abdulrahman.journal:d198f799: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 19:24:58.916 I/ImeTracker(  543): com.abdulrahman.journal:acceb094: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+12-27 19:24:59.033 I/ImeTracker(  543): com.abdulrahman.journal:acceb094: onFailed at PHASE_WM_SHOW_IME_RUNNER
+12-27 19:24:59.268 I/ImeTracker( 8420): com.abdulrahman.journal:d198f799: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 19:24:59.444 I/ImeTracker( 8420): com.abdulrahman.journal:17cd35e3: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 19:24:59.477 I/ImeTracker( 8420): com.abdulrahman.journal:17cd35e3: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 19:25:00.980 I/ImeTracker(  543): com.abdulrahman.journal:c24553d3: setFinished at PHASE_CLIENT_INSETS_CONSUMER_REQUEST_SHOW with STATUS_TIMEOUT

@@ -1,0 +1,2 @@
+{"check":"A","booted":true,"head":2475,"focus":true,"ih":530,"docLen":871529,"lineAtHead":"mily evening thought chapter chapter thought.quick test  two","found":[{"w":"quick test one two","n":0,"at":-1,"around":null},{"w":"quick test one","n":0,"at":-1,"around":null}]}
+{"check":"B","booted":true,"head":2480,"focus":true,"ih":530,"docLen":871534,"lineAtHead":"evening thought chapter chapter thought.quick test  twokept ","found":[{"w":"kept across","n":0,"at":-1,"around":null},{"w":"quick test one two","n":0,"at":-1,"around":null}]}

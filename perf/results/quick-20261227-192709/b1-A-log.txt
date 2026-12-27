@@ -1,0 +1,43 @@
+--------- beginning of main
+12-27 19:22:02.690 I/JournalPerf( 5113): create 215
+12-27 19:22:03.782 I/JournalPerf( 5113): quick 1308
+12-27 19:22:03.833 I/ImeTracker( 5113): com.abdulrahman.journal:8f4a2d76: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 19:22:03.834 I/ImeTracker( 5113): com.abdulrahman.journal:8f4a2d76: onFailed at PHASE_CLIENT_REQUEST_IME_SHOW
+12-27 19:22:03.834 I/ImeTracker( 5113): com.abdulrahman.journal:1aedeca1: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 19:22:03.834 I/ImeTracker( 5113): com.abdulrahman.journal:1aedeca1: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-27 19:22:03.837 I/ImeTracker(  543): com.abdulrahman.journal:fac4aa2: onRequestShow at ORIGIN_SERVER_START_INPUT reason SHOW_STATE_ALWAYS_VISIBLE
+12-27 19:22:03.843 I/ImeTracker(  543): com.abdulrahman.journal:42f2eb44: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+12-27 19:22:04.126 I/JournalPerf( 5113): typed 1651
+12-27 19:22:04.422 I/JournalPerf( 5113): web 1947
+12-27 19:22:04.683 I/ImeTracker( 1191): com.google.android.apps.nexuslauncher:41f06a48: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-27 19:22:04.684 I/ImeTracker( 1191): com.google.android.apps.nexuslauncher:41f06a48: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-27 19:22:04.706 I/ImeTracker( 5113): com.abdulrahman.journal:14d7d441: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 19:22:04.741 I/JournalPerf( 5113): keyboard-up 2266
+12-27 19:22:05.094 I/ImeTracker( 5113): com.abdulrahman.journal:14d7d441: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 19:22:05.518 I/ImeTracker( 5113): com.abdulrahman.journal:42f2eb44: onShown
+12-27 19:22:06.457 I/JournalPerf( 5113): load-asked 3982
+12-27 19:22:06.459 I/JournalPerf( 5113): load-done 3984
+12-27 19:22:06.736 I/ImeTracker(  543): com.google.android.apps.nexuslauncher:12e50afa: setFinished at PHASE_CLIENT_HIDE_INSETS with STATUS_TIMEOUT
+12-27 19:22:06.945 I/JournalQuick( 5113): take 1
+12-27 19:22:08.440 I/JournalQuick( 5113): ack 1/1 true at=1727
+12-27 19:22:08.450 I/JournalQuick( 5113): changed len 738->739 same=false sel 738,738->739,739
+12-27 19:22:08.450 I/JournalQuick( 5113): send 2
+12-27 19:22:08.790 I/JournalQuick( 5113): take 3
+12-27 19:22:08.798 I/JournalQuick( 5113): ack 2/3 true at=1727
+12-27 19:22:11.240 I/JournalQuick( 5113): ack 3/3 true at=1727
+12-27 19:22:11.244 I/JournalQuick( 5113): changed len 740->741 same=false sel 740,740->741,741
+12-27 19:22:11.245 I/JournalQuick( 5113): send 4
+12-27 19:22:11.245 I/JournalPerf( 5113): ready 8771
+12-27 19:22:11.246 I/JournalQuick( 5113): begin acks=3 changed=false quiet=2415
+12-27 19:22:11.246 I/JournalQuick( 5113): ack 4/4 true at=1727
+12-27 19:22:11.248 I/JournalPerf( 5113): handover 8774
+12-27 19:22:11.281 I/ImeTracker( 5113): com.abdulrahman.journal:bd8f125: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 19:22:11.281 I/ImeTracker( 5113): com.abdulrahman.journal:bd8f125: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 19:22:11.282 I/ImeTracker( 5113): com.abdulrahman.journal:202bc213: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 19:22:11.292 I/ImeTracker(  543): com.abdulrahman.journal:c7bd7fae: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+12-27 19:22:11.294 I/JournalPerf( 5113): page 8820
+12-27 19:22:11.614 I/ImeTracker( 5113): com.abdulrahman.journal:3f07e30a: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 19:22:11.912 I/ImeTracker( 5113): com.abdulrahman.journal:c7bd7fae: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 19:22:11.912 I/ImeTracker( 5113): com.abdulrahman.journal:202bc213: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 19:22:12.019 I/ImeTracker( 5113): com.abdulrahman.journal:3f07e30a: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 19:22:13.837 I/ImeTracker(  543): com.abdulrahman.journal:fac4aa2: setFinished at PHASE_CLIENT_INSETS_CONSUMER_REQUEST_SHOW with STATUS_TIMEOUT
