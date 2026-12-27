@@ -84,7 +84,7 @@
   (function wait() { if (typeof J !== 'undefined' && J.booted) setup(); else setTimeout(wait, 100) })();
 
   /* ---------- the handover ---------- */
-  let Q = null, told = false;
+  let Q = null, told = false, top = 0;
   // the part of a text that was typed into another (what is the same at both ends left out)
   function typed(orig, now) {
     let a = 0; const m = Math.min(orig.length, now.length);
@@ -120,6 +120,10 @@
     return { from: v.state.selection.main.head, len: 0 };
   }
   window.jQuick = (o) => {
+    // the box as it was before a state already put here (the phone's call waited for its turn on the page, while the page
+    // took a later one itself): nothing to do, or it would undo the keys typed since
+    if ((o.seq | 0) > 0 && (o.seq | 0) <= top) return true;
+    if ((o.seq | 0) > 0) top = o.seq | 0;
     let ok = true;
     try {
       const v = J.view; if (!v) throw new Error('no editor yet');
