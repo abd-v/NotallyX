@@ -495,15 +495,16 @@ class MainActivity : Activity() {
     private fun quickBegin() {
         val q = quick ?: return
         if (q.since == 0L) q.since = android.os.SystemClock.uptimeMillis()
-        quickSend()
+        // the page took the box's text at its boot ([Bridge.quickTake]) and nothing was typed since: no need to ask again
+        if (q.acks > 0 && !q.changedSinceSent()) quickAcked(q.seq, true, q.lastAt) else quickSend()
         // no answer from the page (it should take a moment): the page is let have the keyboard, what was typed is kept
         web.postDelayed({ if (quick === q && q.acks == 0) quickAcked(q.seq, false, -1) }, 6000)
     }
 
     private fun quickSend() {
         val q = quick ?: return
-        // the page has said ready(): it can be spoken to (its load event, [pageReady], may come later than that)
-        if (!webOn || !saidReady) return
+        // the page has said ready() or taken the box's text: it can be spoken to (its load event, [pageReady], may come later)
+        if (!webOn || !(saidReady || q.pulled)) return
         val st = q.state()
         web.evaluateJavascript("window.jQuick?jQuick($st):JournalAndroid.quickAck(${q.seq},false,-1)", null)
     }
@@ -518,7 +519,7 @@ class MainActivity : Activity() {
 
     private fun quickAcked(seq: Int, ok: Boolean, at: Int) {
         val q = quick ?: return
-        if (ok) q.acks++
+        if (ok) { q.acks++; q.lastAt = at }
         if (seq != q.seq) return
         if (!ok) {
             // the page could not take it: the box stays, and what is typed is kept for the next opening
@@ -529,6 +530,7 @@ class MainActivity : Activity() {
         }
         q.given(at)
         if (q.changedSinceSent()) { quickSend(); return }
+        if (!saidReady) return // taken at the page's boot: the box goes once the page is drawn (ready(), [quickBegin])
         // a pause in typing before the page takes the keyboard (at most 3 s of following the box)
         val now = android.os.SystemClock.uptimeMillis()
         val quiet = now - q.lastChange
@@ -1165,6 +1167,13 @@ class MainActivity : Activity() {
 
         /** 1.18.0: the page has put the quick box's text in the journal (or could not: [ok] false). */
         @JavascriptInterface fun quickAck(seq: Int, ok: Boolean, at: Int) = runOnUiThread { quickAcked(seq, ok, at) }
+
+        /** 1.18.0: the quick box as it is now, for the page as soon as its journal is in place ('' when there is no box). */
+        @JavascriptInterface fun quickTake(): String {
+            val f = java.util.concurrent.FutureTask { val q = quick; if (q == null || !q.active) "" else { q.pulled = true; q.state().toString() } }
+            runOnUiThread(f)
+            return try { f.get(500, java.util.concurrent.TimeUnit.MILLISECONDS) } catch (e: Exception) { "" }
+        }
 
         /**
          * 1.15.0: started from the icon, so the page asks for the keyboard at once (a hidden box has the cursor until the journal

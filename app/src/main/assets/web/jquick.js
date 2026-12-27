@@ -148,4 +148,15 @@
     try { A.quickAck(o.seq | 0, ok, Q ? Q.from : -1) } catch (x) { }
     return ok;
   };
+
+  // the box's text taken as soon as the journal is in place (the page's boot, before its first frames and its later
+  // loads), so the phone need not wait for its turn on the page to hand it over: the box goes once the page is drawn
+  if (A.quickTake) {
+    const early = window.kbEarlyDone;
+    window.kbEarlyDone = function () {
+      const r = early && early.apply(this, arguments);
+      try { if (PHONE) { const s = A.quickTake(); if (s) window.jQuick(JSON.parse(s)) } } catch (x) { try { A.log('quickTake: ' + x) } catch (y) { } }
+      return r;
+    };
+  }
 })();

@@ -53,6 +53,8 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
     var lastChange = 0L
     var since = 0L // when the handover began
     var acks = 0 // the page's answers that it has the text
+    var lastAt = -1 // where the page last said the text is
+    var pulled = false // the page took the text itself at its boot
     var active = true
     private val prefs = act.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     private val look = snap.optJSONObject("look") ?: JSONObject()
