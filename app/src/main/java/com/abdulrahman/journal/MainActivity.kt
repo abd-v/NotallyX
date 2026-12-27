@@ -232,15 +232,12 @@ class MainActivity : Activity() {
         if (plan != null) {
             covered = false
             window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
-            Quick.dbg("q-new")
             val q = Quick(this, plan) { b -> quickTyped(b) }
-            Quick.dbg("q-made")
             quick = q
             quickRoot = root
             root.addView(q.view, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
             setContentView(root)
             fitBars(root)
-            Quick.dbg("q-set")
             q.edit.requestFocus()
             // the WebView is made (≈0.15 s of this thread on a phone) once the box is drawn and the window has the focus, so
             // neither the box's showing nor the keyboard's coming up waits for it ([quickWeb]); at most 0.4 s after the box
@@ -550,7 +547,34 @@ class MainActivity : Activity() {
             web.postDelayed({ if (quick === q) { if (q.changedSinceSent()) quickSend() else quickAcked(q.seq, true, at) } }, QUICK_PAUSE - quiet)
             return
         }
-        quickFinish(q, keep = false)
+        quickWhenDrawn(q)
+    }
+
+    private var quickDrawSeq = -1
+
+    /**
+     * 1.18.1: the page takes over once its own picture has what it was just given. Covered by the box, the WebView can keep
+     * an old picture (on the emulator its very first one, the page before the journal was in it, showed through the fade for
+     * a moment); until the page's picture is new the box keeps the keyboard, and a key typed meanwhile is given again.
+     */
+    private fun quickWhenDrawn(q: Quick) {
+        if (quickDrawSeq == q.seq) return
+        quickDrawSeq = q.seq
+        val seq = q.seq
+        var done = false
+        val go = { how: String ->
+            if (!done && quick === q && q.seq == seq) {
+                done = true
+                qlog("drawn $how")
+                if (q.changedSinceSent()) quickSend() else quickFinish(q, keep = false)
+            }
+        }
+        if (webOn) try {
+            web.postVisualStateCallback(seq.toLong(), object : WebView.VisualStateCallback() {
+                override fun onComplete(requestId: Long) { runOnUiThread { go("page") } }
+            })
+        } catch (e: Exception) { }
+        (quickRoot ?: q.view).postDelayed({ go("cap") }, if (webOn) 300L else 0L)
     }
 
     /** The quick opening's steps, in the phone's log only (no journal text): `adb logcat -s JournalQuick`. */
