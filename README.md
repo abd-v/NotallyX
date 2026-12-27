@@ -369,6 +369,13 @@ links, they open, you don't have to go through the menu".
 - **Clipboard page**: a tap on a link in a copy opens it (links are underlined); a tap anywhere else on the card still copies
   it, and the ⋮ menu and long press keep everything they had.
 
+On the **Android 14 emulator** (`journal-perf` branch, made-up 851 KB journal, inside the app's WebView): the page's wait
+when it saves went from 16 ms to 10 ms (median of 6; what is left is handing the 851 KB text to the phone). The emulator's
+disk is the computer's, where flushing is quick; a phone's flash storage usually takes longer to flush, so the gain there is
+likely larger, but it was not measured. A key's work there: 9.0 → 7.7 ms (median). Its opening times stay too noisy to
+compare (software drawing), as before; Settings › Opening times filled in there as it should. The touch checks
+(`perf/touch.mjs`) give the same results for 1.16.0 and 1.17.0. Not tried on a real phone.
+
 How it is kept: `tools/fast_patch.py` (run once on 1.16.0's page: KaTeX's styles, sync and `jfast.js` loaded later, the
 page's step marks, the Clipboard link tap), `jfast.js`, `jmedia.js` (`scanMoved`), `jsync.js` (`docText`, `sameAs`; the same
 file goes to the PC source), `jhost-android.js` (`jSaveFailed`, `later`), `MainActivity.kt` (`SAVER`, `SYNCER`,
