@@ -1,0 +1,22 @@
+{"check":"targets","list":[["page","https://journal.local/index.html","Journal"]]}
+{"check":"booted","v":true}
+{"check":"devtools-closed","code":1006,"reason":""}
+{"check":"no-answer","method":"Runtime.evaluate","expr":"(async()=>{return devicePixelRatio})()"}
+{"check":"no-answer","method":"Runtime.evaluate","expr":"(async()=>{return window.__tt.length})()"}
+{"check":"no-answer","method":"Runtime.evaluate","expr":"(async()=>{return window.__tt.length>[object Object]?window.__tt[window.__tt.len"}
+{"check":"calibration","dpr":{},"off":{"x":null,"y":null},"sawTap":true}
+{"check":"no-answer","method":"Runtime.evaluate","expr":"(async()=>{return __st()})()"}
+{"check":"opened"}
+{"check":"no-answer","method":"Runtime.evaluate","expr":"(async()=>{const v=J.view,out=[],vh=innerHeight;for(const c of v.contentDOM.quer"}
+{"check":"no-answer","method":"Runtime.evaluate","expr":"(async()=>{return __st()})()"}
+{"check":"back-hides-keyboard"}
+{"check":"no-answer","method":"Runtime.evaluate","expr":"(async()=>{const v=J.view,out=[],vh=innerHeight;for(const c of v.contentDOM.quer"}
+file:///home/runner/work/NotallyX/NotallyX/perf-branch/perf/touch.mjs:61
+T = await targets(); const low = T.filter(g => g.y > a.ih * .6).pop() || T[T.length - 1];
+                                   ^
+
+TypeError: T.filter is not a function
+    at file:///home/runner/work/NotallyX/NotallyX/perf-branch/perf/touch.mjs:61:36
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.24.0

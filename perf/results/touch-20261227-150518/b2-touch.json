@@ -1,0 +1,678 @@
+[
+ {
+  "check": "calibration",
+  "dpr": 2.625,
+  "off": {
+   "x": -0.00002288818359375,
+   "y": 127.99999523162842
+  },
+  "sawTap": true
+ },
+ {
+  "check": "opened",
+  "head": 2239,
+  "anchor": 2239,
+  "empty": true,
+  "line": 20,
+  "col": 21,
+  "lineText": "Shop family week coffee plan notes lines",
+  "focus": true,
+  "ih": 530,
+  "vvh": 530,
+  "top": 1556,
+  "docLen": 871514,
+  "menu": false,
+  "side": false,
+  "nav": false
+ },
+ {
+  "check": "back-hides-keyboard",
+  "ihBefore": 530,
+  "ihAfter": 842,
+  "focus": true,
+  "side": false,
+  "nav": false
+ },
+ {
+  "check": "tap-low-keyboard-up",
+  "want": 2692,
+  "got": 2692,
+  "off": 0,
+  "ihAfter": 530,
+  "cursorY": 419,
+  "cursorVisible": true,
+  "scrolled": 102
+ },
+ {
+  "check": "bar-undo",
+  "typed": 9,
+  "undone": 9,
+  "kbStill": true,
+  "focus": true,
+  "button": {
+   "x": 29,
+   "y": 503.66668701171875,
+   "w": 50,
+   "h": 48
+  }
+ },
+ {
+  "check": "bar-buttons",
+  "buttons": [
+   [
+    "undo",
+    50,
+    48
+   ],
+   [
+    "redo",
+    50,
+    48
+   ],
+   [
+    "sec",
+    50,
+    48
+   ],
+   [
+    "pic",
+    50,
+    48
+   ],
+   [
+    "rec",
+    50,
+    48
+   ],
+   [
+    "entry",
+    50,
+    48
+   ],
+   [
+    "pad",
+    50,
+    48
+   ],
+   [
+    "cmd",
+    50,
+    48
+   ],
+   [
+    "h",
+    50,
+    48
+   ],
+   [
+    "b",
+    50,
+    48
+   ],
+   [
+    "i",
+    50,
+    48
+   ],
+   [
+    "hl",
+    50,
+    48
+   ],
+   [
+    "ul",
+    50,
+    48
+   ],
+   [
+    "ol",
+    50,
+    48
+   ],
+   [
+    "task",
+    50,
+    48
+   ],
+   [
+    "link",
+    50,
+    48
+   ],
+   [
+    "col",
+    50,
+    48
+   ],
+   [
+    "in",
+    50,
+    48
+   ],
+   [
+    "out",
+    50,
+    48
+   ],
+   [
+    "up",
+    50,
+    48
+   ],
+   [
+    "down",
+    50,
+    48
+   ],
+   [
+    "fold",
+    50,
+    48
+   ],
+   [
+    "zoom",
+    50,
+    48
+   ],
+   [
+    "kbd",
+    56,
+    53
+   ]
+  ]
+ },
+ {
+  "check": "scroll-flick",
+  "scrolled": 365,
+  "headSame": true,
+  "kbSame": true,
+  "selection": false
+ },
+ {
+  "check": "scroll-slow",
+  "scrolled": 102,
+  "headSame": true,
+  "selection": false
+ },
+ {
+  "check": "swipe-right",
+  "side": false,
+  "nav": true,
+  "scrolled": 0,
+  "selection": false,
+  "headSame": true,
+  "kbBefore": 530,
+  "kbAfter": 842,
+  "focus": false,
+  "trace": [
+   "25568 start 200,344 cm-line jsb",
+   "25917 done dx=0 dy=-35 dt=349",
+   "26555 end done pull=0 p=0.00",
+   "28184 start 70,265 cm-line jsb",
+   "28213 drawer nav open",
+   "28827 end drawer pull=0 p=0.76"
+  ]
+ },
+ {
+  "check": "swipe-right-2",
+  "nav": true,
+  "headSame": true,
+  "trace": [
+   "28184 start 70,265 cm-line jsb",
+   "28213 drawer nav open",
+   "28827 end drawer pull=0 p=0.76",
+   "31459 start 130,212 cm-line jsh",
+   "31496 drawer nav open",
+   "32501 end drawer pull=0 p=0.70"
+  ]
+ },
+ {
+  "check": "after-close",
+  "side": false,
+  "nav": false,
+  "ih": 842
+ },
+ {
+  "check": "swipe-left",
+  "side": true,
+  "nav": false,
+  "selection": false,
+  "headSame": true,
+  "trace": [
+   "31459 start 130,212 cm-line jsh",
+   "31496 drawer nav open",
+   "32501 end drawer pull=0 p=0.70",
+   "34846 start 340,421 cm-line jsb",
+   "34890 drawer side open",
+   "35666 end drawer pull=0 p=0.76"
+  ]
+ },
+ {
+  "check": "swipe-closes",
+  "navBefore": true,
+  "navAfter": false,
+  "trace": [
+   "34846 start 340,421 cm-line jsb",
+   "34890 drawer side open",
+   "35666 end drawer pull=0 p=0.76",
+   "40089 start 300,265 ntree open=nav",
+   "40100 drawer nav close",
+   "40867 end drawer pull=0 p=0.27"
+  ]
+ },
+ {
+  "check": "tap-date",
+  "moved": 0,
+  "lineFrom": 26,
+  "lineTo": 26,
+  "lineText": "Much chapter study thought walked list e",
+  "scrolled": 208,
+  "menu": false,
+  "kbAfter": 530
+ },
+ {
+  "check": "tap-section-name",
+  "moved": -970,
+  "lineFrom": 26,
+  "lineTo": 16,
+  "lineText": "### {o} Reading",
+  "scrolled": 0,
+  "menu": false,
+  "kbAfter": 530
+ },
+ {
+  "check": "tap-picture",
+  "onScreen": false
+ },
+ {
+  "check": "tap-folded-bar",
+  "onScreen": false
+ },
+ {
+  "check": "tap-chips",
+  "onScreen": false
+ },
+ {
+  "check": "kb-bridge",
+  "A": "object",
+  "hide": "function",
+  "hostHide": "function",
+  "copy": "function"
+ },
+ {
+  "check": "kb-bridge-hide",
+  "before": 530,
+  "after": 842,
+  "hidden": true,
+  "focus": true
+ },
+ {
+  "check": "kb-bridge-show",
+  "ih": 530
+ },
+ {
+  "check": "kb-inputmode-none",
+  "before": 530,
+  "after": 530,
+  "hidden": false,
+  "focus": true
+ },
+ {
+  "check": "kb-inputmode-back",
+  "ih": 530,
+  "up": true
+ },
+ {
+  "check": "tap-plain-after-hide",
+  "hidden": 842,
+  "after": 842
+ },
+ {
+  "check": "tap-touchend-cancelled",
+  "hidden": 842,
+  "after": 530
+ },
+ {
+  "check": "tap-touchstart-cancelled",
+  "hidden": 842,
+  "after": 842
+ },
+ {
+  "check": "pad-key-after-hide",
+  "hidden": 842,
+  "padOpened": 842,
+  "afterKey": 842
+ },
+ {
+  "check": "kb-button-hides-diag",
+  "heights": [
+   [
+    26,
+    530
+   ],
+   [
+    397,
+    842
+   ]
+  ],
+  "ime": [
+   "I/ImeTracker( 7014): com.abdulrahman.journal:5e9b3b6a: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:69d83e88: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:7f980d89: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:69d83e88: onCancelled at PHASE_CLIENT_APPLY_ANIMATION",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:7f980d89: onCancelled at PHASE_CLIENT_APPLY_ANIMATION",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:ef8abd86: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API",
+   "I/ImeTracker(  546): com.abdulrahman.journal:ef8abd86: onCancelled at PHASE_SERVER_SHOULD_HIDE",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:5e9b3b6a: onHidden"
+  ],
+  "jlog": [
+   "kb-show",
+   "swipe-side-open",
+   "kb-show",
+   "swipe-nav-closed",
+   "pad-open",
+   "kb-hide",
+   "pad-close",
+   "kb-hide"
+  ]
+ },
+ {
+  "check": "kb-button-hides",
+  "ihBefore": 530,
+  "ihAfter": 842,
+  "hidden": true,
+  "headSame": true,
+  "focus": true,
+  "label": "Show the keyboard"
+ },
+ {
+  "check": "tool-keeps-keyboard-down",
+  "ih": 842,
+  "down": true
+ },
+ {
+  "check": "bar-scrolls",
+  "scrollLeft": 414,
+  "ih": 842
+ },
+ {
+  "check": "tap-brings-keyboard",
+  "ih": 530,
+  "up": true,
+  "head": 2060,
+  "want": 2060,
+  "off": 0
+ },
+ {
+  "check": "kb-button-again-diag",
+  "heights": [
+   [
+    25,
+    530
+   ],
+   [
+    108,
+    842
+   ]
+  ],
+  "ime": [
+   "I/ImeTracker( 7014): com.abdulrahman.journal:a433fa15: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:41386b7b: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:c9e40a01: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:41386b7b: onCancelled at PHASE_CLIENT_APPLY_ANIMATION",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:c9e40a01: onCancelled at PHASE_CLIENT_APPLY_ANIMATION",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:b1e82204: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API",
+   "I/ImeTracker(  546): com.abdulrahman.journal:b1e82204: onCancelled at PHASE_SERVER_SHOULD_HIDE",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:a433fa15: onHidden"
+  ],
+  "jlog": [
+   "swipe-side-open",
+   "kb-show",
+   "swipe-nav-closed",
+   "pad-open",
+   "kb-hide",
+   "pad-close",
+   "kb-hide",
+   "kb-hide"
+  ]
+ },
+ {
+  "check": "kb-button-shows-diag",
+  "heights": [
+   [
+    25,
+    842
+   ],
+   [
+    254,
+    530
+   ]
+  ],
+  "ime": [
+   "I/ImeTracker( 7014): com.abdulrahman.journal:24b8ae99: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API",
+   "D/InputMethodManager( 7014): showSoftInput() view=com.abdulrahman.journal.JWeb{a5176b8 VFEDH.C.. .F...... 0,128-1080,2337 aid=1073741833} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:31bc9362: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT",
+   "D/InputMethodManager( 7014): showSoftInput() view=com.abdulrahman.journal.JWeb{a5176b8 VFEDH.C.. .F...... 0,128-1080,2337 aid=1073741833} flags=1 reason=SHOW_SOFT_INPUT",
+   "I/ImeTracker(  546): com.abdulrahman.journal:24b8ae99: onFailed at PHASE_WM_SHOW_IME_RUNNER",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:ac7501d5: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT",
+   "D/InputMethodManager( 7014): showSoftInput() view=com.abdulrahman.journal.JWeb{a5176b8 VFEDH.C.. .F...... 0,128-1080,1517 aid=1073741833} flags=1 reason=SHOW_SOFT_INPUT",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:ac7501d5: onCancelled at PHASE_CLIENT_APPLY_ANIMATION",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:31bc9362: onShown"
+  ],
+  "jlog": [
+   "kb-show",
+   "swipe-nav-closed",
+   "pad-open",
+   "kb-hide",
+   "pad-close",
+   "kb-hide",
+   "kb-hide",
+   "kb-show"
+  ]
+ },
+ {
+  "check": "kb-button-shows",
+  "ihHidden": 842,
+  "ihAfter": 530,
+  "up": true,
+  "focus": true
+ },
+ {
+  "check": "pad-opens-diag",
+  "heights": [
+   [
+    43,
+    842
+   ]
+  ],
+  "ime": [
+   "I/ImeTracker( 7014): com.abdulrahman.journal:b01e127: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:d25c3c6: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:7e857af2: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:d25c3c6: onCancelled at PHASE_CLIENT_APPLY_ANIMATION",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:7e857af2: onCancelled at PHASE_CLIENT_APPLY_ANIMATION",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:7fc56f34: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API",
+   "I/ImeTracker(  546): com.abdulrahman.journal:7fc56f34: onCancelled at PHASE_SERVER_SHOULD_HIDE",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:b01e127: onHidden"
+  ],
+  "jlog": [
+   "pad-open",
+   "kb-hide",
+   "pad-close",
+   "kb-hide",
+   "kb-hide",
+   "kb-show",
+   "pad-open",
+   "kb-hide"
+  ]
+ },
+ {
+  "check": "pad-opens",
+  "pad": {
+   "top": 530,
+   "h": 312,
+   "shown": true
+  },
+  "ihBefore": 530,
+  "ihAfter": 842,
+  "kbGone": true,
+  "headSame": true,
+  "focus": true
+ },
+ {
+  "check": "pad-right",
+  "moved": 1,
+  "ih": 842,
+  "kbStillGone": true
+ },
+ {
+  "check": "pad-paste-taps",
+  "keys": [
+   "copy",
+   "le",
+   "paste"
+  ],
+  "jlog": [
+   "kb-hide",
+   "kb-show",
+   "pad-open",
+   "kb-hide",
+   "copy",
+   "paste:phone"
+  ]
+ },
+ {
+  "check": "pad-paste-later",
+  "pasted": 6,
+  "keys": [
+   "copy",
+   "le",
+   "paste",
+   "paste"
+  ],
+  "jlog": [
+   "kb-hide",
+   "copy",
+   "paste:phone",
+   "paste:phone"
+  ]
+ },
+ {
+  "check": "pad-copy-paste",
+  "word": "squats",
+  "chosen": true,
+  "pasted": 6,
+  "sameLength": true
+ },
+ {
+  "check": "paste-source",
+  "log": [
+   "paste:phone",
+   "paste:phone"
+  ],
+  "direct": "squats",
+  "web": "err NotAllowedError: Read permission denied.",
+  "clipLog": [
+   "D/CoreBackPreview(  546): Window{570a01d u0 ClipboardOverlay}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ec681ea, mPriority=0, mIsAnima",
+   "D/CoreBackPreview(  546): Window{570a01d u0 ClipboardOverlay}: Setting back callback null",
+   "W/InputManager-JNI(  546): Input channel object '570a01d ClipboardOverlay (client)' was disposed without first being removed with the input manager!",
+   "W/InputManager-JNI(  546): Input channel object '[Gesture Monitor] clipboard overlay (client)' was disposed without first being removed with the input manager!"
+  ]
+ },
+ {
+  "check": "pad-back",
+  "padOpen": false,
+  "ih": 842
+ },
+ {
+  "check": "pad-keyboard-diag",
+  "heights": [
+   [
+    25,
+    842
+   ],
+   [
+    345,
+    530
+   ]
+  ],
+  "ime": [
+   "I/ImeTracker( 7014): com.abdulrahman.journal:2259d63f: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API",
+   "D/InputMethodManager( 7014): showSoftInput() view=com.abdulrahman.journal.JWeb{a5176b8 VFEDH.C.. .F...... 0,128-1080,2337 aid=1073741833} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:36b01686: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT",
+   "D/InputMethodManager( 7014): showSoftInput() view=com.abdulrahman.journal.JWeb{a5176b8 VFEDH.C.. .F...... 0,128-1080,2337 aid=1073741833} flags=1 reason=SHOW_SOFT_INPUT",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:36b01686: onCancelled at PHASE_CLIENT_APPLY_ANIMATION",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:844dabd: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT",
+   "D/InputMethodManager( 7014): showSoftInput() view=com.abdulrahman.journal.JWeb{a5176b8 VFEDH.C.. .F...... 0,128-1080,1517 aid=1073741833} flags=1 reason=SHOW_SOFT_INPUT",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:2259d63f: onShown",
+   "I/ImeTracker( 7014): com.abdulrahman.journal:844dabd: onCancelled at PHASE_CLIENT_APPLY_ANIMATION"
+  ],
+  "jlog": [
+   "copy",
+   "paste:phone",
+   "paste:phone",
+   "pad-close",
+   "pad-open",
+   "kb-hide",
+   "pad-close",
+   "kb-show"
+  ]
+ },
+ {
+  "check": "pad-keyboard",
+  "tapped": true,
+  "padOpen": false,
+  "ih": 530,
+  "kbUp": true,
+  "focus": true
+ },
+ {
+  "check": "pull-down",
+  "open": true,
+  "scrolledFirst": 0,
+  "ih": 530,
+  "side": false,
+  "nav": false,
+  "trace": [
+   "84327 tool kbd",
+   "87377 tool pad",
+   "103821 tool pad",
+   "109693 start 200,108 jdd top",
+   "109749 pull",
+   "110417 end pull pull=248 p=0.00"
+  ]
+ },
+ {
+  "check": "commands-type",
+  "items": 31,
+  "first": "Bold",
+  "boxHadFocus": true,
+  "journalUnchanged": true,
+  "trace": [
+   "84327 tool kbd",
+   "87377 tool pad",
+   "103821 tool pad",
+   "109693 start 200,108 jdd top",
+   "109749 pull",
+   "110417 end pull pull=248 p=0.00"
+  ]
+ },
+ {
+  "check": "commands-back",
+  "open": false
+ },
+ {
+  "check": "long-press-drag",
+  "chosen": 14,
+  "side": false,
+  "nav": false,
+  "trace": [
+   "87377 tool pad",
+   "103821 tool pad",
+   "109693 start 200,108 jdd top",
+   "109749 pull",
+   "110417 end pull pull=248 p=0.00",
+   "116829 start 274,287 cm-line jsb"
+  ]
+ }
+]
