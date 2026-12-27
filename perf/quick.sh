@@ -42,7 +42,7 @@ for a in b*.apk; do
   look B "kept across" "quick test one two"
   adb shell input keyevent 3; sleep 3; prefs B-after
   # (C) five cold openings, timed
-  for i in 1 2 3 4 5; do cold; adb shell am start -W -n $PKG/.MainActivity > $OUT/$L-C$i-am.txt; sleep 8; adb logcat -d -v time -s JournalPerf:I > $OUT/$L-C$i-log.txt; adb shell input keyevent 3; sleep 2; done
+  for i in 1 2 3 4 5; do cold; adb shell am start -W -n $PKG/.MainActivity > $OUT/$L-C$i-am.txt; sleep 8; adb logcat -d -v time -s JournalPerf:I JournalQuick:I > $OUT/$L-C$i-log.txt; adb shell input keyevent 3; sleep 2; done
   # (D) 1.18.1: filmed again from cold once the page has taken over before (the bars' pictures kept), typed into at once
   adb shell "run-as $PKG sh -c 'ls -la files/quick 2>/dev/null'" > $OUT/$L-D-files.txt
   for n in top bottom; do adb exec-out "run-as $PKG cat files/quick/$n.png" > $OUT/$L-D-bar-$n.png 2>/dev/null; done
