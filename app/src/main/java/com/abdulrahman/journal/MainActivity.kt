@@ -77,7 +77,7 @@ class MainActivity : Activity() {
     private var pulse: android.animation.Animator? = null
     private var plain = false // 1.15.0: started from the icon (not a transcript, a share or the audio's notification)
     // 1.18.0: the quick opening: a native box with where you go on writing, typed into at once while the page starts ([Quick])
-    private var quick: Quick? = null
+    @Volatile private var quick: Quick? = null
     private var quickRoot: FrameLayout? = null
     private var quickKbSeen = false
     private var quickImeSeen = false
@@ -532,7 +532,7 @@ class MainActivity : Activity() {
             return
         }
         q.given(at)
-        if (q.changedSinceSent()) { quickSend(); return }
+        if (q.changedSinceSent()) { qlog("changed ${q.changeInfo()}"); quickSend(); return }
         if (!saidReady) return // taken at the page's boot: the box goes once the page is drawn (ready(), [quickBegin])
         // a pause in typing before the page takes the keyboard (at most 3 s of following the box)
         val now = android.os.SystemClock.uptimeMillis()
@@ -1177,9 +1177,10 @@ class MainActivity : Activity() {
 
         /** 1.18.0: the quick box as it is now, for the page as soon as its journal is in place ('' when there is no box). */
         @JavascriptInterface fun quickTake(): String {
-            val f = java.util.concurrent.FutureTask { val q = quick; if (q == null || !q.active) "" else { q.pulled = true; q.state().also { qlog("take ${q.seq}") } } }
-            runOnUiThread(f)
-            return try { f.get(500, java.util.concurrent.TimeUnit.MILLISECONDS) } catch (e: Exception) { "" }
+            val q = quick
+            if (q == null || !q.active) return ""
+            q.pulled = true
+            return q.takeState().also { qlog("take ${q.seq}") }
         }
 
         /**

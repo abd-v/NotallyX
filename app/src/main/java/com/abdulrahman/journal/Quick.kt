@@ -8,7 +8,9 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.text.Editable
 import android.text.InputType
+import android.text.Selection
 import android.text.Spannable
+import android.text.Spanned
 import android.text.TextWatcher
 import android.text.style.BackgroundColorSpan
 import android.text.style.ForegroundColorSpan
@@ -46,16 +48,22 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
     private val orig = snap.optString("orig", "")
     val edit: EditText
     val view: FrameLayout
-    var seq = 0
+    @Volatile var seq = 0
+    // the last text and selection given to the page, and the box's as of its last change: kept under [lock], since the page
+    // takes the box ([takeState]) on its own thread, without waiting for this one
+    private val lock = Any()
     private var sentText: String? = null
     private var sentA = -1
     private var sentB = -1
+    private var nowText = ""
+    private var nowA = 0
+    private var nowB = 0
     var lastChange = 0L
     var since = 0L // when the handover began
     var acks = 0 // the page's answers that it has the text
     var lastAt = -1 // where the page last said the text is
-    var pulled = false // the page took the text itself at its boot
-    var active = true
+    @Volatile var pulled = false // the page took the text itself at its boot
+    @Volatile var active = true
     private val prefs = act.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     private val look = snap.optJSONObject("look") ?: JSONObject()
     private val dp = act.resources.displayMetrics.density
@@ -164,11 +172,19 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
         val b = (sel?.optInt(1) ?: a).coerceIn(0, text.length)
         edit.setSelection(a, b)
         style(edit.text)
+        noteNow()
+        // the cursor moved without typing (a tap, the keyboard's cursor keys): noted too
+        edit.text.setSpan(object : android.text.SpanWatcher {
+            override fun onSpanAdded(t: Spannable, what: Any, s: Int, e: Int) { if (what === Selection.SELECTION_START || what === Selection.SELECTION_END) noteNow() }
+            override fun onSpanRemoved(t: Spannable, what: Any, s: Int, e: Int) {}
+            override fun onSpanChanged(t: Spannable, what: Any, os: Int, oe: Int, s: Int, e: Int) { if (what === Selection.SELECTION_START || what === Selection.SELECTION_END) noteNow() }
+        }, 0, edit.text.length, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
         edit.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
             override fun afterTextChanged(s: Editable) {
                 lastChange = android.os.SystemClock.uptimeMillis()
+                noteNow()
                 style(s)
                 keep()
                 onChange(this@Quick)
@@ -176,27 +192,45 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
         })
     }
 
-    /** What the page is given (jQuick): where the box came from, and its text and selection now. */
-    fun state(): String {
+    /** The box as it is now, for [takeState] (on this, the UI thread). */
+    private fun noteNow() { val t = edit.text.toString(); val a = edit.selectionStart; val b = edit.selectionEnd; synchronized(lock) { nowText = t; nowA = a; nowB = b } }
+
+    private fun stateOf(t: String, a: Int, b: Int): String {
         seq++
-        val t = edit.text.toString()
-        sentText = t; sentA = edit.selectionStart; sentB = edit.selectionEnd
-        val o = JSONObject(snap, arrayOf("mode", "from", "orig", "pre", "post", "given")).put("text", t).put("sel", JSONArray().put(maxOf(0, sentA)).put(maxOf(0, sentB))).put("seq", seq)
+        sentText = t; sentA = a; sentB = b
+        val o = JSONObject(snap, arrayOf("mode", "from", "orig", "pre", "post", "given")).put("text", t).put("sel", JSONArray().put(maxOf(0, a)).put(maxOf(0, b))).put("seq", seq)
         if (!o.has("orig")) o.put("orig", "")
         return o.toString()
     }
 
+    /** What the page is given (jQuick): where the box came from, and its text and selection now. */
+    fun state(): String { noteNow(); synchronized(lock) { return stateOf(nowText, nowA, nowB) } }
+
+    /** The same, taken by the page itself on its own thread: the box as of its last change (a later one is given after). */
+    fun takeState(): String = synchronized(lock) { stateOf(nowText, nowA, nowB) }
+
     /** After the page took over: a key the keyboard still sent to this box before it moved to the page's cursor. */
     fun lateState(): String {
-        seq++
-        val prev = sentText ?: orig
-        val t = edit.text.toString()
-        sentText = t; sentA = edit.selectionStart; sentB = edit.selectionEnd
-        return JSONObject().put("late", true).put("prev", prev).put("text", t).put("seq", seq).toString()
+        val t = edit.text.toString(); val a = edit.selectionStart; val b = edit.selectionEnd
+        synchronized(lock) {
+            seq++
+            val prev = sentText ?: orig
+            sentText = t; sentA = a; sentB = b
+            return JSONObject().put("late", true).put("prev", prev).put("text", t).put("seq", seq).toString()
+        }
     }
 
     /** Typed into, or the cursor moved, since the page was last given the box. */
-    fun changedSinceSent(): Boolean = sentText != edit.text.toString() || sentA != edit.selectionStart || sentB != edit.selectionEnd
+    fun changedSinceSent(): Boolean {
+        val t = edit.text.toString(); val a = edit.selectionStart; val b = edit.selectionEnd
+        synchronized(lock) { return sentText != t || sentA != a || sentB != b }
+    }
+
+    /** For the phone's log: what changed since the page was given the box (lengths and positions, no text). */
+    fun changeInfo(): String {
+        val t = edit.text.toString(); val a = edit.selectionStart; val b = edit.selectionEnd
+        synchronized(lock) { return "len ${sentText?.length}->${t.length} same=${sentText == t} sel $sentA,$sentB->$a,$b" }
+    }
 
     /** What was typed, kept at each change, until the page has it ([clearPending]). */
     private fun keep() {
@@ -274,6 +308,8 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
             val s = try { JSONObject(raw) } catch (e: Exception) { return null }
             val day = today()
             if (s.optString("iso") == day) return s
+            // left in the last 3 hours of another day (writing past midnight): the page opens where that was, as before
+            if (System.currentTimeMillis() - s.optLong("at", 0L) < 3 * 3600_000L) return null
             // a new day: its page is begun at the top, as the page does (dayGo)
             val d = Date()
             return JSONObject().put("v", 1).put("iso", day).put("mode", "new").put("today", true)

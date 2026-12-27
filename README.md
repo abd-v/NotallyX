@@ -382,3 +382,42 @@ file goes to the PC source), `jhost-android.js` (`jSaveFailed`, `later`), `MainA
 `flushSaves`, `syncLater`, `keepTimings`), `Sync.kt` (its folder ids kept safe across threads). Tests in the PC source:
 `test/fast/host.mjs` (28 checks with a fake phone: saves answered at once and a failed one written again, sync answered later,
 the link tap, the opening times), `test/fast/scan.mjs`, and every earlier suite (all pass).
+
+## A quick opening: today's text and the keyboard at once (1.18.0)
+
+Asked for: "Is it possible to make it much quicker, much more? Like notally". The phone's own Settings › Opening times
+(1.17.0) showed where the time went on a real phone: the app itself is up at 0.07 s, but the web editor's code takes until
+0.6–1.0 s from the tap (loading and compiling the page's scripts, the largest step every time), and the keyboard comes after
+that, so typing could start at about 1.0–1.1 s. NotallyX is quick because it draws everything natively; the journal's editor is
+a web page, and no tweak of the page removes that start.
+
+So, opened from its icon, the app now first shows **its own native box** (`Quick.kt`): the part of today's journal where you
+go on writing, drawn the way the page draws it (today's box, its date, the colour section you are in, the text size and colours),
+with the cursor where the page would put it and the keyboard asked for at once. Typing works straight away. The page starts
+behind it; as soon as its journal is in place it takes the box's text and cursor (`jquick.js`, `jQuick`), and when it has drawn
+itself the box fades into it, with the keyboard staying up and the cursor where it was. The rest of the app is unchanged:
+everything the page has is there once it takes over, typically within a second.
+
+- **What the box shows** is kept when Journal leaves the screen (`quickSnap`: the paragraphs around where the next opening
+  lands, up to the next heading, with a little text before and after to find it again exactly, the day, the section and the look),
+  in the app's own settings (`quick`), not in Android's backup. A new day shows an empty "Start writing…" box under today's
+  date; what you type there begins today's page as before. Under a picture, or in a day with nothing written yet, the box is
+  empty and what is typed goes where the page puts the cursor. On a heading, with nothing kept yet, within 3 hours of writing
+  late on the day before (the page then opens there, as it did), when opened from a notification or a shared file, or after
+  Android closed it in the background, the usual opening is used.
+- **Nothing typed is lost.** Each key in the box is kept at once; if the app is closed before the page took over, the next
+  opening shows it in the box again and hands it over then. The page puts it where it came from only if that part of the
+  journal is still the same (checked with the text around it); if it changed meanwhile (a sync from the PC), what was typed is
+  added where you left off and a note says so. Handing the same text over again changes nothing, so nothing is added twice. The
+  kept copy is let go of only after the page's save of it is written.
+- **The handover** happens in a pause of typing (0.22 s, at most 3 s of following the box); a key that reached the box during
+  the switch is passed on to the page. If the page does not answer (it should in well under a second), it is shown as it is
+  after 6 s (or 15 s if it never says it is ready) and what was typed is kept for the next opening, saying so.
+- **Settings › Opening times** shows the new steps: Text shown (the box on the screen), First key, and Editor took over.
+
+How it is kept: `Quick.kt` (the box), `assets/web/jquick.js` (the page's side; added to the page by `tools/quick_patch.py`, run
+once on 1.17.0's page), `MainActivity.kt` (the quick start in `onCreate`, the WebView made once the box is drawn and the window
+has the focus, `quickBegin`/`quickSend`/`quickAcked`/`quickFinish`, the bridge's `quickKeep`, `quickAck` and `quickTake`, the
+WebView's `setNeedInitialFocus(false)` so a key from a hardware keyboard does not move the page's focus to its first button),
+`jfast.js` (the new steps). Test in the PC source: `test/quick/page.mjs` (34 checks: what is kept, the handover, more typing, a
+late key, a changed journal, a new day, nothing added twice, the text taken at the page's boot).
