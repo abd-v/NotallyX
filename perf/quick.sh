@@ -1,0 +1,45 @@
+#!/bin/bash
+# Inside the emulator step: the quick opening (phone 1.18.0) for each build named in perf/refs-quick.txt, with the same
+# made-up journal: (A) opened from cold and typed into at once, then after the page took over; (B) typed into and left before
+# the page took over, opened again; (C) five cold openings timed (logcat JournalPerf). Screenshots, a film of (A), logs.
+OUT=$PWD/out; mkdir -p $OUT; P=$PWD/perf-branch/perf; PKG=com.abdulrahman.journal
+adb shell settings put secure show_ime_with_hard_keyboard 1
+adb shell settings put system screen_off_timeout 1800000
+adb shell svc power stayon true
+adb shell settings put global hide_error_dialogs 1
+adb push journal /data/local/tmp/journal > /dev/null; adb shell chmod -R 755 /data/local/tmp/journal
+look() { (cd tools && timeout 120 node $P/quick.mjs $PKG "$@") >> $OUT/$L-quick.txt 2>&1; }
+shot() { adb exec-out screencap -p > $OUT/$L-$1.png 2>/dev/null; }
+prefs() { adb shell "run-as $PKG sh -c 'cat shared_prefs/quick.xml 2>/dev/null'" | head -c 1500 > $OUT/$L-$1.xml; }
+cold() { adb shell am force-stop $PKG; adb shell input keyevent 3; sleep 3; adb logcat -c; }
+for a in b*.apk; do
+  L=$(basename $a .apk); echo "$L = $(cat $L.ref)" >> $OUT/builds.txt
+  adb uninstall $PKG > /dev/null 2>&1; adb install -g $a || { echo "install failed: $L"; continue; }
+  adb shell "run-as $PKG sh -c 'mkdir -p files/Journal/attachments && cp /data/local/tmp/journal/Journal.md files/Journal/ && cp /data/local/tmp/journal/attachments/* files/Journal/attachments/'"
+  # the first opening (nothing kept yet: the usual one), then left: what the next opening shows is kept
+  adb shell input keyevent 3; sleep 2; adb shell am start -W -n $PKG/.MainActivity > /dev/null; sleep 14
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1
+  adb shell input keyevent 3; sleep 3; prefs prefs0
+  # (A) from cold, typed into at once
+  cold
+  adb shell "screenrecord --time-limit 9 --size 540x1200 --bit-rate 6000000 /sdcard/q.mp4" & REC=$!; sleep 1.2
+  adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 0.6; shot A1-early
+  adb shell input text "quick%stest%sone"; sleep 0.4; shot A2-typed
+  sleep 5; shot A3-later
+  adb shell input text "%stwo"; sleep 1.5; shot A4-after
+  wait $REC; adb pull /sdcard/q.mp4 $OUT/$L-A.mp4 > /dev/null 2>&1
+  adb logcat -d -v time -s JournalPerf:I ImeTracker:I > $OUT/$L-A-log.txt
+  look A "quick test one two" "quick test one"
+  # (B) typed into and left at once (before the page took over); opened again
+  adb shell input keyevent 3; sleep 3; cold
+  adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 0.5; adb shell input text "kept%sacross"; adb shell input keyevent 3; sleep 2.5
+  prefs B-left; adb logcat -d -v time -s JournalPerf:I > $OUT/$L-B1-log.txt
+  cold; adb shell am start -W -n $PKG/.MainActivity > /dev/null; sleep 10; shot B2-again
+  adb logcat -d -v time -s JournalPerf:I > $OUT/$L-B2-log.txt
+  look B "kept across" "quick test one two"
+  adb shell input keyevent 3; sleep 3; prefs B-after
+  # (C) five cold openings, timed
+  for i in 1 2 3 4 5; do cold; adb shell am start -W -n $PKG/.MainActivity > $OUT/$L-C$i-am.txt; sleep 8; adb logcat -d -v time -s JournalPerf:I > $OUT/$L-C$i-log.txt; adb shell input keyevent 3; sleep 2; done
+  adb shell am force-stop $PKG
+done
+ls -la $OUT
