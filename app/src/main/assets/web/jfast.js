@@ -16,16 +16,17 @@
   };
   setTimeout(send, 2600);   // after the splash and the keyboard (their steps are the phone's)
 
-  const STEPS = [['create', 'App'], ['web', 'WebView'], ['boot', 'Page code'], ['loaded', 'Journal read'], ['view', 'Editor'], ['opened', 'Cursor placed'], ['ready', 'In place'], ['shown', 'Shown'], ['keyboard-up', 'Keyboard']];
+  // (1.18.0: the quick opening's steps too: its box shown, the first key typed in it, the page taking over; shown in order)
+  const STEPS = [['create', 'App'], ['quick', 'Text shown'], ['web', 'WebView'], ['boot', 'Page code'], ['loaded', 'Journal read'], ['view', 'Editor'], ['opened', 'Cursor placed'], ['ready', 'In place'], ['shown', 'Shown'], ['keyboard-up', 'Keyboard'], ['typed', 'First key'], ['handover', 'Editor took over']];
   const sec = ms => (ms / 1000).toFixed(2);
   function list() { try { return JSON.parse(J.host.timingsList() || '[]') } catch (x) { return [] } }
   function when(t) { const d = new Date(t), now = new Date(), hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; return (d.toDateString() === now.toDateString() ? 'Today' : `${d.getDate()} ${MO[d.getMonth()]}`) + ' ' + hm }
   function rows() {
     const L = list(); if (!L.length) return '<div class="lab"><small>None yet: open Journal again and they show here.</small></div>';
     return L.slice(0, 5).map(o => {
-      const all = { ...(o.page || {}), ...(o.steps || {}) }, done = all.shown || all.ready;
-      const st = STEPS.filter(([k]) => all[k] != null).map(([k, n]) => `<span>${n} <b>${sec(all[k])}</b></span>`).join('');
-      return `<div class="jfo"><div class="jfh">${esc(when(o.at))} · ${o.cold ? 'app started' : 'app was open'}${done != null ? ` · in view at <b>${sec(done)} s</b>` : ''}</div><div class="jfs">${st}</div></div>`;
+      const all = { ...(o.page || {}), ...(o.steps || {}) }, done = all.quick != null ? all.quick : all.shown || all.ready;
+      const st = STEPS.filter(([k]) => all[k] != null).sort((a, b) => all[a[0]] - all[b[0]]).map(([k, n]) => `<span>${n} <b>${sec(all[k])}</b></span>`).join('');
+      return `<div class="jfo"><div class="jfh">${esc(when(o.at))} · ${o.cold ? 'app started' : 'app was open'}${all.quick != null ? ' · quick' : ''}${done != null ? ` · in view at <b>${sec(done)} s</b>` : ''}</div><div class="jfs">${st}</div></div>`;
     }).join('') + (() => { const o = L[0]; return `<div class="jff">Journal ${o.journalKB} KB · Android ${o.android}${o.ua ? ' · WebView ' + o.ua : ''}${o.saveMs >= 0 ? ' · last save ' + o.saveMs + ' ms' : ''}</div>` })();
   }
   function add() {

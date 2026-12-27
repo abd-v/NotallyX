@@ -76,6 +76,13 @@ class MainActivity : Activity() {
     private var imeSliding = false
     private var pulse: android.animation.Animator? = null
     private var plain = false // 1.15.0: started from the icon (not a transcript, a share or the audio's notification)
+    // 1.18.0: the quick opening: a native box with where you go on writing, typed into at once while the page starts ([Quick])
+    private var quick: Quick? = null
+    private var quickRoot: FrameLayout? = null
+    private var quickKbSeen = false
+    private var quickImeSeen = false
+    private var quickHanded = 0L // when the page took over from the quick box (0: not in this run)
+    private val webOn get() = this::web.isInitialized
     /** 1.15.0: the journal read, and the page's answer made, on a thread of its own while the WebView starts; the page's first
      *  ask (load) takes it if the files have not changed since. The key is the journal's and the canvas's times and sizes. */
     @Volatile private var early: java.util.concurrent.FutureTask<Pair<String, String>>? = null
@@ -89,7 +96,7 @@ class MainActivity : Activity() {
     }
 
     // the transcript audio player (AuService.kt) telling the page what it does
-    private val auTell: (String) -> Unit = { s -> web.evaluateJavascript("window.jAu&&jAu($s)", null) }
+    private val auTell: (String) -> Unit = { s -> if (webOn) web.evaluateJavascript("window.jAu&&jAu($s)", null) }
 
     // a copy made while Journal is in front (on its page, or in a window beside it) goes to the clipboard page at once
     private val clipWatch = ClipboardManager.OnPrimaryClipChangedListener {
@@ -109,6 +116,7 @@ class MainActivity : Activity() {
         private const val MIC = 7
         private val BAR = Color.rgb(0x26, 0x26, 0x26)
         private const val KB_WAIT = 650L // the longest the splash waits for the keyboard (1.14.0)
+        private const val QUICK_PAUSE = 220L // 1.18.0: the quick box is let go of in a pause in typing at least this long
         // 1.17.0: the threads that write the journal and do sync's work in the shared folder (one each, for the whole app)
         private val SAVER = java.util.concurrent.Executors.newSingleThreadExecutor()
         private val SYNCER = java.util.concurrent.Executors.newSingleThreadExecutor()
@@ -142,9 +150,16 @@ class MainActivity : Activity() {
     private var cold = false
 
     /** 1.17.0: this opening's steps (the phone's and the page's), kept with the last few for Settings › Opening times. */
-    private fun keepTimings(page: JSONObject?) {
+    private var timingsPage: JSONObject? = null
+    private var timingsAt = 0L
+    private fun keepTimings(pageIn: JSONObject?) {
         try {
-            val o = JSONObject().put("at", System.currentTimeMillis()).put("cold", cold).put("steps", steps)
+            // 1.18.0: kept again later in the same opening (the quick opening's last steps), in place of the first
+            if (pageIn != null) timingsPage = pageIn
+            val page = timingsPage
+            if (pageIn == null && page == null) return
+            if (timingsAt == 0L) timingsAt = System.currentTimeMillis()
+            val o = JSONObject().put("at", timingsAt).put("cold", cold).put("steps", steps).put("id", t0)
             if (page != null) {
                 // the page's marks are from its own start: put on the same clock
                 val origin = page.optDouble("origin", 0.0)
@@ -161,7 +176,7 @@ class MainActivity : Activity() {
             val p = getSharedPreferences("timings", MODE_PRIVATE)
             val all = try { org.json.JSONArray(p.getString("all", "[]")) } catch (e: Exception) { org.json.JSONArray() }
             val out = org.json.JSONArray().put(o)
-            for (i in 0 until minOf(all.length(), 7)) out.put(all.get(i))
+            for (i in 0 until all.length()) { if (out.length() >= 8) break; val e = all.optJSONObject(i) ?: continue; if (e.optLong("id", -1) != t0) out.put(e) }
             p.edit().putString("all", out.toString()).apply()
         } catch (e: Exception) { }
     }
@@ -205,28 +220,66 @@ class MainActivity : Activity() {
 
         val root = FrameLayout(this)
         root.setBackgroundColor(BAR)
+        // 1.18.0, user: "Is it possible to make it much quicker, much more? Like notally": opened from the icon, the app shows
+        // at once its own box with where you go on writing (kept when Journal last left the screen), the keyboard comes up
+        // for it and typing works; the page is started once that is drawn, and takes over when it is in place ([quickSend])
+        val plan = if (plain && savedInstanceState == null) try { Quick.plan(this) } catch (e: Exception) { null } else null
+        if (plan != null) {
+            covered = false
+            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
+            val q = Quick(this, plan) { b -> quickTyped(b) }
+            quick = q
+            quickRoot = root
+            root.addView(q.view, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+            setContentView(root)
+            fitBars(root)
+            q.edit.requestFocus()
+            android.view.Choreographer.getInstance().postFrameCallback {
+                perf("quick")
+                root.post { makeWeb(root); loadWeb() }
+            }
+        } else {
+            makeWeb(root)
+            setContentView(root)
+            fitBars(root)
+            // the opening, smooth (1.13.0, user: "make the start smooth and quick, when it opens it like glitches, make a smooth
+            // transition to the app"): the splash (or on older phones a plain cover of the same colour) stays while the page starts,
+            // puts the journal where you go on writing and draws it; the page then says ready() and the cover fades into it
+            if (Build.VERSION.SDK_INT >= 31) {
+                splashScreen.setOnExitAnimationListener { v -> if (covered) cover = v else fadeAway(v) }
+            } else {
+                val c = FrameLayout(this)
+                c.setBackgroundColor(BAR)
+                root.addView(c, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+                cover = c
+            }
+            root.postDelayed({ reveal() }, 2500) // never longer than this, whatever the page does
+            root.postDelayed({ if (covered) waiting() }, 700) // taking a while: the cover shows it is working
+            loadWeb()
+        }
+
+        clips = getSystemService(ClipboardManager::class.java)
+        Clips.onNew = { if (webOn) web.evaluateJavascript("window.clipNew&&clipNew()", null) }
+        Au.onState = auTell
+        if (intent?.action == Au.SHOW) js("window.jAuShow&&jAuShow()") // opened from the audio's notification
+        if (savedInstanceState == null && ((intent?.flags ?: 0) and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) incoming(intent)
+
+        if (Build.VERSION.SDK_INT >= 33) {
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) { back() }
+        }
+    }
+
+    /** The page's WebView, under anything already on [root] (1.18.0: made after the quick opening's box is drawn). */
+    private fun makeWeb(root: FrameLayout) {
         web = JWeb(this)
         // a picture, GIF or video from the keyboard's picture insert (1.12.0): into the journal where the cursor is
         web.onContent = { uri, type, done -> bringMedia(listOf(uri to type), done) }
         web.setBackgroundColor(Color.rgb(0x1e, 0x1e, 0x1e))
         perf("web")
-        root.addView(web, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-        setContentView(root)
-        fitBars(root)
-        // the opening, smooth (1.13.0, user: "make the start smooth and quick, when it opens it like glitches, make a smooth
-        // transition to the app"): the splash (or on older phones a plain cover of the same colour) stays while the page starts,
-        // puts the journal where you go on writing and draws it; the page then says ready() and the cover fades into it
-        if (Build.VERSION.SDK_INT >= 31) {
-            splashScreen.setOnExitAnimationListener { v -> if (covered) cover = v else fadeAway(v) }
-        } else {
-            val c = FrameLayout(this)
-            c.setBackgroundColor(BAR)
-            root.addView(c, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-            cover = c
-        }
-        root.postDelayed({ reveal() }, 2500) // never longer than this, whatever the page does
-        root.postDelayed({ if (covered) waiting() }, 700) // taking a while: the cover shows it is working
+        root.addView(web, 0, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+    }
 
+    private fun loadWeb() {
         web.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true // the page keeps its small settings (tabs, fonts chosen, folds) here
@@ -244,16 +297,6 @@ class MainActivity : Activity() {
         web.webViewClient = Pages()
         web.webChromeClient = Picker()
         web.loadUrl(ORIGIN + "index.html")
-
-        clips = getSystemService(ClipboardManager::class.java)
-        Clips.onNew = { web.evaluateJavascript("window.clipNew&&clipNew()", null) }
-        Au.onState = auTell
-        if (intent?.action == Au.SHOW) js("window.jAuShow&&jAuShow()") // opened from the audio's notification
-        if (savedInstanceState == null && ((intent?.flags ?: 0) and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) incoming(intent)
-
-        if (Build.VERSION.SDK_INT >= 33) {
-            onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) { back() }
-        }
     }
 
     /** The page between the status bar and the navigation bar, and above the keyboard while it is up. */
@@ -272,6 +315,7 @@ class MainActivity : Activity() {
             root.setOnApplyWindowInsetsListener { v, insets ->
                 val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
                 val ime = insets.getInsets(WindowInsets.Type.ime())
+                if (quick != null && !quickImeSeen && insets.isVisible(WindowInsets.Type.ime())) { quickImeSeen = true; perf("keyboard-up") }
                 v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
                 // the keyboard up with no slide to wait for (animations off): the page has a moment to fit, then the cover goes
                 if (covered && kbBehind != 0L && !imeSliding && insets.isVisible(WindowInsets.Type.ime())) v.postDelayed({ keyboardUp() }, 120)
@@ -368,6 +412,7 @@ class MainActivity : Activity() {
 
     /** Back: the page closes what is open (a menu, the sections, a zoomed-in item, a note); else Journal steps back. */
     private fun back() {
+        if (!webOn) { moveTaskToBack(true); return }
         web.evaluateJavascript("(window.jBack&&window.jBack())?'1':'0'") { r -> if (r != "\"1\"") moveTaskToBack(true) }
     }
 
@@ -383,22 +428,25 @@ class MainActivity : Activity() {
         clips?.removePrimaryClipChangedListener(clipWatch)
         // what is written is saved before Journal leaves the screen (and the page notes when it left, so coming back
         // after a while opens at the front: today's date and the big button)
-        web.evaluateJavascript("window.saveAll&&saveAll();window.jAway&&jAway()", null)
+        if (webOn) web.evaluateJavascript("window.saveAll&&saveAll();window.jAway&&jAway()", null)
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        web.onPause()
+        if (webOn) web.onPause()
         super.onPause()
     }
 
     // 1.17.0: a save still being written finishes before Journal is out of sight (it is written on a thread of its own)
     override fun onStop() {
         flushSaves()
+        keepTimings(null) // 1.18.0: this opening's last steps (the quick opening's handover, the first key)
         super.onStop()
     }
 
     override fun onResume() {
         super.onResume()
-        web.onResume()
-        web.evaluateJavascript("window.jShown&&jShown()", null)
+        if (webOn) {
+            web.onResume()
+            web.evaluateJavascript("window.jShown&&jShown()", null)
+        }
         Clips.journalShown = true
         clips?.addPrimaryClipChangedListener(clipWatch)
     }
@@ -409,6 +457,75 @@ class MainActivity : Activity() {
         if (hasFocus) Clips.takeNow(this, null)
         if (hasFocus) clipTell()
         if (hasFocus && kbWanted) showKeyboard()
+        if (hasFocus) quick?.let { q -> if (q.active) quickKeyboard(q) }
+    }
+
+    /* ---------- 1.18.0: the quick opening's handover ---------- */
+
+    /** The quick box's keyboard, as soon as the window can have one (it was asked for with the window: state visible). */
+    private fun quickKeyboard(q: Quick) {
+        q.edit.requestFocus()
+        val imm = getSystemService(InputMethodManager::class.java)
+        if (Build.VERSION.SDK_INT >= 30) q.edit.windowInsetsController?.show(WindowInsets.Type.ime())
+        imm?.showSoftInput(q.edit, InputMethodManager.SHOW_IMPLICIT)
+    }
+
+    /** The page is in place: it is given the box's text and cursor, again after each change, until typing pauses. */
+    private fun quickBegin() {
+        val q = quick ?: return
+        if (q.since == 0L) q.since = android.os.SystemClock.uptimeMillis()
+        quickSend()
+    }
+
+    private fun quickSend() {
+        val q = quick ?: return
+        if (!webOn || !pageReady) return
+        val st = q.state()
+        web.evaluateJavascript("window.jQuick?jQuick($st):JournalAndroid.quickAck(${q.seq},false,-1)", null)
+    }
+
+    /** The box typed into: the first key's time is kept (Opening times); after the page took over, a key the keyboard still
+     * sent to the box (before it moved to the page's cursor) goes to the page too. */
+    private fun quickTyped(q: Quick) {
+        if (q.active) { if (!quickKbSeen) { quickKbSeen = true; perf("typed") }; return }
+        if (quickHanded == 0L || android.os.SystemClock.uptimeMillis() - quickHanded > 1500 || !webOn) return
+        web.evaluateJavascript("window.jQuick&&jQuick(${q.lateState()})", null)
+    }
+
+    private fun quickAcked(seq: Int, ok: Boolean, at: Int) {
+        val q = quick ?: return
+        if (seq != q.seq) return
+        if (!ok) {
+            // the page could not take it: the box stays, and what is typed is kept for the next opening
+            vault.log("quick: the page did not take the box")
+            say("What you typed is kept, and goes into the journal the next time Journal opens")
+            quickFinish(q, keep = true)
+            return
+        }
+        q.given(at)
+        if (q.changedSinceSent()) { quickSend(); return }
+        // a pause in typing before the page takes the keyboard (at most 3 s of following the box)
+        val now = android.os.SystemClock.uptimeMillis()
+        val quiet = now - q.lastChange
+        if (quiet < QUICK_PAUSE && now - q.since < 3000) {
+            web.postDelayed({ if (quick === q) { if (q.changedSinceSent()) quickSend() else quickAcked(q.seq, true, at) } }, QUICK_PAUSE - quiet)
+            return
+        }
+        quickFinish(q, keep = false)
+    }
+
+    /** The page takes over: its cursor has the keyboard, the box fades away. */
+    private fun quickFinish(q: Quick, keep: Boolean) {
+        quick = null
+        q.active = false
+        perf("handover")
+        if (!keep) quickHanded = android.os.SystemClock.uptimeMillis()
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+        showKeyboard()
+        q.edit.isFocusable = false
+        // what was typed stays kept until the page has saved it and kept the next opening's part (quickKeep)
+        try { reportFullyDrawn() } catch (e: Exception) { }
+        q.fadeOut { quickRoot?.removeView(q.view) }
     }
 
     /**
@@ -479,7 +596,7 @@ class MainActivity : Activity() {
 
     /** Says [code] to the page, now if it has loaded, else once it has. */
     private fun js(code: String) {
-        runOnUiThread { if (pageReady) web.evaluateJavascript(code, null) else later.add(code) }
+        runOnUiThread { if (pageReady && webOn) web.evaluateJavascript(code, null) else later.add(code) }
     }
 
     override fun onDestroy() {
@@ -487,7 +604,7 @@ class MainActivity : Activity() {
         if (Clips.onNew != null) Clips.onNew = null
         clips?.removePrimaryClipChangedListener(clipWatch)
         io.shutdown()
-        web.destroy()
+        if (webOn) web.destroy()
         super.onDestroy()
     }
 
@@ -723,6 +840,7 @@ class MainActivity : Activity() {
                             return@execute
                         }
                         flushSaves() // a save still being written lands before what is brought in
+                        Quick.forget(this) // 1.18.0: the quick opening's kept part was of the journal as it was
                         val done = contentResolver.openInputStream(uri)?.use { vault.bringIn(name, it) } ?: "Nothing was read"
                         runOnUiThread {
                             pageReady = false
@@ -985,10 +1103,10 @@ class MainActivity : Activity() {
         @JavascriptInterface fun log(msg: String) = vault.log(msg)
 
         /** 1.11.0: the keyboard up, for the cursor the page has just put where you go on writing. */
-        @JavascriptInterface fun keyboard() = runOnUiThread { showKeyboard() }
+        @JavascriptInterface fun keyboard() = runOnUiThread { if (quick == null) showKeyboard() }
 
         // 1.16.0: the keyboard down with the cursor kept where it is (the bar's keyboard button, the cursor pad)
-        @JavascriptInterface fun keyboardHide() = runOnUiThread { hideKeyboard() }
+        @JavascriptInterface fun keyboardHide() = runOnUiThread { if (quick == null) hideKeyboard() }
 
         // 1.16.0: the cursor pad's Copy, Cut and Paste, as plain text
         @JavascriptInterface fun copyText(text: String) = runOnUiThread {
@@ -1010,13 +1128,23 @@ class MainActivity : Activity() {
         }
 
         /** 1.13.0: the journal is in place (where you go on writing, drawn): the opening's cover goes. */
-        @JavascriptInterface fun ready() = runOnUiThread { perf("ready"); saidReady = true; revealSoon() }
+        @JavascriptInterface fun ready() = runOnUiThread { perf("ready"); saidReady = true; if (quick != null) quickBegin() else revealSoon() }
+
+        /** 1.18.0: what the next opening shows natively (jquick.js quickSnap), kept in the app's settings. */
+        @JavascriptInterface fun quickKeep(json: String) = runOnUiThread {
+            Quick.keepSnap(this@MainActivity, json)
+            // the page took over from the box in this run and has saved since: what was typed there need not be kept
+            if (quick == null && quickHanded != 0L) Quick.clearPending(this@MainActivity)
+        }
+
+        /** 1.18.0: the page has put the quick box's text in the journal (or could not: [ok] false). */
+        @JavascriptInterface fun quickAck(seq: Int, ok: Boolean, at: Int) = runOnUiThread { quickAcked(seq, ok, at) }
 
         /**
          * 1.15.0: started from the icon, so the page asks for the keyboard at once (a hidden box has the cursor until the journal
          * takes it): the keyboard slides up behind the splash while the rest of the page starts, instead of after it.
          */
-        @JavascriptInterface fun plainStart(): Boolean = plain
+        @JavascriptInterface fun plainStart(): Boolean = plain && quick == null
 
         // ---- the sync folder (1.9.0): a folder Syncthing shares with the PC (Sync.kt) ----
         /** A call on the folder; if it met a document that went meanwhile (Syncthing moved it), it is tried once more. */

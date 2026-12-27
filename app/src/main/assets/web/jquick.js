@@ -1,0 +1,149 @@
+// Journal for Android 1.18.0: the page's side of the quick opening.
+// User, 2026-12-27: "Is it possible to make it much quicker, much more? Like notally". On their phone (Settings › Opening
+// times) the app itself is up at 0.07 s, but the web editor's code takes until 0.6–1.0 s, and the keyboard comes after. So
+// the phone now opens with its own native text box (Quick.kt): the part of the journal where the cursor will land, the
+// keyboard up, typing at once. Meanwhile this page starts behind it; once it is in place, what was typed there is handed
+// to it (jQuick), the cursor where it was, and the page takes over.
+//  - quickSnap(): when Journal leaves the screen, what the next opening will show (where you go on writing, a few
+//    paragraphs before it, the rest of that part of the day, its date and section, the colours and the text size) is
+//    given to the phone, which keeps it in its own settings;
+//  - jQuick(o): the phone's box as it is now (its text, its selection); the first time it is put in the journal where
+//    it came from (checked against the journal as it is: if it changed meanwhile, what was typed is added where you left
+//    off instead and nothing is lost), then each later call only replaces that part again. The phone says when it may
+//    let go of its box (quickAck), and waits for a pause in typing to do it.
+(() => {
+  const A = window.JournalAndroid;
+  if (!A || !A.quickKeep) return;   // (loaded before the page's own code: PHONE, J and the rest are looked at later)
+  const HEAD = /^## (\d{4}-\d{2}-\d{2})/, SEC = /^### \{([roygcbpkn])\} ?(.*)$/, EMB = /^\s*!\[/;
+  const BEFORE = 2400, AFTER = 1400;
+  const cv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+  function look() {
+    const o = { bg: cv('--bg'), bar: cv('--bg2'), ink: cv('--ink'), muted: cv('--muted'), faint: cv('--faint'), accent: cv('--accent'), line: cv('--line') };
+    o.fs = parseFloat(cv('--fs')) || 16;
+    try { const L = J.view.contentDOM.querySelector('.cm-line:not(.jh):not(.jlead)'); const lh = L && parseFloat(getComputedStyle(L).lineHeight); if (lh > 0) o.lh = lh } catch (x) { }
+    return o;
+  }
+  function label(date) {
+    const today = dayOf(new Date()), d = dateObj(date), wd = WD[d.getDay()];
+    return { dayText: date === today ? 'Today · ' + wd : wd, dateText: longDate(date), today: date === today };
+  }
+
+  // what the next opening shows natively, worked out from where the page itself will open (JSEC.spot)
+  function snapOf() {
+    const v = J.view; if (!v || !window.JSEC || !JSEC.spot) return null;
+    const D = v.state.doc, today = dayOf(new Date()), sp = JSEC.spot(), base = { v: 1, iso: today, at: Date.now(), look: look() };
+    if (!sp || sp.pos == null) return null;
+    let p = sp.pos;
+    const L = D.lineAt(Math.min(p, D.length));
+    // the empty line at the top: a new day's page begins there
+    if (L.number === 1 && !sp.add) return { ...base, mode: 'new', ...label(today) };
+    // the day (and the section) it is in
+    if (sp.add) { const h = HEAD.exec(L.text); return h ? { ...base, mode: 'here', ...label(h[1]), sec: null } : null }
+    if (HEAD.test(L.text) || SEC.test(L.text)) return null;   // on a heading: the usual opening
+    let date = null, sec = null, a = 0;
+    for (let n = L.number - 1; n >= 1; n--) {
+      const t = D.line(n).text, h = HEAD.exec(t), s = h ? null : SEC.exec(t);
+      if (s && !sec) { sec = { c: s[1], name: s[2] || '', color: cv('--c-' + s[1]) }; if (!a) a = n + 1 }
+      if (h) { date = h[1]; if (!a) a = n + 1; break }
+    }
+    if (!date) return null;
+    const lab = label(date);
+    // nothing written yet there, or the cursor under a picture: an empty box, filled where the page puts the cursor
+    if (EMB.test(L.text)) return { ...base, mode: 'here', ...lab, sec };
+    let b = L.number;
+    for (let n = L.number + 1; n <= D.lines; n++) { const t = D.line(n).text; if (HEAD.test(t) || SEC.test(t)) break; b = n }
+    while (b > L.number && !D.line(b).text.trim()) b--;
+    let from = D.line(a).from, to = D.line(b).to;
+    if (p - from > BEFORE) from = D.lineAt(p - BEFORE).from;
+    if (to - p > AFTER) to = D.lineAt(p + AFTER).to;
+    if (from > p) from = L.from;
+    if (to < p) to = L.to;
+    // with a little of what comes before and after it, so it is found again exactly (and not taken for what was typed)
+    return { ...base, mode: 'region', ...lab, sec, from, orig: D.sliceString(from, to), cur: p - from, pre: D.sliceString(Math.max(0, from - 40), from), post: D.sliceString(to, Math.min(D.length, to + 40)) };
+  }
+  let last = '';
+  function quickSnap() {
+    try {
+      const s = snapOf(), j = s ? JSON.stringify(s) : '';
+      const k = j && j.replace(/"at":\d+,/, '');
+      if (k === last) return; last = k;
+      A.quickKeep(j);
+    } catch (x) { try { A.log('quickSnap: ' + (x && x.message || x)) } catch (y) { } }
+  }
+  window.quickSnap = quickSnap;
+  // when Journal leaves the screen, and when it changes while out of sight (sync with the PC goes on then)
+  let hidT = 0;
+  const hook = () => { const sv = window.saveNow; if (typeof sv !== 'function' || sv.jq) return; const w = async function () { const r = await sv.apply(this, arguments); if (document.hidden) { clearTimeout(hidT); hidT = setTimeout(quickSnap, 300) } return r }; w.jq = true; window.saveNow = w };
+  function setup() {
+    if (!PHONE) return;
+    const away = window.jAway; window.jAway = function () { const r = away && away.apply(this, arguments); quickSnap(); return r };
+    document.addEventListener('visibilitychange', () => { if (document.hidden) setTimeout(quickSnap, 50) });
+    hook(); setTimeout(hook, 3000);
+  }
+  (function wait() { if (typeof J !== 'undefined' && J.booted) setup(); else setTimeout(wait, 100) })();
+
+  /* ---------- the handover ---------- */
+  let Q = null, told = false;
+  // the part of a text that was typed into another (what is the same at both ends left out)
+  function typed(orig, now) {
+    let a = 0; const m = Math.min(orig.length, now.length);
+    while (a < m && orig.charCodeAt(a) === now.charCodeAt(a)) a++;
+    let b = 0; while (b < m - a && orig.charCodeAt(orig.length - 1 - b) === now.charCodeAt(now.length - 1 - b)) b++;
+    return now.slice(a, now.length - b);
+  }
+  function change(D, from, len, text) {
+    const old = D.sliceString(from, from + len); if (old === text) return null;
+    let a = 0; const m = Math.min(old.length, text.length);
+    while (a < m && old.charCodeAt(a) === text.charCodeAt(a)) a++;
+    let b = 0; while (b < m - a && old.charCodeAt(old.length - 1 - b) === text.charCodeAt(text.length - 1 - b)) b++;
+    return { from: from + a, to: from + old.length - b, insert: text.slice(a, text.length - b) };
+  }
+  // where the phone's box goes in the journal: where it came from, if that is still there (or is there already, typed in
+  // and saved by an opening that was left before it finished)
+  function place(v, o) {
+    const D = v.state.doc;
+    if (o.mode === 'region') {
+      const pre = o.pre || '', post = o.post || '';
+      const at = (f, t) => f >= pre.length && f + t.length + post.length <= D.length && D.sliceString(f - pre.length, f + t.length + post.length) === pre + t + post;
+      if (at(o.from, o.orig)) return { from: o.from, len: o.orig.length };
+      if (o.text !== o.orig && at(o.from, o.text)) return { from: o.from, len: o.text.length };
+      const s = D.toString(), once = t => { const w = pre + t + post; if (w.length < 16) return -1; const i = s.indexOf(w); return i >= 0 && s.indexOf(w, i + 1) < 0 ? i + pre.length : -1 };
+      let i = once(o.orig); if (i >= 0) return { from: i, len: o.orig.length };
+      if (o.text !== o.orig) { i = once(o.text); if (i >= 0) return { from: i, len: o.text.length } }
+      return { from: v.state.selection.main.head, len: 0, only: o.orig };   // changed meanwhile: only what was typed, where the cursor is
+    }
+    if (!o.text) return null;   // a new day or an empty place, nothing typed yet: the page stays as it opened
+    if (o.mode === 'new') dayGo('');
+    return { from: v.state.selection.main.head, len: 0 };
+  }
+  window.jQuick = (o) => {
+    let ok = true;
+    try {
+      const v = J.view; if (!v) throw new Error('no editor yet');
+      if (typeof T !== 'undefined' && T.cur !== T.list[0]) tabAct(T.list[0], { focus: false });
+      // a key the keyboard still sent to the phone's box after the page took over: added here too
+      if (o.late) {
+        if (!Q) return false;
+        const D = v.state.doc, here = D.sliceString(Q.from, Q.from + Q.len) === o.prev;
+        const ch = here ? change(D, Q.from, Q.len, o.text) : (() => { const t = typed(o.prev, o.text), h = v.state.selection.main.head; return t ? { from: h, to: h, insert: t } : null })();
+        if (here) Q.len = o.text.length;
+        if (ch) v.dispatch({ changes: ch, selection: { anchor: ch.from + ch.insert.length }, userEvent: 'input.type' });
+        return true;
+      }
+      if (!Q) Q = place(v, o);
+      if (Q) {
+        const want = Q.only != null ? typed(Q.only, o.text) : o.text;
+        const ch = change(v.state.doc, Q.from, Q.len, want);
+        Q.len = want.length;
+        const s0 = Q.only != null ? want.length : Math.max(0, Math.min(want.length, o.sel[0] | 0)), s1 = Q.only != null ? want.length : Math.max(0, Math.min(want.length, o.sel[1] | 0));
+        const head = Q.from + s1;
+        v.dispatch({ changes: ch || [], selection: { anchor: Q.from + s0, head }, effects: EditorView.scrollIntoView(head, { y: 'start', yMargin: Math.round(innerHeight * .26) }), userEvent: 'input.type' });
+        if (Q.only != null && want && !told) { told = true; toast('The journal changed while it opened: what you typed is where you left off') }
+      }
+      v.focus();
+    } catch (x) { ok = false; try { A.log('jQuick: ' + (x && x.stack || x)) } catch (y) { } }
+    try { A.quickAck(o.seq | 0, ok, Q ? Q.from : -1) } catch (x) { }
+    return ok;
+  };
+})();
