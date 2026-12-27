@@ -1,0 +1,20 @@
+--------- beginning of main
+12-27 15:42:55.262 I/JournalPerf( 8684): create 255
+12-27 15:42:56.029 I/JournalPerf( 8684): quick 1022
+12-27 15:42:56.122 I/JournalPerf( 8684): web 1115
+12-27 15:42:57.127 I/JournalPerf( 8684): keyboard-up 2120
+12-27 15:42:57.231 I/JournalPerf( 8684): load-asked 2224
+12-27 15:42:57.231 I/JournalPerf( 8684): load-done 2225
+12-27 15:42:57.550 I/JournalPerf( 8684): typed 2543
+12-27 15:42:57.705 I/JournalQuick( 8684): take 1
+12-27 15:42:58.129 I/JournalQuick( 8684): ack 1/1 true at=1727
+12-27 15:42:58.148 I/JournalQuick( 8684): changed len 753->754 same=false sel 753,753->754,754
+12-27 15:42:58.148 I/JournalQuick( 8684): send 2
+12-27 15:42:58.273 I/JournalPerf( 8684): page 3266
+12-27 15:42:58.798 I/JournalQuick( 8684): ack 2/2 true at=1727
+12-27 15:42:58.850 I/JournalQuick( 8684): changed len 754->758 same=false sel 754,754->758,758
+12-27 15:42:58.850 I/JournalQuick( 8684): send 3
+12-27 15:42:59.290 I/JournalQuick( 8684): ack 3/3 true at=1727
+12-27 15:42:59.292 I/JournalQuick( 8684): changed len 758->760 same=false sel 758,758->760,760
+12-27 15:42:59.293 I/JournalQuick( 8684): send 4
+12-27 15:42:59.568 I/JournalQuick( 8684): take 5
