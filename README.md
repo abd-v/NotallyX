@@ -445,11 +445,11 @@ polish). No features were added or removed; this is what was still slow or rough
   in the box (`cy`, measured to within 1.5 px in the test), so the text lines stay where they were when the page takes over.
   The box's two bars are pictures of the page's real bars, taken just after each switch (`files/quick`, only when nothing is
   over them and the screen width is the same), so after the first opening nothing changes there either; the very first time
-  the box shows plain bars of the same colours. The switch also waits until the page's own picture is up to date: covered by
-  the box, the WebView could still show an old picture (the page before the journal was in it), which the emulator showed
-  through the fade for a moment.
-- **The side panel** (swipe from the left) did about 6400 elements' worth of layout and style work every time it opened or
-  closed, and again when going back to the journal from a note. It now builds the first rows at once and the rest a moment later,
+  the box shows plain bars of the same colours. The switch also waits until the page's own picture is drawn: covered by the
+  box, the WebView could still show an old picture (the page before the journal was in it), which the emulator showed through
+  the fade for a moment. The box keeps the keyboard while it waits, and a key typed meanwhile is handed over too.
+- **The entries panel** on the right (the calendar and the list of days, opened with a swipe to the left) did about 6400
+  elements' worth of layout and style work every time it opened or closed, and again when going back to the journal from a note. It now builds the first rows at once and the rest a moment later,
   and the browser skips months that are off the screen. Chrome with the CPU slowed 6x, made-up 871 KB journal: opening
   836–1079 ms → 156–192 ms, back to the journal after a note 476–518 ms → 48–54 ms, closing about 226 ms → 30 ms of work. The
   colour sections under each day in the list are drawn with the rows instead of afterwards.
@@ -461,7 +461,15 @@ polish). No features were added or removed; this is what was still slow or rough
   handed over, the next opening could add those words again (the emulator showed it once; 1.18.0 had it too). The page now
   sees that the journal already holds part or all of it and replaces or keeps it instead of adding it twice.
 
-On the **Android 14 emulator** (`perf/quick.sh`, made-up journal, 1.18.0 against 1.18.1): RESULTS_HERE
+On the **Android 14 emulator** (`perf/quick.sh`, made-up 871 KB journal, 1.18.0 against 1.18.1; it draws in software and is
+several times slower than a phone): filmed, the text and the bars stay exactly where they were when the full editor takes
+over, and only what is below today's text (the sections row, the day before) fades in; 1.18.0's box started at the top of
+the day, so the text jumped when the page took over. Words typed at once went in once, also after the app was killed right
+after typing. Today's text showed at a median of 1.13 s from the app's start in 1.18.1 and 1.14 s in 1.18.0 (5 cold openings
+each; between runs this moves by ±0.2 s there). The full editor took over 0.16–0.24 s after it was in place, once its picture
+was drawn; there the WebView's first drawing (done in software) sometimes held the app for up to 2.7 s, and the box then
+stayed up until it was done instead of fading into an old picture. On a phone that first picture should come within a frame
+or two.
 
 Unchanged: per-key typing cost, and scrolling, where CodeMirror redraws the lines coming into view in short bursts (50–90 ms
 at a 6x slowed CPU); making that smaller would mean changing the editor itself. Only a real phone can show how the switch
