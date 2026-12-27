@@ -1,0 +1,21 @@
+--------- beginning of main
+12-27 15:53:49.051 I/JournalPerf( 8564): create 147
+12-27 15:53:49.814 I/JournalPerf( 8564): quick 910
+12-27 15:53:49.985 I/JournalPerf( 8564): web 1082
+12-27 15:53:50.471 I/JournalPerf( 8564): keyboard-up 1568
+12-27 15:53:51.020 I/JournalPerf( 8564): load-asked 2117
+12-27 15:53:51.026 I/JournalPerf( 8564): load-done 2122
+12-27 15:53:51.355 I/JournalQuick( 8564): take 1
+12-27 15:53:51.456 I/JournalQuick( 8564): take 2
+12-27 15:53:53.217 I/JournalPerf( 8564): typed 4314
+12-27 15:53:53.226 I/JournalQuick( 8564): ack 1/2 true at=1727
+12-27 15:53:53.226 I/JournalQuick( 8564): ack 2/2 true at=1727
+12-27 15:53:53.228 I/JournalQuick( 8564): changed len 750->751 same=false sel 750,750->751,751
+12-27 15:53:53.229 I/JournalQuick( 8564): send 3
+12-27 15:53:53.229 I/JournalPerf( 8564): ready 4326
+12-27 15:53:53.229 I/JournalQuick( 8564): begin acks=2 changed=false quiet=18
+12-27 15:53:53.230 I/JournalQuick( 8564): ack 3/3 true at=1727
+12-27 15:53:53.231 I/JournalQuick( 8564): wait quiet=20
+12-27 15:53:54.301 I/JournalPerf( 8564): page 5398
+12-27 15:53:54.397 I/JournalQuick( 8564): ack 3/3 true at=1727
+12-27 15:53:54.403 I/JournalPerf( 8564): handover 5500
