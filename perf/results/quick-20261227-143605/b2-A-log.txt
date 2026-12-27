@@ -1,0 +1,37 @@
+--------- beginning of main
+12-27 14:34:07.569 I/JournalPerf( 7968): create 116
+12-27 14:34:08.142 I/JournalPerf( 7968): quick 689
+12-27 14:34:08.765 I/JournalPerf( 7968): web 1312
+12-27 14:34:08.832 I/ImeTracker( 7968): com.abdulrahman.journal:72f2bc88: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 14:34:08.833 I/ImeTracker( 7968): com.abdulrahman.journal:72f2bc88: onFailed at PHASE_CLIENT_REQUEST_IME_SHOW
+12-27 14:34:08.840 I/ImeTracker( 7968): com.abdulrahman.journal:ae984ebe: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 14:34:08.840 I/ImeTracker( 7968): com.abdulrahman.journal:ae984ebe: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-27 14:34:08.848 I/ImeTracker(  546): com.abdulrahman.journal:2c6a4392: onRequestShow at ORIGIN_SERVER_START_INPUT reason SHOW_STATE_ALWAYS_VISIBLE
+12-27 14:34:08.852 I/ImeTracker(  546): com.abdulrahman.journal:f235f7ca: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+12-27 14:34:08.866 I/JournalPerf( 7968): typed 1413
+12-27 14:34:09.005 I/ImeTracker(  546): com.abdulrahman.journal:2c6a4392: onFailed at PHASE_WM_SHOW_IME_RUNNER
+12-27 14:34:09.030 I/ImeTracker( 7968): com.abdulrahman.journal:82cfa3b4: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 14:34:09.254 I/ImeTracker( 1186): com.google.android.apps.nexuslauncher:3f18423d: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-27 14:34:09.254 I/ImeTracker( 1186): com.google.android.apps.nexuslauncher:3f18423d: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-27 14:34:09.467 I/JournalPerf( 7968): keyboard-up 2014
+12-27 14:34:09.782 I/ImeTracker( 7968): com.abdulrahman.journal:82cfa3b4: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 14:34:09.855 I/JournalPerf( 7968): load-asked 2401
+12-27 14:34:09.856 I/JournalPerf( 7968): load-done 2403
+12-27 14:34:10.034 I/ImeTracker( 7968): com.abdulrahman.journal:f235f7ca: onShown
+12-27 14:34:11.501 I/JournalPerf( 7968): page 4048
+12-27 14:34:12.119 I/JournalPerf( 7968): ready 4666
+12-27 14:34:12.426 I/JournalPerf( 7968): handover 4973
+12-27 14:34:12.431 I/ImeTracker( 7968): com.abdulrahman.journal:65a15ba4: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-27 14:34:12.433 I/ImeTracker( 7968): com.abdulrahman.journal:65a15ba4: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 14:34:12.465 I/ImeTracker( 7968): com.abdulrahman.journal:4c931e52: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 14:34:12.472 I/ImeTracker(  546): com.abdulrahman.journal:13ea89f5: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+12-27 14:34:12.601 I/ImeTracker(  546): com.abdulrahman.journal:13ea89f5: onFailed at PHASE_WM_SHOW_IME_RUNNER
+12-27 14:34:14.338 I/ImeTracker( 7968): com.abdulrahman.journal:262af280: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-27 14:34:14.455 I/ImeTracker( 7968): com.abdulrahman.journal:4c931e52: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-27 14:34:14.462 I/ImeTracker( 7968): com.abdulrahman.journal:e4c77b99: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 14:34:15.033 I/ImeTracker( 7968): com.abdulrahman.journal:4f08c1be: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-27 14:34:15.036 I/ImeTracker( 7968): com.abdulrahman.journal:262af280: onHidden
+12-27 14:34:15.148 I/ImeTracker( 7968): com.abdulrahman.journal:e4c77b99: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+12-27 14:34:15.694 I/ImeTracker( 7968): com.abdulrahman.journal:753827a3: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-27 14:34:15.696 I/ImeTracker(  546): com.abdulrahman.journal:753827a3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 14:34:15.696 I/ImeTracker( 7968): com.abdulrahman.journal:4f08c1be: onHidden
