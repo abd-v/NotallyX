@@ -42,6 +42,8 @@ for a in b*.apk; do
   adb shell input keyevent 3; sleep 3; prefs B-after
   # (C) five cold openings, timed
   for i in 1 2 3 4 5; do cold; adb shell am start -W -n $PKG/.MainActivity > $OUT/$L-C$i-am.txt; sleep 8; adb logcat -d -v time -s JournalPerf:I > $OUT/$L-C$i-log.txt; adb shell input keyevent 3; sleep 2; done
+  # each opening's steps as the app keeps them (Settings › Opening times: the page's own marks too)
+  adb shell "run-as $PKG sh -c 'cat shared_prefs/timings.xml 2>/dev/null'" > $OUT/$L-timings.xml
   adb shell am force-stop $PKG
 done
 ls -la $OUT
