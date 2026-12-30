@@ -26,7 +26,7 @@
     return L.slice(0, 5).map(o => {
       const all = { ...(o.page || {}), ...(o.steps || {}) }, done = all.quick != null ? all.quick : all.shown || all.ready;
       const st = STEPS.filter(([k]) => all[k] != null).sort((a, b) => all[a[0]] - all[b[0]]).map(([k, n]) => `<span>${n} <b>${sec(all[k])}</b></span>`).join('');
-      return `<div class="jfo"><div class="jfh">${esc(when(o.at))} · ${o.cold ? 'app started' : 'app was open'}${all.quick != null ? ' · quick' : ''}${done != null ? ` · in view at <b>${sec(done)} s</b>` : ''}</div><div class="jfs">${st}</div></div>`;
+      return `<div class="jfo"><div class="jfh">${esc(when(o.at))} · ${o.cold ? 'app started' : 'app was open'}${all.pic != null ? ' · picture' : all.quick != null ? ' · quick' : ''}${done != null ? ` · in view at <b>${sec(done)} s</b>` : ''}</div><div class="jfs">${st}</div></div>`;
     }).join('') + (() => { const o = L[0]; return `<div class="jff">Journal ${o.journalKB} KB · Android ${o.android}${o.ua ? ' · WebView ' + o.ua : ''}${o.saveMs >= 0 ? ' · last save ' + o.saveMs + ' ms' : ''}</div>` })();
   }
   function add() {

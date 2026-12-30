@@ -237,6 +237,7 @@ class MainActivity : Activity() {
             val q = Quick(this, plan) { b -> quickTyped(b) }
             quick = q
             qlog(if (q.withPic) "box: the page's picture" else "box: drawn (${q.mode})")
+            if (q.withPic) perf("pic")
             quickRoot = root
             root.addView(q.view, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
             setContentView(root)
@@ -268,7 +269,7 @@ class MainActivity : Activity() {
                 cover = c
             }
             root.postDelayed({ reveal() }, 2500) // never longer than this, whatever the page does
-            root.postDelayed({ if (covered) waiting() }, 700) // taking a while: the cover shows it is working
+            root.postDelayed({ if (covered) waiting() }, 1500) // taking a while: the cover shows it is working (1.20.0: 1.5 s, was 0.7 s: on a phone the page is in at about 1 s, and the icon began to breathe just before it faded)
             loadWeb()
         }
 

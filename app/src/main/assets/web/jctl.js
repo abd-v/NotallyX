@@ -8,7 +8,7 @@
 // Icons: Lucide (ISC licence; the ones derived from Feather, MIT), see licenses/Lucide-LICENSE.txt.
 // The page calls JCTL.init() once its bar is built (after JMED.init); phone only.
 const JCTL = window.JCTL = (() => {
-  const IC = {'undo-2':'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/>','redo-2':'<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"/>','image':'<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>','mic':'<path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/>','clipboard-paste':'<path d="M12 14h8"/><path d="M16 4h2a2 2 0 0 1 2 2v2.37"/><path d="m17 17 3-3-3-3"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37"/><rect x="8" y="2" width="8" height="4" rx="1"/>','calendar-plus':'<path d="M16 18h6"/><path d="M16 2v3"/><path d="M19 15v6"/><path d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3"/><path d="M3 9h18"/><path d="M8 2v3"/>','heading':'<path d="M18 20V4"/><path d="M6 12h12"/><path d="M6 20V4"/>','bold':'<path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/>','italic':'<line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/>','highlighter':'<path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>','list':'<path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/>','list-ordered':'<path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/><path d="M4 4h1v5"/><path d="M4 9h2"/><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/>','square-check':'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="m16 9-5.5 5.5L8 12"/>','link':'<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/>','palette':'<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>','indent-increase':'<path d="M21 5H11"/><path d="M21 12H11"/><path d="M21 19H11"/><path d="m3 8 4 4-4 4"/>','indent-decrease':'<path d="M21 5H11"/><path d="M21 12H11"/><path d="M21 19H11"/><path d="m7 8-4 4 4 4"/>','move-up':'<path d="m8 6 4-4 4 4"/><path d="M12 2v20"/>','move-down':'<path d="m8 18 4 4 4-4"/><path d="M12 2v20"/>','chevrons-down-up':'<path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/>','focus':'<circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>','gamepad-directional':'<path d="M11.146 15.854a1.207 1.207 0 0 1 1.708 0l1.56 1.56A2 2 0 0 1 15 18.828V21a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-2.172a2 2 0 0 1 .586-1.414z"/><path d="M18.828 15a2 2 0 0 1-1.414-.586l-1.56-1.56a1.207 1.207 0 0 1 0-1.708l1.56-1.56A2 2 0 0 1 18.828 9H21a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1z"/><path d="M6.586 14.414A2 2 0 0 1 5.172 15H3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h2.172a2 2 0 0 1 1.414.586l1.56 1.56a1.207 1.207 0 0 1 0 1.708z"/><path d="M9 3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2.172a2 2 0 0 1-.586 1.414l-1.56 1.56a1.207 1.207 0 0 1-1.708 0l-1.56-1.56A2 2 0 0 1 9 5.172z"/>','square-terminal':'<path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>','keyboard':'<path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/>','keyboard-off':'<path d="M20 4a2 2 0 0 1 2 2"/><path d="M22 6v10.41"/><path d="M7 16h9"/><path d="M9.69 4H20"/><path d="M14 8h.01"/><path d="M18 8h.01"/><path d="m2 2 20 20"/><path d="M20 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2"/><path d="M6 8h.01"/><path d="M8 12h.01"/>','panel-left':'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>','calendar':'<path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/>','search':'<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>','folder-open':'<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>','file-search':'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3 15 18"/>','settings':'<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/>','arrow-left':'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>','arrow-right':'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>','arrow-up':'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>','arrow-down':'<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>','chevrons-left':'<path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/>','chevrons-right':'<path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/>','arrow-left-to-line':'<path d="M3 19V5"/><path d="m13 6-6 6 6 6"/><path d="M7 12h14"/>','arrow-right-to-line':'<path d="M17 12H3"/><path d="m11 18 6-6-6-6"/><path d="M21 5v14"/>','copy':'<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>','scissors':'<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>','text-select':'<path d="M14 21h1"/><path d="M14 3h1"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 14v1"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M3 9v1"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M5 3a2 2 0 0 0-2 2"/><path d="M7 12h10"/><path d="M7 16h6"/><path d="M7 8h8"/><path d="M9 21h1"/><path d="M9 3h1"/>','text-cursor':'<path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1"/><path d="M7 22h1a4 4 0 0 0 4-4"/><path d="M7 2h1a4 4 0 0 1 4 4"/>','scan-text':'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/>','sliders-horizontal':'<path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/>','grip-vertical':'<circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/>','eye':'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>','eye-off':'<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>','x':'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>','arrow-up-to-line':'<path d="M5 3h14"/><path d="m18 13-6-6-6 6"/><path d="M12 7v14"/>'};
+  const IC = {'undo-2':'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/>','redo-2':'<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"/>','image':'<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>','mic':'<path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/>','clipboard-paste':'<path d="M12 14h8"/><path d="M16 4h2a2 2 0 0 1 2 2v2.37"/><path d="m17 17 3-3-3-3"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37"/><rect x="8" y="2" width="8" height="4" rx="1"/>','calendar-plus':'<path d="M16 18h6"/><path d="M16 2v3"/><path d="M19 15v6"/><path d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3"/><path d="M3 9h18"/><path d="M8 2v3"/>','heading':'<path d="M18 20V4"/><path d="M6 12h12"/><path d="M6 20V4"/>','bold':'<path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/>','italic':'<line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/>','highlighter':'<path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>','list':'<path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/>','list-ordered':'<path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/><path d="M4 4h1v5"/><path d="M4 9h2"/><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/>','square-check':'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="m16 9-5.5 5.5L8 12"/>','link':'<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/>','palette':'<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>','indent-increase':'<path d="M21 5H11"/><path d="M21 12H11"/><path d="M21 19H11"/><path d="m3 8 4 4-4 4"/>','indent-decrease':'<path d="M21 5H11"/><path d="M21 12H11"/><path d="M21 19H11"/><path d="m7 8-4 4 4 4"/>','move-up':'<path d="m8 6 4-4 4 4"/><path d="M12 2v20"/>','move-down':'<path d="m8 18 4 4 4-4"/><path d="M12 2v20"/>','chevrons-down-up':'<path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/>','focus':'<circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>','gamepad-directional':'<path d="M11.146 15.854a1.207 1.207 0 0 1 1.708 0l1.56 1.56A2 2 0 0 1 15 18.828V21a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-2.172a2 2 0 0 1 .586-1.414z"/><path d="M18.828 15a2 2 0 0 1-1.414-.586l-1.56-1.56a1.207 1.207 0 0 1 0-1.708l1.56-1.56A2 2 0 0 1 18.828 9H21a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1z"/><path d="M6.586 14.414A2 2 0 0 1 5.172 15H3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h2.172a2 2 0 0 1 1.414.586l1.56 1.56a1.207 1.207 0 0 1 0 1.708z"/><path d="M9 3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2.172a2 2 0 0 1-.586 1.414l-1.56 1.56a1.207 1.207 0 0 1-1.708 0l-1.56-1.56A2 2 0 0 1 9 5.172z"/>','square-terminal':'<path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>','keyboard':'<path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/>','keyboard-off':'<path d="M20 4a2 2 0 0 1 2 2"/><path d="M22 6v10.41"/><path d="M7 16h9"/><path d="M9.69 4H20"/><path d="M14 8h.01"/><path d="M18 8h.01"/><path d="m2 2 20 20"/><path d="M20 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2"/><path d="M6 8h.01"/><path d="M8 12h.01"/>','panel-left':'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>','calendar':'<path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/>','search':'<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>','folder-open':'<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>','file-search':'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3 15 18"/>','settings':'<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/>','arrow-left':'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>','arrow-right':'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>','arrow-up':'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>','arrow-down':'<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>','chevrons-left':'<path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/>','chevrons-right':'<path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/>','arrow-left-to-line':'<path d="M3 19V5"/><path d="m13 6-6 6 6 6"/><path d="M7 12h14"/>','arrow-right-to-line':'<path d="M17 12H3"/><path d="m11 18 6-6-6-6"/><path d="M21 5v14"/>','copy':'<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>','scissors':'<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>','text-select':'<path d="M14 21h1"/><path d="M14 3h1"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 14v1"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M3 9v1"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M5 3a2 2 0 0 0-2 2"/><path d="M7 12h10"/><path d="M7 16h6"/><path d="M7 8h8"/><path d="M9 21h1"/><path d="M9 3h1"/>','text-cursor':'<path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1"/><path d="M7 22h1a4 4 0 0 0 4-4"/><path d="M7 2h1a4 4 0 0 1 4 4"/>','scan-text':'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/>','sliders-horizontal':'<path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/>','grip-vertical':'<circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/>','eye':'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>','eye-off':'<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>','x':'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>','ellipsis':'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>','arrow-up-to-line':'<path d="M5 3h14"/><path d="m18 13-6-6-6 6"/><path d="M12 7v14"/>'};
   const ico = (n, s = 22) => `<svg class="ji" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
   const B = document.body, LOG = [];           // LOG: what was asked of the phone (read by the tests)
   // the phone (J.host; J is the page's own top-level const, so not window.J)
@@ -31,9 +31,14 @@ const JCTL = window.JCTL = (() => {
   ];
   const TN = Object.fromEntries(TOOLS.map(t => [t[0], t]));
   const NOTE_OFF = new Set(['sec', 'rec', 'entry', 'col']);     // journal-only tools (the page hides them on a note)
-  let TB = load('journal.toolbar', null);                        // {order:[ids], off:[ids]} once arranged
+  // 1.20.0 (user, 2026-12-30: "make the bottom tab simpler thee undo buttons colour and image are enough, the others are
+  // hidden somewhere"): the bar shows Undo, Redo, the colour section and the pictures, and a More button; every other tool
+  // (and the keyboard's button) is under More, in the commands, and can be put back on the bar (Settings › Toolbar)
+  const BAR4 = new Set(['undo', 'redo', 'sec', 'pic']);
+  let TB = load('journal.toolbar2', null);                       // {order:[ids], off:[ids]} once arranged (1.20.0: a new key, so the four are the start)
   const order = () => { const o = (TB && Array.isArray(TB.order) ? TB.order : []).filter(k => TN[k]); for (const t of TOOLS) if (!o.includes(t[0])) o.splice(TOOLS.indexOf(t), 0, t[0]); return o };
-  const isOff = k => !!(TB && Array.isArray(TB.off) && TB.off.includes(k));
+  const isOff = k => TB && Array.isArray(TB.off) ? TB.off.includes(k) : !BAR4.has(k);
+  const offNow = () => order().filter(isOff);
 
   /* ---------- the keyboard: up when the page is shorter than it was at its tallest (the app resizes for it) ---------- */
   let maxH = 0, maxW = 0, kbH = 0, wasUp = false;   // measured at the first frame (1.17.0: reading them while the page loaded made it lay itself out early)
@@ -64,7 +69,7 @@ const JCTL = window.JCTL = (() => {
   function keepCursor(v) { try { v.dispatch({ effects: EditorView.scrollIntoView(v.state.selection.main.head, { y: 'nearest', yMargin: 48 }) }) } catch (x) { } }
 
   /* ---------- the bar: one row of icons that scrolls sideways (as Obsidian's), the keyboard button pinned at the end ---------- */
-  let row = null, pin = null, tip = null, TOUCHED = -1e9;
+  let row = null, pin = null, more = null, tip = null, TOUCHED = -1e9;
   function barBuild() {
     const kb = document.getElementById('kb'); if (!kb || kb.classList.contains('kb3')) return;
     const old = new Map([...kb.querySelectorAll('button[data-k]')].map(b => [b.dataset.k, b]));
@@ -78,13 +83,14 @@ const JCTL = window.JCTL = (() => {
     for (const [k, b] of old) if (k !== 'more') row.append(b); else b.remove();       // anything else the page had stays, at the end
     for (const c of [...kb.children]) if (c !== row) c.remove();                     // the old two rows (More's row) go: their buttons are all in the one row
     B.classList.remove('kb-more');
-    pin = document.createElement('button'); pin.type = 'button'; pin.className = 'kbpin'; pin.dataset.k = 'kbd';
-    kb.append(row, pin); kb.classList.remove('kb2'); kb.classList.add('kb3'); barArrange(); pinDraw(false);
+    more = document.createElement('button'); more.type = 'button'; more.className = 'kbmore'; more.dataset.k = 'jmore'; more.innerHTML = ico('ellipsis');
+    more.title = 'More tools'; more.dataset.n = 'More tools'; more.setAttribute('aria-label', 'More tools'); more.setAttribute('aria-expanded', 'false');
+    kb.append(row); kb.classList.remove('kb2'); kb.classList.add('kb3'); barArrange();
     // our own buttons (the page's go to kbRun through its own listener on the bar)
     kb.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       if ((tip && tip.used) || now() - TOUCHED < 700) { e.stopImmediatePropagation(); e.preventDefault(); return }   // done already at the lift
-      const k = b.dataset.k; if (k === 'kbd') kbToggle(); else if (k === 'pad') padToggle(); else if (k === 'cmd') cmdOpen();
+      const k = b.dataset.k; if (k === 'kbd') kbToggle(); else if (k === 'pad') padToggle(); else if (k === 'cmd') cmdOpen(); else if (k === 'jmore') moreToggle();
     }, true);
     kb.addEventListener('contextmenu', e => e.preventDefault());
     // on a phone the bar takes the finger itself (its touchstart is cancelled): a tap that reaches the page as a tap, or one
@@ -119,11 +125,16 @@ const JCTL = window.JCTL = (() => {
     kb.addEventListener('pointermove', e => { if (tip && !tip.el && Math.hypot(e.clientX - tip.x, e.clientY - tip.y) > 10) clearTimeout(tip.t) });
     row.addEventListener('scroll', () => { if (tip && !tip.el) clearTimeout(tip.t) }, { passive: true });
   }
-  function toolTap(b) { const k = b.dataset.k; if (k === 'kbd') kbToggle(); else if (k === 'pad') padToggle(); else if (k === 'cmd') cmdOpen(); else kbRun(k) }
+  function toolTap(b) { const k = b.dataset.k; if (k !== 'jmore') moreClose(); if (k === 'kbd') kbToggle(); else if (k === 'pad') padToggle(); else if (k === 'cmd') cmdOpen(); else if (k === 'jmore') moreToggle(); else kbRun(k) }
   function tipShow(b) { if (!tip) return; const r = b.getBoundingClientRect(), el = document.createElement('div'); el.className = 'jtip'; el.textContent = b.dataset.n || b.title; document.body.append(el);
     const w = el.offsetWidth; el.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px'; el.style.top = (r.top - 40) + 'px'; tip.el = el; tip.used = true }
   function tipOff() { if (tip) { clearTimeout(tip.t); if (tip.el) tip.el.remove(); tip = null } }
-  function barArrange() { if (!row) return; for (const k of order()) { const b = row.querySelector(`[data-k="${k}"]`); if (b) { row.append(b); b.classList.toggle('kbhid', isOff(k)) } } }
+  function barArrange() {
+    if (!row) return; for (const k of order()) { const b = row.querySelector(`[data-k="${k}"]`); if (b) { row.append(b); b.classList.toggle('kbhid', isOff(k)) } }
+    if (more) row.append(more);
+    // a few tools: they share the bar's width (bigger to tap); many: the row scrolls sideways as before
+    const kb = document.getElementById('kb'); if (kb) kb.classList.toggle('kbfew', order().filter(k => !isOff(k)).length <= 6);
+  }
   // (measure false: the last known state, so that drawing it at the opening does not make the page lay itself out early)
   function pinDraw(measure) { if (!pin) return; const up = (measure === false ? wasUp : kbUp()) && !KBOFF; pin.innerHTML = ico(up ? 'keyboard-off' : 'keyboard'); const n = up ? 'Hide the keyboard' : 'Show the keyboard'; pin.title = n; pin.dataset.n = n; pin.setAttribute('aria-label', n) }
   function kbToggle() { if (PAD.on) { padClose(true); return } if (kbUp() && !KBOFF) kbHide(); else kbShow(); pinDraw() }
@@ -397,13 +408,13 @@ const JCTL = window.JCTL = (() => {
   function tbmOpen() {
     if (!tbm) {
       tbm = document.createElement('div'); tbm.id = 'jtbm'; tbm.setAttribute('role', 'dialog'); tbm.setAttribute('aria-label', 'Arrange the toolbar');
-      tbm.innerHTML = `<div class="box"><div class="hd"><b>Toolbar</b><button type="button" class="b" data-a="reset">Reset</button><button type="button" class="b ok" data-a="done">Done</button></div><div class="ls"></div><p>Drag ⠿ to change the order. A tool taken off the bar is still in the commands (pull down at the top).</p></div>`;
+      tbm.innerHTML = `<div class="box"><div class="hd"><b>Toolbar</b><button type="button" class="b" data-a="reset">Reset</button><button type="button" class="b ok" data-a="done">Done</button></div><div class="ls"></div><p>Drag ⠿ to change the order. A tool taken off the bar is under More (⋯) and in the commands (pull down at the top).</p></div>`;
       document.body.append(tbm);
       tbm.addEventListener('click', e => {
         if (e.target === tbm) return tbmClose(); const b = e.target.closest('button'); if (!b) return;
         if (b.dataset.a === 'done') return tbmClose();
-        if (b.dataset.a === 'reset') { TB = null; store('journal.toolbar', null); barArrange(); tbmDraw(); return }
-        const r = b.closest('.r'); if (r && b.classList.contains('eye')) { const k = r.dataset.k, off = new Set((TB && TB.off) || []); if (off.has(k)) off.delete(k); else off.add(k); TB = { order: order(), off: [...off] }; store('journal.toolbar', TB); barArrange(); tbmDraw() }
+        if (b.dataset.a === 'reset') { TB = null; store('journal.toolbar2', null); barArrange(); tbmDraw(); return }
+        const r = b.closest('.r'); if (r && b.classList.contains('eye')) { const k = r.dataset.k, off = new Set(offNow()); if (off.has(k)) off.delete(k); else off.add(k); TB = { order: order(), off: [...off] }; store('journal.toolbar2', TB); barArrange(); tbmDraw() }
       });
       // drag by the grip
       let D = null; const ls = tbm.querySelector('.ls');
@@ -413,7 +424,7 @@ const JCTL = window.JCTL = (() => {
         for (const o of rows) { if (o === D.r) continue; const b = o.getBoundingClientRect(); if (y > b.top && y < b.bottom) { if (y < b.top + b.height / 2) ls.insertBefore(D.r, o); else ls.insertBefore(D.r, o.nextSibling); break } }
         const lb = ls.getBoundingClientRect(); if (y < lb.top + 30) ls.scrollTop -= 8; else if (y > lb.bottom - 30) ls.scrollTop += 8;
       });
-      const end = e => { if (!D) return; D.r.classList.remove('drag'); D = null; TB = { order: [...ls.children].map(o => o.dataset.k), off: (TB && TB.off) || [] }; store('journal.toolbar', TB); barArrange() };
+      const end = e => { if (!D) return; D.r.classList.remove('drag'); D = null; const off = offNow(); TB = { order: [...ls.children].map(o => o.dataset.k), off }; store('journal.toolbar2', TB); barArrange() };
       ls.addEventListener('pointerup', end); ls.addEventListener('pointercancel', end);
     }
     tbmDraw(); tbm.classList.add('on'); LOG.push('tbm-open');
@@ -423,6 +434,42 @@ const JCTL = window.JCTL = (() => {
       return `<div class="r${off ? ' off' : ''}" data-k="${k}"><span class="g" aria-label="Drag to move">${ico('grip-vertical', 20)}</span>${ic ? ico(ic) : '<span class="kbsd"><i style="--sc:var(--c-g)"></i><i style="--sc:var(--c-b)"></i><i style="--sc:var(--c-o)"></i></span>'}<span class="n">${esc(name)}</span><button type="button" class="eye" aria-pressed="${!off}" aria-label="${off ? 'Put it on the bar' : 'Take it off the bar'}">${ico(off ? 'eye-off' : 'eye', 20)}</button></div>` }).join('');
   }
   function tbmClose() { if (tbm) tbm.classList.remove('on') }
+
+  /* ---------- 1.20.0: More: every tool not on the bar, in a grid above it, each with its name ---------- */
+  const SHORT = { rec: 'Voice note', paste: 'Paste picture', entry: 'Today', pad: 'Cursor pad', cmd: 'Commands', h: 'Heading', b: 'Bold', i: 'Italic',
+    hl: 'Highlight', ul: 'List', ol: 'Numbered', task: 'Task', link: 'Link', col: 'Day colour', in: 'Indent', out: 'Outdent', up: 'Move up', down: 'Move down',
+    fold: 'Fold', zoom: 'Zoom in', undo: 'Undo', redo: 'Redo', sec: 'Section', pic: 'Pictures' };
+  let moreEl = null;
+  function moreItems() {
+    const L = [];
+    for (const k of order()) { if (!isOff(k)) continue; if (k === 'paste' && !B.classList.contains('jm-clip')) continue; if (NOTE_OFF.has(k) && !B.classList.contains('k-journal')) continue; const [, name, ic] = TN[k]; L.push({ k, name, short: SHORT[k] || name, ic }) }
+    const up = kbUp() && !KBOFF; L.push({ k: 'kbd', name: up ? 'Hide the keyboard' : 'Show the keyboard', short: 'Keyboard', ic: up ? 'keyboard-off' : 'keyboard' });
+    L.push({ k: 'tbm', name: 'Arrange the toolbar', short: 'Arrange', ic: 'sliders-horizontal' });
+    return L;
+  }
+  function moreMake() {
+    moreEl = document.createElement('div'); moreEl.id = 'jmore'; moreEl.setAttribute('role', 'dialog'); moreEl.setAttribute('aria-label', 'More tools');
+    moreEl.innerHTML = '<div class="jmbk"></div><div class="jmbox" role="toolbar"></div>'; document.body.append(moreEl);
+    const box = moreEl.querySelector('.jmbox'), bk = moreEl.querySelector('.jmbk');
+    // as the bar: the finger is taken here (no tap reaches the writing, so the keyboard stays as it is); a tap runs the tool
+    // as it lifts, a moving finger scrolls the grid; a tap beside it closes it
+    let t = null;
+    bk.addEventListener('touchstart', e => { if (e.cancelable) e.preventDefault(); moreClose() }, { passive: false });
+    bk.addEventListener('mousedown', e => { e.preventDefault(); moreClose() });
+    box.addEventListener('touchstart', e => { if (e.touches.length !== 1) { t = null; return } if (e.cancelable) e.preventDefault(); const p = e.touches[0]; t = { b: e.target.closest('button'), y: p.clientY, x: p.clientX, st: box.scrollTop, moved: false } }, { passive: false });
+    box.addEventListener('touchmove', e => { const p = e.touches[0]; if (!t || !p) return; if (!t.moved && Math.hypot(p.clientX - t.x, p.clientY - t.y) > 8) t.moved = true; if (t.moved) box.scrollTop = t.st - (p.clientY - t.y) }, { passive: true });
+    box.addEventListener('touchend', () => { const x = t; t = null; TOUCHED = now(); if (!x || x.moved || !x.b) return; x.b.classList.add('hit'); setTimeout(() => moreRun(x.b.dataset.k), 60) }, { passive: true });
+    box.addEventListener('touchcancel', () => { t = null }, { passive: true });
+    box.addEventListener('mousedown', e => e.preventDefault());
+    box.addEventListener('click', e => { if (now() - TOUCHED < 700) return; const b = e.target.closest('button'); if (b) moreRun(b.dataset.k) });
+  }
+  function moreDraw() {
+    moreEl.querySelector('.jmbox').innerHTML = moreItems().map(o => `<button type="button" data-k="${o.k}" title="${esc(o.name)}" aria-label="${esc(o.name)}">${o.ic ? ico(o.ic) : '<span class="kbsd"><i style="--sc:var(--c-g)"></i><i style="--sc:var(--c-b)"></i><i style="--sc:var(--c-o)"></i></span>'}<span class="jmn">${esc(o.short)}</span></button>`).join('');
+  }
+  function moreOpen() { if (!moreEl) moreMake(); tipOff(); if (typeof menuOff === 'function') menuOff(); moreDraw(); moreEl.classList.add('on'); if (more) { more.classList.add('on'); more.setAttribute('aria-expanded', 'true') } LOG.push('more-open') }
+  function moreClose() { if (!moreEl || !moreEl.classList.contains('on')) return; moreEl.classList.remove('on'); if (more) { more.classList.remove('on'); more.setAttribute('aria-expanded', 'false') } }
+  function moreToggle() { if (moreEl && moreEl.classList.contains('on')) moreClose(); else moreOpen() }
+  function moreRun(k) { moreClose(); tr('more ' + k); if (k === 'tbm') return tbmOpen(); runTool(k) }
 
   /* ---------- Settings: the controls in a few words, and the bar's arranging ---------- */
   function setHook() {
@@ -442,6 +489,7 @@ const JCTL = window.JCTL = (() => {
   function backHook() {
     const prev = window.jBack;
     window.jBack = () => {
+      if (moreEl && moreEl.classList.contains('on')) { moreClose(); return true }
       if (tbm && tbm.classList.contains('on')) { tbmClose(); return true }
       if (cmdEl && cmdEl.classList.contains('on')) { cmdClose(true); return true }
       if (PAD.on) { padClose(false); return true }
@@ -465,6 +513,19 @@ body.phone #kb.kb3 [data-k=rec] svg{color:#ff8a8e}
 body.phone #kb.kb3 .kbsd,#jcmd .kbsd,#jtbm .kbsd{display:inline-flex;gap:3px;height:22px;align-items:center}
 body.phone #kb.kb3 .kbsd i,#jcmd .kbsd i,#jtbm .kbsd i{display:block;width:7px;height:7px;margin:0;border-radius:50%;background:var(--sc)}
 body.phone #kb.kb3 .kbpin{width:56px;height:auto;border-radius:0;border-left:1px solid var(--line);color:var(--muted)}
+body.phone #kb.kb3.kbfew .kbrow{-webkit-mask-image:none;gap:4px;padding:0 6px}
+body.phone #kb.kb3.kbfew .kbrow button{flex:1 1 0;width:auto;height:48px}
+body.phone #kb.kb3.kbfew .kbrow button svg{width:25px;height:25px}
+body.phone #kb.kb3 .kbmore{color:var(--muted)}body.phone #kb.kb3 .kbmore.on{color:var(--accent);background:#ffffff14}
+#jmore{position:fixed;inset:0;z-index:29;display:none}#jmore.on{display:block}
+#jmore .jmbk{position:absolute;inset:0;background:#0006}
+#jmore .jmbox{position:absolute;left:8px;right:8px;bottom:calc(var(--tbh) + env(safe-area-inset-bottom) + 6px);max-height:calc(100% - var(--tbh) - 64px);overflow-y:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;box-sizing:border-box;border-radius:16px;background:var(--bg3);box-shadow:0 0 0 1px #474747,0 16px 40px #000c;scrollbar-width:none;touch-action:none}
+body.jpad #jmore .jmbox{bottom:calc(var(--tbh) + var(--padh) + env(safe-area-inset-bottom) + 6px)}
+#jmore .jmbox button{min-width:0;height:64px;padding:4px 2px 2px;border:0;border-radius:12px;background:transparent;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;-webkit-tap-highlight-color:transparent}
+#jmore .jmbox button svg{width:23px;height:23px;flex:none}#jmore .jmbox button:active,#jmore .jmbox button.hit{background:#ffffff1c}
+#jmore .jmbox [data-k=rec] svg{color:#ff8a8e}
+#jmore .jmn{max-width:100%;font:500 11px/1.15 var(--font);color:var(--muted);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#jmore .kbsd{display:inline-flex;gap:3px;height:23px;align-items:center}#jmore .kbsd i{display:block;width:7px;height:7px;border-radius:50%;background:var(--sc)}
 body.phone.k-journal #main,body.phone.k-note #main{padding-bottom:calc(var(--tbh) + env(safe-area-inset-bottom))}
 body.phone.jpad.k-journal #main,body.phone.jpad.k-note #main{padding-bottom:calc(var(--tbh) + var(--padh) + env(safe-area-inset-bottom))}
 body.phone.jpad #kb.kb3{bottom:calc(var(--padh) + env(safe-area-inset-bottom));padding-bottom:0;height:var(--tbh)}

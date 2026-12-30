@@ -213,7 +213,9 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
             val fm = paint.fontMetrics
             setPadding(0, Math.round(((lh * dp) - (fm.descent - fm.ascent)) / 2f).coerceAtLeast(0), 0, 0)
             // as the page's editor asks the keyboard for, so it stays the same keyboard when the page takes over
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or InputType.TYPE_TEXT_FLAG_AUTO_CORRECT
+            // 1.20.0: the same kind of field as the page's writing (no capitals at a sentence's start, no auto correction, as the
+            // page's editor asks of the keyboard), so the keyboard does not change (capitals to small letters) when the page takes over
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
             imeOptions = EditorInfo.IME_FLAG_NO_FULLSCREEN or EditorInfo.IME_FLAG_NO_EXTRACT_UI
             isVerticalScrollBarEnabled = false
             if (Build.VERSION.SDK_INT >= 29) {
@@ -489,6 +491,9 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
          * 1.19.0: a picture of the page as it is now (MainActivity picTake), with the page's id for it, for the next opening.
          * The id kept with it goes first, so a picture is never taken for another one's id.
          */
+        /** 1.20.0: no box drawn by the app (only the page's picture, or what was typed in a box that never got to the page). */
+        private const val NO_DRAWN = true
+
         fun keepPic(ctx: Context, bm: Bitmap, id: Long, screenW: Int): Boolean = try {
             val d = File(ctx.filesDir, "quick"); d.mkdirs()
             val tmp = File(d, "pic.png.tmp")
@@ -496,10 +501,21 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
             val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             p.edit().remove("pic").commit()
             if (tmp.renameTo(File(d, "pic.png"))) {
-                p.edit().putString("pic", JSONObject().put("id", id).put("sw", screenW).put("pw", bm.width).put("ph", bm.height).toString()).commit()
+                p.edit().putString("pic", JSONObject().put("id", id).put("sw", screenW).put("pw", bm.width).put("ph", bm.height).put("app", BuildConfigVersion.NAME).toString()).commit()
                 true
             } else { tmp.delete(); false }
         } catch (e: Throwable) { false } finally { bm.recycle() }
+
+        /** 1.20.0: whether the page's picture kept with this part can be shown (the same id, screen width and app version). */
+        private fun picReady(ctx: Context, s: JSONObject): Boolean {
+            val p = s.optJSONObject("pic") ?: return false
+            return try {
+                val m = JSONObject(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("pic", null) ?: return false)
+                val sw = ctx.resources.displayMetrics.widthPixels
+                m.optLong("id", -1L) == p.optLong("id", -2L) && m.optInt("sw") == sw && m.optInt("pw") == sw && m.optString("app") == BuildConfigVersion.NAME &&
+                    File(File(ctx.filesDir, "quick"), "pic.png").isFile
+            } catch (e: Throwable) { false }
+        }
 
         /** 1.19.0: the page's picture for this opening, if it is the one its part was kept with, at this screen's width. */
         private fun picFor(act: Activity, s: JSONObject): Bitmap? {
@@ -507,7 +523,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
             return try {
                 val m = JSONObject(act.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("pic", null) ?: return null)
                 val sw = act.resources.displayMetrics.widthPixels
-                if (m.optLong("id", -1L) != p.optLong("id", -2L) || m.optInt("sw") != sw || m.optInt("pw") != sw) return null
+                if (m.optLong("id", -1L) != p.optLong("id", -2L) || m.optInt("sw") != sw || m.optInt("pw") != sw || m.optString("app") != BuildConfigVersion.NAME) return null
                 val f = File(File(act.filesDir, "quick"), "pic.png")
                 if (!f.isFile) return null
                 val bm = BitmapFactory.decodeFile(f.path) ?: return null
@@ -547,7 +563,11 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
             val raw = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("snap", null) ?: return null
             val s = try { JSONObject(raw) } catch (e: Exception) { return null }
             val day = today()
-            if (s.optString("iso") == day) return s
+            // 1.20.0 (user, 2026-12-30: "Opening is still weird and buggy"): the quick opening only with the page's own picture,
+            // which is the page exactly as it opens. Without one (the page changed after it, a new day) the app opens as before
+            // 1.18.0: the splash until the journal is in place with the keyboard up, then one fade into it; the box drawn by the
+            // app (only like the page, so things came in around it when the page took over) is no longer shown
+            if (!NO_DRAWN) { if (s.optString("iso") == day) return s } else return if (s.optString("iso") == day && picReady(ctx, s)) s else null
             // left in the last 3 hours of another day (writing past midnight): the page opens where that was, as before
             if (System.currentTimeMillis() - s.optLong("at", 0L) < 3 * 3600_000L) return null
             // a new day: its page is begun at the top, as the page does (dayGo)

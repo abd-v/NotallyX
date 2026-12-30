@@ -181,6 +181,19 @@ const JSEC = window.JSEC = (() => {
   const isPara = (D, n) => { const t = D.line(n).text; return !!t.trim() && !(n > 1 && EMBL.test(t) && EMBL.test(D.line(n - 1).text)) };
   const wordsIn = (D, a, b) => (D.sliceString(a, b).match(/[\p{L}\p{N}'’]+/gu) || []).length;
 
+  // 1.20.0 (user, 2026-12-30: "you didnt implement the visuals for the colored sections and date section"): the writing of
+  // an entry that is in no section (before its first section, or all of it in a day without sections) is a block of its own,
+  // as each section is, so a day is its date with its blocks under it. Its lines: from the line after the date to the line
+  // before the first section (if anything is written there), or to the end of the day without the blank line that parts it
+  // from the next one; a day with nothing written yet has its one empty line to write on.
+  function leadOf(D, e) {
+    const list = parse(D).byE.get(e.from) || [], hl = D.lineAt(e.hto).number, lastL = D.lineAt(Math.min(e.to, D.length)).number, a = hl + 1;
+    if (a > D.lines || a > lastL) return null;
+    if (list.length) { const z = list[0].line - 1; for (let n = a; n <= z; n++) if (D.line(n).text.trim()) return { a, z }; return null }
+    let z = lastL; if (z > a && !D.line(z).text.trim() && (z === D.lines || D.line(z + 1).text.startsWith('## '))) z--;
+    return { a, z };
+  }
+  const firstE = (E, pos) => { let lo = 0, hi = E.length; while (lo < hi) { const m = (lo + hi) >> 1; if (E[m].to < pos) lo = m + 1; else hi = m } return lo };
   // each section's look (its line as a dot and its name, its writing with a bar in its colour), for what is on screen
   // only, so that typing stays as quick in a long journal as before
   const lineDeco = new Map();
@@ -188,9 +201,17 @@ const JSEC = window.JSEC = (() => {
   const MK = Decoration.mark({ class: 'we-mk' });
   function look(v) {
     const st = v.state, D = st.doc; if (!st.facet(MAINF)) return Decoration.none;
-    const P = parse(D), A = P.all; if (!A.length) return Decoration.none;
+    const P = parse(D), A = P.all, E = P.E || [];
     const out = [];
     for (const { from, to } of v.visibleRanges) {
+      for (let i = firstE(E, from); i < E.length && E[i].from <= to; i++) {
+        // the blank line that parts this day from the one before it (a part of its date, see spans) takes no room: the
+        // day before ends at its last block (and the sections row), and the date's own space parts the two
+        const e = E[i]; if (e.line > 2 && e.from >= from && !D.line(e.line - 1).text.trim() && !(D.line(e.line - 2).text.startsWith('## ') || isSec(D.line(e.line - 2).text))) out.push(lineOf('jsep', '').range(D.line(e.line - 1).from));
+        const L = leadOf(D, e); if (!L) continue;
+        const a = Math.max(L.a, D.lineAt(Math.max(from, D.line(L.a).from)).number), b = Math.min(L.z, D.lineAt(Math.min(to, D.length)).number);
+        for (let n = a; n <= b; n++) out.push(lineOf('jnb' + (n === L.a ? ' jnbs' : '') + (n === L.z ? ' jnbe' : ''), '').range(D.line(n).from));
+      }
       // the first section that reaches into this range
       let lo = 0, hi = A.length; while (lo < hi) { const m = (lo + hi) >> 1; if (A[m].to < from) lo = m + 1; else hi = m }
       for (let i = lo; i < A.length && A[i].from <= to; i++) {
@@ -265,7 +286,8 @@ const JSEC = window.JSEC = (() => {
   }
   // each section's block, behind its writing (from its line to its last line with words), for what is on screen; the
   // writing is inset by the line classes above (jsh, jsb, jsbe)
-  const GAP = 8, OUTL = () => PHONE ? 8 : 14, OUTR = () => PHONE ? 2 : 14;
+  // (1.20.0: every block of a day has the same width, out to the screen's edge less 10 px on a phone)
+  const GAP = 8, OUTL = () => PHONE ? 20 : 20, OUTR = () => PHONE ? 20 : 20;
   const textBlock = b => Array.isArray(b.type) ? (b.type.find(x => !x.widget) || b) : b;
   function lineEl(v, pos) {
     try {
@@ -279,7 +301,7 @@ const JSEC = window.JSEC = (() => {
     update(u) { u.view.requestMeasure(this.m) }
     read() {
       const v = this.v, st = v.state; if (!st.facet(MAINF)) return [];
-      const D = st.doc, A = parse(D).all; if (!A.length) return [];
+      const D = st.doc, P = parse(D), A = P.all, E = P.E || [];
       const vp = v.viewport, sr = v.scrollDOM.getBoundingClientRect(), cr = v.contentDOM.getBoundingClientRect(), cs = getComputedStyle(v.contentDOM);
       const top = v.documentTop - sr.top + v.scrollDOM.scrollTop, pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
       const x = cr.left - sr.left + v.scrollDOM.scrollLeft + pl - OUTL(), w = cr.width - pl - pr + OUTL() + OUTR(), out = [];
@@ -292,12 +314,24 @@ const JSEC = window.JSEC = (() => {
         const y0 = ea ? ea.getBoundingClientRect().top - sr.top + v.scrollDOM.scrollTop : top + a.top, y1 = ez ? ez.getBoundingClientRect().bottom - sr.top + v.scrollDOM.scrollTop : top + z.bottom;
         out.push({ y: Math.round(y0 + GAP), h: Math.max(0, Math.round(y1 - y0 - GAP)), x: Math.round(x), w: Math.round(w), c: s.c });
       }
+      // the writing in no section, each entry's (not with one kind shown: the rest stands in a thin line then)
+      if (!S.filter) for (let i = firstE(E, vp.from); i < E.length && E[i].from <= vp.to; i++) {
+        const e = E[i], L = leadOf(D, e); if (!L) continue;
+        // not shown (the entry folded, filtered out): a block other than a tidy day's earlier paragraphs stands for it
+        const pa = D.line(L.a).from, pz = D.line(L.z).from, a = v.lineBlockAt(pa); if (a.from > pa || (a.widget && !(a.widget instanceof Bar) && (a.widget.k === 'fold' || a.widget.k === 'hid'))) continue;
+        const ea = lineEl(v, pa), ez = lineEl(v, pz), z = textBlock(v.lineBlockAt(pz));
+        const y0 = ea ? ea.getBoundingClientRect().top - sr.top + v.scrollDOM.scrollTop : top + a.top, y1 = ez ? ez.getBoundingClientRect().bottom - sr.top + v.scrollDOM.scrollTop : top + z.bottom;
+        out.push({ y: Math.round(y0 + GAP), h: Math.max(0, Math.round(y1 - y0 - GAP)), x: Math.round(x), w: Math.round(w), c: e.c || '', n: 1 });
+      }
+      // a new day not written in yet (the phone's empty line for today, before its date is written)
+      const g = PHONE && v.contentDOM.querySelector('.cm-line.jghost');
+      if (g) { const r = g.getBoundingClientRect(); out.push({ y: Math.round(r.top - sr.top + v.scrollDOM.scrollTop), h: Math.round(r.height), x: Math.round(x), w: Math.round(w), c: '', n: 1 }) }
       return out;
     }
     write(R) {
       const d = this.dom, days = d.parentNode && d.parentNode.querySelector('.jboxes'); if (days && days.nextSibling !== d) days.after(d);   // above the day boxes
       while (d.children.length > R.length) d.lastChild.remove(); while (d.children.length < R.length) d.append(document.createElement('div'));
-      R.forEach((r, i) => { const e = d.children[i]; e.className = 'jsbox'; e.style.cssText = `top:${r.y}px;left:${r.x}px;width:${r.w}px;height:${r.h}px;--sc:${r.c ? cvar(r.c) : 'var(--muted)'}` });
+      R.forEach((r, i) => { const e = d.children[i]; e.className = r.n ? 'jsbox jn' : 'jsbox'; e.style.cssText = `top:${r.y}px;left:${r.x}px;width:${r.w}px;height:${r.h}px;--sc:${r.c ? cvar(r.c) : r.n ? '#9a9a9a' : 'var(--muted)'}` });
     }
     destroy() { this.dom.remove() }
   });
@@ -827,9 +861,15 @@ const JSEC = window.JSEC = (() => {
   /* ---------- the look ---------- */
   const CSS = `
 .jsboxes{position:absolute;left:0;top:0;width:0;height:0;z-index:-1;pointer-events:none}
-.jsboxes .jsbox{position:absolute;border-radius:12px;background:color-mix(in srgb,var(--sc) 9%,#1f1f1f);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 30%,transparent),inset 3px 0 0 color-mix(in srgb,var(--sc) 75%,transparent)}
-.ed .cm-line.jsh{padding:20px 14px 5px 18px!important;font:700 1.04em/1.35 var(--font);color:var(--sc)}
-.ed .cm-line.jsh.jsh1{padding-top:18px!important}
+/* 1.20.0: a day is its date with its blocks under it: the writing in no section one block, each colour section a block in
+   its colour; all of one width, apart by a small gap */
+.jsboxes .jsbox{position:absolute;border-radius:14px;background:color-mix(in srgb,var(--sc) 12%,#1f1f1f);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 34%,transparent)}
+.jsboxes .jsbox.jn{background:color-mix(in srgb,var(--sc) 5%,#232323);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 16%,#ffffff05)}
+.ed .cm-line.jnb.jnbs{padding-top:20px!important}
+.ed .cm-line.jnb.jnbe,.ed .cm-line.jnbe.jend,.ed .cm-line.jsbe.jend{padding-bottom:12px!important}
+.ed .cm-line.jh .jdate{border-bottom:0;padding-bottom:0}
+.ed .cm-line.jsep,body.phone #ed .cm-line.jsep{padding:0!important;font-size:0;line-height:0;height:0;overflow:hidden}
+.ed .cm-line.jsh{padding:20px 0 5px!important;font:700 1.04em/1.35 var(--font);color:var(--sc)}
 .ed .cm-line.jsh.jsh-raw{font:600 .95em/1.4 var(--mono)}
 .ed .jsh .fa{display:none}
 .ed .jsec-h{display:inline-flex;align-items:center;gap:7px;margin-right:7px;vertical-align:-1px;user-select:none}
@@ -837,7 +877,6 @@ const JSEC = window.JSEC = (() => {
 .ed .jsec-h .jsf{display:grid;place-items:center;width:18px;height:18px;margin-left:-25px;border-radius:4px;color:var(--faint);cursor:pointer;opacity:0;transition:opacity .12s,transform .12s}
 .ed .cm-line.jsh:hover .jsf,.ed .jsec-h .jsf.on{opacity:1}.ed .jsec-h .jsf.on{transform:rotate(-90deg)}.ed .jsec-h .jsf:hover{background:#ffffff14;color:var(--ink)}
 .ed .jsec-h .jsnm{color:var(--sc)}
-.ed .cm-line.jsb{padding-left:18px!important;padding-right:14px!important}
 .ed .cm-line.jsb.jsbe{padding-bottom:12px!important}
 .ed .jschips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 0 4px;user-select:none;-webkit-user-select:none}
 .ed .jschips .jscl{flex:none;font:600 10px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-right:2px}.ed .jschips .jscl:empty{display:none}
@@ -904,11 +943,9 @@ body.phone #jsp .jspf{padding:2px 18px 8px;font-size:12px}
 body.phone #side .ssec{padding:4px 12px 10px;gap:7px}body.phone #side .ssec button{padding:6px 12px 6px 9px;font-size:13.5px}
 body.phone #side .sse{padding:7px 8px;font-size:13.5px}
 body.phone .ed .jsec-h .jsdot{width:12px;height:12px}
-body.phone .ed .cm-line.jsh{padding:18px 10px 4px 14px!important;font-size:1.08em}body.phone .ed .cm-line.jsh.jsh1{padding-top:16px!important}
-body.phone .ed .cm-line.jsb{padding-left:14px!important;padding-right:10px!important}
-/* 1.19.0: a day with sections is a quiet group around them (no tint of its own, a faint edge), so the sections are the blocks */
-body.phone .jboxes .jbox.jg{background:transparent;box-shadow:inset 0 0 0 1px #ffffff12}
-body.phone .jboxes .jbox.jg.jt{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bc) 30%,transparent)}
+body.phone .ed .cm-line.jsh{padding:20px 0 4px!important;font-size:1.08em}
+body.phone #ed .cm-line.jnbe.jend,body.phone #ed .cm-line.jsbe.jend{padding-bottom:12px!important}
+body.phone #ed .cm-line.jghost{padding-top:12px!important;padding-bottom:12px!important}body.phone #ed .cm-line.jghost::before{top:12px}
 body.phone .ed .jschips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:12px 0 6px;margin-right:-6px}body.phone .ed .jschips::-webkit-scrollbar{display:none}
 body.phone .ed .jschips button{flex:none;padding:7px 13px 7px 10px;font-size:13.5px}body.phone .ed .jschips button i{width:9px;height:9px}
 #jgo{position:fixed;right:14px;bottom:62px;z-index:31;display:none;align-items:center;gap:6px;padding:9px 14px 9px 11px;border:0;border-radius:2em;background:color-mix(in srgb,var(--accent) 26%,#2a2a2a);color:var(--ink);font:600 13px var(--font);box-shadow:0 4px 18px #000a}
