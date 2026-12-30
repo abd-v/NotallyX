@@ -550,7 +550,21 @@ When you click it, it zoomed in it, you can swipe with the groups".
   from capitals to small letters at the moment the page takes over. The splash's icon begins to breathe after 1.5 s (was
   0.7 s, just before a phone's page is in). Settings › Opening times marks an opening that showed the page's picture.
 
-How it is kept: `assets/web/jsec.js` (`leadOf`, the blocks in `boxPlugin`, `jsep`), `assets/web/jctl.js` (`BAR4`, More),
-`assets/web/jmedia.js` (`openPic`, the viewer), `Quick.kt` (`plan`, `picReady`, `NO_DRAWN`), the phone page no longer adds its
-day boxes (BOXP). Tests in the PC source: `test/media/view.mjs`; the controls, media, sections and speed tests follow the
-new look and bar.
+- **What the emulator's films of the opening found, and what changed for it** (eleven ways of opening, 1.19.0 and this
+  build, `journal-perf` branch): 1.19.0 showed half the page and then the pop when opened again, after typing and leaving at
+  once, and on a new day. This build's first try still had three faults, now fixed: opened again with a long paragraph
+  where you write, the page took over a line higher than its picture (the live line over the picture held the whole
+  paragraph and wrapped it unlike the page; it now starts at the cursor's line as drawn, and until you type the page goes
+  where the picture has its cursor); on the splash, the empty page showed for one frame between Android's splash and the
+  app's copy of it (the app now begins with the same splash of its own under it); and back after 20 minutes the page faded
+  out and in a few lines lower (with the cursor already where you write and in sight, nothing moves now).
+- **Line heights**: since 1.19.0 the editor took each date as shorter than drawn (it measures a line when it draws it, not
+  when only its look changes), so a tap near a line's bottom could land on the line under it and a jump landed off. It now
+  measures again whenever the drawn writing is not as tall as it reckons (phone and PC).
+
+How it is kept: `assets/web/jsec.js` (`leadOf`, the blocks in `boxPlugin`, `jsep`, `heightPlugin`, `inSight` in `front`),
+`assets/web/jctl.js` (`BAR4`, More), `assets/web/jmedia.js` (`openPic`, the viewer), `assets/web/jquick.js` (`picInfo`: the
+live line from the cursor's drawn line), `Quick.kt` (`plan`, `picReady`, `NO_DRAWN`, `noteCy`), `MainActivity.kt`
+(`splashUnder`), the phone page no longer adds its day boxes (BOXP). Tests in the PC source: `test/media/view.mjs`,
+`test/sections/heights.mjs`, a long-paragraph case in `test/quick/pic.mjs`; the controls, media, sections and speed tests
+follow the new look and bar.
