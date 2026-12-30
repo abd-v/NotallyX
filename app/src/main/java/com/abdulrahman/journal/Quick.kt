@@ -319,6 +319,9 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
 
     /** Where the cursor's line is now, for the page to put its own there (CSS px from the top of the box, as the page's). */
     private fun noteCy() {
+        // 1.20.0: over the picture, until something is typed, the page's own place for its cursor (where the picture shows
+        // it), whatever this box's layout says: the page is put there when it takes over, so it lands just as the picture
+        if (picAt != null && !shown) { nowCy = picAt.optDouble("cy", 0.0).toFloat(); return }
         val m = cursorMid() ?: return
         nowCy = if (picAt != null) m / dp + cyFix else (px(tabsH) + m - scroll.scrollY) / dp
     }

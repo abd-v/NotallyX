@@ -232,6 +232,19 @@ const JSEC = window.JSEC = (() => {
     constructor(v) { this.d = look(v) }
     update(u) { if (u.docChanged || u.viewportChanged || u.transactions.some(tr => tr.effects.length)) this.d = look(u.view) }
   }, { decorations: p => p.d });
+  // 1.20.0: CodeMirror measures a line's height when it draws the line, not when only its look changes (a date's or a
+  // section's line given its look a moment later, a style that comes in late), so it took each day's date for shorter than it
+  // is drawn (by 26 px in a test, since 1.19.0): a tap near a line's bottom could go to the line under it, and a jump to a
+  // place landed off by that much for each day above it. Whenever the drawn writing is not as tall as CodeMirror reckons,
+  // it measures the lines again (at most three times in a row, so a difference it can't settle never keeps it busy)
+  const heightPlugin = CM.ViewPlugin.fromClass(class {
+    constructor(v) { this.n = 0; this.check(v) }
+    update(u) { if (u.docChanged || u.viewportChanged) this.n = 0; if (u.docChanged || u.viewportChanged || u.heightChanged || u.geometryChanged || u.transactions.length) this.check(u.view) }
+    check(v) {
+      v.requestMeasure({ key: this, read: v => v.contentDOM.getBoundingClientRect().height - v.contentHeight,
+        write: (d, v) => { if (Math.abs(d) < 1.5) { this.n = 0; return } if (this.n++ > 2 || !v.viewState) return; v.viewState.mustMeasureContent = true; v.requestMeasure() } });
+    }
+  });
 
   /* ---------- 1.19.0: a day's date and a section's line are parts of the journal, not text you write in ----------
      User, 2026-12-30: "The obsidian ## behavior and stuff like that is unnecessary and annoying. Make the date an internal
@@ -760,6 +773,12 @@ const JSEC = window.JSEC = (() => {
       }
     }
   }
+  // the cursor's line in sight on the phone: under the top bar, and above the keyboard (or in the top half while it is down)
+  function inSight(v, p) {
+    const c = v.coordsAtPos(p); if (!c) return false;
+    const col = $('#col'), top = col ? col.getBoundingClientRect().top : 0, kb = innerHeight < screen.height * .8;
+    return c.top >= top + 24 && c.bottom <= (kb ? innerHeight - 64 : innerHeight * .5);
+  }
   // opening: the journal, the cursor where you go on, ready to type
   function front(why) {
     const v = view(); if (!v) return false;
@@ -767,9 +786,18 @@ const JSEC = window.JSEC = (() => {
     toJournal();
     if (J.filter.c || J.filter.q || J.filter.tag) { J.filter = { c: null, q: '', tag: null }; const q = $('#side .sq'); if (q) q.value = '' }
     if (S.filter) S.filter = null;
-    const sp = spot(), D = v.state.doc;
+    const sp = spot(), D = v.state.doc, t0 = [...S.tidy].join();
     tidyFor(D, sp.pos);
     S.frontAt = Date.now(); S.frontRec = sp.r || null; S.moved = false; S.quietTill = Date.now() + 900; S.pending = false;
+    // 1.20.0: back on the phone after a while with the cursor already where you go on, in sight, and the folds as they were:
+    // nothing moves (the emulator's film showed the page fading out and in again a few lines lower, for nothing)
+    if (PHONE && why === 'back' && !sp.add && [...S.tidy].join() === t0) {
+      let p = sp.pos; const u = underMedia(D, p), m = v.state.selection.main;
+      if (!(u && u.insert)) {
+        if (u) p = u.pos;
+        if (m.empty && m.head === p && inSight(v, p)) { v.focus(); keyboard(); sideSoon(); return true }
+      }
+    }
     // on the phone the line goes about a quarter of the way down (1.13.0), so the keyboard coming up does not move the page
     const col = $('#col'), top0 = col ? col.scrollTop : 0, at = PHONE ? { y: 'start', ym: Math.round(innerHeight * .26) } : { y: 'center' };
     // the folds worked out above are drawn in the same step as the move (1.15.0: one drawing of the journal, not two)
@@ -848,7 +876,7 @@ const JSEC = window.JSEC = (() => {
         if (typed || u.transactions.some(tr => tr.isUserEvent('select') || tr.isUserEvent('input'))) S.moved = true;
         if (PHONE && (u.docChanged || u.selectionSet || u.viewportChanged || u.geometryChanged)) jumpCheck();
       }),
-      lookPlugin, boxPlugin,
+      lookPlugin, boxPlugin, heightPlugin,
       EditorView.atomicRanges.of(v => v.state.facet(MAINF) ? spans(v.state.doc).set : Decoration.none),
       CM.EditorState.transactionFilter.of(guard),
       Prec.highest(keymap.of([
