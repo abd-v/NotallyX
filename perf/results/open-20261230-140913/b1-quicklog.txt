@@ -1,0 +1,33 @@
+ls: files/quick: No such file or directory
+ls: files/quick: No such file or directory
+--------- beginning of main
+12-30 14:04:54.378 I/JournalQuick( 6266): take 1
+12-30 14:04:55.483 I/JournalQuick( 6266): ack 1/1 true at=1727
+12-30 14:04:55.551 I/JournalQuick( 6266): take 2
+12-30 14:04:56.966 I/JournalQuick( 6266): ack 2/2 true at=1727
+12-30 14:04:56.966 I/JournalQuick( 6266): begin acks=2 changed=false quiet=89064
+12-30 14:04:56.966 I/JournalQuick( 6266): ack 2/2 true at=1727
+12-30 14:04:57.229 I/JournalQuick( 6266): drawn page 263 ms
+total 44
+drwx------ 2 u0_a192 u0_a192 4096 2026-12-30 14:04 .
+drwxrwxrwx 4 u0_a192 u0_a192 4096 2026-12-30 14:04 ..
+-rw------- 1 u0_a192 u0_a192 8568 2026-12-30 14:04 bottom.png
+-rw------- 1 u0_a192 u0_a192 5315 2026-12-30 14:04 top.png
+--------- beginning of main
+12-30 14:05:24.850 I/JournalQuick( 6921): take 1
+12-30 14:05:25.094 I/JournalQuick( 6921): ack 1/1 true at=1727
+12-30 14:05:25.164 I/JournalQuick( 6921): take 2
+12-30 14:05:25.224 I/JournalQuick( 6921): ack 2/2 true at=1727
+12-30 14:05:25.244 I/JournalQuick( 6921): begin acks=2 changed=false quiet=117341
+12-30 14:05:25.244 I/JournalQuick( 6921): ack 2/2 true at=1727
+12-30 14:05:27.409 I/JournalQuick( 6921): drawn cap 2164 ms
+total 44
+drwx------ 2 u0_a192 u0_a192 4096 2026-12-30 14:05 .
+drwxrwxrwx 4 u0_a192 u0_a192 4096 2026-12-30 14:04 ..
+-rw------- 1 u0_a192 u0_a192 8568 2026-12-30 14:05 bottom.png
+-rw------- 1 u0_a192 u0_a192 5315 2026-12-30 14:05 top.png
+total 44
+drwx------ 2 u0_a192 u0_a192 4096 2026-12-30 14:05 .
+drwxrwxrwx 4 u0_a192 u0_a192 4096 2026-12-30 14:04 ..
+-rw------- 1 u0_a192 u0_a192 8203 2026-12-30 14:05 bottom.png
+-rw------- 1 u0_a192 u0_a192 5315 2026-12-30 14:05 top.png

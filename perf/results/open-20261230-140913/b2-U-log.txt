@@ -1,0 +1,11 @@
+--------- beginning of main
+12-30 14:06:51.230 I/JournalPerf( 8673): create 102
+12-30 14:06:51.928 I/JournalPerf( 8673): web 801
+12-30 14:06:52.611 I/JournalPerf( 8673): keyboard-asked 1484
+12-30 14:06:53.042 I/JournalPerf( 8673): load-asked 1915
+12-30 14:06:53.043 I/JournalPerf( 8673): load-done 1915
+12-30 14:06:55.347 I/JournalPerf( 8673): ready 4219
+12-30 14:06:55.347 I/JournalPerf( 8673): shown 4220
+12-30 14:06:55.365 I/JournalPerf( 8673): page 4237
+12-30 14:06:55.573 I/JournalPerf( 8673): keyboard-up 4446
+12-30 14:06:56.414 I/JournalQuick( 8673): pic 1798639615665 kept 552 ms
