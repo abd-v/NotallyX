@@ -10,7 +10,7 @@ adb shell settings put global hide_error_dialogs 1
 adb push journal /data/local/tmp/journal > /dev/null; adb shell chmod -R 755 /data/local/tmp/journal
 ev() { (cd tools && timeout 90 node $P/ev.mjs $PKG "$1") >> $OUT/$L-ev.txt 2>&1; }
 shot() { adb exec-out screencap -p > $OUT/$L-$1.png 2>/dev/null; }
-cold() { adb shell am force-stop $PKG; adb shell input keyevent 3; sleep 3; adb logcat -c; }
+cold() { adb logcat -d -v time -s JournalQuick:I >> $OUT/$L-quicklog.txt; adb shell "run-as $PKG ls -la files/quick" >> $OUT/$L-quicklog.txt 2>&1; adb shell am force-stop $PKG; adb shell input keyevent 3; sleep 3; adb logcat -c; }
 film() { # film <name> <seconds> <command to open>
   adb shell "screenrecord --time-limit $2 --size 540x1200 --bit-rate 8000000 /sdcard/f.mp4" & local REC=$!; sleep 1.2
   eval "$3"; sleep $(( $2 - 1 ))
@@ -24,12 +24,17 @@ for a in b*.apk; do
   adb shell "run-as $PKG sh -c 'mkdir -p files/Journal/attachments && cp /data/local/tmp/journal/Journal.md files/Journal/ && cp /data/local/tmp/journal/attachments/* files/Journal/attachments/'"
   # (U) the very first opening: nothing kept, the usual opening
   cold; film U 14 "$START"; shot U-end
+  sleep 6   # (1.19.0: the page's picture is taken in a pause, the keyboard up)
   adb shell input keyevent 3; sleep 3
   # (Q) the quick opening
   cold; film Q 13 "$START"; shot Q-end
+  # (T) typed in the page (made-up words), a pause, left: opened again
+  sleep 3; adb shell input text "made%sup%swords"; sleep 7; shot T-before
+  adb shell input keyevent 3; sleep 3
+  cold; film T 13 "$START"; shot T-end
   # (E) Enter at the end of today's last section, then left: opened again
   ev "const v=J.view,s=v.state.doc.toString(),i=s.indexOf('### {o} Reading'),nx=s.indexOf('\n\n## ',i);v.focus();v.dispatch({changes:{from:nx,insert:'\n'},selection:{anchor:nx+1},userEvent:'input.type'});await new Promise(r=>setTimeout(r,1200));return {at:nx,line:v.state.doc.lineAt(nx+1).number}"
-  shot E-before
+  sleep 6; shot E-before
   adb shell input keyevent 3; sleep 3
   cold; film E 13 "$START"; shot E-end
   # (R) left, Android closes the app in the background, then opened again from its icon (the activity comes back from its state)
