@@ -35,6 +35,16 @@ const JSEC = window.JSEC = (() => {
   const hasFold = () => typeof foldedRanges === 'function';
 
   /* ---------- the sections, read from the text ---------- */
+  // 1.19.0, user 2026-12-30: "coloured sections are very stupidly designed, why can't do line breaks and things like that ...
+  // its better you make them like sections and the date section as some clean group". A section is now everything from its
+  // line to the next section (or the end of its day), blank lines and the line being written included, as a day is: Enter,
+  // a blank line or a new paragraph stays inside its block, at its inset. Only the blank line that parts the day from the
+  // next one (or the journal's own last empty line) is not drawn as the section's.
+  function secLast(D, s) {
+    let n = s.last;
+    if (n > s.line + 1 && !D.line(n).text.trim() && (n === D.lines || D.line(n + 1).text.startsWith('## '))) n--;
+    return n > s.line ? n : (s.last > s.line ? s.line + 1 : s.line);
+  }
   // for a document: its entries, each entry's sections, and the kinds (first used first, so their numbers stay)
   function parse(D, E) {
     if (S.cache && S.cache.D === D) return S.cache;
@@ -53,8 +63,7 @@ const JSEC = window.JSEC = (() => {
     for (const e of E) {
       const list = found.get(e.from) || [];
       list.forEach((s, i) => { const nx = list[i + 1]; s.to = nx ? nx.from - 1 : e.to; s.idx = i; s.last = D.lineAt(Math.max(s.hto, s.to)).number;
-        s.lastT = s.line; for (let n = s.last; n > s.line; n--) if (D.line(n).text.trim()) { s.lastT = n; break }
-        if (s.lastT === s.line && s.last > s.line) s.lastT = s.line + 1 });
+        s.lastT = secLast(D, s) });
       byE.set(e.from, list); all.push(...list);
       if (list.length) { if (!byDate.has(e.date)) byDate.set(e.date, []); byDate.get(e.date).push(...list) }
     }
@@ -90,8 +99,7 @@ const JSEC = window.JSEC = (() => {
       else if (s0.from > b) n = { ...s0, e, from: s0.from + d, hto: s0.hto + d, to: s0.to + d, line: s0.line + dl, last: s0.last + dl, lastT: s0.lastT + dl };
       else if (s0.hto < a && b <= s0.to) {                                                      // typed in this one
         n = { ...s0, e, to: s0.to + d }; n.last = D.lineAt(Math.max(n.hto, n.to)).number;
-        n.lastT = n.line; for (let k = n.last; k > n.line; k--) if (D.line(k).text.trim()) { n.lastT = k; break }
-        if (n.lastT === n.line && n.last > n.line) n.lastT = n.line + 1;
+        n.lastT = secLast(D, n);
       } else return;                                                                             // anything else: read again
       all.push(n); was.set(s0, n);
     }
@@ -181,8 +189,6 @@ const JSEC = window.JSEC = (() => {
   function look(v) {
     const st = v.state, D = st.doc; if (!st.facet(MAINF)) return Decoration.none;
     const P = parse(D), A = P.all; if (!A.length) return Decoration.none;
-    const reading = typeof READF !== 'undefined' && st.facet(READF), curL = new Set();
-    if (!reading) for (const r of st.selection.ranges) { const a = D.lineAt(r.from).number, b = D.lineAt(r.to).number; for (let i = a; i <= b; i++) curL.add(i) }
     const out = [];
     for (const { from, to } of v.visibleRanges) {
       // the first section that reaches into this range
@@ -190,10 +196,10 @@ const JSEC = window.JSEC = (() => {
       for (let i = lo; i < A.length && A[i].from <= to; i++) {
         const s = A[i], sc = `--sc:${s.c ? cvar(s.c) : 'var(--muted)'}`, hl = D.lineAt(s.e.hto).number;
         if (s.from >= from && s.from <= to) {
-          const raw = curL.has(s.line), preEnd = s.from + (s.raw ? s.pre : s.hto - s.from);
-          out.push(lineOf('jsh' + (raw ? ' jsh-raw' : '') + (s.idx === 0 && s.line === hl + 1 ? ' jsh1' : ''), sc).range(s.from));
-          if (raw) { if (preEnd > s.from) out.push(MK.range(s.from, preEnd)) }
-          else out.push(Decoration.replace({ widget: new Head({ c: s.c, name: s.name, raw: s.raw, f: isFoldedAt(st, s.hto) }) }).range(s.from, preEnd));
+          // 1.19.0 (user: "The obsidian ## behavior and stuff like that is unnecessary and annoying"): the section's line is
+          // a part of the journal, never its text: its dot and name are drawn in its place, and the cursor goes round it
+          out.push(lineOf('jsh' + (s.idx === 0 && s.line === hl + 1 ? ' jsh1' : ''), sc).range(s.from));
+          if (s.hto > s.from) out.push(Decoration.replace({ widget: new Head({ c: s.c, name: s.name, raw: false, f: isFoldedAt(st, s.hto) }) }).range(s.from, s.hto));
         }
         const a = Math.max(s.line + 1, D.lineAt(Math.max(from, s.from)).number), b = Math.min(s.lastT, D.lineAt(Math.min(to, D.length)).number);
         for (let n = a; n <= b; n++) out.push(lineOf('jsb' + (n === s.lastT ? ' jsbe' : ''), sc).range(D.line(n).from));
@@ -203,8 +209,49 @@ const JSEC = window.JSEC = (() => {
   }
   const lookPlugin = CM.ViewPlugin.fromClass(class {
     constructor(v) { this.d = look(v) }
-    update(u) { if (u.docChanged || u.viewportChanged || u.selectionSet || u.transactions.some(tr => tr.effects.length)) this.d = look(u.view) }
+    update(u) { if (u.docChanged || u.viewportChanged || u.transactions.some(tr => tr.effects.length)) this.d = look(u.view) }
   }, { decorations: p => p.d });
+
+  /* ---------- 1.19.0: a day's date and a section's line are parts of the journal, not text you write in ----------
+     User, 2026-12-30: "The obsidian ## behavior and stuff like that is unnecessary and annoying. Make the date an internal
+     element". They stay in Journal.md as they were (## 2026-12-30, ### {g} Health & gym: the other device, the sync and any
+     Markdown app read them as before), but in the editor each is one piece: the cursor goes round it (with the blank line
+     that parts a day from the one before it), it is always drawn as the date or the section's name, and typing or
+     Backspace / Delete next to it never changes it. Taking a whole day or section out is still possible by selecting
+     across it; renaming and colours are in the section's menu, as before. */
+  const ATOM = Decoration.mark({ class: 'jatom' }), SPANS = new WeakMap();
+  function spans(D) {
+    let r = SPANS.get(D); if (r) return r;
+    const list = [], blank = n => !D.line(n).text.trim(), head = n => { const t = D.line(n).text; return t.startsWith('## ') || isSec(t) };
+    for (const e of entries(D)) {
+      // the blank line before a day parts it from the day before, unless it is the only line that day (or its last section)
+      // has to write in
+      const L = D.line(e.line), a = e.line > 2 && blank(e.line - 1) && !head(e.line - 2) ? D.line(e.line - 1).from - 1 : L.from - 1;
+      list.push([Math.max(0, a), Math.min(D.length, L.to + 1)]);
+    }
+    for (const x of parse(D).all) { const L = D.line(x.line); list.push([Math.max(0, L.from - 1), Math.min(D.length, L.to + 1)]) }
+    list.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    r = { list, set: Decoration.set(list.filter(([a, b]) => b > a).map(([a, b]) => ATOM.range(a, b)), true) };
+    SPANS.set(D, r); return r;
+  }
+  // a key typed (or Enter, Backspace, Delete, the keyboard's own writing) that would change a date's or a section's line, or
+  // join it to the line before or after it, is not made. What changed is judged by its result (the date and section lines
+  // around it are the same, each a whole line), since the browser can report one key as a wider change. Pasting, dropping,
+  // and typing over a selection are left as they are: those are meant (a whole day or section taken out, or put in).
+  const DATE = /^## \d{4}-\d{2}-\d{2}/;
+  function headsNear(D, a, b) {
+    const out = [], la = D.lineAt(a).number, lb = D.lineAt(b).number;
+    for (let n = Math.max(1, la - 1); n <= Math.min(D.lines, lb + 1); n++) { const t = D.line(n).text; if (DATE.test(t) || isSec(t)) out.push(t) }
+    return out.join('\n');
+  }
+  function guard(tr) {
+    if (!tr.docChanged || !tr.startState.facet(MAINF)) return tr;
+    const typed = (tr.isUserEvent('input') && !tr.isUserEvent('input.paste') && !tr.isUserEvent('input.drop')) || tr.isUserEvent('delete');
+    if (!typed || tr.startState.selection.ranges.some(r => !r.empty)) return tr;
+    const D0 = tr.startState.doc, D1 = tr.newDoc; let bad = false;
+    tr.changes.iterChangedRanges((fa, ta, fb, tb) => { if (!bad && headsNear(D0, fa, ta) !== headsNear(D1, fb, tb)) bad = true });
+    return bad ? [] : tr;
+  }
   // each section's block, behind its writing (from its line to its last line with words), for what is on screen; the
   // writing is inset by the line classes above (jsh, jsb, jsbe)
   const GAP = 8, OUTL = () => PHONE ? 8 : 14, OUTR = () => PHONE ? 2 : 14;
@@ -317,7 +364,10 @@ const JSEC = window.JSEC = (() => {
     const last = E[i]; if (!shown(last) || (J.fold.has(ekey(last)) && last.to > last.hto + 1)) return;
     const have = new Set((P.byDate.get(e.date) || []).map(s => s.key));
     const k = [...P.kinds.values()].sort((a, b) => (have.has(b.key) - have.has(a.key)) || b.last.localeCompare(a.last) || b.n - a.n).map(x => ({ key: x.key, name: x.name, c: x.c, has: have.has(x.key) }));
-    out.push(Decoration.widget({ widget: new Chips({ e: ekey(last), k }), block: true, side: 1 }).range(last.to));
+    // put before the next day's line, not after this day's last line: this CodeMirror drops a line break when one types on a
+    // line that ends in a block widget (side 1), so a key typed on the day's last line joined it to the next date (1.12.0-1.18.1)
+    const at = last.to < D.length ? last.to + 1 : last.to;
+    out.push(Decoration.widget({ widget: new Chips({ e: ekey(last), k }), block: true, side: at > last.to ? -1 : 1 }).range(at));
   }
   // with one kind shown, only the entries that have it
   function shownE(e) {
@@ -754,6 +804,8 @@ const JSEC = window.JSEC = (() => {
         if (PHONE && (u.docChanged || u.selectionSet || u.viewportChanged || u.geometryChanged)) jumpCheck();
       }),
       lookPlugin, boxPlugin,
+      EditorView.atomicRanges.of(v => v.state.facet(MAINF) ? spans(v.state.doc).set : Decoration.none),
+      CM.EditorState.transactionFilter.of(guard),
       Prec.highest(keymap.of([
         { key: 'Alt-s', run: () => pickOpen() },
         { key: 'Escape', run: () => { if (S.filter) { setFilter(null); return true } return false } },
@@ -843,6 +895,9 @@ body.phone #side .sse{padding:7px 8px;font-size:13.5px}
 body.phone .ed .jsec-h .jsdot{width:12px;height:12px}
 body.phone .ed .cm-line.jsh{padding:18px 10px 4px 14px!important;font-size:1.08em}body.phone .ed .cm-line.jsh.jsh1{padding-top:16px!important}
 body.phone .ed .cm-line.jsb{padding-left:14px!important;padding-right:10px!important}
+/* 1.19.0: a day with sections is a quiet group around them (no tint of its own, a faint edge), so the sections are the blocks */
+body.phone .jboxes .jbox.jg{background:transparent;box-shadow:inset 0 0 0 1px #ffffff12}
+body.phone .jboxes .jbox.jg.jt{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bc) 30%,transparent)}
 body.phone .ed .jschips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:12px 0 6px;margin-right:-6px}body.phone .ed .jschips::-webkit-scrollbar{display:none}
 body.phone .ed .jschips button{flex:none;padding:7px 13px 7px 10px;font-size:13.5px}body.phone .ed .jschips button i{width:9px;height:9px}
 #jgo{position:fixed;right:14px;bottom:62px;z-index:31;display:none;align-items:center;gap:6px;padding:9px 14px 9px 11px;border:0;border-radius:2em;background:color-mix(in srgb,var(--accent) 26%,#2a2a2a);color:var(--ink);font:600 13px var(--font);box-shadow:0 4px 18px #000a}
@@ -885,5 +940,6 @@ body.phone .ed .jschips button{flex:none;padding:7px 13px 7px 10px;font-size:13.
   }
 
   return { init, isSec, deco, next, shown: shownE, ext, opened, shownAgain, quiet, peer, afterSync, front, pick: pickOpen, pickKey: () => pickOpen(),
-    start, goSec, setFilter, rename, recolour, parse, resolve, rec, spot, tidyFor, lastw: () => S.lastw, S, SECRE, keyOf };
+    start, goSec, setFilter, rename, recolour, parse, resolve, rec, spot, tidyFor, lastw: () => S.lastw, S, SECRE, keyOf,
+    grouped: (D, date) => { try { return parse(D).byDate.has(date) } catch (x) { return false } }, spans };
 })();

@@ -694,7 +694,7 @@ function decos(st){const D=st.doc,main=st.facet(MAINF),reading=st.facet(READF),W
   E.forEach((e,k)=>{if(!shown(e)){grp=null;if(run&&run.to===e.from-1){run.to=e.to;run.n++}else{run={from:e.from,to:e.to,n:1};hidR.push(run)}return}
     const f=J.fold.has(ekey(e))&&e.to>e.hto+1&&!R.some(r=>r.from>e.hto&&r.from<=e.to),nx=E[k+1],sub=!!(PHONE&&grp&&grp.date===e.date),cont=!!(PHONE&&nx&&nx.date===e.date&&shown(nx));
     if(PHONE){if(sub){grp.to=e.to;if(!grp.c)grp.c=e.c}else{grp={date:e.date,from:e.from,to:e.to,c:e.c};BX.push(grp)}}
-    line(e.from,'jh'+(sub?' jsub':PHONE?' jday':'')+(k===0?' jfirst':'')+(curL.has(e.line)?' jh-raw':''));if(!curL.has(e.line))out.push(wid('date',{date:e.date,time:e.time,c:e.c,title:e.title,words:PHONE?0:e.words,pos:e.from,k:ekey(e),f,...(sub?{sub:1}:{}),...(PHONE&&e.date===td?{td:1}:{})}).range(e.from,e.hto));
+    line(e.from,'jh'+(sub?' jsub':PHONE?' jday':'')+(k===0?' jfirst':'')+'');out.push(wid('date',{date:e.date,time:e.time,c:e.c,title:e.title,words:PHONE?0:e.words,pos:e.from,k:ekey(e),f,...(sub?{sub:1}:{}),...(PHONE&&e.date===td?{td:1}:{})}).range(e.from,e.hto));
     if(f){out.push(wid('fold',{n:e.words,k:ekey(e)},true).range(e.hto+1,e.to));folded.push([e.hto+1,e.to])}else if(e.to>e.hto)line(e.to,cont?'jpart':'jend');else line(e.from,cont?'jpart':'jend')});
   if(PHONE&&main&&E.some(e=>e.date===td)&&!D.line(1).text.trim()&&D.lines>1)line(0,'jlead');
   if(PHONE&&main&&!E.some(e=>e.date===td)&&!D.line(1).text.trim()){out.push(Decoration.widget({widget:new JW('ghost',{date:td}),block:true,side:-1}).range(0));line(0,'jghost');BX.unshift({date:td,from:0,to:D.line(1).to,c:''})}
@@ -1586,12 +1586,12 @@ const BOXP=ViewPlugin.fromClass(class{
   constructor(v){this.v=v;this.dom=document.createElement('div');this.dom.className='jboxes';this.dom.setAttribute('aria-hidden','true');v.scrollDOM.insertBefore(this.dom,v.contentDOM);this.m={key:this,read:()=>this.read(),write:r=>this.write(r)};v.requestMeasure(this.m)}
   update(u){u.view.requestMeasure(this.m)}
   read(){const v=this.v,B=J.boxes||[],vp=v.viewport,sr=v.scrollDOM.getBoundingClientRect(),cr=v.contentDOM.getBoundingClientRect(),top=v.documentTop-sr.top+v.scrollDOM.scrollTop,x=cr.left-sr.left+BXI,w=cr.width-2*BXI,td=dayOf(new Date()),out=[];
-    for(const b of B){if(b.to<vp.from||b.from>vp.to)continue;const a=v.lineBlockAt(b.from),z=v.lineBlockAt(b.to);let bot=top+z.bottom;
+    for(const b of B){if(b.to<vp.from||b.from>vp.to)continue;const a0=v.lineBlockAt(b.from),a=Array.isArray(a0.type)?(a0.type.find(x=>!x.widget&&x.to>=b.from)||a0):a0,z=v.lineBlockAt(b.to);let bot=top+z.bottom;
       if(b.to<=vp.to){try{let n=v.domAtPos(b.to).node;n=(n.nodeType===1?n:n.parentElement).closest('.cm-line');if(n&&n.parentElement===v.contentDOM){while(n.nextElementSibling&&!n.nextElementSibling.classList.contains('cm-line')&&n.nextElementSibling.offsetHeight)n=n.nextElementSibling;bot=n.getBoundingClientRect().bottom-sr.top+v.scrollDOM.scrollTop}}catch(e){}}
-      out.push({y:Math.round(top+a.top+BXG),h:Math.round(bot-top-a.top-BXG),x,w,c:b.c,t:b.date===td})}
+      out.push({y:Math.round(top+a.top+BXG),h:Math.round(bot-top-a.top-BXG),x,w,c:b.c,t:b.date===td,g:JSEC.grouped(v.state.doc,b.date)})}
     return out}
   write(R){const d=this.dom;while(d.children.length>R.length)d.lastChild.remove();while(d.children.length<R.length)d.append(document.createElement('div'));
-    R.forEach((r,i)=>{const e=d.children[i];e.className='jbox'+(r.t?' jt':'');e.style.cssText=`top:${r.y}px;left:${r.x}px;width:${r.w}px;height:${Math.max(0,r.h)}px${r.c?`;--bc:var(--c-${r.c})`:''}`})}
+    R.forEach((r,i)=>{const e=d.children[i];e.className='jbox'+(r.t?' jt':'')+(r.g?' jg':'');e.style.cssText=`top:${r.y}px;left:${r.x}px;width:${r.w}px;height:${Math.max(0,r.h)}px${r.c?`;--bc:var(--c-${r.c})`:''}`})}
   destroy(){this.dom.remove()}});
 // the front kept as it looks (see the script after #app): taken with the journal at its top and the cursor at the very
 // start (as the app opens); dropped if the journal changed and the front can't be taken now
