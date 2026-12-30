@@ -48,6 +48,16 @@ import java.util.Locale
  * over, it is handed over at the next opening. Only the page writes the journal.
  */
 class Quick(private val act: Activity, private val snap: JSONObject, private val onChange: (Quick) -> Unit) {
+    // 1.19.0, user: "The opening of the mobile journal is still wrong, it opens with empty sections then the pop, fix the
+    // start." The box drawn here had only the part you go on in (one section, or an empty block), so the rest of the day,
+    // the other sections and the bars came in around it when the page took over. Now, if the page kept a picture of itself
+    // as it will open (taken in a pause in typing, [keepPic]) and this opening's part was kept with it, the box is that
+    // picture, and only the line you go on in is live: a text box over it, see-through until typed in ([showText]).
+    private val pic: Bitmap? = picFor(act, snap)
+    private val picAt: JSONObject? = if (pic != null) snap.optJSONObject("pic") else null
+    private var shown = pic == null // the box's own text drawn (over the picture: only once typed in)
+    val withPic: Boolean get() = picAt != null
+    private var cyFix = 0f // the page's cursor line middle in the picture, less where this box's falls (a fraction of a px)
     val mode: String = snap.optString("mode", "new")
     private val from = snap.optInt("from", -1)
     private val orig = snap.optString("orig", "")
@@ -110,6 +120,8 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
         view = FrameLayout(act)
         view.setBackgroundColor(bg)
         view.isClickable = true
+        if (pic != null) view.addView(ImageView(act).apply { scaleType = ImageView.ScaleType.FIT_XY; setImageBitmap(pic) },
+            FrameLayout.LayoutParams(pic.width, pic.height, Gravity.TOP or Gravity.START))
         // the writing, between the page's two bars; it scrolls as the page does (the day's header goes up with the text)
         scroll = object : ScrollView(act) {
             // shorter (the keyboard came up): a ScrollView would bring the top of the whole text box into view; here the
@@ -118,7 +130,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
         }
         scroll.isVerticalScrollBarEnabled = false
         scroll.overScrollMode = View.OVER_SCROLL_NEVER
-        view.addView(scroll, FrameLayout.LayoutParams(W, W).apply { topMargin = px(tabsH); bottomMargin = px(kbH) })
+        if (pic == null) view.addView(scroll, FrameLayout.LayoutParams(W, W).apply { topMargin = px(tabsH); bottomMargin = px(kbH) })
         column = LinearLayout(act).apply { orientation = LinearLayout.VERTICAL }
         scroll.addView(column, ViewGroup.LayoutParams(W, WR))
         // the day's box, as the page draws it (17 px under its bar, the day and date above the writing)
@@ -209,7 +221,15 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
                 highlightColor = mix(accent, 0.33f, bg)
             }
         }
-        holder.addView(edit, editAt)
+        if (picAt == null) holder.addView(edit, editAt)
+        else {
+            // over the picture, just where the page draws the line (CSS px from the page's top-left, the same as dp here)
+            edit.setTextColor(Color.TRANSPARENT)
+            edit.hint = null
+            view.addView(edit, FrameLayout.LayoutParams(Math.round(picAt.optDouble("w", 300.0).toFloat() * dp), WR, Gravity.TOP or Gravity.START))
+            edit.translationX = picAt.optDouble("x", 0.0).toFloat() * dp
+            edit.translationY = picAt.optDouble("y", 0.0).toFloat() * dp
+        }
         // room under the writing, so its last line can go up to where the page would show it
         column.addView(View(act), LinearLayout.LayoutParams(W, act.resources.displayMetrics.heightPixels))
         // the page's bars: as they looked the last time the page took over (pictures of them, [keepBar]); until those are
@@ -224,16 +244,18 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
             setPadding(px(33f), 0, px(14f), 0)
             background = GradientDrawable().apply { val r = 8 * dp; cornerRadii = floatArrayOf(r, r, r, r, 0f, 0f, 0f, 0f); setColor(bg) }
         }, FrameLayout.LayoutParams(WR, px(38f), Gravity.BOTTOM or Gravity.START).apply { leftMargin = px(56f) })
-        view.addView(topPlain, FrameLayout.LayoutParams(W, px(tabsH), Gravity.TOP))
-        view.addView(View(act).apply { setBackgroundColor(bar) }, FrameLayout.LayoutParams(W, px(kbH), Gravity.BOTTOM))
         topBar = ImageView(act).apply { scaleType = ImageView.ScaleType.FIT_XY }
         bottomBar = ImageView(act).apply { scaleType = ImageView.ScaleType.FIT_XY }
-        view.addView(topBar, FrameLayout.LayoutParams(W, px(tabsH), Gravity.TOP))
-        view.addView(bottomBar, FrameLayout.LayoutParams(W, px(kbH), Gravity.BOTTOM))
-        // a tap on the bars does nothing until the page has them (the pictures are only pictures)
-        topBar.isClickable = true
-        bottomBar.isClickable = true
-        bars(act) { t, b -> if (active) { if (t != null) topBar.setImageBitmap(t); if (b != null) bottomBar.setImageBitmap(b) } }
+        if (pic == null) {
+            view.addView(topPlain, FrameLayout.LayoutParams(W, px(tabsH), Gravity.TOP))
+            view.addView(View(act).apply { setBackgroundColor(bar) }, FrameLayout.LayoutParams(W, px(kbH), Gravity.BOTTOM))
+            view.addView(topBar, FrameLayout.LayoutParams(W, px(tabsH), Gravity.TOP))
+            view.addView(bottomBar, FrameLayout.LayoutParams(W, px(kbH), Gravity.BOTTOM))
+            // a tap on the bars does nothing until the page has them (the pictures are only pictures)
+            topBar.isClickable = true
+            bottomBar.isClickable = true
+            bars(act) { t, b -> if (active) { if (t != null) topBar.setImageBitmap(t); if (b != null) bottomBar.setImageBitmap(b) } }
+        }
         // what was typed in a quick opening that was left before the page took over, else the journal as it was
         val pend = pending(act)
         val text = if (pend != null) pend.optString("text", orig) else if (mode == "region") orig else ""
@@ -242,7 +264,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
         val a = (sel?.optInt(0) ?: snap.optInt("cur", text.length)).coerceIn(0, text.length)
         val b = (sel?.optInt(1) ?: a).coerceIn(0, text.length)
         edit.setSelection(a, b)
-        style(edit.text)
+        if (shown) style(edit.text) else if (text != orig) showText()
         noteNow()
         // the cursor where the page will put it when it opens (a quarter down), set before the box is first drawn
         view.viewTreeObserver.addOnPreDrawListener(object : android.view.ViewTreeObserver.OnPreDrawListener {
@@ -269,6 +291,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
             override fun afterTextChanged(s: Editable) {
                 lastChange = android.os.SystemClock.uptimeMillis()
                 noteNow()
+                if (!shown) showText()
                 style(s)
                 keep()
                 onChange(this@Quick)
@@ -282,24 +305,49 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
     /** The middle of the cursor's line, in px from the top of the scrolled writing (null before the box is laid out). */
     private fun cursorMid(): Float? {
         val l = edit.layout ?: return null
+        val line = l.getLineForOffset(maxOf(0, edit.selectionEnd))
+        val fm = edit.paint.fontMetrics
+        val inner = edit.totalPaddingTop + l.getLineBaseline(line) + (fm.ascent + fm.descent) / 2f
+        if (picAt != null) return edit.top + edit.translationY + inner // (over the picture: from the page's top)
         var y = 0f
         var v: View = edit
         while (v !== column) { y += v.top; v = (v.parent as? View) ?: return null }
-        val line = l.getLineForOffset(maxOf(0, edit.selectionEnd))
-        val fm = edit.paint.fontMetrics
-        return y + edit.totalPaddingTop + l.getLineBaseline(line) + (fm.ascent + fm.descent) / 2f
+        return y + inner
     }
 
     /** Where the cursor's line is now, for the page to put its own there (CSS px from the top of the box, as the page's). */
     private fun noteCy() {
         val m = cursorMid() ?: return
-        nowCy = (px(tabsH) + m - scroll.scrollY) / dp
+        nowCy = if (picAt != null) m / dp + cyFix else (px(tabsH) + m - scroll.scrollY) / dp
+    }
+
+    /** Typed into over the picture: the line is drawn by this box from now on, on the colour the picture has there. */
+    private fun showText() {
+        if (shown) return
+        shown = true
+        edit.setTextColor(ink)
+        var c = col(look.optString("bg"), Color.rgb(0x1e, 0x1e, 0x1e))
+        val bm = pic
+        if (bm != null && !bm.isRecycled) try {
+            val x = Math.round(edit.translationX - 3 * dp).coerceIn(0, bm.width - 1)
+            val y = Math.round(edit.translationY + lhPx / 2f).coerceIn(0, bm.height - 1)
+            c = bm.getPixel(x, y) or (0xff shl 24)
+        } catch (e: Exception) { }
+        edit.setBackgroundColor(c)
+        style(edit.text)
     }
 
     /** The box placed as the page places its cursor when it opens: a quarter of the way down the page with the keyboard up
      * (jquick.js, jQuick), the keyboard's height as it was the last time ([keepIme]). */
     private fun place() {
         val m = cursorMid() ?: return
+        // over the picture nothing moves: the page puts its cursor where the picture has it
+        if (picAt != null) {
+            cyFix = picAt.optDouble("cy", 0.0).toFloat() - m / dp
+            if (Math.abs(cyFix) > lhPx / dp / 2f) cyFix = 0f
+            noteCy()
+            return
+        }
         val h = view.height
         val ime = prefs.getInt("ime", 0)
         val inner = if (ime in 1 until h) h - ime else (h * 0.6f).toInt()
@@ -310,6 +358,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
 
     /** The box shorter (the keyboard up): if the cursor went out of sight under it, the writing goes up just enough. */
     private fun keepCursorIn() {
+        if (picAt != null) return
         val m = cursorMid() ?: return
         val y = m - scroll.scrollY
         if (y + lhPx > scroll.height) scroll.scrollBy(0, Math.round(y + lhPx - scroll.height))
@@ -434,6 +483,36 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
                 if (!tmp.renameTo(File(d, "$name.png"))) tmp.delete()
                 ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("barsW", screenW).apply()
             } catch (e: Exception) { }
+        }
+
+        /**
+         * 1.19.0: a picture of the page as it is now (MainActivity picTake), with the page's id for it, for the next opening.
+         * The id kept with it goes first, so a picture is never taken for another one's id.
+         */
+        fun keepPic(ctx: Context, bm: Bitmap, id: Long, screenW: Int): Boolean = try {
+            val d = File(ctx.filesDir, "quick"); d.mkdirs()
+            val tmp = File(d, "pic.png.tmp")
+            tmp.outputStream().use { bm.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            p.edit().remove("pic").commit()
+            if (tmp.renameTo(File(d, "pic.png"))) {
+                p.edit().putString("pic", JSONObject().put("id", id).put("sw", screenW).put("pw", bm.width).put("ph", bm.height).toString()).commit()
+                true
+            } else { tmp.delete(); false }
+        } catch (e: Throwable) { false } finally { bm.recycle() }
+
+        /** 1.19.0: the page's picture for this opening, if it is the one its part was kept with, at this screen's width. */
+        private fun picFor(act: Activity, s: JSONObject): Bitmap? {
+            val p = s.optJSONObject("pic") ?: return null
+            return try {
+                val m = JSONObject(act.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("pic", null) ?: return null)
+                val sw = act.resources.displayMetrics.widthPixels
+                if (m.optLong("id", -1L) != p.optLong("id", -2L) || m.optInt("sw") != sw || m.optInt("pw") != sw) return null
+                val f = File(File(act.filesDir, "quick"), "pic.png")
+                if (!f.isFile) return null
+                val bm = BitmapFactory.decodeFile(f.path) ?: return null
+                if (bm.width != m.optInt("pw") || bm.height != m.optInt("ph")) { bm.recycle(); null } else bm
+            } catch (e: Throwable) { null }
         }
 
         /** The bars' pictures, read on a thread of their own (the box is drawn without waiting for them). */

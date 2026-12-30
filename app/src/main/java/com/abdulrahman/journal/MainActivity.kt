@@ -124,6 +124,8 @@ class MainActivity : Activity() {
         private const val QUICK_FOLLOW = 5000L
         // 1.17.0: the threads that write the journal and do sync's work in the shared folder (one each, for the whole app)
         private val SAVER = java.util.concurrent.Executors.newSingleThreadExecutor()
+        // 1.19.0: the page's pictures for the next opening are written on a thread of their own (not in the way of a save)
+        private val PICS = java.util.concurrent.Executors.newSingleThreadExecutor()
         private val SYNCER = java.util.concurrent.Executors.newSingleThreadExecutor()
         private val SAVE_NEXT = java.util.concurrent.atomic.AtomicReference<String?>(null)
         @Volatile private var saveWriting = false
@@ -234,6 +236,7 @@ class MainActivity : Activity() {
             window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
             val q = Quick(this, plan) { b -> quickTyped(b) }
             quick = q
+            qlog(if (q.withPic) "box: the page's picture" else "box: drawn (${q.mode})")
             quickRoot = root
             root.addView(q.view, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
             setContentView(root)
@@ -626,6 +629,50 @@ class MainActivity : Activity() {
             copy(p[0], p[1], "top")
             copy(p[2], p[3], "bottom")
         }
+    }
+
+    /**
+     * 1.19.0, user: "The opening of the mobile journal is still wrong, it opens with empty sections then the pop, fix the
+     * start." A picture of the page as it is now, asked for by the page in a pause in typing (jquick.js picTry), for the next
+     * quick opening to show in place of a box drawn here ([Quick]): what the opening shows first is then what the page shows
+     * when it takes over. Only with the keyboard up, the page alone on the screen (no box, cover or anything over it), and
+     * once the page's latest look is on the screen (postVisualStateCallback). The page is told whether it was kept.
+     */
+    private var picBusy = false
+    private fun picTake(json: String) {
+        val id = try { JSONObject(json).optLong("id", 0L) } catch (e: Exception) { 0L }
+        var answered = false
+        val t0 = android.os.SystemClock.uptimeMillis()
+        val answer = { ok: Boolean -> if (!answered) { answered = true; picBusy = false; qlog("pic $id ${if (ok) "kept" else "not kept"} ${android.os.SystemClock.uptimeMillis() - t0} ms"); if (webOn) web.evaluateJavascript("window.jQuickPic&&jQuickPic($id,$ok)", null) } }
+        val root = if (webOn) web.parent as? ViewGroup else null
+        val imeUp = Build.VERSION.SDK_INT >= 30 && window.decorView.rootWindowInsets?.isVisible(WindowInsets.Type.ime()) == true
+        val alone = root != null && (0 until root.childCount).all { val c = root.getChildAt(it); c === web || c.visibility != View.VISIBLE || c.alpha == 0f }
+        if (id == 0L || picBusy || !imeUp || !alone || quick != null || covered || isFinishing || !hasWindowFocus() || web.width <= 0 || web.height <= 0) {
+            qlog("pic $id not now: busy=$picBusy ime=$imeUp alone=$alone box=${quick != null} covered=$covered")
+            if (webOn) web.evaluateJavascript("window.jQuickPic&&jQuickPic($id,false)", null)
+            return
+        }
+        picBusy = true
+        val at = IntArray(2)
+        web.getLocationInWindow(at)
+        val r = android.graphics.Rect(at[0], at[1], at[0] + web.width, at[1] + web.height)
+        val sw = resources.displayMetrics.widthPixels
+        val c = applicationContext
+        val copy = {
+            if (!answered) try {
+                val bm = android.graphics.Bitmap.createBitmap(r.width(), r.height(), android.graphics.Bitmap.Config.ARGB_8888)
+                android.view.PixelCopy.request(window, r, bm, { res ->
+                    if (res != android.view.PixelCopy.SUCCESS) answer(false)
+                    else PICS.execute { val ok = Quick.keepPic(c, bm, id, sw); runOnUiThread { answer(ok) } }
+                }, android.os.Handler(mainLooper))
+            } catch (e: Throwable) { answer(false) }
+        }
+        try {
+            web.postVisualStateCallback(id, object : WebView.VisualStateCallback() {
+                override fun onComplete(requestId: Long) { runOnUiThread { copy() } }
+            })
+        } catch (e: Exception) { answer(false); return }
+        web.postDelayed({ answer(false) }, 2000) // never waited on for longer
     }
 
     /**
@@ -1237,6 +1284,9 @@ class MainActivity : Activity() {
             // (cleared on the save thread, after the page's last save is written: one is always asked for before this)
             if (quick == null && quickHanded != 0L) { val c = applicationContext; SAVER.execute { Quick.clearPending(c) } }
         }
+
+        /** 1.19.0: a picture of the page as it is now, for the next opening ([picTake]). */
+        @JavascriptInterface fun quickPic(json: String) = runOnUiThread { picTake(json) }
 
         /** 1.18.0: the page has put the quick box's text in the journal (or could not: [ok] false). */
         @JavascriptInterface fun quickAck(seq: Int, ok: Boolean, at: Int) = runOnUiThread { quickAcked(seq, ok, at) }

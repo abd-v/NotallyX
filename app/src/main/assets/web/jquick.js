@@ -47,6 +47,10 @@
     const v = J.view; if (!v || !window.JSEC || !JSEC.spot) return null;
     const D = v.state.doc, today = dayOf(new Date()), sp = JSEC.spot(), base = { v: 1, iso: today, at: Date.now(), look: look() };
     if (!sp || sp.pos == null) return null;
+    // 1.19.0: the page's picture kept in a pause in typing, if the page still looks just like it: the next opening shows it
+    const pk = picNow();
+    if (pk) return { ...base, mode: 'region', ...label(pk.date), sec: pk.sec, from: pk.from, orig: pk.text, cur: pk.cur, pre: D.sliceString(Math.max(0, pk.from - 40), pk.from), post: D.sliceString(pk.from + pk.text.length, Math.min(D.length, pk.from + pk.text.length + 40)),
+      pic: { id: pk.id, x: pk.x, y: pk.y, w: pk.w, cy: pk.cy } };
     let p = sp.pos;
     const L = D.lineAt(Math.min(p, D.length));
     // the empty line at the top: a new day's page begins there
@@ -93,8 +97,90 @@
     const away = window.jAway; window.jAway = function () { const r = away && away.apply(this, arguments); quickSnap(); return r };
     document.addEventListener('visibilitychange', () => { if (document.hidden) setTimeout(quickSnap, 50) });
     hook(); setTimeout(hook, 3000);
+    try { picSetup() } catch (x) { try { A.log('picSetup: ' + x) } catch (y) { } }
   }
   (function wait() { if (typeof J !== 'undefined' && J.booted) setup(); else setTimeout(wait, 100) })();
+
+  /* ---------- 1.19.0: a picture of the page for the next opening ---------- */
+  // User, 2026-12-30: "The opening of the mobile journal is still wrong, it opens with empty sections then the pop, fix the
+  // start." The phone's own box drew only the part you go on in (that one section, or an empty block when the cursor was
+  // under a picture), so the rest of the day, the other sections and the bars came in around it when the page took over.
+  // Now, in a pause in typing with the keyboard up, the phone keeps a picture of the page just as it is (MainActivity
+  // picTake). When Journal leaves the screen and the page still looks like that picture, the next opening shows it, with
+  // only the line you go on in live for typing (Quick.kt), and the page opens under it in the same place (cy below), so
+  // the first thing shown is what the page then shows. Otherwise the box is drawn as before.
+  let PIC = null, PEND = null, picT = 0, picBusy = 0, picLast = 0;
+  const PIC_QUIET = 1200, PIC_GAP = 2500;
+  const lineEl = (v, pos) => { try { const r = v.domAtPos(pos); let e = r.node.nodeType === 1 ? r.node : r.node.parentElement; e = e && e.closest('.cm-line'); return e && e.parentElement === v.contentDOM ? e : null } catch (x) { return null } };
+  // the folds the next opening makes (jsec tidyFor) are the ones there now, none opened by hand
+  function foldsSame(D, head) {
+    const S = JSEC.S; if (!S || !S.tidy || !JSEC.tidyFor) return true;
+    if (S.reveal && S.reveal.size) return false;
+    const t0 = new Map(S.tidy), r0 = new Set(S.reveal), d0 = S.tidyDate;
+    try { JSEC.tidyFor(D, head); return S.tidy.size === t0.size && [...S.tidy].every(([k, n]) => t0.get(k) === n) }
+    catch (x) { return false }
+    finally { S.tidy.clear(); for (const [k, n] of t0) S.tidy.set(k, n); S.reveal.clear(); for (const k of r0) S.reveal.add(k); S.tidyDate = d0 }
+  }
+  // the page as it is now, if a picture of it can stand for the next opening (null if not)
+  function picInfo() {
+    const v = J.view; if (!v || !PHONE || !window.JSEC || !JSEC.spot) return null;
+    const B = document.body, o = document.getElementById('toast');
+    if (typeof T !== 'undefined' && T.cur !== T.list[0]) return null;
+    if (!B.classList.contains('k-journal') || B.classList.contains('jpad') || (o && o.classList.contains('on')) || (typeof menuOn === 'function' && menuOn())) return null;
+    if (typeof CV !== 'undefined' && CV.on) return null;
+    if (!B.classList.contains('nonav') || !B.classList.contains('noside') || document.querySelector('#qs.on, #set.on, dialog[open]')) return null;   // a side panel, the switcher, settings
+    const sel = v.state.selection; if (sel.ranges.length > 1 || !sel.main.empty) return null;
+    const D = v.state.doc, head = sel.main.head, L = D.lineAt(head);
+    if (HEAD.test(L.text) || SEC.test(L.text) || EMB.test(L.text)) return null;
+    const sp = JSEC.spot(); if (!sp || sp.add || sp.pos !== head) return null;
+    const c = v.coordsAtPos(head), el = lineEl(v, L.from); if (!c || !el) return null;
+    const r = el.getBoundingClientRect(), cs = getComputedStyle(el), pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0, pt = parseFloat(cs.paddingTop) || 0;
+    const r1 = x => Math.round(x * 100) / 100;
+    let date = null, sec = null;
+    for (let n = L.number - 1; n >= 1; n--) { const t = D.line(n).text, h = HEAD.exec(t), s = h ? null : SEC.exec(t); if (s && !sec) sec = { c: s[1], name: s[2] || '', color: cv('--c-' + s[1]) }; if (h) { date = h[1]; break } }
+    if (!date) return null;
+    return { doc: D, head, from: L.from, text: L.text, cur: head - L.from, date, sec, x: r1(r.left + pl), y: r1(r.top + pt), w: r1(r.width - pl - pr), cy: r1((c.top + c.bottom) / 2), W: innerWidth, st: Math.round(scrollerOf(v).scrollTop) };
+  }
+  const picSame = (a, b) => a && b && a.doc === b.doc && a.head === b.head && a.W === b.W && a.st === b.st && Math.abs(a.cy - b.cy) < 0.6 && Math.abs(a.y - b.y) < 0.6 && Math.abs(a.x - b.x) < 0.6 && Math.abs(a.w - b.w) < 0.6;
+  // the picture kept, if the page still looks like it (and the folds are the opening's)
+  function picNow() {
+    if (!PIC) return null;
+    try { const i = picInfo(); return i && picSame(PIC, i) && foldsSame(i.doc, i.head) ? PIC : null } catch (x) { return null }
+  }
+  function picSoon(ms) { clearTimeout(picT); picT = setTimeout(picTry, ms || PIC_QUIET + 100) }
+  function picTry() {
+    if (document.hidden || !A.quickPic) return;
+    const now = performance.now();
+    if (picBusy && now - picBusy < 3000) { picSoon(800); return }
+    const quiet = typeof LATE !== 'undefined' ? now - LATE.key : 1e9;
+    if (quiet < PIC_QUIET) { picSoon(PIC_QUIET - quiet + 50); return }
+    if (now - picLast < PIC_GAP) { picSoon(PIC_GAP - (now - picLast) + 50); return }
+    let i; try { i = picInfo() } catch (x) { i = null }
+    if (!i || picSame(PIC, i) || !foldsSame(i.doc, i.head)) return;
+    i.id = Date.now(); PEND = i; picBusy = now; picLast = now;
+    // the page's own cursor left out of the picture (the phone's box draws its cursor there)
+    document.body.classList.add('jpic');
+    try { A.quickPic(JSON.stringify({ id: i.id })) } catch (x) { window.jQuickPic(i.id, false) }
+  }
+  // the phone's answer: the picture is kept (or could not be: the keyboard down, something over the page)
+  window.jQuickPic = (id, ok) => {
+    document.body.classList.remove('jpic'); picBusy = 0;
+    const i = PEND; if (!i || i.id !== id) return; PEND = null;
+    if (!ok) return;
+    let now = null; try { now = picInfo() } catch (x) { }
+    if (picSame(i, now)) PIC = i; else picSoon();   // changed while it was taken: taken again in the next pause
+  };
+  function picSetup() {
+    if (!A.quickPic) return;
+    const st = document.createElement('style'); st.textContent = 'body.jpic .cm-content{caret-color:transparent!important}body.jpic .cm-cursorLayer{visibility:hidden!important}'; document.head.appendChild(st);
+    const soon = () => picSoon();
+    J.view.contentDOM.addEventListener('input', soon); J.view.contentDOM.addEventListener('keyup', soon);
+    try { new MutationObserver(soon).observe(J.view.contentDOM, { childList: true, subtree: true, characterData: true }) } catch (x) { }
+    document.addEventListener('touchend', soon, { passive: true });
+    try { scrollerOf(J.view).addEventListener('scroll', soon, { passive: true }) } catch (x) { }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) picSoon(2500) });
+    picSoon(2500);
+  }
 
   /* ---------- the handover ---------- */
   let Q = null, told = false, top = 0;
@@ -196,6 +282,7 @@
       }
       if (cy > 0) alignTo(v, cy);
       v.focus();
+      picSoon(2000);
     } catch (x) { ok = false; try { A.log('jQuick: ' + (x && x.stack || x)) } catch (y) { } }
     try { A.quickAck(o.seq | 0, ok, Q ? Q.from : -1) } catch (x) { }
     return ok;
