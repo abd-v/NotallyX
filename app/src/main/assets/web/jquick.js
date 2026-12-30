@@ -145,7 +145,19 @@
     let date = null, sec = null;
     for (let n = L.number - 1; n >= 1; n--) { const t = D.line(n).text, h = HEAD.exec(t), s = h ? null : SEC.exec(t); if (s && !sec) sec = { c: s[1], name: s[2] || '', color: cv('--c-' + s[1]) }; if (h) { date = h[1]; break } }
     if (!date) return null;
-    return { doc: D, head, from: L.from, text: L.text, cur: head - L.from, date, sec, x: r1(r.left + pl), y: r1(r.top + pt), w: r1(r.width - pl - pr), cy: r1((c.top + c.bottom) / 2), W: innerWidth, st: Math.round(scrollerOf(v).scrollTop) };
+    // 1.20.0: the phone's live line over the picture begins where the cursor's line begins as the page draws it. A long
+    // paragraph wraps over several lines, and the phone's own wrapping of all of it could differ: on the emulator its cursor
+    // came out a line higher than the page's, and the page, put where the phone had its cursor, then moved up a line when it
+    // took over. Now the lines above the cursor's stay in the picture, as the page drew them
+    let from = L.from, x = r.left + pl, y = r.top + pt, w = r.width - pl - pr;
+    if (head > L.from) {
+      const c0 = v.coordsAtPos(L.from, 1), b = v.moveToLineBoundary(sel.main, false, true), p = b ? b.head : null;
+      if (c0 && p != null && p > L.from && p <= head) {
+        const cp = v.coordsAtPos(p, 1);
+        if (cp && cp.top - c0.top > 2 && Math.abs((cp.top + cp.bottom) / 2 - (c.top + c.bottom) / 2) < 2) { from = p; y += cp.top - c0.top; w = r.right - pr - cp.left; x = cp.left }
+      }
+    }
+    return { doc: D, head, from, text: D.sliceString(from, L.to), cur: head - from, date, sec, x: r1(x), y: r1(y), w: r1(w), cy: r1((c.top + c.bottom) / 2), W: innerWidth, st: Math.round(scrollerOf(v).scrollTop) };
   }
   const picSame = (a, b) => a && b && a.doc === b.doc && a.head === b.head && a.W === b.W && a.st === b.st && Math.abs(a.cy - b.cy) < 0.6 && Math.abs(a.y - b.y) < 0.6 && Math.abs(a.x - b.x) < 0.6 && Math.abs(a.w - b.w) < 0.6;
   // the picture kept, if the page still looks like it (and the folds are the opening's)

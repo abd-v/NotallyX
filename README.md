@@ -523,3 +523,48 @@ a reopening after typing words and a reopening after Enter at a section's end th
 frames from the end of the system splash through the switch match the page (the plain case within a sub-pixel of text
 smoothing, the other two identical). 1.18.1's box differed from the page in 8–12% of the upper screen until the switch.
 A new day still used the drawn box (by design). Not yet tried on a real phone.
+
+## Days as a date with blocks, a simpler bar, pictures large in place, an opening in one step (1.20.0, PC 1.11.0)
+
+The user's words (2026-12-30): "Opening is still weird and buggy, and you didnt implement the visuals for the colored sections
+and date section. Also make the bottom tab simpler thee undo buttons colour and image are enough, the others are hidden
+somewhere", "Simulate it yourself and ensure its fixed", and "remove that thing when you click an image it opens another tab.
+When you click it, it zoomed in it, you can swipe with the groups".
+
+- **A day is its date with blocks under it** (phone and PC): the writing that is in no section is one block, each colour
+  section a block in its colour, all of one width, a small gap between them; the date stands above them as the day's heading
+  (no box around the day any more, and on the PC no rule under the date). A new day shows its empty block to write in. The
+  blank line that parts two days takes no room (it is part of the date, see 1.19.0), so the sections row sits right under
+  the day's last block. Journal.md is unchanged.
+- **The bar**: Undo, Redo, the colour section and Pictures, sharing the bar's width, and More (⋯). Every other tool, the
+  keyboard's button and Arrange are in More, each with its name; they are in the commands too (pull down), and any can be put
+  back on the bar in Settings › Toolbar (a new setting, so the four are the start for everyone).
+- **Pictures** open large over the page instead of in a tab: swipe (or ‹ › and the arrow keys on the PC) through the rest of
+  the group, ✕, Back, Escape or a tap beside the picture closes it, and the group then stays on the one you stopped at. Its
+  title and description show under it. A video in the group plays as before.
+- **The opening**: the app no longer draws its own imitation of the page (only like the page, so the rest of the day came in
+  around it when the page took over). The quick opening is the page's own picture, kept in a typing pause, shown only when
+  the page on leaving still looks exactly like it and the app version is the same; otherwise the splash stays until the
+  journal is in place with the keyboard up, then fades once into it. The quick box's text field asks the keyboard for the
+  same things as the page's editor (no capitals at a sentence's start, no auto correction), so the keyboard no longer changes
+  from capitals to small letters at the moment the page takes over. The splash's icon begins to breathe after 1.5 s (was
+  0.7 s, just before a phone's page is in). Settings › Opening times marks an opening that showed the page's picture.
+
+- **What the emulator's films of the opening found, and what changed for it** (eleven ways of opening, 1.19.0 and this
+  build, `journal-perf` branch): 1.19.0 showed half the page and then the pop when opened again, after typing and leaving at
+  once, and on a new day. This build's first try still had three faults, now fixed: opened again with a long paragraph
+  where you write, the page took over a line higher than its picture (the live line over the picture held the whole
+  paragraph and wrapped it unlike the page; it now starts at the cursor's line as drawn, and until you type the page goes
+  where the picture has its cursor); on the splash, the empty page showed for one frame between Android's splash and the
+  app's copy of it (the app now begins with the same splash of its own under it); and back after 20 minutes the page faded
+  out and in a few lines lower (with the cursor already where you write and in sight, nothing moves now).
+- **Line heights**: since 1.19.0 the editor took each date as shorter than drawn (it measures a line when it draws it, not
+  when only its look changes), so a tap near a line's bottom could land on the line under it and a jump landed off. It now
+  measures again whenever the drawn writing is not as tall as it reckons (phone and PC).
+
+How it is kept: `assets/web/jsec.js` (`leadOf`, the blocks in `boxPlugin`, `jsep`, `heightPlugin`, `inSight` in `front`),
+`assets/web/jctl.js` (`BAR4`, More), `assets/web/jmedia.js` (`openPic`, the viewer), `assets/web/jquick.js` (`picInfo`: the
+live line from the cursor's drawn line), `Quick.kt` (`plan`, `picReady`, `NO_DRAWN`, `noteCy`), `MainActivity.kt`
+(`splashUnder`), the phone page no longer adds its day boxes (BOXP). Tests in the PC source: `test/media/view.mjs`,
+`test/sections/heights.mjs`, a long-paragraph case in `test/quick/pic.mjs`; the controls, media, sections and speed tests
+follow the new look and bar.

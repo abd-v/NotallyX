@@ -202,9 +202,9 @@ const JMED = window.JMED = (() => {
       if (el._lp) { el._lp = false; return }
       const it = e.target.closest('.jmgi'); if (!it) return;
       if (it.classList.contains('vid') && host()) { playVideo(items[+it.dataset.i]); return }
-      if (!it.classList.contains('vid') && (PHONE || e.detail >= 2)) openPic(items[+it.dataset.i]);
+      if (!it.classList.contains('vid') && (PHONE || e.detail >= 2)) openPic(items[+it.dataset.i], items, j => { land = j; go(j) });
     });
-    el.addEventListener('dblclick', e => { const it = e.target.closest('.jmgi'); if (it && !PHONE && !it.classList.contains('vid')) openPic(items[+it.dataset.i]) });
+    el.addEventListener('dblclick', e => { const it = e.target.closest('.jmgi'); if (it && !PHONE && !it.classList.contains('vid')) openPic(items[+it.dataset.i], items, j => { land = j; go(j) }) });
     el.addEventListener('contextmenu', e => { const it = e.target.closest('.jmgi'); if (!it) return; e.preventDefault(); itemMenu(view, el, +it.dataset.i, e.clientX, e.clientY) });
     // the phone: a long press is the menu
     let lpi = 0; longPress(el, e => { const it = e.target.closest('.jmgi'); if (it) lpi = +it.dataset.i; return !!it }, (x, y) => { el._lp = true; itemMenu(view, el, lpi, x, y + 10) });
@@ -269,9 +269,51 @@ const JMED = window.JMED = (() => {
     el.addEventListener('touchend', () => clearTimeout(lt), { passive: true });
     el.addEventListener('touchcancel', () => clearTimeout(lt), { passive: true });
   }
-  function openPic(it) {
-    if (/^(data:|blob:|https?:)/.test(it.src)) { window.open(it.src, '_blank', 'noopener'); return }
-    if (typeof tabOpen === 'function') tabOpen(pathOf(it.src), { newTab: true });
+  // 1.20.0 (user, 2026-12-30: "remove that thing when you click an image it opens another tab. When you click it, it zoomed in
+  // it, you can swipe with the groups"): a picture opens large over the page, not in a tab of its own; a group's pictures
+  // and videos are swiped through there (a video plays as it did, with the phone's player); the one swiped to is the one the
+  // group lands on afterwards. Back, ✕, a tap beside the picture, or Escape close it.
+  let VW = null;
+  function openPic(it, list, onLand) {
+    list = list && list.length ? list : [it]; const at = Math.max(0, list.indexOf(it));
+    if (!VW) vwMake();
+    VW.list = list; VW.onLand = onLand || null; VW.at = at; VW.start = at;
+    const sc = VW.el.querySelector('.jvs');
+    sc.innerHTML = list.map((x, i) => { const v = x.k === 'vid', m = v ? metaOf(x.src) : null, src = v ? (m && m.th ? srcUrl(enc(m.th)) : '') : srcUrl(x.src);
+      return `<div class="jvi${v ? ' vid' : ''}" data-i="${i}">${src ? `<img src="${esc(src)}" alt="${esc(x.alt || '')}" draggable="false" decoding="async">` : '<div class="jvn"></div>'}${v ? `<button type="button" class="jvp" aria-label="Play the video">${PLAY}</button>` : ''}</div>` }).join('');
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();   // the keyboard goes while it is looked at
+    VW.el.classList.add('on'); VW.el.classList.toggle('one', list.length < 2);
+    requestAnimationFrame(() => { sc.scrollLeft = at * sc.clientWidth; vwShow(at) });
+  }
+  function vwShow(i) {
+    const x = VW.list[i]; if (!x) return; VW.at = i;
+    VW.el.querySelector('.jvc').textContent = VW.list.length > 1 ? `${i + 1} / ${VW.list.length}` : '';
+    const c = VW.el.querySelector('.jvcap'), h = capHTML(x); c.innerHTML = h; c.classList.toggle('none', !h);
+  }
+  function vwClose() {
+    if (!VW || !VW.el.classList.contains('on')) return false; VW.el.classList.remove('on');
+    const i = VW.at; if (i !== VW.start && VW.list[i]) { landed(VW.list[i].src); if (VW.onLand) try { VW.onLand(i) } catch (x) { } }
+    VW.el.querySelector('.jvs').innerHTML = ''; return true;
+  }
+  const vwOn = () => !!(VW && VW.el.classList.contains('on'));
+  function vwMake() {
+    const el = document.createElement('div'); el.id = 'jview'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Picture');
+    el.innerHTML = `<div class="jvs"></div><div class="jvt"><span class="jvc"></span><button type="button" class="jvx" aria-label="Close" title="Close (Esc)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`
+      + `<button type="button" class="jvg" data-d="-1" aria-label="Previous">‹</button><button type="button" class="jvg" data-d="1" aria-label="Next">›</button><div class="jvcap none"></div>`;
+    document.body.append(el); VW = { el, list: [], at: 0, start: 0, onLand: null };
+    const sc = el.querySelector('.jvs'), idx = () => Math.round(sc.scrollLeft / Math.max(1, sc.clientWidth));
+    let tm = 0; sc.addEventListener('scroll', () => { clearTimeout(tm); tm = setTimeout(() => vwShow(idx()), 80) }, { passive: true });
+    const go = d => { const i = Math.max(0, Math.min(VW.list.length - 1, idx() + d)); sc.scrollTo({ left: i * sc.clientWidth, behavior: 'smooth' }) };
+    el.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (b && b.classList.contains('jvx')) return vwClose();
+      if (b && b.classList.contains('jvg')) return go(+b.dataset.d);
+      if (b && b.classList.contains('jvp')) { const x = VW.list[+b.closest('.jvi').dataset.i]; if (x) playVideo(x); return }
+      if (!e.target.closest('img') && !e.target.closest('.jvcap')) vwClose();   // a tap beside the picture
+    });
+    el.addEventListener('mousedown', e => { if (e.target.closest('button') || e.target.closest('img')) e.preventDefault() });
+    document.addEventListener('keydown', e => { if (!vwOn()) return; if (e.key === 'Escape') { e.preventDefault(); vwClose() } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1) } }, true);
+    addEventListener('resize', () => { if (vwOn()) sc.scrollLeft = VW.at * sc.clientWidth });
   }
   function playVideo(it) {
     const h = host(); if (h && h.play) { h.play(pathOf(it.src), it.alt || ''); return }
@@ -293,7 +335,7 @@ const JMED = window.JMED = (() => {
     const n = g.items.length, it = g.items[i]; if (!it) return;
     const vid = it.k === 'vid', what = vid ? 'video' : 'picture', has = (it.alt && capHTML(it)) || it.desc;
     menuAt(x, y, [
-      { t: vid ? (host() ? 'Play it' : 'Play it · pause it') : 'Open it large', fn: () => vid ? playVideo(it) : openPic(it) },
+      { t: vid ? (host() ? 'Play it' : 'Play it · pause it') : 'Open it large', fn: () => vid ? playVideo(it) : openPic(it, g.items) },
       { t: has ? 'Change the title or description' : 'Add a title or description', fn: () => capEdit(view, el, i) },
       ...(vid && !host() && J.host && J.host.openPath && !/^(data:|blob:|https?:)/.test(it.src) ? [{ t: 'Open it in the video player', fn: () => J.host.openPath(pathOf(it.src)) }] : []),
       ...(n > 1 && i > 0 ? [{ t: 'Move it left', fn: () => { const L = lines(view, g); [L[i - 1], L[i]] = [L[i], L[i - 1]]; landed(it.src); rewrite(view, g, L) } }] : []),
@@ -637,6 +679,20 @@ const JMED = window.JMED = (() => {
 
   /* ---------- the look ---------- */
   const CSSX = `
+#jview{position:fixed;inset:0;z-index:96;display:none;background:#000;color:#fff;user-select:none;-webkit-user-select:none}#jview.on{display:block}
+#jview .jvs{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}#jview .jvs::-webkit-scrollbar{display:none}
+#jview .jvi{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center}
+#jview .jvi img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+#jview .jvn{width:60%;aspect-ratio:16/9;background:#222;border-radius:8px}
+#jview .jvp{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border:0;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center}#jview .jvp svg{width:30px;height:30px}
+#jview .jvt{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 6px 0 16px;height:56px;background:linear-gradient(#000a,transparent);pointer-events:none}
+#jview .jvc{font:600 14px var(--font);color:#ddd}
+#jview .jvx{pointer-events:auto;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center}#jview .jvx:active{background:#ffffff22}
+#jview .jvg{position:absolute;top:50%;width:48px;height:72px;margin-top:-36px;border:0;border-radius:10px;background:#0006;color:#fff;font:400 34px/1 var(--font);display:grid;place-items:center;cursor:pointer;opacity:.7}
+#jview .jvg[data-d="-1"]{left:10px}#jview .jvg[data-d="1"]{right:10px}#jview .jvg:hover{opacity:1}
+body.phone #jview .jvg,#jview.one .jvg{display:none}
+#jview .jvcap{position:absolute;left:0;right:0;bottom:0;padding:28px 18px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#000c);font:15px/1.4 var(--font);color:#eee;display:flex;flex-direction:column;gap:3px}#jview .jvcap.none{display:none}
+#jview .jvcap b{font-weight:650}#jview .jvcap span{color:#bbb}
 /* the space above and below is a clear border, not margin: CodeMirror measures a block's height without its margins, so a margin
    left every line below a group a little off (where a tap lands, the day boxes). The corners' heights take in the
    border, so the inside keeps its round 12px corners. */
@@ -765,7 +821,7 @@ body.phone #jmcapm button{height:44px;padding:0 20px;font-size:15px}
     const ja = window.jAu; window.jAu = s => { try { if (ja) ja(s) } catch (x) { console.warn(x) } try { auState(s) } catch (x) { console.warn('voice', x) } };
     const js = window.jAuShow; window.jAuShow = () => { const s = AU() && AU().state(); if (s && s.page && String(s.page).startsWith('voice:')) { if (typeof toJournalTab === 'function') toJournalTab(); else if (T.cur !== T.list[0]) tabAct(T.list[0], { focus: false }); return } if (js) js() };
     // Back: the title sheet closes; a voice note being recorded stops and is kept (1.14.0: Back sent Journal away instead)
-    const jb = window.jBack; window.jBack = () => { if (capOn()) { capClose(); return true } if (S.rec) { recStop(true); return true } return jb ? jb() : false };
+    const jb = window.jBack; window.jBack = () => { if (vwClose()) return true; if (capOn()) { capClose(); return true } if (S.rec) { recStop(true); return true } return jb ? jb() : false };
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && capOn()) { e.preventDefault(); capClose() } });
     if (PHONE) {
       phoneUndo(); simpleBar();

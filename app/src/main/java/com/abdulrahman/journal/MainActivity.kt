@@ -237,6 +237,7 @@ class MainActivity : Activity() {
             val q = Quick(this, plan) { b -> quickTyped(b) }
             quick = q
             qlog(if (q.withPic) "box: the page's picture" else "box: drawn (${q.mode})")
+            if (q.withPic) perf("pic")
             quickRoot = root
             root.addView(q.view, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
             setContentView(root)
@@ -260,7 +261,8 @@ class MainActivity : Activity() {
             // transition to the app"): the splash (or on older phones a plain cover of the same colour) stays while the page starts,
             // puts the journal where you go on writing and draws it; the page then says ready() and the cover fades into it
             if (Build.VERSION.SDK_INT >= 31) {
-                splashScreen.setOnExitAnimationListener { v -> if (covered) cover = v else fadeAway(v) }
+                if (plain && savedInstanceState == null) under = splashUnder()
+                splashScreen.setOnExitAnimationListener { v -> splashSeen(v); if (covered) cover = v else fadeAway(v) }
             } else {
                 val c = FrameLayout(this)
                 c.setBackgroundColor(BAR)
@@ -268,7 +270,7 @@ class MainActivity : Activity() {
                 cover = c
             }
             root.postDelayed({ reveal() }, 2500) // never longer than this, whatever the page does
-            root.postDelayed({ if (covered) waiting() }, 700) // taking a while: the cover shows it is working
+            root.postDelayed({ if (covered) waiting() }, 1500) // taking a while: the cover shows it is working (1.20.0: 1.5 s, was 0.7 s: on a phone the page is in at about 1 s, and the icon began to breathe just before it faded)
             loadWeb()
         }
 
@@ -401,6 +403,10 @@ class MainActivity : Activity() {
         try { reportFullyDrawn() } catch (e: Exception) { }
         pulse?.cancel()
         pulse = null
+        // the app's own splash under Android's (1.20.0): gone at once while Android's still covers it, which then fades;
+        // faded itself if Android's never came
+        val u = under; under = null
+        if (cover != null) (u?.parent as? ViewGroup)?.removeView(u) else if (u != null) fadeAway(u)
         cover?.let { fadeAway(it) }
         cover = null
         if (kbWanted && hasWindowFocus()) showKeyboard()
@@ -415,6 +421,35 @@ class MainActivity : Activity() {
         v.animate().alpha(0f).setDuration(260).setInterpolator(ease).withEndAction {
             if (Build.VERSION.SDK_INT >= 31 && v is SplashScreenView) v.remove() else (v.parent as? ViewGroup)?.removeView(v)
         }.start()
+    }
+
+    /**
+     * 1.20.0 (emulator films of the opening): Android's splash went as soon as the app drew its first frame, one frame before
+     * the app's copy of it ([cover]) was drawn, so the empty page showed for a moment and the icon blinked out and back. The
+     * app's window now begins with a splash of its own under that copy: the same colour, and the app's icon as Android draws
+     * it (its picture without the dark background layer, 288 dp across, in the middle of the screen).
+     */
+    private var under: View? = null
+    private fun splashUnder(): View {
+        val f = FrameLayout(this)
+        f.setBackgroundColor(BAR)
+        val s = Math.round(288 * resources.displayMetrics.density)
+        try {
+            f.addView(android.widget.ImageView(this).apply { scaleType = android.widget.ImageView.ScaleType.FIT_XY; setImageResource(R.mipmap.ic_launcher_foreground) },
+                FrameLayout.LayoutParams(s, s, android.view.Gravity.CENTER))
+        } catch (e: Exception) { }
+        (window.decorView as ViewGroup).addView(f, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        return f
+    }
+    /** Where Android's splash drew its icon, noted for the emulator's films (to check the app's own splash against it). */
+    private fun splashSeen(v: View) {
+        if (Build.VERSION.SDK_INT < 31 || v !is SplashScreenView) return
+        try {
+            val ic = v.iconView ?: return
+            val a = IntArray(2); ic.getLocationInWindow(a)
+            val u = (under as? ViewGroup)?.getChildAt(0); val b = IntArray(2); u?.getLocationInWindow(b)
+            qlog("splash icon ${ic.javaClass.simpleName} at ${a[0]},${a[1]} ${ic.width}x${ic.height}; own at ${b[0]},${b[1]} ${u?.width}x${u?.height}")
+        } catch (e: Exception) { }
     }
 
     /** Opening takes a while (a big journal, a slow phone): the splash's icon breathes, or a small spinner turns, until it is in. */
