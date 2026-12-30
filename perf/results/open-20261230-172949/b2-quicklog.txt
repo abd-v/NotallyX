@@ -1,0 +1,93 @@
+--------- beginning of main
+12-30 17:24:19.507 I/JournalQuick( 9578): box: drawn (new)
+12-30 17:24:22.006 I/JournalQuick( 9578): take 1
+12-30 17:24:22.832 I/JournalQuick( 9578): take 2
+12-30 17:24:22.844 I/JournalQuick( 9578): ack 1/2 true at=-1
+12-30 17:24:23.946 I/JournalQuick( 9578): ack 2/2 true at=-1
+12-30 17:24:23.998 I/JournalQuick( 9578): begin acks=2 changed=false quiet=260610
+12-30 17:24:23.998 I/JournalQuick( 9578): ack 2/2 true at=-1
+12-30 17:24:24.087 I/JournalQuick( 9578): drawn page 88 ms
+12-30 17:24:26.030 I/JournalQuick( 9578): pic 1798651465802 kept 227 ms
+ls: files/quick: No such file or directory
+== b2 U
+--------- beginning of main
+12-30 17:24:45.525 I/JournalQuick(10117): pic 1798651484415 kept 932 ms
+total 196
+drwx------ 2 u0_a193 u0_a193   4096 2026-12-30 17:24 .
+drwxrwxrwx 4 u0_a193 u0_a193   4096 2026-12-30 17:24 ..
+-rw------- 1 u0_a193 u0_a193 176278 2026-12-30 17:24 pic.png
+== b2 Q
+== b2 W
+== b2 A
+--------- beginning of main
+12-30 17:25:45.140 I/JournalQuick(10538): pic 1798651544386 kept 575 ms
+12-30 17:25:56.400 I/JournalQuick(10538): pic 1798651556297 kept 102 ms
+total 244
+drwx------ 2 u0_a193 u0_a193   4096 2026-12-30 17:25 .
+drwxrwxrwx 4 u0_a193 u0_a193   4096 2026-12-30 17:24 ..
+-rw------- 1 u0_a193 u0_a193   4025 2026-12-30 17:25 bottom.png
+-rw------- 1 u0_a193 u0_a193 208495 2026-12-30 17:25 pic.png
+-rw------- 1 u0_a193 u0_a193   5315 2026-12-30 17:25 top.png
+== b2 T
+--------- beginning of main
+12-30 17:26:10.366 I/JournalQuick(11397): box: the page's picture
+12-30 17:26:12.685 I/JournalQuick(11397): take 1
+12-30 17:26:12.838 I/JournalQuick(11397): take 2
+12-30 17:26:14.285 I/JournalQuick(11397): ack 1/2 true at=2218
+12-30 17:26:14.286 I/JournalQuick(11397): ack 2/2 true at=2218
+12-30 17:26:14.286 I/JournalQuick(11397): begin acks=2 changed=false quiet=370898
+12-30 17:26:14.286 I/JournalQuick(11397): ack 2/2 true at=2218
+12-30 17:26:15.609 I/JournalQuick(11397): drawn cap 1323 ms
+12-30 17:26:16.959 I/JournalQuick(11397): pic 1798651576839 kept 119 ms
+total 244
+drwx------ 2 u0_a193 u0_a193   4096 2026-12-30 17:26 .
+drwxrwxrwx 4 u0_a193 u0_a193   4096 2026-12-30 17:24 ..
+-rw------- 1 u0_a193 u0_a193   4025 2026-12-30 17:26 bottom.png
+-rw------- 1 u0_a193 u0_a193 208499 2026-12-30 17:26 pic.png
+-rw------- 1 u0_a193 u0_a193   5315 2026-12-30 17:26 top.png
+== b2 F
+--------- beginning of main
+12-30 17:26:39.904 I/JournalQuick(11910): pic 1798651597607 kept 1662 ms
+12-30 17:26:47.678 I/JournalQuick(11910): pic 1798651607577 kept 100 ms
+total 216
+drwx------ 2 u0_a193 u0_a193   4096 2026-12-30 17:26 .
+drwxrwxrwx 4 u0_a193 u0_a193   4096 2026-12-30 17:24 ..
+-rw------- 1 u0_a193 u0_a193   4025 2026-12-30 17:26 bottom.png
+-rw------- 1 u0_a193 u0_a193 177148 2026-12-30 17:26 pic.png
+-rw------- 1 u0_a193 u0_a193   5315 2026-12-30 17:26 top.png
+== b2 E
+--------- beginning of main
+12-30 17:27:01.940 I/JournalQuick(12321): box: the page's picture
+12-30 17:27:03.910 I/JournalQuick(12321): take 1
+12-30 17:27:03.991 I/JournalQuick(12321): take 2
+12-30 17:27:05.542 I/JournalQuick(12321): ack 1/2 true at=2487
+12-30 17:27:05.542 I/JournalQuick(12321): ack 2/2 true at=2487
+12-30 17:27:05.543 I/JournalQuick(12321): begin acks=2 changed=false quiet=422155
+12-30 17:27:05.543 I/JournalQuick(12321): ack 2/2 true at=2487
+12-30 17:27:05.544 I/JournalQuick(12321): pic 1798651625403 not now: busy=false ime=true alone=false box=true covered=false
+12-30 17:27:06.878 I/JournalQuick(12321): drawn cap 1334 ms
+12-30 17:27:08.241 I/JournalQuick(12321): pic 1798651628131 kept 109 ms
+12-30 17:27:21.107 I/JournalQuick(12321): pic 1798651641106 not now: busy=false ime=false alone=true box=false covered=false
+total 216
+drwx------ 2 u0_a193 u0_a193   4096 2026-12-30 17:27 .
+drwxrwxrwx 4 u0_a193 u0_a193   4096 2026-12-30 17:24 ..
+-rw------- 1 u0_a193 u0_a193   4026 2026-12-30 17:27 bottom.png
+-rw------- 1 u0_a193 u0_a193 177144 2026-12-30 17:27 pic.png
+-rw------- 1 u0_a193 u0_a193   5315 2026-12-30 17:27 top.png
+== b2 K
+== b2 R
+--------- beginning of main
+12-30 17:27:58.805 I/JournalQuick(13103): pic 1798651677839 kept 945 ms
+total 232
+drwx------ 2 u0_a193 u0_a193   4096 2026-12-30 17:27 .
+drwxrwxrwx 4 u0_a193 u0_a193   4096 2026-12-30 17:24 ..
+-rw------- 1 u0_a193 u0_a193   4026 2026-12-30 17:27 bottom.png
+-rw------- 1 u0_a193 u0_a193 195555 2026-12-30 17:27 pic.png
+-rw------- 1 u0_a193 u0_a193   5315 2026-12-30 17:27 top.png
+== b2 N
+total 232
+drwx------ 2 u0_a193 u0_a193   4096 2026-12-30 17:27 .
+drwxrwxrwx 4 u0_a193 u0_a193   4096 2026-12-30 17:24 ..
+-rw------- 1 u0_a193 u0_a193   4026 2026-12-30 17:27 bottom.png
+-rw------- 1 u0_a193 u0_a193 195555 2026-12-30 17:27 pic.png
+-rw------- 1 u0_a193 u0_a193   5315 2026-12-30 17:27 top.png

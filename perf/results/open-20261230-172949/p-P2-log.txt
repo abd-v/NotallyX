@@ -1,0 +1,20 @@
+--------- beginning of main
+12-30 17:29:35.805 I/JournalPerf(14586): create 273
+12-30 17:29:36.149 I/JournalQuick(14586): box: the page's picture
+12-30 17:29:36.149 I/JournalPerf(14586): pic 617
+12-30 17:29:36.488 I/JournalPerf(14586): quick 956
+12-30 17:29:36.700 I/JournalPerf(14586): web 1168
+12-30 17:29:37.270 I/JournalPerf(14586): keyboard-up 1738
+12-30 17:29:37.955 I/JournalPerf(14586): load-asked 2423
+12-30 17:29:37.960 I/JournalPerf(14586): load-done 2428
+12-30 17:29:38.375 I/JournalQuick(14586): take 1
+12-30 17:29:40.083 I/JournalQuick(14586): ack 1/1 true at=2218
+12-30 17:29:40.260 I/JournalQuick(14586): take 2
+12-30 17:29:41.777 I/JournalQuick(14586): ack 2/2 true at=2218
+12-30 17:29:41.778 I/JournalPerf(14586): ready 6246
+12-30 17:29:41.778 I/JournalQuick(14586): begin acks=2 changed=false quiet=578390
+12-30 17:29:41.778 I/JournalQuick(14586): ack 2/2 true at=2218
+12-30 17:29:41.778 I/JournalPerf(14586): page 6246
+12-30 17:29:41.989 I/JournalQuick(14586): drawn page 211 ms
+12-30 17:29:41.990 I/JournalPerf(14586): handover 6458
+12-30 17:29:43.292 I/JournalQuick(14586): pic 1798651783116 kept 176 ms

@@ -1,0 +1,10 @@
+--------- beginning of main
+12-30 17:20:38.383 I/JournalPerf( 3664): create 91
+12-30 17:20:40.802 I/JournalPerf( 3664): web 2510
+12-30 17:20:42.336 I/JournalPerf( 3664): keyboard-asked 4044
+12-30 17:20:42.615 I/JournalPerf( 3664): load-asked 4323
+12-30 17:20:42.616 I/JournalPerf( 3664): load-done 4324
+12-30 17:20:45.179 I/JournalPerf( 3664): shown 6887
+12-30 17:20:45.183 I/JournalPerf( 3664): ready 6891
+12-30 17:20:47.712 I/JournalQuick( 3664): pic 1798651246304 not now: busy=false ime=false alone=true box=false covered=false
+12-30 17:20:47.713 I/JournalPerf( 3664): page 9421

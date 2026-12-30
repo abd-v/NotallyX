@@ -1,0 +1,2 @@
+--------- beginning of main
+12-30 17:25:45.140 I/JournalQuick(10538): pic 1798651544386 kept 575 ms

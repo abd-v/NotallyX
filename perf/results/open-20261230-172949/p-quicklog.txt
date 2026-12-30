@@ -1,0 +1,26 @@
+ls: files/quick: No such file or directory
+== p P
+--------- beginning of main
+12-30 17:29:07.673 I/JournalQuick(14180): pic 1798651746059 kept 714 ms
+12-30 17:29:21.417 I/JournalQuick(14180): pic 1798651761278 kept 138 ms
+total 228
+drwx------ 2 u0_a194 u0_a194   4096 2026-12-30 17:29 .
+drwxrwxrwx 4 u0_a194 u0_a194   4096 2026-12-30 17:28 ..
+-rw------- 1 u0_a194 u0_a194 209650 2026-12-30 17:29 pic.png
+== p P2
+--------- beginning of main
+12-30 17:29:36.149 I/JournalQuick(14586): box: the page's picture
+12-30 17:29:38.375 I/JournalQuick(14586): take 1
+12-30 17:29:40.083 I/JournalQuick(14586): ack 1/1 true at=2218
+12-30 17:29:40.260 I/JournalQuick(14586): take 2
+12-30 17:29:41.777 I/JournalQuick(14586): ack 2/2 true at=2218
+12-30 17:29:41.778 I/JournalQuick(14586): begin acks=2 changed=false quiet=578390
+12-30 17:29:41.778 I/JournalQuick(14586): ack 2/2 true at=2218
+12-30 17:29:41.989 I/JournalQuick(14586): drawn page 211 ms
+12-30 17:29:43.292 I/JournalQuick(14586): pic 1798651783116 kept 176 ms
+total 248
+drwx------ 2 u0_a194 u0_a194   4096 2026-12-30 17:29 .
+drwxrwxrwx 4 u0_a194 u0_a194   4096 2026-12-30 17:28 ..
+-rw------- 1 u0_a194 u0_a194   4025 2026-12-30 17:29 bottom.png
+-rw------- 1 u0_a194 u0_a194 209629 2026-12-30 17:29 pic.png
+-rw------- 1 u0_a194 u0_a194   5315 2026-12-30 17:29 top.png
