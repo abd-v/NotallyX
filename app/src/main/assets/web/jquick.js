@@ -15,6 +15,7 @@
   const A = window.JournalAndroid;
   if (!A || !A.quickKeep) return;   // (loaded before the page's own code: PHONE, J and the rest are looked at later)
   const HEAD = /^## (\d{4}-\d{2}-\d{2})/, SEC = /^### \{([roygcbpkn])\} ?(.*)$/, EMB = /^\s*!\[/;
+  const EMBL = /^!\[(?:[^\]\\\n]|\\.)*\]\([^)\s]+(?:[ \t]+"(?:[^"\\\n]|\\.)*")?\)[ \t]*$/;   // (jsec's: a picture's line)
   const BEFORE = 2400, AFTER = 1400;
   const cv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
@@ -132,7 +133,12 @@
     const sel = v.state.selection; if (sel.ranges.length > 1 || !sel.main.empty) return null;
     const D = v.state.doc, head = sel.main.head, L = D.lineAt(head);
     if (HEAD.test(L.text) || SEC.test(L.text) || EMB.test(L.text)) return null;
-    const sp = JSEC.spot(); if (!sp || sp.add || sp.pos !== head) return null;
+    // where the next opening puts the cursor: the spot, or just under the pictures there (jsec land/underMedia); a spot the
+    // opening must add a line for changes the journal, so it has no picture
+    const sp = JSEC.spot(); if (!sp || sp.add) return null;
+    let at = sp.pos; const Ls = D.lineAt(Math.min(at, D.length));
+    if (EMBL.test(Ls.text)) { let n = Ls.number; while (n < D.lines && EMBL.test(D.line(n + 1).text)) n++; const nx = n < D.lines ? D.line(n + 1) : null; if (!nx || nx.text.trim()) return null; at = nx.from }
+    if (at !== head) return null;
     const c = v.coordsAtPos(head), el = lineEl(v, L.from); if (!c || !el) return null;
     const r = el.getBoundingClientRect(), cs = getComputedStyle(el), pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0, pt = parseFloat(cs.paddingTop) || 0;
     const r1 = x => Math.round(x * 100) / 100;

@@ -250,7 +250,18 @@ const JSEC = window.JSEC = (() => {
     if (!typed || tr.startState.selection.ranges.some(r => !r.empty)) return tr;
     const D0 = tr.startState.doc, D1 = tr.newDoc; let bad = false;
     tr.changes.iterChangedRanges((fa, ta, fb, tb) => { if (!bad && headsNear(D0, fa, ta) !== headsNear(D1, fb, tb)) bad = true });
-    return bad ? [] : tr;
+    if (!bad) return tr;
+    // Backspace at the start of a section that has nothing written in it yet: that section's name goes (a section begun
+    // by mistake is taken back the way a typed word is); with words in it, nothing happens
+    if (tr.isUserEvent('delete.backward') && tr.startState.selection.ranges.length === 1) {
+      const h = tr.startState.selection.main.head, L = D0.lineAt(h), pv = L.number > 1 ? D0.line(L.number - 1) : null;
+      if (pv && h === L.from && isSec(pv.text)) {
+        let empty = true;
+        for (let n = L.number; n <= D0.lines; n++) { const t = D0.line(n).text; if (t.startsWith('## ') || isSec(t)) break; if (t.trim()) { empty = false; break } }
+        if (empty) return { changes: { from: Math.max(0, pv.from - 1), to: pv.to }, selection: { anchor: Math.max(0, pv.from - 1) + 1 }, userEvent: 'delete.backward', scrollIntoView: true };
+      }
+    }
+    return [];
   }
   // each section's block, behind its writing (from its line to its last line with words), for what is on screen; the
   // writing is inset by the line classes above (jsh, jsb, jsbe)

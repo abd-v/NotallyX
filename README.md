@@ -480,3 +480,46 @@ How it is kept: `Quick.kt` (layout, `keepIme`, `keepBar`, `bars`), `MainActivity
 `assets/web/jquick.js` (`alignTo`, `within`), `assets/web/index.html` (`sideDraw` in parts, `sideFlush`, `lateRun`),
 `assets/web/jsec.js` (the sections' rows drawn with the list). Test in the PC source: `test/quick/page.mjs` (51 checks; new:
 the bars' and box's measures, the cursor's height, a half-saved text, more saved than the box).
+
+## An opening that shows the page itself, colour sections as real sections, dates as built-in parts (1.19.0, PC 1.10.0)
+
+Asked for (2026-12-30): "The opening of the mobile journal is still wrong, it opens with empty sections then the pop, fix
+the start. Plus coloured sections are very stupidly designed, why can't do line breaks and things like that. They are
+basically the same as a date sections, they sections grouped into a date section, its better you make them like sections
+and the date section AMA's some clean group", and "The obsidian ## behavior and stuff like that is unnecessary and
+annoying. Make the date an internal element or somethinf".
+
+- **The opening.** The quick box (1.18.0) drew only the part you go on in: today's date, that one section and its text, or
+  an empty block when the cursor was under a picture. When the page took over, the rest of the day (the other sections, the
+  sections row, the day before) and the pictures came in around it. Now, in a pause in typing (1.2 s, at most every 2.5 s,
+  only with the keyboard up and nothing over the page), the phone keeps a picture of the page just as it is
+  (`files/quick/pic.png`, the app's own files). When Journal leaves the screen and the page still looks exactly like that
+  picture (the same text, cursor, scroll and folds, and the cursor where the next opening puts it), the next opening shows
+  that picture at once with the keyboard coming up, and only the line you go on in is live: a text box over it, see-through
+  until you type (then that line is drawn on the picture's own colour). The page starts under it, puts its cursor at the
+  same height and takes over when its own picture is drawn, so the switch shows nothing new. If the page changed after the
+  last picture (typed and left within a second, a sync from the PC, a new day), the box is drawn as in 1.18.1.
+- **Colour sections are real sections.** A section runs to the next section or the end of the day, blank lines included:
+  Enter at the end of a section, blank lines and anything typed after them stay inside its block (before, a new line at
+  the end fell outside it, onto the day). Only the blank line that parts one day from the next is left out. On the phone a
+  day that has sections is a quiet group around them (no tint of its own, a faint edge); a day without sections keeps its
+  box. Backspace in a section with nothing written in it takes it back.
+- **Dates and section names are built-in parts.** Their `## 2026-12-30` and `### {g} Name` lines are never shown or edited
+  as text, also with the cursor next to them: the cursor goes round them (arrow keys, taps), and Backspace, Delete or Enter
+  can't join them to a line or break them. Selecting across one and deleting still takes it away (Undo brings it back). The
+  journal file is unchanged: the same Markdown lines, so older entries, the PC and the sync read it as before.
+- **A fix:** a key typed on the last line of the day you are in (just above the sections row) could join that line to the
+  next day's date (since 1.12.0: CodeMirror drops a line break there when a block widget ends the line). The sections row is
+  now placed before the next day's line, where this doesn't happen.
+
+How it is kept: `Quick.kt` (picture mode: `picFor`, `keepPic`, `showText`), `MainActivity.kt` (`picTake`, bridge
+`quickPic`), `assets/web/jquick.js` (`picInfo`, `picTry`, `foldsSame`), `assets/web/jsec.js` (`secLast`, `spans`, `guard`,
+the sections row), the PC source's `sections/heads.py` (run on this page once; `box-top` for the day boxes). Tests in the PC
+source: `test/sections/real.mjs` (PC and phone), `test/quick/pic.mjs`.
+
+Measured on the API 34 emulator (branch `journal-perf`, `perf/open.sh`, run of 2026-12-30, made-up journal), 1.18.1 against
+1.19.0, filmed from the tap: 1.19.0 kept its first picture in 552 ms and later ones in 118–155 ms; for a plain reopening,
+a reopening after typing words and a reopening after Enter at a section's end the box was the page's picture, and the
+frames from the end of the system splash through the switch match the page (the plain case within a sub-pixel of text
+smoothing, the other two identical). 1.18.1's box differed from the page in 8–12% of the upper screen until the switch.
+A new day still used the drawn box (by design). Not yet tried on a real phone.
