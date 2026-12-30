@@ -1,0 +1,20 @@
+--------- beginning of main
+12-30 18:05:37.361 I/JournalPerf( 5346): create 383
+12-30 18:05:38.429 I/JournalQuick( 5346): box: drawn (region)
+12-30 18:05:39.905 I/JournalPerf( 5346): quick 2927
+12-30 18:05:40.782 I/JournalPerf( 5346): web 3804
+12-30 18:05:41.837 I/JournalPerf( 5346): keyboard-up 4859
+12-30 18:05:43.220 I/JournalPerf( 5346): load-asked 6242
+12-30 18:05:43.221 I/JournalPerf( 5346): load-done 6243
+12-30 18:05:44.294 I/JournalQuick( 5346): take 1
+12-30 18:05:45.825 I/JournalQuick( 5346): ack 1/1 true at=1727
+12-30 18:05:46.245 I/JournalQuick( 5346): take 2
+12-30 18:05:46.322 I/JournalQuick( 5346): ack 2/2 true at=1727
+12-30 18:05:46.323 I/JournalPerf( 5346): ready 9345
+12-30 18:05:46.351 I/JournalQuick( 5346): begin acks=2 changed=false quiet=89090
+12-30 18:05:46.352 I/JournalQuick( 5346): ack 2/2 true at=1727
+12-30 18:05:49.879 I/JournalQuick( 5346): drawn cap 3527 ms
+12-30 18:05:49.880 I/JournalPerf( 5346): handover 12902
+12-30 18:05:49.928 I/JournalQuick( 5346): pic 1798653947714 not now: busy=false ime=true alone=false box=false covered=false
+12-30 18:05:49.982 I/JournalPerf( 5346): page 13004
+12-30 18:05:51.921 I/JournalQuick( 5346): pic 1798653951183 kept 583 ms

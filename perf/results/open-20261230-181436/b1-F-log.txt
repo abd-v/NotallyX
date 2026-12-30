@@ -1,0 +1,18 @@
+--------- beginning of main
+12-30 18:07:20.463 I/JournalPerf( 7814): create 248
+12-30 18:07:20.741 I/JournalQuick( 7814): box: drawn (region)
+12-30 18:07:21.692 I/JournalPerf( 7814): quick 1477
+12-30 18:07:21.860 I/JournalPerf( 7814): web 1645
+12-30 18:07:22.929 I/JournalPerf( 7814): keyboard-up 2715
+12-30 18:07:23.578 I/JournalPerf( 7814): load-asked 3363
+12-30 18:07:23.578 I/JournalPerf( 7814): load-done 3363
+12-30 18:07:24.871 I/JournalQuick( 7814): take 1
+12-30 18:07:24.973 I/JournalQuick( 7814): ack 1/1 true at=1727
+12-30 18:07:25.263 I/JournalPerf( 7814): page 5048
+12-30 18:07:25.793 I/JournalQuick( 7814): take 2
+12-30 18:07:25.927 I/JournalQuick( 7814): ack 2/2 true at=1727
+12-30 18:07:25.932 I/JournalPerf( 7814): ready 5717
+12-30 18:07:25.932 I/JournalQuick( 7814): begin acks=2 changed=false quiet=188699
+12-30 18:07:25.932 I/JournalQuick( 7814): ack 2/2 true at=1727
+12-30 18:07:28.768 I/JournalQuick( 7814): drawn cap 2835 ms
+12-30 18:07:28.768 I/JournalPerf( 7814): handover 8554

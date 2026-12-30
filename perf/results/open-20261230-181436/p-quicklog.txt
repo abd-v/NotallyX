@@ -1,0 +1,31 @@
+--------- beginning of main
+12-30 18:13:03.425 I/JournalQuick(13010): splash icon ImageView at 288,948 504x504; own at 162,822 756x756
+ls: files/quick: No such file or directory
+== p P
+--------- beginning of main
+12-30 18:13:50.593 I/JournalQuick(13743): splash icon ImageView at 288,948 504x504; own at 162,822 756x756
+12-30 18:13:56.082 I/JournalQuick(13743): pic 1798654432700 not kept 2632 ms
+12-30 18:13:57.247 I/JournalQuick(13743): pic 1798654436307 kept 923 ms
+12-30 18:14:08.279 I/JournalQuick(13743): pic 1798654448120 kept 158 ms
+total 228
+drwx------ 2 u0_a194 u0_a194   4096 2026-12-30 18:14 .
+drwxrwxrwx 4 u0_a194 u0_a194   4096 2026-12-30 18:13 ..
+-rw------- 1 u0_a194 u0_a194 209650 2026-12-30 18:14 pic.png
+== p P2
+--------- beginning of main
+12-30 18:14:23.125 I/JournalQuick(14135): box: the page's picture
+12-30 18:14:25.760 I/JournalQuick(14135): take 1
+12-30 18:14:28.223 I/JournalQuick(14135): take 2
+12-30 18:14:28.324 I/JournalQuick(14135): ack 1/2 true at=2452
+12-30 18:14:30.290 I/JournalQuick(14135): ack 2/2 true at=2452
+12-30 18:14:30.291 I/JournalQuick(14135): begin acks=2 changed=false quiet=613058
+12-30 18:14:30.291 I/JournalQuick(14135): ack 2/2 true at=2452
+12-30 18:14:30.496 I/JournalQuick(14135): pic 1798654469718 not now: busy=false ime=true alone=false box=true covered=false
+12-30 18:14:30.616 I/JournalQuick(14135): drawn page 325 ms
+12-30 18:14:32.502 I/JournalQuick(14135): pic 1798654472269 kept 211 ms
+total 248
+drwx------ 2 u0_a194 u0_a194   4096 2026-12-30 18:14 .
+drwxrwxrwx 4 u0_a194 u0_a194   4096 2026-12-30 18:13 ..
+-rw------- 1 u0_a194 u0_a194   4025 2026-12-30 18:14 bottom.png
+-rw------- 1 u0_a194 u0_a194 209629 2026-12-30 18:14 pic.png
+-rw------- 1 u0_a194 u0_a194   5315 2026-12-30 18:14 top.png
