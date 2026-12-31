@@ -1,0 +1,12 @@
+--------- beginning of main
+12-31 10:23:46.486 I/JournalPerf( 8508): create 254
+12-31 10:23:46.943 I/JournalPerf( 8508): web 711
+12-31 10:23:47.586 I/JournalQuick( 8508): splash icon ImageView at 288,948 504x504; own at 162,822 756x756
+12-31 10:23:47.766 I/JournalPerf( 8508): keyboard-asked 1534
+12-31 10:23:48.222 I/JournalPerf( 8508): load-asked 1991
+12-31 10:23:48.224 I/JournalPerf( 8508): load-done 1992
+12-31 10:23:49.826 I/JournalPerf( 8508): page 3594
+12-31 10:23:50.027 I/JournalPerf( 8508): keyboard-up 3795
+12-31 10:23:50.305 I/JournalPerf( 8508): ready 4073
+12-31 10:23:50.306 I/JournalPerf( 8508): shown 4074
+12-31 10:23:53.627 I/JournalQuick( 8508): pic 1798712631534 kept 786 ms
