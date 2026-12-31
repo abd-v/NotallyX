@@ -569,6 +569,29 @@ live line from the cursor's drawn line), `Quick.kt` (`plan`, `picReady`, `NO_DRA
 `test/sections/heights.mjs`, a long-paragraph case in `test/quick/pic.mjs`; the controls, media, sections and speed tests
 follow the new look and bar.
 
+## Swipes that work as fingers move, everything black, the colour icon back (1.22.0, PC unchanged)
+
+The user's words (2026-12-31): "Things like the obsidian swipping isnt 5yere. Change the colour icon back, dont change things
+without telling me", "The dark background isnt there, is there anything you left", "Make everything dark black theme".
+
+- **The side panels.** Until 1.21.0 a swipe had to be within 30 degrees of level from its first 16 px, begin moving within 0.45 s,
+  not start on a picture, and end past 40% of the panel's width: the speed was read at the very lift, where the finger stands
+  still, so a flick never counted. With made-up fingers 5 of 11 natural swipes each way did nothing (a quick flick, one that slows
+  at its end, 35 and 40 degrees, a thumb's arc). Now the direction is settled once, at 10 px, by which of the two is more, as the
+  browser settles its own scrolling, so nothing falls between a scroll and a panel; where the finger's speed over its last 100 ms
+  would carry it decides at the lift (past a third of the way it opens). A single picture, or a group at its first one, gives
+  the swipe on. The calendar and the entries are drawn as the panel starts to come in (it came in empty, then they popped in).
+- **The pull for the commands** also works in the middle of the page, from its top edge (`#jedge`, 40 px), as Obsidian's does when
+  its bars are away. A tap there goes to the words under it; a quick flick there goes up the page.
+- **Settings and the menus** go down with the finger, as the sheets do.
+- **Black**: `tools/black_patch.py` (index.html's own colours, once, after `look_patch.py`) and the end of `jctl.js`'s styles; what
+  lies over the page is set off by a thin line. The app's own screens (opening, status and navigation bars, the space around the
+  page) are black too. A section is its colour at 15% on black. The PC keeps its greys.
+- **The colour icon** is the three dots of 1.20.0 again (1.21.0 had made it a ring of colours), still at the right end.
+
+Checks: `test/ctl/ui.mjs` in the PC source (swipes along made-up fingers' paths, the black surfaces, the icon), `perf/ctl21.mjs` on
+the `journal-perf` branch for the emulator. What Obsidian does was read from its help pages and changelogs, as before.
+
 ## Less on the screen: a see-through bar, sections as colour alone, the top bar only fully up, more colours (1.21.0, PC 1.12.0)
 
 The user's words (2026-12-30): "Make the lower bar have transparency", "Remove the coloured sections title and bullet point

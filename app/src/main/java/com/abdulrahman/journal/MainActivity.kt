@@ -116,7 +116,7 @@ class MainActivity : Activity() {
         private const val SYNC_TREE = 5
         private const val PICK_MEDIA = 6
         private const val MIC = 7
-        private val BAR = Color.rgb(0x1E, 0x1E, 0x1E)   // 1.21.0: the page's own colour (it was the bars'), so nothing frames the writing
+        private val BAR = Color.BLACK   // 1.22.0: black, as the page (user, 2026-12-31: "Make everything dark black theme")
         private const val KB_WAIT = 650L // the longest the splash waits for the keyboard (1.14.0)
         // 1.18.0: the quick box is let go of in a pause in typing at least this long (a key the keyboard sends in the moment
         // the page takes the keyboard can be dropped by Android, so it is done where a key is least likely), at most this late
@@ -307,7 +307,7 @@ class MainActivity : Activity() {
         web = JWeb(this)
         // a picture, GIF or video from the keyboard's picture insert (1.12.0): into the journal where the cursor is
         web.onContent = { uri, type, done -> bringMedia(listOf(uri to type), done) }
-        web.setBackgroundColor(Color.rgb(0x1e, 0x1e, 0x1e))
+        web.setBackgroundColor(Color.BLACK)
         perf("web")
         root.addView(web, 0, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
     }

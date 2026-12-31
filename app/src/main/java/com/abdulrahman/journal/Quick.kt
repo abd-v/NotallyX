@@ -111,9 +111,9 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
     val bottomBar: ImageView
 
     init {
-        val bg = col(look.optString("bg"), Color.rgb(0x1e, 0x1e, 0x1e))
-        val bar = col(look.optString("bar"), Color.rgb(0x26, 0x26, 0x26))
-        val line = col(look.optString("line"), Color.rgb(0x33, 0x33, 0x33))
+        val bg = col(look.optString("bg"), Color.BLACK)
+        val bar = col(look.optString("bar"), Color.BLACK)
+        val line = col(look.optString("line"), Color.rgb(0x26, 0x26, 0x26))
         val fs = look.optDouble("fs", 16.0).toFloat()
         val W = ViewGroup.LayoutParams.MATCH_PARENT
         val WR = ViewGroup.LayoutParams.WRAP_CONTENT
@@ -140,8 +140,8 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
             setPadding(0, px(16f), 0, px(18f))
             background = GradientDrawable().apply {
                 cornerRadius = 16 * dp
-                setColor(mix(accent, 0.05f, Color.rgb(0x20, 0x20, 0x20)))
-                setStroke(px(1f), if (today) mix(accent, 0.4f, bg) else mix(accent, 0.14f, Color.rgb(0x2a, 0x2a, 0x2a)))
+                setColor(mix(accent, 0.05f, Color.rgb(0x08, 0x08, 0x08)))
+                setStroke(px(1f), if (today) mix(accent, 0.4f, bg) else mix(accent, 0.14f, Color.rgb(0x1a, 0x1a, 0x1a)))
             }
         }
         column.addView(box, LinearLayout.LayoutParams(W, WR).apply { setMargins(px(bx[0]), px(17f), px(bx[1]), 0) })
@@ -175,7 +175,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
                 orientation = LinearLayout.VERTICAL
                 setPadding(px(st[0] - sx[0]), 0, px(st[1] - sx[1]), px(12f))
                 background = android.graphics.drawable.LayerDrawable(arrayOf(
-                    GradientDrawable().apply { cornerRadius = 12 * dp; setColor(mix(sc, 0.09f, Color.rgb(0x1f, 0x1f, 0x1f))); setStroke(px(1f), mix(sc, 0.3f, bg)) },
+                    GradientDrawable().apply { cornerRadius = 12 * dp; setColor(mix(sc, 0.09f, Color.BLACK)); setStroke(px(1f), mix(sc, 0.3f, bg)) },
                     GradientDrawable().apply { cornerRadius = 12 * dp; setColor(mix(sc, 0.75f, bg)) },
                 )).apply { setLayerInset(1, 0, 0, 0, 0); setLayerWidth(1, px(3f)); setLayerGravity(1, Gravity.START or Gravity.FILL_VERTICAL) }
             }
@@ -331,7 +331,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
         if (shown) return
         shown = true
         edit.setTextColor(ink)
-        var c = col(look.optString("bg"), Color.rgb(0x1e, 0x1e, 0x1e))
+        var c = col(look.optString("bg"), Color.BLACK)
         val bm = pic
         if (bm != null && !bm.isRecycled) try {
             val x = Math.round(edit.translationX - 3 * dp).coerceIn(0, bm.width - 1)

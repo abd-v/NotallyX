@@ -9,7 +9,7 @@
 //  · the top bar (the files, the open notes, the tools, the calendar) is the page's first strip: it scrolls away with it,
 //    and is there when you are fully up; the journal opens with it just out of sight
 //  · a sideways swipe opens the side panels (right: the files; left: the calendar and the entries), following the finger
-//  · pull down at the top: every command in a list you can search
+//  · pull down at the top (1.22.0: or from the page's top edge, anywhere in it): every command in a list you can search
 //  · a cursor pad in the keyboard's place: arrows, words, line ends, select, copy, cut, paste, move and indent lines
 //  · the bar can be arranged (order, shown or not); a tool not on the bar is in the sheet and in the commands
 // Icons: Lucide (ISC licence; the ones derived from Feather, MIT), see licenses/Lucide-LICENSE.txt.
@@ -83,8 +83,9 @@ const JCTL = window.JCTL = (() => {
 
   /* ---------- the bar: one row of icons that scrolls sideways (as Obsidian's), the keyboard button pinned at the end ---------- */
   let row = null, pin = null, more = null, TOUCHED = -1e9;
-  // the colour button: a ring of colours, with the colour you are writing in at its middle (jsec.js sets it)
-  const WHEEL = '<span class="jcb"><b></b><i></i></span>';
+  // the colour button: its three dots, as they were before 1.21.0 (user, 2026-12-31: "Change the colour icon back, dont change
+  // things without telling me"; 1.21.0 had made it a ring of colours)
+  const DOTS = '<span class="kbsd"><i style="--sc:var(--c-g)"></i><i style="--sc:var(--c-b)"></i><i style="--sc:var(--c-o)"></i></span>';
   function barBuild() {
     const kb = document.getElementById('kb'); if (!kb || kb.classList.contains('kb3')) return;
     const old = new Map([...kb.querySelectorAll('button[data-k]')].map(b => [b.dataset.k, b]));
@@ -92,7 +93,7 @@ const JCTL = window.JCTL = (() => {
     for (const [k, name, ic] of TOOLS) {
       let b = old.get(k);
       if (!b) { b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.title = name; b.setAttribute('aria-label', name) }
-      b.innerHTML = ic ? ico(ic) : WHEEL;
+      b.innerHTML = ic ? ico(ic) : DOTS;
       b.dataset.n = name; b.classList.remove('on'); old.delete(k); row.append(b);
     }
     for (const [k, b] of old) if (k !== 'more') row.append(b); else b.remove();       // anything else the page had stays, at the end
@@ -177,10 +178,13 @@ const JCTL = window.JCTL = (() => {
   const navOpen = () => !B.classList.contains('nonav'), sideOpen = () => !B.classList.contains('noside') && !B.classList.contains('cvon') && !B.classList.contains('k-image');
   const sideAllowed = () => writing();
   // things that move sideways themselves keep the finger: picture strips, chips, wide maths or tables, the canvas, sliders
-  function sideways(t, stopAt) {
+  // (1.22.0: only while they have somewhere to go that way: a single picture, or a group at its first one, gives the swipe on)
+  function sideways(t, stopAt, dir) {
     for (let el = t; el && el !== stopAt && el !== document.body; el = el.parentElement) {
-      if (el.matches && el.matches('.jmgs,#cv,#cvbar,input,textarea,select,.jmvb,.trpr,.tlist,#jpad,#kb,.jmrec,#jmrec,.jsheet')) return true;
-      if (el.scrollWidth > el.clientWidth + 2 && !el.matches('.cm-scroller,.cm-editor,#col,.pane')) { const o = getComputedStyle(el).overflowX; if (o === 'auto' || o === 'scroll') return true }
+      if (!el.matches) continue;
+      if (el.matches('#cv,#cvbar,input[type=range],.jmvb,.trpr,#jpad,#kb,.jmrec,#jmrec,.jsheet') || (el.matches('input,textarea,select') && el === document.activeElement)) return true;
+      if (dir && el.scrollWidth > el.clientWidth + 2 && !el.matches('.cm-scroller,.cm-editor,#col,.pane')) { const o = getComputedStyle(el).overflowX;
+        if ((o === 'auto' || o === 'scroll') && (dir > 0 ? el.scrollLeft > 1 : el.scrollLeft < el.scrollWidth - el.clientWidth - 1)) return true }
     }
     return false;
   }
@@ -194,37 +198,44 @@ const JCTL = window.JCTL = (() => {
     const inMain = !!tg.closest('#main,#tabs') && !tg.closest('#kb');
     const inPanel = open && !!(tg.closest('#' + open) || tg.closest('#scrim'));
     if (!(inMain && !open) && !inPanel) { G.k = null; return }
-    const noX = sideways(tg, inPanel ? document.getElementById(open) : document.getElementById('main'));   // no panel swipe from there
+    const stop = inPanel ? document.getElementById(open) : document.getElementById('main'), noX = sideways(tg, stop, 0);   // no panel swipe from there
     const sc = inMain && !open ? scrollerOf(tg) : null, v = view();
     const top = inMain && !open && (!sc || sc.scrollTop <= 0) && writing() && !tg.closest('#cv,#jpad');
     tr('start ' + Math.round(t.clientX) + ',' + Math.round(t.clientY) + ' ' + (tg.className && tg.className.baseVal == null ? String(tg.className).slice(0, 24) : tg.tagName) + (noX ? ' noX' : '') + (top ? ' top' : '') + (open ? ' open=' + open : ''));
     if (noX && !top) { G.k = null; return }
-    Object.assign(G, { k: 'wait', noX, x: t.clientX, y: t.clientY, t: now(), lx: t.clientX, lt: now(), vx: 0, open, top,
+    Object.assign(G, { k: 'wait', noX, tg, stop, sc, st: sc ? sc.scrollTop : 0, edge: tg.id === 'jedge', x: t.clientX, y: t.clientY, t: now(), s: [{ x: t.clientX, t: now() }], open, top,
       v, sel: v && v.state.selection, doc: v && v.state.doc, panel: null, w: 0, p: 0, pull: 0, kb: kbUp(), hold: top ? hold() : null });
   }
   // the keyboard is down: the writing lets go of the focus as a pull or a panel's swipe begins, since the swipe's lift would
   // otherwise bring the keyboard up and the page to the cursor (seen on the emulator)
   function letGo() { if (!G.kb && !PAD.on && G.v && G.v.hasFocus) try { G.v.contentDOM.blur() } catch (x) { } }
+  // 1.22.0 (user, 2026-12-31: "Things like the obsidian swipping isnt 5yere"): which way it goes is settled once, as the finger
+  // has moved 10 px, by which of the two is more, as the browser settles its own scrolling. Until 1.21.0 a swipe more than 30
+  // degrees off the level, one that began as a thumb's arc, or one from a picture was neither a scroll nor a panel, and a quick
+  // flick shorter than 40% of the panel was given up: with made-up fingers, 5 of 11 natural swipes each way did nothing.
+  const NEAR = 10;
   function onMove(e) {
     if (!G.k || G.k === 'done') return; const t = e.touches[0]; if (!t) return;
     const dx = t.clientX - G.x, dy = t.clientY - G.y, T = now();
     if (G.k === 'wait') {
-      if (!G.noX && Math.abs(dx) > 16 && Math.abs(dx) > 1.7 * Math.abs(dy) && T - G.t < 450) {
+      if (Math.hypot(dx, dy) < NEAR) return;
+      const x = Math.abs(dx) > Math.abs(dy) && !(G.sc && Math.abs(G.sc.scrollTop - G.st) > 3);   // (the page already scrolls: it goes on)
+      if (x && !G.noX && !sideways(G.tg, G.stop, dx)) {
         let which = null, opening = true;
         if (G.open === 'nav' && dx < 0) { which = 'nav'; opening = false } else if (G.open === 'side' && dx > 0) { which = 'side'; opening = false }
         else if (!G.open && dx > 0) which = 'nav'; else if (!G.open && dx < 0 && sideAllowed()) which = 'side';
-        if (!which) { G.k = 'done'; return }
-        const el = document.getElementById(which); if (!el) { G.k = 'done'; return }
-        Object.assign(G, { k: 'drawer', which, opening, panel: el, w: el.offsetWidth || 320, x0: G.x + (dx > 0 ? 12 : -12) }); tr('drawer ' + which + (opening ? ' open' : ' close'));   // from where the finger began
+        const el = which && document.getElementById(which); if (!el) { G.k = 'done'; return }
+        if (which === 'side' && opening) sideFill();                                    // it comes in with what is in it
+        Object.assign(G, { k: 'drawer', which, opening, panel: el, w: el.offsetWidth || 320, x0: t.clientX, p: opening ? 0 : 1 }); tr('drawer ' + which + (opening ? ' open' : ' close'));
         el.style.transition = 'none'; el.style.visibility = 'visible'; B.classList.add('jswipe'); letGo();
         const sc = document.getElementById('scrim'); if (sc) { sc.style.transition = 'none'; sc.style.display = 'block' }
-      } else if (G.top && dy > 12 && dy > 1.6 * Math.abs(dx)) { G.k = 'pull'; letGo(); ringShow(); tr('pull') }
-      else if (Math.abs(dy) > 14 || Math.abs(dx) > 16 || T - G.t > 450) { tr('done dx=' + Math.round(dx) + ' dy=' + Math.round(dy) + ' dt=' + Math.round(T - G.t)); G.k = 'done'; return }
+      } else if (!x && G.top && dy > 0) { G.k = 'pull'; letGo(); ringShow(); tr('pull') }
+      else { tr('done dx=' + Math.round(dx) + ' dy=' + Math.round(dy) + ' dt=' + Math.round(T - G.t)); G.k = 'done'; return }
     }
     if (G.k === 'drawer') {
       const d = t.clientX - G.x0, w = G.w, sgn = G.which === 'nav' ? 1 : -1;
       const p = Math.max(0, Math.min(1, G.opening ? sgn * d / w : 1 + sgn * d / w)); G.p = p;
-      G.vx = (t.clientX - G.lx) / Math.max(1, T - G.lt); G.lx = t.clientX; G.lt = T;
+      if (!e.lift) { G.s.push({ x: t.clientX, t: T }); if (G.s.length > 40) G.s.shift() }
       G.panel.style.transform = `translateX(${(G.which === 'nav' ? -1 : 1) * (1 - p) * 104}%)`;
       const sc = document.getElementById('scrim'); if (sc) sc.style.opacity = String(p);
     } else if (G.k === 'pull') { G.pull = Math.max(0, dy - 12); ringDraw(G.pull) }
@@ -234,7 +245,9 @@ const JCTL = window.JCTL = (() => {
     const t = e && e.changedTouches && e.changedTouches[0];
     if (t && G.k === 'pull') { G.pull = Math.max(G.pull, t.clientY - G.y - 12) }
     else if (t && G.k === 'wait' && G.top && t.clientY - G.y > 12 + PULL && t.clientY - G.y > 1.6 * Math.abs(t.clientX - G.x)) { G.k = 'pull'; G.pull = t.clientY - G.y - 12; ringShow() }   // a pull whose moves came late
-    else if (t && G.k === 'drawer') { onMove({ touches: [t] }) }
+    else if (t && G.k === 'drawer') { onMove({ touches: [t], lift: true }) }
+    else if (t && G.k === 'wait' && G.edge && Math.hypot(t.clientX - G.x, t.clientY - G.y) < NEAR) { if (e.cancelable) e.preventDefault(); if (now() - G.t < 500) edgeTap(t.clientX, t.clientY) }
+    if (t && G.k === 'wait' && !(G.top && t.clientY > G.y) && Math.hypot(t.clientX - G.x, t.clientY - G.y) > 40) { onMove({ touches: [t] }); if (G.k === 'drawer') { G.x0 = G.x + NEAR * Math.sign(t.clientX - G.x); onMove({ touches: [t], lift: true }) } }   // a swipe whose moves never came (a busy phone)
     if (G.k) tr('end ' + G.k + ' pull=' + Math.round(G.pull || 0) + ' p=' + (G.p || 0).toFixed(2));
     if (G.k === 'drawer' || G.k === 'pull') gEnd(false);
     else G.k = null;
@@ -243,8 +256,10 @@ const JCTL = window.JCTL = (() => {
   function gEnd(cancel) {
     const k = G.k; G.k = null; const G0 = { sel: G.sel, kb: G.kb, hold: G.hold };
     if (k === 'drawer') {
-      const sgn = G.which === 'nav' ? 1 : -1, fling = sgn * G.vx;                  // px per ms, towards opening
-      const open = !cancel && (G.opening ? (G.p > 0.4 || (fling > 0.3 && G.p > 0.08)) : !(G.p < 0.6 || fling < -0.3));
+      // where the finger's speed would carry it decides (its last 100 ms: at the very lift it stands still, so 1.21.0 took every
+      // flick for a stop): past a third of the way it opens, back by a third it closes
+      const sgn = G.which === 'nav' ? 1 : -1, to = G.p + sgn * speed(G.s) * 170 / G.w;
+      const open = cancel ? !G.opening : G.opening ? to > .33 : to > .67; tr('let go p=' + G.p.toFixed(2) + ' to=' + to.toFixed(2));
       const el = G.panel; el.style.transition = ''; el.style.transform = ''; el.style.visibility = '';
       const sc = document.getElementById('scrim'); if (sc) { sc.style.transition = ''; sc.style.opacity = ''; sc.style.display = '' }
       B.classList.remove('jswipe');
@@ -255,12 +270,29 @@ const JCTL = window.JCTL = (() => {
         if (G.which === 'nav') navShow(open); else sideShow(open);
       }
       LOG.push('swipe-' + G.which + '-' + (open ? 'open' : 'closed'));
-    } else if (k === 'pull') { const full = !cancel && G.pull >= PULL && now() - G.t > 220; ringHide(full);   // (a quick flick, to be sure of being at the top, is no pull)
+    } else if (k === 'pull') { const quick = now() - G.t <= 220, full = !cancel && G.pull >= PULL && !quick; ringHide(full);   // (a quick flick, to be sure of being at the top, is no pull)
+      if (quick && !cancel && G.edge && topHost && topHost.scrollTop > TOPH) topHost.scrollBy({ top: -.7 * topHost.clientHeight, behavior: 'smooth' });   // from the edge it goes up the page
       if (full) { LOG.push('pull'); setTimeout(() => { cmdOpen(); if (G0.sel) CMD.sel = G0.sel; CMD.kb = G0.kb; if (G0.hold) KEEP.cmd = G0.hold }, 30);
       for (const ms of [160, 360]) setTimeout(() => { const i = cmdEl && cmdEl.classList.contains('on') && cmdEl.querySelector('input'); if (i && document.activeElement !== i) { tr('refocus'); i.focus(); const h = H(); if (h.keyboard) h.keyboard() } }, ms) } }
     // a swipe is not a tap: if it moved the cursor (the emulator showed it lands where the finger lifts), it goes back
     const v = G.v, sel = G.sel, doc = G.doc;
     if (v && sel) for (const ms of [0, 140]) setTimeout(() => { if (v.state.doc === doc && !v.state.selection.eq(sel)) try { v.dispatch({ selection: sel }) } catch (x) { } }, ms);
+  }
+  // px per ms over the finger's last 100 ms; 0 if it lay still before it was lifted
+  function speed(S) { const L = S[S.length - 1]; if (S.length < 2 || now() - L.t > 90) return 0; if (S.length < 4) return (L.x - S[0].x) / Math.max(16, L.t - S[0].t); let i = S.length - 1; while (i > 0 && L.t - S[i - 1].t <= 100) i--; const a = S[i]; return L.t - a.t > 4 ? (L.x - a.x) / (L.t - a.t) : 0 }
+  // the calendar and the entries are drawn as the panel starts to come in (they were drawn when it was let go: it came in empty,
+  // then they popped in), and not once more when it is open if nothing changed
+  let FILL = null; const fillKey = () => { const v = view(), t = typeof T !== 'undefined' && T.cur; return t && v ? [t, v.state.doc, v.state.selection.main.head, new Date().toDateString()] : null };
+  const sideFresh = () => { const k = fillKey(); return !!(FILL && k && FILL.every((x, i) => x === k[i])) };
+  function sideFill() { if (typeof sideDraw !== 'function' || sideFresh()) return; B.classList.remove('noside');   // (closed, it draws nothing; nothing is painted in between)
+    try { sideDraw(); FILL = fillKey() } catch (x) { console.warn('the panel', x) } finally { B.classList.add('noside') } }
+  // the page's top edge: a finger pulled down from there is the pull for the commands wherever the page is (as Obsidian's, when its
+  // bars are away: https://obsidian.md/changelog/2026-01-12-mobile-v1.11.4/); a tap goes to what is under it
+  let edge = null;
+  function edgeMake() { const m = document.getElementById('main'); if (!m || edge) return; edge = document.createElement('div'); edge.id = 'jedge'; edge.setAttribute('aria-hidden', 'true'); m.append(edge) }
+  function edgeTap(x, y) {
+    edge.style.pointerEvents = 'none'; const el = document.elementFromPoint(x, y); edge.style.pointerEvents = ''; if (!el) return; const v = view();
+    if (v && v.contentDOM.contains(el) && !el.closest('a,button,input,img,video,audio,.jmgs,[role=button]')) { const p = v.posAtCoords({ x, y }, false); v.dispatch({ selection: { anchor: p } }); v.focus(); kbShow() } else el.click();
   }
   let REKB = false;
   // a panel closed: the keyboard comes back if it was up when the swipe opened the panel
@@ -325,7 +357,7 @@ const JCTL = window.JCTL = (() => {
     else cmdItems = all.map(c => ({ c, s: score(c.name, q) })).filter(x => x.s >= 0).sort((a, b) => a.s - b.s).map(x => x.c);
     cmdSel = Math.min(cmdSel, Math.max(0, cmdItems.length - 1));
     const list = cmdEl.querySelector('.jcl');
-    list.innerHTML = cmdItems.length ? cmdItems.map((c, i) => `<button type="button" class="jci${i === cmdSel ? ' on' : ''}" data-i="${i}" role="option" aria-selected="${i === cmdSel}">${c.dots ? WHEEL : ico(c.ic)}<span class="jcn">${esc(c.name)}</span></button>`).join('') : '<div class="jce">No command has that name</div>';
+    list.innerHTML = cmdItems.length ? cmdItems.map((c, i) => `<button type="button" class="jci${i === cmdSel ? ' on' : ''}" data-i="${i}" role="option" aria-selected="${i === cmdSel}">${c.dots ? DOTS : ico(c.ic)}<span class="jcn">${esc(c.name)}</span></button>`).join('') : '<div class="jce">No command has that name</div>';
     if (keep) { const on = list.querySelector('.jci.on'); if (on) on.scrollIntoView({ block: 'nearest' }) }
   }
   // Settings, the search box and the commands closed again: the page is where it was, and the keyboard is up only if it was up
@@ -475,25 +507,28 @@ const JCTL = window.JCTL = (() => {
   }
   function tbmDraw() {
     tbm.querySelector('.ls').innerHTML = order().map(k => { const [, name, ic] = TN[k], off = isOff(k);
-      return `<div class="r${off ? ' off' : ''}" data-k="${k}"><span class="g" aria-label="Drag to move">${ico('grip-vertical', 20)}</span>${ic ? ico(ic) : WHEEL}<span class="n">${esc(name)}</span><button type="button" class="eye" aria-pressed="${!off}" aria-label="${off ? 'Put it on the bar' : 'Take it off the bar'}">${ico(off ? 'eye-off' : 'eye', 20)}</button></div>` }).join('');
+      return `<div class="r${off ? ' off' : ''}" data-k="${k}"><span class="g" aria-label="Drag to move">${ico('grip-vertical', 20)}</span>${ic ? ico(ic) : DOTS}<span class="n">${esc(name)}</span><button type="button" class="eye" aria-pressed="${!off}" aria-label="${off ? 'Put it on the bar' : 'Take it off the bar'}">${ico(off ? 'eye-off' : 'eye', 20)}</button></div>` }).join('');
   }
   function tbmClose() { if (tbm) tbm.classList.remove('on') }
 
   /* ---------- 1.21.0: sheets that come up from the bottom, as the Claude app's: a grip at the top, the finger moves them ---------- */
   // a sheet (.jsheet > .jshb) pulled down with a finger anywhere on it: it follows, and closes past a third of its height
   // or when flung; the touches are only looked at, so a tap in it stays a tap
-  function sheetDrag(el, close) {
-    const box = el.querySelector('.jshb'); let t = null;
-    box.addEventListener('touchstart', e => { const p = e.touches[0]; t = e.touches.length === 1 && box.scrollTop <= 0 ? { x: p.clientX, y: p.clientY, ly: p.clientY, lt: now(), t0: now(), v: 0, on: false } : null }, { passive: true });
+  // (1.22.0: Settings and the menus as well, `own`: they have no way down of their own, so they are slid out first)
+  function sheetDrag(el, close, own) {
+    const box = own || el.querySelector('.jshb'); let t = null;
+    const shut = () => { if (!own) return close(); box.style.transition = 'transform .2s cubic-bezier(.32,.72,0,1)'; box.style.transform = 'translateY(103%)'; setTimeout(() => { close(); box.style.transition = ''; box.style.transform = '' }, 190) };
+    box.addEventListener('touchstart', e => { const p = e.touches[0]; t = e.touches.length === 1 && box.scrollTop <= 0 && !(e.target.matches && e.target.matches('input[type=range]')) ? { x: p.clientX, y: p.clientY, ly: p.clientY, lt: now(), t0: now(), v: 0, on: false } : null }, { passive: true });
     box.addEventListener('touchmove', e => {
       const p = e.touches[0]; if (!t || !p) return; const dx = p.clientX - t.x, dy = p.clientY - t.y, T = now();
-      if (!t.on) { if (Math.hypot(dx, dy) < 9) return; if (dy <= 0 || dy < 1.2 * Math.abs(dx)) { t = null; return } t.on = true; t.y0 = p.clientY; el.classList.add('drag') }
+      if (!t.on) { if (Math.hypot(dx, dy) < 9) return; if (dy <= 0 || dy < 1.2 * Math.abs(dx)) { t = null; return } t.on = true; t.y0 = p.clientY; el.classList.add('drag'); if (own) { box.style.animation = 'none'; box.style.transition = '' } }
       if (T - t.lt > 5) { t.v = .5 * t.v + .5 * (p.clientY - t.ly) / (T - t.lt); t.lt = T; t.ly = p.clientY }
       box.style.transform = `translateY(${Math.max(0, p.clientY - t.y0)}px)`;
     }, { passive: true });
     // p: where the finger was lifted (on a busy phone the moves come late, all at once or not at all)
     const end = (cancel, p) => { const x = t; t = null; if (!x) return; const dx = p ? p.clientX - x.x : 0, dy = p ? p.clientY - x.y : 0, flung = dy > 60 && dy > 1.2 * Math.abs(dx) && dy / Math.max(1, now() - x.t0) > .45;
-      if (!x.on && !flung) return; el.classList.remove('drag'); box.style.transform = ''; SHEETAT = now(); if (!cancel && (dy > box.offsetHeight * .33 || x.v > .45 || flung)) close() };
+      if (!x.on && !flung) return; el.classList.remove('drag'); SHEETAT = now(); const go = !cancel && (dy > box.offsetHeight * .33 || x.v > .45 || flung);
+      if (own && go) return shut(); if (own) { box.style.transition = 'transform .2s'; setTimeout(() => { box.style.transition = '' }, 220) } box.style.transform = ''; if (go) close() };
     box.addEventListener('touchend', e => end(false, e.changedTouches && e.changedTouches[0]), { passive: true }); box.addEventListener('touchcancel', () => end(true), { passive: true });
     box.addEventListener('click', e => { if (now() - SHEETAT < 350) { e.stopImmediatePropagation(); e.preventDefault() } }, true);   // the drag's lift is not a tap
   }
@@ -531,7 +566,7 @@ const JCTL = window.JCTL = (() => {
     sheetDrag(moreEl, moreClose);
   }
   function moreDraw() {
-    const L = moreItems(), btn = (o, c) => `<button type="button" data-k="${o.k}" class="${c || ''}" aria-label="${esc(o.name)}">${o.ic ? ico(o.ic) : WHEEL}<span class="jmn">${esc(o.short)}</span></button>`;
+    const L = moreItems(), btn = (o, c) => `<button type="button" data-k="${o.k}" class="${c || ''}" aria-label="${esc(o.name)}">${o.ic ? ico(o.ic) : DOTS}<span class="jmn">${esc(o.short)}</span></button>`;
     const big = BIG.map(k => L.find(o => o.k === k)).filter(Boolean), rest = L.filter(o => !BIG.includes(o.k));
     moreEl.querySelector('.jmbox').innerHTML = `<div class="jmt">${big.map(o => btn(o, 'big')).join('')}</div><div class="jmg4">${rest.map(o => btn(o)).join('')}</div>`
       + `<div class="jml"><button type="button" data-k="tbm" aria-label="Arrange the bar">${ico('sliders-horizontal')}<span>Arrange the bar</span></button><button type="button" data-k="set" aria-label="Settings">${ico('settings')}<span>Settings</span></button></div>`;
@@ -611,9 +646,11 @@ const JCTL = window.JCTL = (() => {
   /* ---------- the look ---------- */
   const CSS = `
 :root{--padh:260px}
-body.phone{--sheet:#2b2b2b;--glass:color-mix(in srgb,#303030 56%,transparent)}
+/* 1.22.0 (user, 2026-12-31: "Make everything dark black theme"): the page, the panels, the sheets and the bars are black (index.html's
+   own colours too, tools/black_patch.py); what lies over the page is set off by a thin line, not by grey */
+body.phone{--sheet:#000;--edge:#262626;--glass:color-mix(in srgb,#0c0c0c 58%,transparent)}
 /* the bar: floating, see-through, the writing behind it */
-body.phone.k-journal #kb.kb3,body.phone.k-note #kb.kb3{display:flex;flex-direction:row;align-items:stretch;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));height:52px;padding:0;overflow:hidden;gap:0;border:0;border-radius:26px;background:var(--glass);-webkit-backdrop-filter:blur(9px) saturate(1.3);backdrop-filter:blur(9px) saturate(1.3);box-shadow:inset 0 0 0 1px #ffffff12,0 2px 14px #0005}
+body.phone.k-journal #kb.kb3,body.phone.k-note #kb.kb3{display:flex;flex-direction:row;align-items:stretch;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));height:52px;padding:0;overflow:hidden;gap:0;border:0;border-radius:26px;background:var(--glass);-webkit-backdrop-filter:blur(9px) saturate(1.3);backdrop-filter:blur(9px) saturate(1.3);box-shadow:inset 0 0 0 1px #ffffff1f}
 body.phone #kb.kb3 .kbrow{flex:1;min-width:0;display:flex;align-items:center;gap:2px;padding:0 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
 body.phone #kb.kb3 .kbrow::-webkit-scrollbar{display:none}
 body.phone #kb.kb3 button{flex:none;width:50px;min-width:0;height:46px;padding:0;margin:0;border-radius:23px;display:grid;place-items:center;color:var(--ink);background:transparent;-webkit-tap-highlight-color:transparent}
@@ -623,9 +660,8 @@ body.phone #kb.kb3 button.on{color:var(--accent)}
 body.phone #kb.kb3 .kbhid{display:none}
 body.phone #kb.kb3 [data-k=paste]{display:none;background:color-mix(in srgb,var(--accent) 22%,transparent)}body.phone.jm-clip #kb.kb3 [data-k=paste]:not(.kbhid){display:grid}
 body.phone #kb.kb3 [data-k=rec] svg{color:#ff8a8e}
-.jcb{position:relative;display:block;flex:none;width:24px;height:24px}
-.jcb b{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fb464c,#e9973f,#e0de71,#44cf6e,#53dfdd,#5aa9ff,#a882ff,#fa99cd,#fb464c);-webkit-mask:radial-gradient(circle,transparent 8px,#000 8.8px);mask:radial-gradient(circle,transparent 8px,#000 8.8px)}
-.jcb i,body.phone #kb.kb3 .jcb i{position:absolute;left:6.5px;top:6.5px;width:11px;height:11px;margin:0;border-radius:50%;background:var(--cur,transparent)}
+.kbsd{display:inline-flex;gap:3px;height:22px;align-items:center}
+.kbsd i,body.phone #kb.kb3 .kbsd i{display:block;width:7px;height:7px;margin:0;border-radius:50%;background:var(--sc)}
 body.phone #kb.kb3 .kbpin{width:56px;height:auto;border-radius:0;border-left:1px solid var(--line);color:var(--muted)}
 body.phone #kb.kb3.kbfew .kbrow{-webkit-mask-image:none;gap:2px;padding:0 6px}
 body.phone #kb.kb3.kbfew .kbrow button{flex:1 1 0;width:auto;height:46px}
@@ -633,7 +669,7 @@ body.phone #kb.kb3.kbfew .kbrow button svg{width:24px;height:24px}
 /* a sheet: up from the bottom, over a dimmed page */
 .jsheet{position:fixed;inset:0;z-index:71;visibility:hidden;pointer-events:none;transition:visibility 0s .26s}   /* going down it takes no taps */
 .jsheet::before{content:'';position:absolute;inset:0;background:#000;opacity:0;transition:opacity .24s;pointer-events:none}
-.jsheet .jshb{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:none;padding:0 0 calc(12px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--sheet);transform:translateY(102%);transition:transform .26s cubic-bezier(.32,.72,0,1);user-select:none;-webkit-user-select:none}
+.jsheet .jshb{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:none;padding:0 0 calc(12px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--sheet);border-top:1px solid var(--edge);transform:translateY(102%);transition:transform .26s cubic-bezier(.32,.72,0,1);user-select:none;-webkit-user-select:none}
 .jsheet .jshb::-webkit-scrollbar{display:none}
 .jsheet.on{visibility:visible;pointer-events:auto;transition:none}.jsheet.on::before{opacity:.5}.jsheet.on .jshb{transform:none}
 .jsheet.drag .jshb{transition:none}.jsheet.drag::before{transition:none;opacity:calc(.5*var(--sa,1))}
@@ -667,10 +703,15 @@ body.phone #tabs .tb{width:48px;height:48px;margin:0;align-self:center;border-ra
 body.phone #col,body.phone .pane{touch-action:pan-y;overscroll-behavior-y:none}
 body.phone .ed .jmgs{touch-action:pan-x pan-y}
 body.phone.jswipe #nav,body.phone.jswipe #side{will-change:transform}
-body.phone #qs .qf{display:none}body.phone #toast{border-radius:22px;padding-left:18px}body.phone #toast button{border-radius:14px}
-body.phone #jmrec{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));border:0;border-radius:26px;background:#2b2b2bf2;box-shadow:inset 0 0 0 1px #ffffff12,0 2px 14px #0005}
+#jedge{position:absolute;top:0;left:0;right:0;height:40px;z-index:3;display:none;touch-action:none}body.phone.jtop.k-journal:not(.jpad) #jedge,body.phone.jtop.k-note:not(.jpad) #jedge{display:block}
+body.phone #menu{border-top:1px solid var(--edge)}body.phone #qs .box{box-shadow:0 0 0 1px var(--edge)}body.phone #zm,body.phone #cvmenu{box-shadow:0 0 0 1px var(--edge)}
+body.phone #jgo{background:#000b;box-shadow:0 0 0 1px #ffffff24}
+body.phone #jsp .jspbox,body.phone #jmcapm .jmcb{background:#000;box-shadow:0 0 0 1px var(--edge)}body.phone #jsp .jspn{border-color:var(--edge)}body.phone #jsp .jspn input,body.phone #jmcapm input,body.phone #jmcapm textarea{background:#ffffff0f;border-color:transparent}
+body.phone .ed .jmbad,body.phone #jview .jvn{background:#0d0d0d}
+body.phone #qs .qf{display:none}body.phone #toast{border-radius:22px;padding-left:18px;box-shadow:0 0 0 1px var(--edge);width:max-content;max-width:calc(100vw - 32px)}body.phone #toast button{border-radius:14px}
+body.phone #jmrec{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));border:0;border-radius:26px;background:#000c;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);box-shadow:inset 0 0 0 1px #ffffff1f}
 /* the panels at the sides and Settings, as calm as the page: no boxes in boxes, no lines */
-body.phone #nav,body.phone #side{border:0;background:#232323}
+body.phone #nav,body.phone #side{border:0;background:#000;box-shadow:0 0 0 1px var(--edge)}
 body.phone #nav{border-radius:0 22px 22px 0}body.phone #side{border-radius:22px 0 0 22px;overflow:hidden}
 body.phone #nav .nh{border:0;height:56px;justify-content:space-between;padding:0 10px}body.phone #nav .nh button{width:46px;height:46px;border-radius:14px;color:var(--muted)}body.phone #nav .nh button svg{width:20px;height:20px}
 body.phone #nav .nf{border:0;padding:6px 10px calc(8px + env(safe-area-inset-bottom))}body.phone #nav .nf button{width:46px;height:44px;border-radius:14px;color:var(--muted)}body.phone #nav .nf button svg{width:20px;height:20px}
@@ -680,11 +721,11 @@ body.phone #side .sj .sq+.scols{border:0;padding-top:4px}body.phone #side .scols
 body.phone #side .cal{border:0}body.phone #side .shd{border:0;height:48px}body.phone #side .sf{border:0;padding:6px 10px calc(8px + env(safe-area-inset-bottom))}body.phone #side .sf button{min-width:42px;height:42px;border-radius:14px;display:grid;place-items:center}
 body.phone #side .sh:has(+.sbls:empty){display:none}
 body.phone #side .se{border-radius:12px}
-body.phone #set{align-items:flex-end}body.phone #set .box{width:100vw;max-height:88vh;padding:2px 20px calc(18px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--sheet);box-shadow:none;outline:0;animation:jmenu .24s cubic-bezier(.32,.72,0,1)}
+body.phone #set{align-items:flex-end}body.phone #set .box{width:100vw;max-height:88vh;padding:2px 20px calc(18px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--sheet);box-shadow:0 0 0 1px var(--edge);outline:0;animation:jmenu .24s cubic-bezier(.32,.72,0,1)}
 body.phone #set .sth{background:var(--sheet);padding:14px 0 6px}body.phone #set .sth button{width:44px;height:44px;margin-right:-10px}
 body.phone #set input.ft,body.phone #set select.ft{border:0;border-radius:12px;background:#ffffff0f;min-height:44px}body.phone #set button.b{min-width:46px;height:42px;border:0;border-radius:12px;background:#ffffff12;font-size:14px}
 body.phone #set .drop{border:0;border-radius:12px;background:#ffffff0a}body.phone #set .row{border:0}
-#jpull{position:fixed;left:50%;top:48px;z-index:29;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg3);color:var(--muted);box-shadow:0 4px 16px #0009;opacity:0;transform:translate(-50%,-44px);pointer-events:none;transition:transform .18s,opacity .18s}
+#jpull{position:fixed;left:50%;top:48px;z-index:29;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#000;color:var(--muted);box-shadow:0 0 0 1px var(--edge);opacity:0;transform:translate(-50%,-44px);pointer-events:none;transition:transform .18s,opacity .18s}
 #jpull.on{transition:none}
 #jpull .jpr{position:absolute;inset:0;width:44px;height:44px;transform:rotate(-90deg)}
 #jpull .jprb{fill:none;stroke:#ffffff14;stroke-width:3}
@@ -692,13 +733,13 @@ body.phone #set .drop{border:0;border-radius:12px;background:#ffffff0a}body.phon
 #jpull.full{color:var(--accent)}#jpull.full .ji{transform:scale(1.12)}#jpull.go{opacity:0;transform:translate(-50%,10px) scale(1.2)}
 #jcmd{position:fixed;inset:0;z-index:92;display:none;background:#0008}
 #jcmd.on{display:block}
-#jcmd .jcbox{position:absolute;left:8px;right:8px;top:8px;max-height:calc(100% - 16px);display:flex;flex-direction:column;border-radius:14px;background:var(--bg3);box-shadow:0 0 0 1px #474747,0 24px 60px #000d;overflow:hidden}
+#jcmd .jcbox{position:absolute;left:8px;right:8px;top:8px;max-height:calc(100% - 16px);display:flex;flex-direction:column;border-radius:14px;background:#000;box-shadow:0 0 0 1px var(--edge);overflow:hidden}
 #jcmd .jcin{flex:none;display:flex;align-items:center;gap:8px;padding:0 4px 0 14px;border-bottom:1px solid var(--line);color:var(--muted)}
 #jcmd input{flex:1;min-width:0;height:54px;border:0;background:transparent;color:var(--ink);font:16px var(--font);outline:0}
 #jcmd .jcx{flex:none;width:48px;height:48px;border:0;border-radius:10px;background:transparent;color:var(--muted);display:grid;place-items:center}
 #jcmd .jcl{overflow-y:auto;overscroll-behavior:contain;padding:4px}
 #jcmd .jci{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:15px var(--font);text-align:left}
-#jcmd .jci svg{flex:none;color:var(--muted)}#jcmd .jci .jcb{width:22px;height:22px}
+#jcmd .jci svg{flex:none;color:var(--muted)}#jcmd .jci .kbsd{flex:none;width:22px;justify-content:center}
 #jcmd .jci .jcn{flex:1;min-width:0}
 #jcmd .jci.on{background:#ffffff12}#jcmd .jci:active{background:#ffffff1c}
 #jcmd .jce{padding:18px 14px;color:var(--muted);font:14px var(--font)}
@@ -711,7 +752,7 @@ body.phone.jpad.k-journal #jpad,body.phone.jpad.k-note #jpad{display:grid}
 #jpad button.on{background:var(--accent);color:#141414}#jpad button.on span{color:#141414}
 #jtbm{position:fixed;inset:0;z-index:92;display:none;background:#0009;align-items:flex-end;justify-content:center}
 #jtbm.on{display:flex}
-#jtbm .box{width:100%;max-height:86%;display:flex;flex-direction:column;border-radius:16px 16px 0 0;background:var(--bg3);box-shadow:0 -10px 40px #000a;padding-bottom:env(safe-area-inset-bottom)}
+#jtbm .box{width:100%;max-height:86%;display:flex;flex-direction:column;border-radius:16px 16px 0 0;background:#000;box-shadow:0 0 0 1px var(--edge);padding-bottom:env(safe-area-inset-bottom)}
 #jtbm .hd{display:flex;align-items:center;gap:8px;padding:12px 12px 10px 18px;border-bottom:1px solid var(--line)}#jtbm .hd b{flex:1;font:600 16px var(--font);color:var(--ink)}
 #jtbm .b{height:40px;padding:0 14px;border:0;border-radius:10px;background:#ffffff12;color:var(--ink);font:600 14px var(--font)}#jtbm .b.ok{background:var(--accent);color:#141414}
 #jtbm .ls{overflow-y:auto;padding:4px 6px}
@@ -733,6 +774,8 @@ body.phone.jpad.k-journal #jpad,body.phone.jpad.k-note #jpad{display:grid}
     document.addEventListener('touchstart', onStart, { passive: true, capture: true });
     document.addEventListener('touchmove', onMove, { passive: true, capture: true });
     document.addEventListener('touchend', onEnd, { passive: false, capture: true });
+    document.addEventListener('contextmenu', () => { if (G.k === 'wait') { tr('held'); G.k = 'done' } }, true);   // the finger lay on a word: it selects now
+    edgeMake(); { const m = document.getElementById('menu'), st = document.getElementById('set'), sb = st && st.querySelector('.box'); if (m) sheetDrag(m, menuOff, m); if (sb) sheetDrag(st, setClose, sb) }
     document.addEventListener('touchcancel', () => { tr('cancel ' + G.k); if (G.k === 'drawer') gEnd(true); else if (G.k === 'pull') gEnd(false); G.k = null }, { passive: true, capture: true });
     panelsWatch(); setHook(); backHook(); quietClose();
     // the top bar goes with the page in view
@@ -741,5 +784,5 @@ body.phone.jpad.k-journal #jpad,body.phone.jpad.k-note #jpad{display:grid}
     // leaving the journal or a note for a page with no writing: the pad closes
     new MutationObserver(() => { if (PAD.on && !writing()) padClose(false) }).observe(B, { attributes: true, attributeFilter: ['class'] });
   }
-  return { init, LOG, TR, kbUp, handleOff, hold, barRoom, sheetDrag, topAway, topPlace, moreOpen, moreClose, tabStep, WHEEL, cmdOpen, cmdClose, padOpen, padClose, tbmOpen, runTool, commands, get pad() { return PAD.on }, clip: '' };
+  return { init, LOG, TR, sideFresh, kbUp, handleOff, hold, barRoom, sheetDrag, topAway, topPlace, moreOpen, moreClose, tabStep, cmdOpen, cmdClose, padOpen, padClose, tbmOpen, runTool, commands, get pad() { return PAD.on }, clip: '' };
 })();
