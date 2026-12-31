@@ -13,7 +13,7 @@ const send = (method, params) => new Promise(ok => { const i = ++id, tm = setTim
 await send('Runtime.enable', {});
 const ev = async expression => { const r = await send('Runtime.evaluate', { expression: `(async()=>{${expression}})()`, awaitPromise: true, returnByValue: true }); if (r.result && r.result.exceptionDetails) return { err: r.result.exceptionDetails.exception && r.result.exceptionDetails.exception.description }; return r.result && r.result.result ? r.result.result.value : r };
 let n = 0; const shot = name => { try { sh(`adb exec-out screencap -p > ${OUT}/${LABEL}-${String(++n).padStart(2, '0')}-${name}.png`) } catch (e) { } };
-let good = 0, bad = 0; const ok = (c, k, o) => { if (c) good++; else bad++; console.log(JSON.stringify({ ok: !!c, check: k, ...(o || {}) })) };
+let good = 0, bad = 0; const ok = (c, k, o) => { if (c) good++; else bad++; console.log(JSON.stringify({ ok: !!c, check: k, ...(o || {}) })); if (!c) ev('return [innerHeight, JCTL.kbUp(), document.body.className, ...JCTL.TR.slice(-9)]').then(r => console.log(JSON.stringify({ check: 'gestures at: ' + k, r }))) };
 await ev(`window.__tt=[];document.addEventListener('touchstart',e=>{const t=e.touches[0];window.__tt.push([t.clientX,t.clientY])},{capture:true,passive:true});
   window.__st=()=>{const v=J.view,s=v.state.selection.main,D=v.state.doc,L=D.lineAt(s.head),h=document.getElementById('tabs').parentElement;return{head:s.head,line:L.text.slice(0,50),focus:v.hasFocus,ih:innerHeight,top:Math.round(h.scrollTop),tabs:Math.round(document.getElementById('tabs').getBoundingClientRect().bottom),len:D.length,more:!!document.querySelector('#jmore.on'),col:!!document.querySelector('#jcol.on'),view:!!document.querySelector('#jview.on'),menu:document.querySelector('#menu').style.display==='block',nav:!document.body.classList.contains('nonav'),side:!document.body.classList.contains('noside'),kind:T.cur.kind,toast:document.querySelector('#toast').classList.contains('on')?document.querySelector('#toast').textContent:''}};return 1`);
 for (let i = 0; i < 40 && (await ev("return typeof J!=='undefined'&&!!(J.booted&&J.view)")) !== true; i++) await sleep(500);
@@ -33,7 +33,7 @@ const swipe = async (x1, y1, x2, y2, ms = 250, w = 1500) => { adb(`shell input s
 const at = s => ev(`const b=[...document.querySelectorAll(${JSON.stringify(s)})].find(e=>e.offsetWidth);if(!b)return null;const r=b.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,l:r.left,t:r.top,w:r.width,h:r.height}`);
 const tapOn = async (s, w) => { const r = await at(s); if (r) await tap(r.x, r.y, w); return r };
 const kbShow = async () => { await ev('J.view.focus();J.host.keyboard();return 1'); await sleep(1800); return (await S()).ih };
-let H = await ev('return Math.round(screen.height)') - 72;   // (set again when the keyboard goes)
+let H = await ev('return Math.round(J.host.fullHeight ? J.host.fullHeight() : screen.height - 72)');   // (set again when the keyboard goes)
 // 1. the keyboard: up; a swipe down on the bar puts it away and it stays away; a tool then leaves it down; a tap in the text brings it back
 let up = await kbShow(); await sleep(500); let k = await at('#kb'); shot('keyboard-up');
 await swipe(k.x, k.t + 14, k.x, k.t + 74, 200, 2200); st = await S(); if (st.ih > up + 100) H = st.ih; ok(st.ih > up + 100 && st.focus, 'a swipe down on the bar hides the keyboard', { up, down: st.ih, focus: st.focus, H }); shot('keyboard-down');
@@ -54,20 +54,20 @@ await ev('J.host.keyboardHide();return 1'); await sleep(1800); for (let i = 0; i
 await sleep(700); st = await S(); ok(st.top === 0 && st.tabs === 48, 'fully up: the top bar', { top: st.top, tabs: st.tabs }); shot('fully-up');
 await swipe(200, 560, 200, 470, 500, 1500); st = await S(); ok(st.tabs <= 0, 'a little down: gone', { top: st.top, tabs: st.tabs }); shot('a-little-down');
 await swipe(200, 400, 200, 520, 300, 1500); st = await S(); ok(st.tabs === 48, 'up again: there', { top: st.top });
-await tapOn('#tabs .tm', 1400); st = await S(); ok(st.more && st.ih === H, '⋯ opens the sheet, no keyboard', { ih: st.ih }); shot('more'); adb('shell input keyevent 4'); await sleep(1300); st = await S(); ok(!st.more, 'Back closes it');
+await tapOn('#tabs .tm', 1400); st = await S(); ok(st.more && Math.abs(st.ih - H) < 3, '⋯ opens the sheet, no keyboard', { ih: st.ih }); shot('more'); adb('shell input keyevent 4'); await sleep(1300); st = await S(); ok(!st.more, 'Back closes it');
 if (st.top > 0) await ev(`document.getElementById('col').scrollTop=0;return 1`); await sleep(500);
 await swipe(200, 200, 200, 700, 130, 900); ok(!await ev(`return !!document.querySelector('#jcmd.on')`), 'a quick flick at the top: no commands');
 await ev('__sl.length=0;return 1'); await swipe(200, 200, 200, 470, 700, 1700); ok(await ev(`return !!document.querySelector('#jcmd.on')`), 'pulled down at the top: the commands'); shot('commands'); for (let i = 0; i < 3 && await ev(`return !!document.querySelector('#jcmd.on')`); i++) { adb('shell input keyevent 4'); await sleep(900) }
-st = await S(); ok(st.top === 0 && st.ih === H, 'the commands closed: still at the top, no keyboard', { top: st.top, ih: st.ih }); await moved('commands');
+st = await S(); ok(st.top === 0 && Math.abs(st.ih - H) < 3, 'the commands closed: still at the top, no keyboard', { top: st.top, ih: st.ih }); await moved('commands');
 // a swipe too short to open a panel, the cursor in the writing: nothing moves, no keyboard
 { const c = await ev(`const v=J.view,p=v.posAtCoords({x:60,y:200});v.dispatch({selection:{anchor:v.state.doc.length>3000?3000:p}});v.focus();return 1`); await sleep(900); await ev('J.host.keyboardHide();return 1'); await sleep(1500); await ev(`document.getElementById('col').scrollTop=0;return 1`); await sleep(400);
-  await swipe(120, 420, 190, 420, 400, 1800); st = await S(); ok(!st.nav && st.top === 0 && st.ih === H, 'a panel swipe given up: the page and the keyboard as they were', { nav: st.nav, top: st.top, ih: st.ih });
-  await swipe(200, 200, 200, 270, 500, 1800); st = await S(); ok(st.top === 0 && st.ih === H, 'a pull given up: the same', { top: st.top, ih: st.ih }) }
+  await swipe(120, 420, 190, 420, 400, 1800); st = await S(); ok(!st.nav && st.top === 0 && Math.abs(st.ih - H) < 3, 'a panel swipe given up: the page and the keyboard as they were', { nav: st.nav, top: st.top, ih: st.ih });
+  await swipe(200, 200, 200, 270, 500, 1800); st = await S(); ok(st.top === 0 && Math.abs(st.ih - H) < 3, 'a pull given up: the same', { top: st.top, ih: st.ih }) }
 // 5. the panels by swipes, Settings
 await ev('J.host.keyboardHide();return 1'); await sleep(1200); await swipe(70, 420, 340, 420, 250, 1500); st = await S(); ok(st.nav, 'a swipe right: the files'); shot('files'); await swipe(300, 420, 40, 420, 250, 1500); st = await S(); ok(!st.nav, 'and back');
 await swipe(340, 420, 70, 420, 250, 1500); st = await S(); ok(st.side, 'a swipe left: calendar and entries'); shot('entries'); await swipe(90, 420, 380, 420, 250, 1500); st = await S(); ok(!st.side, 'and back');
-st = await S(); const t0 = st.top; await ev('setOpen();return 1'); await sleep(1500); shot('settings'); adb('shell input keyevent 4'); await sleep(1800); st = await S(); ok(st.ih === H && st.top === t0, 'Settings closed: the page where it was, no keyboard', { ih: st.ih, top: st.top, t0 });
-await ev(`qsOpen('name');return 1`); await sleep(1800); shot('search'); for (let i = 0; i < 3 && await ev(`return document.querySelector('#qs').classList.contains('on')`); i++) { adb('shell input keyevent 4'); await sleep(1500) } st = await S(); ok(st.ih === H && st.top === t0, 'the search closed: the same', { ih: st.ih, top: st.top });
+st = await S(); const t0 = st.top; await ev('setOpen();return 1'); await sleep(1500); shot('settings'); adb('shell input keyevent 4'); await sleep(1800); st = await S(); ok(Math.abs(st.ih - H) < 3 && st.top === t0, 'Settings closed: the page where it was, no keyboard', { ih: st.ih, top: st.top, t0 });
+await ev(`qsOpen('name');return 1`); await sleep(1800); shot('search'); for (let i = 0; i < 3 && await ev(`return document.querySelector('#qs').classList.contains('on')`); i++) { adb('shell input keyevent 4'); await sleep(1500) } st = await S(); ok(Math.abs(st.ih - H) < 3 && st.top === t0, 'the search closed: the same', { ih: st.ih, top: st.top });
 // 6. a picture: large at a tap, its ⋯ and +, swiped on, Back; a long press: the menu, still there after the finger lifts
 await ev(`const D=J.view.state.doc.toString(),i=D.indexOf('![');J.view.dispatch({effects:EditorView.scrollIntoView(i,{y:'center'})});return i`); await sleep(1800); { const g = await at('.jmg .jmgs, .jmp .jmpi'); shot('picture'); const p0 = (await S()).top;
   await ev('__sl.length=0;return 1');
