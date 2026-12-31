@@ -21,6 +21,8 @@ const JCTL = window.JCTL = (() => {
   // the phone (J.host; J is the page's own top-level const, so not window.J)
   const H = () => (typeof J !== 'undefined' && J && J.host) || window.jHost || {};
   const now = () => performance.now();
+  // when the finger did it, not when the page got to it: on a busy phone a flick arrives late and looked slow (seen on the emulator)
+  const when = e => { const t = e && e.timeStamp, n = now(); return t > 0 && t <= n + 1 && n - t < 4000 ? t : n };
   const store = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)) } catch (x) { } };
   const load = (k, d) => { try { const s = localStorage.getItem(k); return s == null ? d : JSON.parse(s) } catch (x) { return d } };
   const view = () => (typeof activeView === 'function' && activeView()) || null;
@@ -203,7 +205,7 @@ const JCTL = window.JCTL = (() => {
     const top = inMain && !open && (!sc || sc.scrollTop <= 0) && writing() && !tg.closest('#cv,#jpad');
     tr('start ' + Math.round(t.clientX) + ',' + Math.round(t.clientY) + ' ' + (tg.className && tg.className.baseVal == null ? String(tg.className).slice(0, 24) : tg.tagName) + (noX ? ' noX' : '') + (top ? ' top' : '') + (open ? ' open=' + open : ''));
     if (noX && !top) { G.k = null; return }
-    Object.assign(G, { k: 'wait', noX, tg, stop, sc, st: sc ? sc.scrollTop : 0, edge: tg.id === 'jedge', x: t.clientX, y: t.clientY, t: now(), s: [{ x: t.clientX, t: now() }], open, top,
+    Object.assign(G, { k: 'wait', noX, tg, stop, sc, st: sc ? sc.scrollTop : 0, edge: tg.id === 'jedge', x: t.clientX, y: t.clientY, t: when(e), s: [{ x: t.clientX, t: when(e) }], open, top,
       v, sel: v && v.state.selection, doc: v && v.state.doc, panel: null, w: 0, p: 0, pull: 0, kb: kbUp(), hold: top ? hold() : null });
   }
   // the keyboard is down: the writing lets go of the focus as a pull or a panel's swipe begins, since the swipe's lift would
@@ -216,7 +218,7 @@ const JCTL = window.JCTL = (() => {
   const NEAR = 10;
   function onMove(e) {
     if (!G.k || G.k === 'done') return; const t = e.touches[0]; if (!t) return;
-    const dx = t.clientX - G.x, dy = t.clientY - G.y, T = now();
+    const dx = t.clientX - G.x, dy = t.clientY - G.y, T = when(e);
     if (G.k === 'wait') {
       if (Math.hypot(dx, dy) < NEAR) return;
       const x = Math.abs(dx) > Math.abs(dy) && !(G.sc && Math.abs(G.sc.scrollTop - G.st) > 3);   // (the page already scrolls: it goes on)
@@ -235,19 +237,19 @@ const JCTL = window.JCTL = (() => {
     if (G.k === 'drawer') {
       const d = t.clientX - G.x0, w = G.w, sgn = G.which === 'nav' ? 1 : -1;
       const p = Math.max(0, Math.min(1, G.opening ? sgn * d / w : 1 + sgn * d / w)); G.p = p;
-      if (!e.lift) { G.s.push({ x: t.clientX, t: T }); if (G.s.length > 40) G.s.shift() }
+      if (!e.lift || Math.abs(t.clientX - G.s[G.s.length - 1].x) > 2) { G.s.push({ x: t.clientX, t: T }); if (G.s.length > 40) G.s.shift() }
       G.panel.style.transform = `translateX(${(G.which === 'nav' ? -1 : 1) * (1 - p) * 104}%)`;
       const sc = document.getElementById('scrim'); if (sc) sc.style.opacity = String(p);
     } else if (G.k === 'pull') { G.pull = Math.max(0, dy - 12); ringDraw(G.pull) }
   }
   function onEnd(e) {
     if (G.k === 'pull' && e && e.cancelable) e.preventDefault();   // its lift is not a tap (it took the focus from the commands)
-    const t = e && e.changedTouches && e.changedTouches[0];
+    const t = e && e.changedTouches && e.changedTouches[0], timeStamp = G.te = when(e);
     if (t && G.k === 'pull') { G.pull = Math.max(G.pull, t.clientY - G.y - 12) }
     else if (t && G.k === 'wait' && G.top && t.clientY - G.y > 12 + PULL && t.clientY - G.y > 1.6 * Math.abs(t.clientX - G.x)) { G.k = 'pull'; G.pull = t.clientY - G.y - 12; ringShow() }   // a pull whose moves came late
-    else if (t && G.k === 'drawer') { onMove({ touches: [t], lift: true }) }
-    else if (t && G.k === 'wait' && G.edge && Math.hypot(t.clientX - G.x, t.clientY - G.y) < NEAR) { if (e.cancelable) e.preventDefault(); if (now() - G.t < 500) edgeTap(t.clientX, t.clientY) }
-    if (t && G.k === 'wait' && !(G.top && t.clientY > G.y) && Math.hypot(t.clientX - G.x, t.clientY - G.y) > 40) { onMove({ touches: [t] }); if (G.k === 'drawer') { G.x0 = G.x + NEAR * Math.sign(t.clientX - G.x); onMove({ touches: [t], lift: true }) } }   // a swipe whose moves never came (a busy phone)
+    else if (t && G.k === 'drawer') { onMove({ touches: [t], lift: true, timeStamp }) }
+    else if (t && G.k === 'wait' && G.edge && Math.hypot(t.clientX - G.x, t.clientY - G.y) < NEAR) { if (e.cancelable) e.preventDefault(); if (timeStamp - G.t < 500) edgeTap(t.clientX, t.clientY) }
+    if (t && G.k === 'wait' && !(G.top && t.clientY > G.y) && Math.hypot(t.clientX - G.x, t.clientY - G.y) > 40) { onMove({ touches: [t], timeStamp }); if (G.k === 'drawer') { G.x0 = G.x + NEAR * Math.sign(t.clientX - G.x); onMove({ touches: [t], lift: true, timeStamp }) } }   // a swipe whose moves never came (a busy phone)
     if (G.k) tr('end ' + G.k + ' pull=' + Math.round(G.pull || 0) + ' p=' + (G.p || 0).toFixed(2));
     if (G.k === 'drawer' || G.k === 'pull') gEnd(false);
     else G.k = null;
@@ -258,7 +260,7 @@ const JCTL = window.JCTL = (() => {
     if (k === 'drawer') {
       // where the finger's speed would carry it decides (its last 100 ms: at the very lift it stands still, so 1.21.0 took every
       // flick for a stop): past a third of the way it opens, back by a third it closes
-      const sgn = G.which === 'nav' ? 1 : -1, to = G.p + sgn * speed(G.s) * 170 / G.w;
+      const sgn = G.which === 'nav' ? 1 : -1, to = G.p + sgn * speed(G.s, G.te) * 170 / G.w;
       const open = cancel ? !G.opening : G.opening ? to > .33 : to > .67; tr('let go p=' + G.p.toFixed(2) + ' to=' + to.toFixed(2));
       const el = G.panel; el.style.transition = ''; el.style.transform = ''; el.style.visibility = '';
       const sc = document.getElementById('scrim'); if (sc) { sc.style.transition = ''; sc.style.opacity = ''; sc.style.display = '' }
@@ -270,7 +272,7 @@ const JCTL = window.JCTL = (() => {
         if (G.which === 'nav') navShow(open); else sideShow(open);
       }
       LOG.push('swipe-' + G.which + '-' + (open ? 'open' : 'closed'));
-    } else if (k === 'pull') { const quick = now() - G.t <= 220, full = !cancel && G.pull >= PULL && !quick; ringHide(full);   // (a quick flick, to be sure of being at the top, is no pull)
+    } else if (k === 'pull') { const quick = G.te - G.t <= 220, full = !cancel && G.pull >= PULL && !quick; ringHide(full);   // (a quick flick, to be sure of being at the top, is no pull)
       if (quick && !cancel && G.edge && topHost && topHost.scrollTop > TOPH) topHost.scrollBy({ top: -.7 * topHost.clientHeight, behavior: 'smooth' });   // from the edge it goes up the page
       if (full) { LOG.push('pull'); setTimeout(() => { cmdOpen(); if (G0.sel) CMD.sel = G0.sel; CMD.kb = G0.kb; if (G0.hold) KEEP.cmd = G0.hold }, 30);
       for (const ms of [160, 360]) setTimeout(() => { const i = cmdEl && cmdEl.classList.contains('on') && cmdEl.querySelector('input'); if (i && document.activeElement !== i) { tr('refocus'); i.focus(); const h = H(); if (h.keyboard) h.keyboard() } }, ms) } }
@@ -279,7 +281,7 @@ const JCTL = window.JCTL = (() => {
     if (v && sel) for (const ms of [0, 140]) setTimeout(() => { if (v.state.doc === doc && !v.state.selection.eq(sel)) try { v.dispatch({ selection: sel }) } catch (x) { } }, ms);
   }
   // px per ms over the finger's last 100 ms; 0 if it lay still before it was lifted
-  function speed(S) { const L = S[S.length - 1]; if (S.length < 2 || now() - L.t > 90) return 0; if (S.length < 4) return (L.x - S[0].x) / Math.max(16, L.t - S[0].t); let i = S.length - 1; while (i > 0 && L.t - S[i - 1].t <= 100) i--; const a = S[i]; return L.t - a.t > 4 ? (L.x - a.x) / (L.t - a.t) : 0 }
+  function speed(S, te) { const L = S[S.length - 1]; if (S.length < 2 || te - L.t > 90) return 0; if (S.length < 4) return (L.x - S[0].x) / Math.max(16, L.t - S[0].t); let i = S.length - 1; while (i > 0 && L.t - S[i - 1].t <= 100) i--; const a = S[i]; return L.t - a.t > 4 ? (L.x - a.x) / (L.t - a.t) : 0 }
   // the calendar and the entries are drawn as the panel starts to come in (they were drawn when it was let go: it came in empty,
   // then they popped in), and not once more when it is open if nothing changed
   let FILL = null; const fillKey = () => { const v = view(), t = typeof T !== 'undefined' && T.cur; return t && v ? [t, v.state.doc, v.state.selection.main.head, new Date().toDateString()] : null };
@@ -366,6 +368,14 @@ const JCTL = window.JCTL = (() => {
   // the writing has the focus, also under a sheet or a picture (seen on the emulator)
   function hold() { const h = topHost, y = h ? h.scrollTop : 0; return () => { if (h && h === topHost && Math.abs(h.scrollTop - y) > 1) { tr('page back to ' + Math.round(y)); h.scrollTop = y } } }
   const KEEP = { set: null, cmd: null };
+  // a menu over the page: Android moves the page to the cursor at a long press with the keyboard up (seen on the emulator: the
+  // picture whose menu it was went out of sight); it stays where it was as the finger came down
+  let DOWN = null, MKEEP = null;
+  function menuKeep() {
+    const on = () => typeof menuOn === 'function' && menuOn(), o = window.menuAt; if (typeof o !== 'function') return;
+    window.menuAt = function () { MKEEP = DOWN && now() - DOWN.t < 2500 ? DOWN.f : hold(); const r = o.apply(this, arguments); MKEEP(); return r };
+    document.addEventListener('scroll', e => { if (MKEEP && e.target === topHost && on()) MKEEP() }, { passive: true, capture: true });
+  }
   function quietClose() {
     let set = true, qs = true; const w = (n, f) => { const o = window[n]; if (typeof o === 'function') window[n] = f(o) };
     const still = (up, fn) => { if (up || typeof window.tabFocus !== 'function') return fn(); if (KEEP.set) KEEP.set(); const f = window.tabFocus; window.tabFocus = () => { if (document.activeElement && document.activeElement !== B) document.activeElement.blur() }; try { return fn() } finally { window.tabFocus = f } };
@@ -518,18 +528,18 @@ const JCTL = window.JCTL = (() => {
   function sheetDrag(el, close, own) {
     const box = own || el.querySelector('.jshb'); let t = null;
     const shut = () => { if (!own) return close(); box.style.transition = 'transform .2s cubic-bezier(.32,.72,0,1)'; box.style.transform = 'translateY(103%)'; setTimeout(() => { close(); box.style.transition = ''; box.style.transform = '' }, 190) };
-    box.addEventListener('touchstart', e => { const p = e.touches[0]; t = e.touches.length === 1 && box.scrollTop <= 0 && !(e.target.matches && e.target.matches('input[type=range]')) ? { x: p.clientX, y: p.clientY, ly: p.clientY, lt: now(), t0: now(), v: 0, on: false } : null }, { passive: true });
+    box.addEventListener('touchstart', e => { const p = e.touches[0]; t = e.touches.length === 1 && box.scrollTop <= 0 && !(e.target.matches && e.target.matches('input[type=range]')) ? { x: p.clientX, y: p.clientY, ly: p.clientY, lt: when(e), t0: when(e), v: 0, on: false } : null }, { passive: true });
     box.addEventListener('touchmove', e => {
-      const p = e.touches[0]; if (!t || !p) return; const dx = p.clientX - t.x, dy = p.clientY - t.y, T = now();
+      const p = e.touches[0]; if (!t || !p) return; const dx = p.clientX - t.x, dy = p.clientY - t.y, T = when(e);
       if (!t.on) { if (Math.hypot(dx, dy) < 9) return; if (dy <= 0 || dy < 1.2 * Math.abs(dx)) { t = null; return } t.on = true; t.y0 = p.clientY; el.classList.add('drag'); if (own) { box.style.animation = 'none'; box.style.transition = '' } }
       if (T - t.lt > 5) { t.v = .5 * t.v + .5 * (p.clientY - t.ly) / (T - t.lt); t.lt = T; t.ly = p.clientY }
       box.style.transform = `translateY(${Math.max(0, p.clientY - t.y0)}px)`;
     }, { passive: true });
     // p: where the finger was lifted (on a busy phone the moves come late, all at once or not at all)
-    const end = (cancel, p) => { const x = t; t = null; if (!x) return; const dx = p ? p.clientX - x.x : 0, dy = p ? p.clientY - x.y : 0, flung = dy > 60 && dy > 1.2 * Math.abs(dx) && dy / Math.max(1, now() - x.t0) > .45;
+    const end = (cancel, p, e) => { const x = t; t = null; if (!x) return; const dx = p ? p.clientX - x.x : 0, dy = p ? p.clientY - x.y : 0, flung = dy > 60 && dy > 1.2 * Math.abs(dx) && dy / Math.max(1, when(e) - x.t0) > .45;
       if (!x.on && !flung) return; el.classList.remove('drag'); SHEETAT = now(); const go = !cancel && (dy > box.offsetHeight * .33 || x.v > .45 || flung);
       if (own && go) return shut(); if (own) { box.style.transition = 'transform .2s'; setTimeout(() => { box.style.transition = '' }, 220) } box.style.transform = ''; if (go) close() };
-    box.addEventListener('touchend', e => end(false, e.changedTouches && e.changedTouches[0]), { passive: true }); box.addEventListener('touchcancel', () => end(true), { passive: true });
+    box.addEventListener('touchend', e => end(false, e.changedTouches && e.changedTouches[0], e), { passive: true }); box.addEventListener('touchcancel', e => end(true, null, e), { passive: true });
     box.addEventListener('click', e => { if (now() - SHEETAT < 350) { e.stopImmediatePropagation(); e.preventDefault() } }, true);   // the drag's lift is not a tap
   }
   let SHEETAT = -1e9;
@@ -702,7 +712,7 @@ body.phone.k-canvas #tabs .tr,body.phone.k-image #tabs .tr{visibility:hidden}
 body.phone #tabs .tb{width:48px;height:48px;margin:0;align-self:center;border-radius:10px}body.phone #tabs .tb svg{width:23px;height:23px}
 body.phone #col,body.phone .pane{touch-action:pan-y;overscroll-behavior-y:none}
 body.phone .ed .jmgs{touch-action:pan-x pan-y}
-body.phone.jswipe #nav,body.phone.jswipe #side{will-change:transform}
+body.phone.jswipe #nav,body.phone.jswipe #side{will-change:transform}body.phone.jswipe #scrim{will-change:opacity}
 #jedge{position:absolute;top:0;left:0;right:0;height:40px;z-index:3;display:none;touch-action:none}body.phone.jtop.k-journal:not(.jpad) #jedge,body.phone.jtop.k-note:not(.jpad) #jedge{display:block}
 body.phone #menu{border-top:1px solid var(--edge)}body.phone #qs .box{box-shadow:0 0 0 1px var(--edge)}body.phone #zm,body.phone #cvmenu{box-shadow:0 0 0 1px var(--edge)}
 body.phone #jgo{background:#000b;box-shadow:0 0 0 1px #ffffff24}
@@ -768,19 +778,19 @@ body.phone.jpad.k-journal #jpad,body.phone.jpad.k-note #jpad{display:grid}
     if (!(typeof PHONE !== 'undefined' && PHONE) || init.done) return; init.done = true;
     const st = document.createElement('style'); st.id = 'jctl-css'; st.textContent = CSS; document.head.append(st);
     barBuild();
-    const tl = document.querySelector('#tabs .tl'), tr = document.querySelector('#tabs .tr');
-    if (tl) tl.innerHTML = ico('panel-left'); if (tr) tr.innerHTML = ico('calendar');
+    const tl = document.querySelector('#tabs .tl'), tc = document.querySelector('#tabs .tr');   // (not `tr`: that is the gestures' log, called below)
+    if (tl) tl.innerHTML = ico('panel-left'); if (tc) tc.innerHTML = ico('calendar');
     addEventListener('resize', onResize); if (window.visualViewport) visualViewport.addEventListener('resize', onResize); requestAnimationFrame(onResize);   // 1.17.0: measured with the first frame, not during the opening
     document.addEventListener('touchstart', onStart, { passive: true, capture: true });
     document.addEventListener('touchmove', onMove, { passive: true, capture: true });
     document.addEventListener('touchend', onEnd, { passive: false, capture: true });
     document.addEventListener('contextmenu', () => { if (G.k === 'wait') { tr('held'); G.k = 'done' } }, true);   // the finger lay on a word: it selects now
-    edgeMake(); { const m = document.getElementById('menu'), st = document.getElementById('set'), sb = st && st.querySelector('.box'); if (m) sheetDrag(m, menuOff, m); if (sb) sheetDrag(st, setClose, sb) }
-    document.addEventListener('touchcancel', () => { tr('cancel ' + G.k); if (G.k === 'drawer') gEnd(true); else if (G.k === 'pull') gEnd(false); G.k = null }, { passive: true, capture: true });
-    panelsWatch(); setHook(); backHook(); quietClose();
+    edgeMake(); { const m = document.getElementById('menu'), st = document.getElementById('set'), sb = st && st.querySelector('.box'); if (m) sheetDrag(m, menuOff, m); if (sb) sheetDrag(st, () => setClose(), sb) }
+    document.addEventListener('touchcancel', e => { tr('cancel ' + G.k); G.te = when(e); if (G.k === 'drawer') gEnd(true); else if (G.k === 'pull') gEnd(false); G.k = null }, { passive: true, capture: true });
+    panelsWatch(); setHook(); backHook(); quietClose(); menuKeep();
     // the top bar goes with the page in view
     const ta = window.tabAct; window.tabAct = function () { const r = ta.apply(this, arguments); try { topPlace() } catch (x) { console.warn('top bar', x) } return r }; topPlace();
-    for (const ev of ['touchstart', 'touchend', 'touchcancel']) document.addEventListener(ev, e => { fingers = e.touches.length; topTch = now(); if (!fingers && topY > 0 && topY < TOPH) { clearTimeout(topT); topT = setTimeout(topSettle, 130) } }, { passive: true, capture: true });
+    for (const ev of ['touchstart', 'touchend', 'touchcancel']) document.addEventListener(ev, e => { fingers = e.touches.length; topTch = now(); if (e.type === 'touchstart' && fingers === 1) DOWN = { t: topTch, f: hold() }; if (!fingers && topY > 0 && topY < TOPH) { clearTimeout(topT); topT = setTimeout(topSettle, 130) } }, { passive: true, capture: true });
     // leaving the journal or a note for a page with no writing: the pad closes
     new MutationObserver(() => { if (PAD.on && !writing()) padClose(false) }).observe(B, { attributes: true, attributeFilter: ['class'] });
   }
