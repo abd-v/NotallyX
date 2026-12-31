@@ -267,7 +267,8 @@ const JMED = window.JMED = (() => {
   // the phone: a long press (a finger held still) on el is its menu
   function longPress(el, ok, fn) {
     let lt = 0, lx = 0, ly = 0;
-    el.addEventListener('touchstart', e => { if (e.touches.length > 1 || !ok(e)) { clearTimeout(lt); return } lx = e.touches[0].clientX; ly = e.touches[0].clientY; clearTimeout(lt); lt = setTimeout(() => fn(lx, ly), 480) }, { passive: true });
+    // (_lp: the tap that ends a long press opens nothing. Where no such tap comes, on a phone, it must not eat the next one)
+    el.addEventListener('touchstart', e => { el._lp = false; if (e.touches.length > 1 || !ok(e)) { clearTimeout(lt); return } lx = e.touches[0].clientX; ly = e.touches[0].clientY; clearTimeout(lt); lt = setTimeout(() => { if (PHONE && document.activeElement && document.activeElement.closest && document.activeElement.closest('.cm-content')) document.activeElement.blur(); fn(lx, ly) }, 480) }, { passive: true });
     el.addEventListener('touchmove', e => { if (Math.hypot(e.touches[0].clientX - lx, e.touches[0].clientY - ly) > 10) clearTimeout(lt) }, { passive: true });
     el.addEventListener('touchend', () => clearTimeout(lt), { passive: true });
     el.addEventListener('touchcancel', () => clearTimeout(lt), { passive: true });

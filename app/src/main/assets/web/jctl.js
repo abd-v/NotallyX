@@ -132,10 +132,14 @@ const JCTL = window.JCTL = (() => {
       else if (tt.k === 'row' && tt.inRow) { row.scrollLeft = tt.sl - dx; if (T > tt.lt) { tt.v = .6 * tt.v + .4 * (t.clientX - tt.lx) / (T - tt.lt); tt.lx = t.clientX; tt.lt = T } }
       tt.ex = t.clientX; tt.ey = t.clientY;
     }, { passive: true });
-    kb.addEventListener('touchend', () => {
+    kb.addEventListener('touchend', e => {
       const t = tt; tt = null; if (!t) return; TOUCHED = now();
+      const c = e.changedTouches && e.changedTouches[0];                   // a quick swipe whose moves never came (a busy phone): where it was lifted says it
+      if (c && !t.moved) { const dx = c.clientX - t.x, dy = c.clientY - t.y;
+        if (Math.hypot(dx, dy) > 22) { t.moved = true; t.ex = c.clientX; t.ey = c.clientY; t.k = Math.abs(dy) > 1.2 * Math.abs(dx) ? (dy < 0 ? 'up' : 'down') : kb.classList.contains('kbfew') ? 'tabs' : 'row' } }
       if (t.moved) {
         if (t.k === 'sheet') { if (t.d) t.d.end() }
+        else if (t.k === 'up') moreOpen();
         else if (t.k === 'down') { if (t.ey - t.y > 22) { tr('bar down'); if (PAD.on) padClose(false); else if (kbUp()) kbHide() } }
         else if (t.k === 'tabs') { const d = t.ex - t.x; if (Math.abs(d) > 46) tabStep(d < 0 ? 1 : -1) }
         else if (t.inRow && Math.abs(t.v) > .15 && now() - t.lt < 80) { let v = -t.v * 16, last = now(); const step = T => { const d = Math.min(40, T - last); last = T; row.scrollLeft += v * d / 16; v *= Math.pow(.94, d / 16); glide = Math.abs(v) > .4 ? requestAnimationFrame(step) : 0 }; glide = requestAnimationFrame(step) }
@@ -193,6 +197,9 @@ const JCTL = window.JCTL = (() => {
     Object.assign(G, { k: 'wait', noX, x: t.clientX, y: t.clientY, t: now(), lx: t.clientX, lt: now(), vx: 0, open, top,
       v, sel: v && v.state.selection, doc: v && v.state.doc, panel: null, w: 0, p: 0, pull: 0, kb: kbUp(), hold: top ? hold() : null });
   }
+  // the keyboard is down: the writing lets go of the focus as a pull or a panel's swipe begins, since the swipe's lift would
+  // otherwise bring the keyboard up and the page to the cursor (seen on the emulator)
+  function letGo() { if (!G.kb && !PAD.on && G.v && G.v.hasFocus) try { G.v.contentDOM.blur() } catch (x) { } }
   function onMove(e) {
     if (!G.k || G.k === 'done') return; const t = e.touches[0]; if (!t) return;
     const dx = t.clientX - G.x, dy = t.clientY - G.y, T = now();
@@ -204,9 +211,9 @@ const JCTL = window.JCTL = (() => {
         if (!which) { G.k = 'done'; return }
         const el = document.getElementById(which); if (!el) { G.k = 'done'; return }
         Object.assign(G, { k: 'drawer', which, opening, panel: el, w: el.offsetWidth || 320, x0: G.x + (dx > 0 ? 12 : -12) }); tr('drawer ' + which + (opening ? ' open' : ' close'));   // from where the finger began
-        el.style.transition = 'none'; el.style.visibility = 'visible'; B.classList.add('jswipe');
+        el.style.transition = 'none'; el.style.visibility = 'visible'; B.classList.add('jswipe'); letGo();
         const sc = document.getElementById('scrim'); if (sc) { sc.style.transition = 'none'; sc.style.display = 'block' }
-      } else if (G.top && dy > 12 && dy > 1.6 * Math.abs(dx)) { G.k = 'pull'; ringShow(); tr('pull') }
+      } else if (G.top && dy > 12 && dy > 1.6 * Math.abs(dx)) { G.k = 'pull'; letGo(); ringShow(); tr('pull') }
       else if (Math.abs(dy) > 14 || Math.abs(dx) > 16 || T - G.t > 450) { tr('done dx=' + Math.round(dx) + ' dy=' + Math.round(dy) + ' dt=' + Math.round(T - G.t)); G.k = 'done'; return }
     }
     if (G.k === 'drawer') {
