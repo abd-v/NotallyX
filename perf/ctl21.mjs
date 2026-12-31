@@ -33,10 +33,10 @@ const swipe = async (x1, y1, x2, y2, ms = 250, w = 1500) => { adb(`shell input s
 const at = s => ev(`const b=[...document.querySelectorAll(${JSON.stringify(s)})].find(e=>e.offsetWidth);if(!b)return null;const r=b.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,l:r.left,t:r.top,w:r.width,h:r.height}`);
 const tapOn = async (s, w) => { const r = await at(s); if (r) await tap(r.x, r.y, w); return r };
 const kbShow = async () => { await ev('J.view.focus();J.host.keyboard();return 1'); await sleep(1800); return (await S()).ih };
-const full = Math.max(st.ih, await ev('return screen.height') > 0 ? st.ih : 0); let H = 0;
+let H = await ev('return Math.round(screen.height)') - 72;   // (set again when the keyboard goes)
 // 1. the keyboard: up; a swipe down on the bar puts it away and it stays away; a tool then leaves it down; a tap in the text brings it back
 let up = await kbShow(); await sleep(500); let k = await at('#kb'); shot('keyboard-up');
-await swipe(k.x, k.t + 14, k.x, k.t + 74, 200, 2200); st = await S(); H = st.ih; ok(H > up + 100 && st.focus, 'a swipe down on the bar hides the keyboard', { up, down: H, focus: st.focus }); shot('keyboard-down');
+await swipe(k.x, k.t + 14, k.x, k.t + 74, 200, 2200); st = await S(); if (st.ih > up + 100) H = st.ih; ok(st.ih > up + 100 && st.focus, 'a swipe down on the bar hides the keyboard', { up, down: st.ih, focus: st.focus, H }); shot('keyboard-down');
 await tapOn('#kb [data-k=redo]', 1500); st = await S(); ok(st.ih > up + 100, 'a tool leaves it down', { ih: st.ih });
 await kbShow(); st = await S(); ok(st.ih < H - 100, 'shown again', { ih: st.ih }); up = st.ih;
 // 2. the sheet with the finger: followed while it moves, open at the lift, the keyboard as it was
@@ -59,6 +59,10 @@ if (st.top > 0) await ev(`document.getElementById('col').scrollTop=0;return 1`);
 await swipe(200, 200, 200, 700, 130, 900); ok(!await ev(`return !!document.querySelector('#jcmd.on')`), 'a quick flick at the top: no commands');
 await ev('__sl.length=0;return 1'); await swipe(200, 200, 200, 470, 700, 1700); ok(await ev(`return !!document.querySelector('#jcmd.on')`), 'pulled down at the top: the commands'); shot('commands'); for (let i = 0; i < 3 && await ev(`return !!document.querySelector('#jcmd.on')`); i++) { adb('shell input keyevent 4'); await sleep(900) }
 st = await S(); ok(st.top === 0 && st.ih === H, 'the commands closed: still at the top, no keyboard', { top: st.top, ih: st.ih }); await moved('commands');
+// a swipe too short to open a panel, the cursor in the writing: nothing moves, no keyboard
+{ const c = await ev(`const v=J.view,p=v.posAtCoords({x:60,y:200});v.dispatch({selection:{anchor:v.state.doc.length>3000?3000:p}});v.focus();return 1`); await sleep(900); await ev('J.host.keyboardHide();return 1'); await sleep(1500); await ev(`document.getElementById('col').scrollTop=0;return 1`); await sleep(400);
+  await swipe(120, 420, 190, 420, 400, 1800); st = await S(); ok(!st.nav && st.top === 0 && st.ih === H, 'a panel swipe given up: the page and the keyboard as they were', { nav: st.nav, top: st.top, ih: st.ih });
+  await swipe(200, 200, 200, 270, 500, 1800); st = await S(); ok(st.top === 0 && st.ih === H, 'a pull given up: the same', { top: st.top, ih: st.ih }) }
 // 5. the panels by swipes, Settings
 await ev('J.host.keyboardHide();return 1'); await sleep(1200); await swipe(70, 420, 340, 420, 250, 1500); st = await S(); ok(st.nav, 'a swipe right: the files'); shot('files'); await swipe(300, 420, 40, 420, 250, 1500); st = await S(); ok(!st.nav, 'and back');
 await swipe(340, 420, 70, 420, 250, 1500); st = await S(); ok(st.side, 'a swipe left: calendar and entries'); shot('entries'); await swipe(90, 420, 380, 420, 250, 1500); st = await S(); ok(!st.side, 'and back');
