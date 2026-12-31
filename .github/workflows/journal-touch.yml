@@ -5,7 +5,7 @@ name: Journal touch (emulator)
 on:
   push:
     branches: [journal-perf]
-    paths: ['perf/touch.mjs', 'perf/touch.sh', 'perf/refs-touch.txt', '.github/workflows/journal-touch.yml']
+    paths: ['perf/touch.mjs', 'perf/ctl21.mjs', 'perf/touch.sh', 'perf/refs-touch.txt', '.github/workflows/journal-touch.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,7 +29,7 @@ jobs:
             i=$((i+1)); git clone -q --no-checkout "https://github.com/${{ github.repository }}" b$i && (cd b$i && git checkout -q "$r")
             python3 perf-branch/perf/prepare.py b$i
             (cd b$i && chmod +x gradlew && ./gradlew --no-daemon -q assembleRelease)
-            cp b$i/app/build/outputs/apk/release/*.apk b$i.apk; echo "$r" > b$i.ref
+            cp b$i/app/build/outputs/apk/release/*.apk b$i.apk; echo "$r" > b$i.ref; if grep -q moreDrag b$i/app/src/main/assets/web/jctl.js; then echo 1 > b$i.new; fi
           done
           ls -la *.apk
       - name: A made-up journal
