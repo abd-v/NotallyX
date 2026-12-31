@@ -1,0 +1,42 @@
+{"ok":true,"check":"opens with the top bar away","head":2460,"line":"Shop family week coffee plan notes lines squats wr","focus":true,"ih":530,"top":1408,"tabs":-1360,"len":871514,"more":false,"col":false,"view":false,"menu":false,"nav":false,"side":false,"kind":"journal","toast":""}
+{"check":"calibration","dpr":2.625,"off":{"x":-0.00002288818359375,"y":127.99997901916504},"sawTap":true}
+{"ok":true,"check":"a swipe down on the bar hides the keyboard","up":530,"down":842,"focus":true,"H":842}
+{"ok":true,"check":"a tool leaves it down","ih":842}
+{"ok":true,"check":"shown again","ih":530}
+{"ok":true,"check":"a swipe up on the bar draws up the sheet","a":365,"b":228,"ih":530,"up":530}
+{"ok":true,"check":"Bold from the sheet: done, the sheet gone, the keyboard still up","len":4,"ih":530,"focus":true}
+{"ok":true,"check":"Undo","len":0}
+{"ok":true,"check":"a quick swipe opens it too"}
+{"ok":true,"check":"pulled down it goes, the keyboard as it was","ih":530}
+{"ok":true,"check":"Colour opens its sheet","ih":530}
+{"ok":true,"check":"Teal: the cursor is in it, the keyboard still up","focus":true,"ih":530}
+{"ok":true,"check":"typed in the new section","s":"### {t} Teal\nmadeupteal"}
+{"ok":true,"check":"the section's own menu","menu":true}
+{"ok":true,"check":"the colour taken off, the writing kept"}
+{"ok":true,"check":"fully up: the top bar","top":0,"tabs":48}
+{"ok":true,"check":"a little down: gone","top":81,"tabs":-33}
+{"ok":true,"check":"up again: there","top":0}
+{"ok":true,"check":"⋯ opens the sheet, no keyboard","ih":842}
+{"ok":true,"check":"Back closes it"}
+{"ok":true,"check":"a quick flick at the top: no commands"}
+{"ok":true,"check":"pulled down at the top: the commands"}
+{"ok":true,"check":"the commands closed: still at the top, no keyboard","top":0,"ih":842}
+{"check":"what moved the page: commands","log":["59386 focusin ","61763 resize 530","62818 resize 842","64304 focusout "]}
+{"ok":true,"check":"a panel swipe given up: the page and the keyboard as they were","nav":false,"top":0,"ih":842}
+{"ok":true,"check":"a pull given up: the same","top":0,"ih":842}
+{"check":"group: left 200 px, 250 ms","a":[0,51,70,140,136,16,0],"end":0,"nav":false,"side":false,"tr":["84810 pull","85387 end pull pull=58 p=0.00","90781 start 300,386 IMG noX"]}
+{"check":"group: left 200 px, 100 ms","a":[0,110,148,171,245,367,376],"end":376,"nav":false,"side":false,"tr":["85387 end pull pull=58 p=0.00","90781 start 300,386 IMG noX","94244 start 300,386 IMG noX"]}
+{"check":"group: left 290 px, 600 ms","a":[0,15,29,48,105,152,197,237,376],"end":376,"nav":false,"side":false,"tr":["90781 start 300,386 IMG noX","94244 start 300,386 IMG noX","97543 start 340,386 IMG noX"]}
+{"check":"group: right 200 px, 250 ms","a":[376,336,320,305,216,222,376],"end":376,"nav":false,"side":false,"tr":["94244 start 300,386 IMG noX","97543 start 340,386 IMG noX","101343 start 100,386 IMG noX"]}
+{"check":"group: right 290 px, 600 ms","a":[376,354,345,336,278,240,186,10,0],"end":0,"nav":false,"side":false,"tr":["97543 start 340,386 IMG noX","101343 start 100,386 IMG noX","104807 start 50,386 IMG noX"]}
+file:///home/runner/work/NotallyX/NotallyX/perf-branch/perf/ctl21.mjs:73
+  await el(9999); await sleep(500); await log('right, a finger', async () => { me('DOWN', 90, y); for (let i = 1; i <= 9; i++) me('MOVE', 90 + 25 * i, y + i); me('UP', 315, y + 9) });  await ev(`document.querySelector('.jmg .jmgs').scrollLeft=0;document.querySelector('#col').scrollTop=0;return 1`); await sleep(900) }
+                                                                               ^
+
+ReferenceError: Cannot access 'me' before initialization
+    at file:///home/runner/work/NotallyX/NotallyX/perf-branch/perf/ctl21.mjs:73:80
+    at log (file:///home/runner/work/NotallyX/NotallyX/perf-branch/perf/ctl21.mjs:69:244)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///home/runner/work/NotallyX/NotallyX/perf-branch/perf/ctl21.mjs:73:37
+
+Node.js v24.24.0
