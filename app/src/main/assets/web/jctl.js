@@ -228,7 +228,7 @@ const JCTL = window.JCTL = (() => {
         else if (!G.open && dx > 0) which = 'nav'; else if (!G.open && dx < 0 && sideAllowed()) which = 'side';
         const el = which && document.getElementById(which); if (!el) { G.k = 'done'; return }
         if (which === 'side' && opening) { if (!fillNear()) sideFill(); if (typeof SREST !== 'undefined') clearTimeout(SREST.t) }   // it comes in with what is in it (the older months once it is in)
-        Object.assign(G, { k: 'drawer', which, opening, panel: el, w: el.offsetWidth || 320, x0: t.clientX, p: opening ? 0 : 1 }); tr('drawer ' + which + (opening ? ' open' : ' close'));
+        Object.assign(G, { k: 'drawer', which, opening, panel: el, w: el.offsetWidth || 320, x0: G.x + NEAR * Math.sign(dx), p: opening ? 0 : 1 }); tr('drawer ' + which + (opening ? ' open' : ' close'));
         el.style.transition = 'none'; el.style.visibility = 'visible'; B.classList.add('jswipe'); letGo();
         const sc = document.getElementById('scrim'); if (sc) { sc.style.transition = 'none'; sc.style.display = 'block' }
       } else if (!x && G.top && dy > 0) { G.k = 'pull'; letGo(); ringShow(); tr('pull') }
@@ -249,7 +249,7 @@ const JCTL = window.JCTL = (() => {
     else if (t && G.k === 'wait' && G.top && t.clientY - G.y > 12 + PULL && t.clientY - G.y > 1.6 * Math.abs(t.clientX - G.x)) { G.k = 'pull'; G.pull = t.clientY - G.y - 12; ringShow() }   // a pull whose moves came late
     else if (t && G.k === 'drawer') { onMove({ touches: [t], lift: true, timeStamp }) }
     else if (t && G.k === 'wait' && G.edge && Math.hypot(t.clientX - G.x, t.clientY - G.y) < NEAR) { if (e.cancelable) e.preventDefault(); if (timeStamp - G.t < 500) edgeTap(t.clientX, t.clientY) }
-    if (t && G.k === 'wait' && !(G.top && t.clientY > G.y) && Math.hypot(t.clientX - G.x, t.clientY - G.y) > 40) { onMove({ touches: [t], timeStamp }); if (G.k === 'drawer') { G.x0 = G.x + NEAR * Math.sign(t.clientX - G.x); onMove({ touches: [t], lift: true, timeStamp }) } }   // a swipe whose moves never came (a busy phone)
+    if (t && G.k === 'wait' && !(G.top && t.clientY > G.y) && Math.hypot(t.clientX - G.x, t.clientY - G.y) > 40) { onMove({ touches: [t], timeStamp }); }   // a swipe whose moves never came (a busy phone)
     if (G.k) tr('end ' + G.k + ' pull=' + Math.round(G.pull || 0) + ' p=' + (G.p || 0).toFixed(2));
     if (G.k === 'drawer' || G.k === 'pull') gEnd(false);
     else G.k = null;
