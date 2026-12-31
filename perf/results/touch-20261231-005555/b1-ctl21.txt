@@ -1,0 +1,45 @@
+{"ok":true,"check":"opens with the top bar away","head":2460,"line":"Shop family week coffee plan notes lines squats wr","focus":true,"ih":530,"top":1408,"tabs":-1360,"len":871514,"more":false,"col":false,"view":false,"menu":false,"nav":false,"side":false,"kind":"journal","toast":""}
+{"check":"calibration","dpr":2.625,"off":{"x":-0.00002288818359375,"y":127.99997901916504},"sawTap":true}
+{"ok":false,"check":"a swipe down on the bar hides the keyboard","up":530,"down":530,"focus":true}
+{"ok":false,"check":"a tool leaves it down","ih":530}
+{"ok":false,"check":"shown again","ih":530}
+{"ok":true,"check":"a swipe up on the bar draws up the sheet","a":365,"b":228,"ih":530,"up":530}
+{"ok":true,"check":"Bold from the sheet: done, the sheet gone, the keyboard still up","len":4,"ih":530,"focus":true}
+{"ok":true,"check":"Undo","len":0}
+{"ok":true,"check":"a quick swipe opens it too"}
+{"ok":true,"check":"pulled down it goes, the keyboard as it was","ih":530}
+{"ok":true,"check":"Colour opens its sheet","ih":530}
+{"ok":true,"check":"Teal: the cursor is in it, the keyboard still up","focus":true,"ih":530}
+{"ok":true,"check":"typed in the new section","s":"### {t} Teal\nmadeupteal"}
+{"ok":true,"check":"the section's own menu","menu":true}
+{"ok":true,"check":"the colour taken off, the writing kept"}
+{"ok":true,"check":"fully up: the top bar","top":0,"tabs":48}
+{"ok":true,"check":"a little down: gone","top":82,"tabs":-34}
+{"ok":true,"check":"up again: there","top":0}
+{"ok":false,"check":"⋯ opens the sheet, no keyboard","ih":842}
+{"ok":true,"check":"Back closes it"}
+{"ok":true,"check":"a quick flick at the top: no commands"}
+{"ok":false,"check":"pulled down at the top: the commands"}
+{"ok":false,"check":"the commands closed: still at the top, no keyboard","top":1136,"ih":530}
+{"check":"what moved the page: commands","log":["54387 scroll 1340","54442 scroll 1306","54572 scroll 1286","54637 scroll 1245","54752 scroll 1211","54932 scroll 1136"]}
+{"ok":true,"check":"a swipe right: the files"}
+{"ok":true,"check":"and back"}
+{"ok":true,"check":"a swipe left: calendar and entries"}
+{"ok":true,"check":"and back"}
+{"ok":false,"check":"Settings closed: the page where it was, no keyboard","ih":842,"top":1304,"t0":1304}
+{"ok":false,"check":"the search closed: the same","ih":842,"top":1304}
+{"ok":true,"check":"a tap: large"}
+{"ok":true,"check":"its ⋯"}
+{"ok":true,"check":"Back: the menu first"}
+{"ok":true,"check":"then the view, the page where it was","view":false,"top":376,"p0":376}
+{"check":"what moved the page: large picture","log":[]}
+{"ok":true,"check":"a long press: its menu, there after the lift","menu":true,"view":false}
+{"check":"keyboard for 6b","ih":530,"focus":true}
+{"ok":false,"check":"keyboard up: a tap: large"}
+{"ok":false,"check":"and closed: the page where it was","view":false,"top":48,"p0":506,"ih":842}
+{"check":"what moved the page: large picture, keyboard up","log":["96423 scroll 48","98549 resize 842"]}
+{"ok":true,"check":"a swipe left on the bar: the note","kind":"note"}
+{"ok":true,"check":"a swipe right: the journal","kind":"journal","top":48}
+{"check":"frames","blur":{"n":63,"med":17,"p95":76},"noBlur":{"n":65,"med":17,"p95":69}}
+{"check":"page errors","e":[]}
+{"check":"total","good":27,"bad":10}
