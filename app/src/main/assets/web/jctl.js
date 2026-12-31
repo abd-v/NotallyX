@@ -191,7 +191,7 @@ const JCTL = window.JCTL = (() => {
     tr('start ' + Math.round(t.clientX) + ',' + Math.round(t.clientY) + ' ' + (tg.className && tg.className.baseVal == null ? String(tg.className).slice(0, 24) : tg.tagName) + (noX ? ' noX' : '') + (top ? ' top' : '') + (open ? ' open=' + open : ''));
     if (noX && !top) { G.k = null; return }
     Object.assign(G, { k: 'wait', noX, x: t.clientX, y: t.clientY, t: now(), lx: t.clientX, lt: now(), vx: 0, open, top,
-      v, sel: v && v.state.selection, doc: v && v.state.doc, panel: null, w: 0, p: 0, pull: 0, kb: kbUp() });
+      v, sel: v && v.state.selection, doc: v && v.state.doc, panel: null, w: 0, p: 0, pull: 0, kb: kbUp(), hold: top ? hold() : null });
   }
   function onMove(e) {
     if (!G.k || G.k === 'done') return; const t = e.touches[0]; if (!t) return;
@@ -229,7 +229,7 @@ const JCTL = window.JCTL = (() => {
   }
   const TR = []; function tr(s) { TR.push(Math.round(now()) + ' ' + s); if (TR.length > 40) TR.shift() }   // the last gestures (read by the tests)
   function gEnd(cancel) {
-    const k = G.k; G.k = null; const G0 = { sel: G.sel };
+    const k = G.k; G.k = null; const G0 = { sel: G.sel, kb: G.kb, hold: G.hold };
     if (k === 'drawer') {
       const sgn = G.which === 'nav' ? 1 : -1, fling = sgn * G.vx;                  // px per ms, towards opening
       const open = !cancel && (G.opening ? (G.p > 0.4 || (fling > 0.3 && G.p > 0.08)) : !(G.p < 0.6 || fling < -0.3));
@@ -243,7 +243,8 @@ const JCTL = window.JCTL = (() => {
         if (G.which === 'nav') navShow(open); else sideShow(open);
       }
       LOG.push('swipe-' + G.which + '-' + (open ? 'open' : 'closed'));
-    } else if (k === 'pull') { const full = !cancel && G.pull >= PULL; ringHide(full); if (full) { LOG.push('pull'); setTimeout(() => { cmdOpen(); if (G0.sel) CMD.sel = G0.sel }, 30);
+    } else if (k === 'pull') { const full = !cancel && G.pull >= PULL && now() - G.t > 220; ringHide(full);   // (a quick flick, to be sure of being at the top, is no pull)
+      if (full) { LOG.push('pull'); setTimeout(() => { cmdOpen(); if (G0.sel) CMD.sel = G0.sel; CMD.kb = G0.kb; if (G0.hold) KEEP.cmd = G0.hold }, 30);
       for (const ms of [160, 360]) setTimeout(() => { const i = cmdEl && cmdEl.classList.contains('on') && cmdEl.querySelector('input'); if (i && document.activeElement !== i) { tr('refocus'); i.focus(); const h = H(); if (h.keyboard) h.keyboard() } }, ms) } }
     // a swipe is not a tap: if it moved the cursor (the emulator showed it lands where the finger lifts), it goes back
     const v = G.v, sel = G.sel, doc = G.doc;
@@ -317,16 +318,20 @@ const JCTL = window.JCTL = (() => {
   }
   // Settings, the search box and the commands closed again: the page is where it was, and the keyboard is up only if it was up
   // before they opened (they gave the writing the focus, which brought the keyboard up and moved the page to the cursor)
+  // where the page is, to put it back there: Android moves it to the cursor by itself when a tap or the keyboard comes while
+  // the writing has the focus, also under a sheet or a picture (seen on the emulator)
+  function hold() { const h = topHost, y = h ? h.scrollTop : 0; return () => { if (h && h === topHost && Math.abs(h.scrollTop - y) > 1) { tr('page back to ' + Math.round(y)); h.scrollTop = y } } }
+  const KEEP = { set: null, cmd: null };
   function quietClose() {
     let set = true, qs = true; const w = (n, f) => { const o = window[n]; if (typeof o === 'function') window[n] = f(o) };
-    const still = (up, fn) => { if (up || typeof window.tabFocus !== 'function') return fn(); const f = window.tabFocus; window.tabFocus = () => { if (document.activeElement && document.activeElement !== B) document.activeElement.blur() }; try { return fn() } finally { window.tabFocus = f } };
-    w('setOpen', o => function () { if (!document.querySelector('#set.on')) set = kbUp(); return o.apply(this, arguments) });
+    const still = (up, fn) => { if (up || typeof window.tabFocus !== 'function') return fn(); if (KEEP.set) KEEP.set(); const f = window.tabFocus; window.tabFocus = () => { if (document.activeElement && document.activeElement !== B) document.activeElement.blur() }; try { return fn() } finally { window.tabFocus = f } };
+    w('setOpen', o => function () { if (!document.querySelector('#set.on')) { set = kbUp(); KEEP.set = hold() } return o.apply(this, arguments) });
     w('setClose', o => function () { return still(set, () => o.apply(this, arguments)) });
-    w('qsOpen', o => function () { if (!document.querySelector('#qs.on')) qs = kbUp(); return o.apply(this, arguments) });
+    w('qsOpen', o => function () { if (!document.querySelector('#qs.on')) { qs = kbUp(); KEEP.set = hold() } return o.apply(this, arguments) });
     w('qsClose', o => function () { return still(qs, () => o.apply(this, arguments)) });
   }
   function cmdOpen() {
-    if (!cmdEl) cmdMake(); if (!cmdEl.classList.contains('on')) CMD.kb = kbUp(); if (typeof menuOff === 'function') menuOff();
+    if (!cmdEl) cmdMake(); if (!cmdEl.classList.contains('on')) { CMD.kb = kbUp(); KEEP.cmd = hold() } if (typeof menuOff === 'function') menuOff();
     CMD.v = view(); CMD.at = now(); CMD.sel = CMD.v && CMD.v.state.selection; cmdEl.classList.add('on'); const inp = cmdEl.querySelector('input'); inp.value = ''; cmdSel = 0; cmdDraw(); inp.focus(); LOG.push('cmd-open');
     const h = H(); if (h.keyboard) setTimeout(() => { if (document.activeElement === inp) h.keyboard() }, 60);   // the phone's keyboard for it, also when opened by a pull
   }
@@ -338,7 +343,7 @@ const JCTL = window.JCTL = (() => {
     tr('focus back to the commands'); const i = cmdEl.querySelector('input'), v = CMD.v, sel = CMD.sel;
     setTimeout(() => { i.focus(); if (v && sel && !v.state.selection.eq(sel)) try { v.dispatch({ selection: sel }) } catch (x) { } }, 0);
   }, true);
-  function cmdClose(back) { if (!cmdEl || !cmdEl.classList.contains('on')) return; cmdEl.classList.remove('on'); if (document.activeElement === cmdEl.querySelector('input')) document.activeElement.blur(); if (back && CMD.kb && CMD.v && writing()) CMD.v.focus() }
+  function cmdClose(back) { if (!cmdEl || !cmdEl.classList.contains('on')) return; cmdEl.classList.remove('on'); if (document.activeElement === cmdEl.querySelector('input')) document.activeElement.blur(); if (back) { if (CMD.kb && CMD.v && writing()) CMD.v.focus(); if (KEEP.cmd) KEEP.cmd() } }
   function cmdRun(i) {
     const c = cmdItems[i]; if (!c) return; const rec = load('journal.cmdrecent', []).filter(x => x !== c.id); rec.unshift(c.id); store('journal.cmdrecent', rec.slice(0, 5));
     const v = CMD.v, tool = !!TN[c.id] && !['pad', 'cmd'].includes(c.id);
@@ -722,5 +727,5 @@ body.phone.jpad.k-journal #jpad,body.phone.jpad.k-note #jpad{display:grid}
     // leaving the journal or a note for a page with no writing: the pad closes
     new MutationObserver(() => { if (PAD.on && !writing()) padClose(false) }).observe(B, { attributes: true, attributeFilter: ['class'] });
   }
-  return { init, LOG, TR, kbUp, handleOff, barRoom, sheetDrag, topAway, topPlace, moreOpen, moreClose, tabStep, WHEEL, cmdOpen, cmdClose, padOpen, padClose, tbmOpen, runTool, commands, get pad() { return PAD.on }, clip: '' };
+  return { init, LOG, TR, kbUp, handleOff, hold, barRoom, sheetDrag, topAway, topPlace, moreOpen, moreClose, tabStep, WHEEL, cmdOpen, cmdClose, padOpen, padClose, tbmOpen, runTool, commands, get pad() { return PAD.on }, clip: '' };
 })();

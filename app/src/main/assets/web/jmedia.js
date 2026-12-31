@@ -287,6 +287,7 @@ const JMED = window.JMED = (() => {
     const sc = VW.el.querySelector('.jvs');
     sc.innerHTML = list.map((x, i) => { const v = x.k === 'vid', m = v ? metaOf(x.src) : null, src = v ? (m && m.th ? srcUrl(enc(m.th)) : '') : srcUrl(x.src);
       return `<div class="jvi${v ? ' vid' : ''}" data-i="${i}">${src ? `<img src="${esc(src)}" alt="${esc(x.alt || '')}" draggable="false" decoding="async">` : '<div class="jvn"></div>'}${v ? `<button type="button" class="jvp" aria-label="Play the video">${PLAY}</button>` : ''}</div>` }).join('');
+    VW.back = window.JCTL && JCTL.hold ? JCTL.hold() : null;   // the page where it is now, also if Android moves it to the cursor under the picture
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();   // the keyboard goes while it is looked at
     VW.el.classList.add('on'); document.body.classList.add('jm-view'); VW.el.classList.toggle('one', list.length < 2);
     VW.el.classList.toggle('nomenu', !(act && act.menu)); VW.el.classList.toggle('noadd', !(act && act.add));
@@ -298,7 +299,7 @@ const JMED = window.JMED = (() => {
     const c = VW.el.querySelector('.jvcap'), h = capHTML(x); c.innerHTML = h; c.classList.toggle('none', !h);
   }
   function vwClose() {
-    if (!VW || !VW.el.classList.contains('on')) return false; VW.el.classList.remove('on'); document.body.classList.remove('jm-view'); if (typeof menuOn === 'function' && menuOn()) menuOff();
+    if (!VW || !VW.el.classList.contains('on')) return false; VW.el.classList.remove('on'); document.body.classList.remove('jm-view'); if (VW.back) VW.back(); if (typeof menuOn === 'function' && menuOn()) menuOff();
     const i = VW.at; if (i !== VW.start && VW.list[i]) { landed(VW.list[i].src); if (VW.onLand) try { VW.onLand(i) } catch (x) { } }
     VW.el.querySelector('.jvs').innerHTML = ''; return true;
   }
