@@ -707,7 +707,7 @@ body.phone.jswipe #nav,body.phone.jswipe #side{will-change:transform}
 body.phone #menu{border-top:1px solid var(--edge)}body.phone #qs .box{box-shadow:0 0 0 1px var(--edge)}body.phone #zm,body.phone #cvmenu{box-shadow:0 0 0 1px var(--edge)}
 body.phone #jgo{background:#000b;box-shadow:0 0 0 1px #ffffff24}
 body.phone #jsp .jspbox,body.phone #jmcapm .jmcb{background:#000;box-shadow:0 0 0 1px var(--edge)}body.phone #jsp .jspn{border-color:var(--edge)}body.phone #jsp .jspn input,body.phone #jmcapm input,body.phone #jmcapm textarea{background:#ffffff0f;border-color:transparent}
-body.phone .ed .jmbad,body.phone #jview .jvn{background:#0d0d0d}
+body.phone .ed .jmbad,body.phone #jview .jvn{background:#0d0d0d}body.phone .ed .jmg,body.phone .ed .jmgi{background-color:transparent}   /* no grey behind a group's narrower picture */
 body.phone #qs .qf{display:none}body.phone #toast{border-radius:22px;padding-left:18px;box-shadow:0 0 0 1px var(--edge);width:max-content;max-width:calc(100vw - 32px)}body.phone #toast button{border-radius:14px}
 body.phone #jmrec{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));border:0;border-radius:26px;background:#000c;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);box-shadow:inset 0 0 0 1px #ffffff1f}
 /* the panels at the sides and Settings, as calm as the page: no boxes in boxes, no lines */
