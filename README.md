@@ -588,6 +588,9 @@ without telling me", "The dark background isnt there, is there anything you left
   a flick on a busy phone was timed by when the page got to it, now by the finger's own clock (`when()`); Settings pulled down
   brought the keyboard up; a long press on a picture with the keyboard up moved the page to the cursor under the menu
   (`menuKeep()`). The dark behind a panel has its own layer while it moves: the whole screen was drawn again for every frame.
+  The right panel stalled in the middle of its swipe (its months were laid out as they came into view, the older ones put in 260 ms
+  later): it is now drawn and laid out ahead, in a pause of 2.5 s with the keyboard up, 0.9 s without (`fillSoon()`); right after
+  typing it comes in as it was and is brought up to date once it is in. At 6x slowed CPU: 16 ms a frame, no longer one of 60-110.
 - **Black**: `tools/black_patch.py` (index.html's own colours, once, after `look_patch.py`) and the end of `jctl.js`'s styles; what
   lies over the page is set off by a thin line. The app's own screens (opening, status and navigation bars, the space around the
   page) are black too. A section is its colour at 15% on black. The PC keeps its greys.
