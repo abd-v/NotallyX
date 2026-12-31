@@ -1,0 +1,85 @@
+ls: files/quick: No such file or directory
+== b1 U
+--------- beginning of main
+12-31 00:26:07.673 I/JournalQuick( 3864): splash icon ImageView at 288,948 504x504; own at 162,822 756x756
+12-31 00:26:17.920 I/JournalQuick( 3864): pic 1798676773681 not kept 2029 ms
+total 212
+drwx------ 2 u0_a192 u0_a192   4096 2026-12-31 00:26 .
+drwxrwxrwx 4 u0_a192 u0_a192   4096 2026-12-31 00:26 ..
+-rw------- 1 u0_a192 u0_a192 194536 2026-12-31 00:26 pic.png
+== b1 Q
+== b1 W
+== b1 A
+--------- beginning of main
+12-31 00:27:27.291 I/JournalQuick( 5279): pic 1798676846983 kept 307 ms
+total 228
+drwx------ 2 u0_a192 u0_a192   4096 2026-12-31 00:27 .
+drwxrwxrwx 4 u0_a192 u0_a192   4096 2026-12-31 00:26 ..
+-rw------- 1 u0_a192 u0_a192 209298 2026-12-31 00:27 pic.png
+== b1 T
+--------- beginning of main
+12-31 00:27:41.269 I/JournalQuick( 7170): box: the page's picture
+12-31 00:27:45.261 I/JournalQuick( 7170): take 1
+12-31 00:27:45.478 I/JournalQuick( 7170): take 2
+12-31 00:27:46.818 I/JournalQuick( 7170): ack 1/2 true at=2452
+12-31 00:27:46.818 I/JournalQuick( 7170): ack 2/2 true at=2452
+12-31 00:27:46.821 I/JournalQuick( 7170): begin acks=2 changed=false quiet=158957
+12-31 00:27:46.821 I/JournalQuick( 7170): ack 2/2 true at=2452
+12-31 00:27:49.231 I/JournalQuick( 7170): drawn cap 2409 ms
+12-31 00:27:49.269 I/JournalQuick( 7170): pic 1798676868252 not now: busy=false ime=true alone=false box=false covered=false
+12-31 00:27:51.172 I/JournalQuick( 7170): pic 1798676870800 kept 372 ms
+total 248
+drwx------ 2 u0_a192 u0_a192   4096 2026-12-31 00:27 .
+drwxrwxrwx 4 u0_a192 u0_a192   4096 2026-12-31 00:26 ..
+-rw------- 1 u0_a192 u0_a192   4025 2026-12-31 00:27 bottom.png
+-rw------- 1 u0_a192 u0_a192 209286 2026-12-31 00:27 pic.png
+-rw------- 1 u0_a192 u0_a192   5315 2026-12-31 00:27 top.png
+== b1 F
+--------- beginning of main
+12-31 00:28:07.157 I/JournalQuick( 7661): splash icon ImageView at 288,948 504x504; own at 162,822 756x756
+12-31 00:28:13.615 I/JournalQuick( 7661): pic 1798676892280 kept 596 ms
+12-31 00:28:19.649 I/JournalQuick( 7661): pic 1798676899388 kept 259 ms
+total 216
+drwx------ 2 u0_a192 u0_a192   4096 2026-12-31 00:28 .
+drwxrwxrwx 4 u0_a192 u0_a192   4096 2026-12-31 00:26 ..
+-rw------- 1 u0_a192 u0_a192   4025 2026-12-31 00:27 bottom.png
+-rw------- 1 u0_a192 u0_a192 177893 2026-12-31 00:28 pic.png
+-rw------- 1 u0_a192 u0_a192   5315 2026-12-31 00:27 top.png
+== b1 E
+--------- beginning of main
+12-31 00:28:34.061 I/JournalQuick( 8055): box: the page's picture
+12-31 00:28:36.749 I/JournalQuick( 8055): take 1
+12-31 00:28:38.797 I/JournalQuick( 8055): take 2
+12-31 00:28:39.100 I/JournalQuick( 8055): ack 1/2 true at=2487
+12-31 00:28:40.758 I/JournalQuick( 8055): ack 2/2 true at=2487
+12-31 00:28:40.758 I/JournalQuick( 8055): begin acks=2 changed=false quiet=212898
+12-31 00:28:40.758 I/JournalQuick( 8055): ack 2/2 true at=2487
+12-31 00:28:40.844 I/JournalQuick( 8055): pic 1798676920431 not now: busy=false ime=true alone=false box=true covered=false
+12-31 00:28:41.000 I/JournalQuick( 8055): drawn page 241 ms
+12-31 00:28:43.263 I/JournalQuick( 8055): pic 1798676922980 kept 282 ms
+12-31 00:28:53.161 I/JournalQuick( 8055): pic 1798676933156 not now: busy=false ime=false alone=true box=false covered=false
+total 216
+drwx------ 2 u0_a192 u0_a192   4096 2026-12-31 00:28 .
+drwxrwxrwx 4 u0_a192 u0_a192   4096 2026-12-31 00:26 ..
+-rw------- 1 u0_a192 u0_a192   4026 2026-12-31 00:28 bottom.png
+-rw------- 1 u0_a192 u0_a192 177876 2026-12-31 00:28 pic.png
+-rw------- 1 u0_a192 u0_a192   5315 2026-12-31 00:28 top.png
+== b1 K
+== b1 R
+--------- beginning of main
+12-31 00:29:32.847 I/JournalQuick( 8847): pic 1798676971677 kept 955 ms
+total 232
+drwx------ 2 u0_a192 u0_a192   4096 2026-12-31 00:29 .
+drwxrwxrwx 4 u0_a192 u0_a192   4096 2026-12-31 00:26 ..
+-rw------- 1 u0_a192 u0_a192   4026 2026-12-31 00:28 bottom.png
+-rw------- 1 u0_a192 u0_a192 196352 2026-12-31 00:29 pic.png
+-rw------- 1 u0_a192 u0_a192   5315 2026-12-31 00:28 top.png
+== b1 N
+--------- beginning of main
+12-31 00:29:49.981 I/JournalQuick( 9247): splash icon ImageView at 288,948 504x504; own at 162,822 756x756
+total 232
+drwx------ 2 u0_a192 u0_a192   4096 2026-12-31 00:29 .
+drwxrwxrwx 4 u0_a192 u0_a192   4096 2026-12-31 00:26 ..
+-rw------- 1 u0_a192 u0_a192   4026 2026-12-31 00:28 bottom.png
+-rw------- 1 u0_a192 u0_a192 196352 2026-12-31 00:29 pic.png
+-rw------- 1 u0_a192 u0_a192   5315 2026-12-31 00:28 top.png
