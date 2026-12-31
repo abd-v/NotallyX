@@ -600,10 +600,18 @@ Everything here is written for Journal: no code, icons or assets of Obsidian's o
   long press, and messages that only said what was done. Errors, what needs you, and messages with Undo stay.
 - **The frame**: the status bar and the splash are in the page's colour. Side panels, menus and Settings are calmer (no lines
   or boxes in boxes; menus and Settings come up from the bottom).
+- **Opening** (found in the emulator's films, 1.20.0 did both): the first opening after an update took longer than the
+  cover's 2.5 s, so the page was seen half made (empty panels) for about 3 s; the cover now stays until the page says it is
+  in (12 s at most). Brought back after Android had ended Journal in the background, there was neither the page's picture
+  nor the icon, only an empty screen; it now opens like any other time. The page's picture also stands after reading and
+  scrolling, and is thrown away when a setting or a group's picture changed.
+- **The page stays where it was** when the commands, Settings, search or a large picture close, and the keyboard comes back
+  only if it was up. (Android moves the page to the cursor by itself when a tap or the keyboard comes while the writing has
+  the focus.) ⋯ no longer brings the keyboard up, and a quick flick at the top no longer opens the commands.
 - **Fixed on the way**: the tab row moved the page when it brought the open tab into view.
 
 How it is kept: `assets/web/jctl.js` (the bar, `moreDrag`, `sheetDrag`, `topPlace`/`topSettle`, `tabStep`), `jsec.js`
-(`colSheet`, `plain`, `tint`), `jmedia.js` (`actOf`, the view's ⋯ and +), `tools/look_patch.py` (what changed in index.html,
+(`colSheet`, `plain`, `tint`), `jmedia.js` (`actOf`, the view's ⋯ and +), `hold`/`quietClose` in `jctl.js`, `picNow`/`opensAt`/`setAs` in `jquick.js`, `tools/look_patch.py` (what changed in index.html,
 run once after the PC source's `sections/colours.py`), `tell()` in index.html (a message the phone does not show). The bar's
 arranging has a new setting (`journal.toolbar3`), so the four are the start for everyone. Emulator checks: `perf/ctl21.mjs` on
 the `journal-perf` branch.
