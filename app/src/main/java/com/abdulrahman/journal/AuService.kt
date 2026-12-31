@@ -563,7 +563,7 @@ object Au {
             val n = 384
             val b = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888)
             val c = Canvas(b)
-            c.drawColor(Color.rgb(0x1c, 0x1c, 0x1c))
+            c.drawColor(Color.BLACK)
             c.drawBitmap(fg, null, Rect(0, 0, n, n), null)
             art = b
             b
