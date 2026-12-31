@@ -227,7 +227,7 @@ const JCTL = window.JCTL = (() => {
         if (G.open === 'nav' && dx < 0) { which = 'nav'; opening = false } else if (G.open === 'side' && dx > 0) { which = 'side'; opening = false }
         else if (!G.open && dx > 0) which = 'nav'; else if (!G.open && dx < 0 && sideAllowed()) which = 'side';
         const el = which && document.getElementById(which); if (!el) { G.k = 'done'; return }
-        if (which === 'side' && opening) sideFill();                                    // it comes in with what is in it
+        if (which === 'side' && opening) { if (!fillNear()) sideFill(); if (typeof SREST !== 'undefined') clearTimeout(SREST.t) }   // it comes in with what is in it (the older months once it is in)
         Object.assign(G, { k: 'drawer', which, opening, panel: el, w: el.offsetWidth || 320, x0: t.clientX, p: opening ? 0 : 1 }); tr('drawer ' + which + (opening ? ' open' : ' close'));
         el.style.transition = 'none'; el.style.visibility = 'visible'; B.classList.add('jswipe'); letGo();
         const sc = document.getElementById('scrim'); if (sc) { sc.style.transition = 'none'; sc.style.display = 'block' }
@@ -264,7 +264,8 @@ const JCTL = window.JCTL = (() => {
       const open = cancel ? !G.opening : G.opening ? to > .33 : to > .67; tr('let go p=' + G.p.toFixed(2) + ' to=' + to.toFixed(2));
       const el = G.panel; el.style.transition = ''; el.style.transform = ''; el.style.visibility = '';
       const sc = document.getElementById('scrim'); if (sc) { sc.style.transition = ''; sc.style.opacity = ''; sc.style.display = '' }
-      B.classList.remove('jswipe');
+      B.classList.remove('jswipe'); if (G.which === 'side') restLater();
+      if (G.which === 'side' && open && !fillSame()) { LATE = now() + 60; setTimeout(() => { if (sideOpen() && !fillSame()) { sideDraw(); FILL = fillKey() } }, 300) }
       const was = G.which === 'nav' ? navOpen() : sideOpen();
       if (open !== was) {
         // as Obsidian: the keyboard goes while a panel is open (the writing lets go of the focus; it comes back on closing)
@@ -284,10 +285,18 @@ const JCTL = window.JCTL = (() => {
   function speed(S, te) { const L = S[S.length - 1]; if (S.length < 2 || te - L.t > 90) return 0; if (S.length < 4) return (L.x - S[0].x) / Math.max(16, L.t - S[0].t); let i = S.length - 1; while (i > 0 && L.t - S[i - 1].t <= 100) i--; const a = S[i]; return L.t - a.t > 4 ? (L.x - a.x) / (L.t - a.t) : 0 }
   // the calendar and the entries are drawn as the panel starts to come in (they were drawn when it was let go: it came in empty,
   // then they popped in), and not once more when it is open if nothing changed
-  let FILL = null; const fillKey = () => { const v = view(), t = typeof T !== 'undefined' && T.cur; return t && v ? [t, v.state.doc, v.state.selection.main.head, new Date().toDateString()] : null };
-  const sideFresh = () => { const k = fillKey(); return !!(FILL && k && FILL.every((x, i) => x === k[i])) };
-  function sideFill() { if (typeof sideDraw !== 'function' || sideFresh()) return; B.classList.remove('noside');   // (closed, it draws nothing; nothing is painted in between)
+  let FILL = null; const fillKey = () => { const v = view(), t = typeof T !== 'undefined' && T.cur; return t && v ? [t, v.state.doc, v.state.selection.main.head, new Date().toDateString(), J.filter ? [J.filter.c, J.filter.tag, J.filter.q].join('|') : ''] : null };
+  const fillSame = () => { const k = fillKey(); return !!(FILL && k && FILL.every((x, i) => x === k[i])) };
+  // only words changed since it was drawn (the same lines): it comes in as it is, and is drawn once more when it is in
+  const fillNear = () => { const k = fillKey(); return !!(FILL && k && FILL[0] === k[0] && FILL[3] === k[3] && FILL[4] === k[4] && FILL[1].lines === k[1].lines) };
+  let LATE = 0; const sideFresh = () => fillSame() || now() < LATE;
+  function sideFill() { if (typeof sideDraw !== 'function' || fillSame()) return; B.classList.remove('noside');   // (closed, it draws nothing; nothing is painted in between)
     try { sideDraw(); FILL = fillKey() } catch (x) { console.warn('the panel', x) } finally { B.classList.add('noside') } }
+  // drawn ahead, in a pause while the panel is away: a swipe then has nothing left to draw (its first picture took 50 to 100 ms
+  // on a slowed-down page, and the older months, put in 260 ms later, came in the middle of the swipe)
+  let FT = 0; const fillSoon = () => { clearTimeout(FT); FT = setTimeout(() => {
+    if (typeof J === 'undefined' || !J.booted) return fillSoon(); if (!document.hidden && !fingers && !G.k && !sideOpen() && !navOpen() && sideAllowed()) sideFill() }, kbUp() ? 2500 : 900) };
+  const restLater = () => { if (typeof SREST !== 'undefined' && SREST.f) { clearTimeout(SREST.t); SREST.t = setTimeout(sideFlush, 320) } };
   // the page's top edge: a finger pulled down from there is the pull for the commands wherever the page is (as Obsidian's, when its
   // bars are away: https://obsidian.md/changelog/2026-01-12-mobile-v1.11.4/); a tap goes to what is under it
   let edge = null;
@@ -712,7 +721,7 @@ body.phone.k-canvas #tabs .tr,body.phone.k-image #tabs .tr{visibility:hidden}
 body.phone #tabs .tb{width:48px;height:48px;margin:0;align-self:center;border-radius:10px}body.phone #tabs .tb svg{width:23px;height:23px}
 body.phone #col,body.phone .pane{touch-action:pan-y;overscroll-behavior-y:none}
 body.phone .ed .jmgs{touch-action:pan-x pan-y}
-body.phone.jswipe #nav,body.phone.jswipe #side{will-change:transform}body.phone.jswipe #scrim{will-change:opacity}
+body.phone.jswipe #nav,body.phone.jswipe #side{will-change:transform}body.phone.jswipe #scrim{will-change:opacity}body.phone #side .smo:nth-child(-n+2){content-visibility:visible}
 #jedge{position:absolute;top:0;left:0;right:0;height:40px;z-index:3;display:none;touch-action:none}body.phone.jtop.k-journal:not(.jpad) #jedge,body.phone.jtop.k-note:not(.jpad) #jedge{display:block}
 body.phone #menu{border-top:1px solid var(--edge)}body.phone #qs .box{box-shadow:0 0 0 1px var(--edge)}body.phone #zm,body.phone #cvmenu{box-shadow:0 0 0 1px var(--edge)}
 body.phone #jgo{background:#000b;box-shadow:0 0 0 1px #ffffff24}
@@ -788,6 +797,8 @@ body.phone.jpad.k-journal #jpad,body.phone.jpad.k-note #jpad{display:grid}
     edgeMake(); { const m = document.getElementById('menu'), st = document.getElementById('set'), sb = st && st.querySelector('.box'); if (m) sheetDrag(m, menuOff, m); if (sb) sheetDrag(st, () => setClose(), sb) }
     document.addEventListener('touchcancel', e => { tr('cancel ' + G.k); G.te = when(e); if (G.k === 'drawer') gEnd(true); else if (G.k === 'pull') gEnd(false); G.k = null }, { passive: true, capture: true });
     panelsWatch(); setHook(); backHook(); quietClose(); menuKeep();
+    { const sd = window.sideDraw; if (typeof sd === 'function') window.sideDraw = function () { const r = sd.apply(this, arguments); if (!B.classList.contains('noside')) FILL = fillKey(); return r } }   // what the panel holds now, whoever drew it
+    for (const ev of ['touchend', 'touchcancel', 'input']) document.addEventListener(ev, fillSoon, { passive: true, capture: true }); fillSoon();
     // the top bar goes with the page in view
     const ta = window.tabAct; window.tabAct = function () { const r = ta.apply(this, arguments); try { topPlace() } catch (x) { console.warn('top bar', x) } return r }; topPlace();
     for (const ev of ['touchstart', 'touchend', 'touchcancel']) document.addEventListener(ev, e => { fingers = e.touches.length; topTch = now(); if (e.type === 'touchstart' && fingers === 1) DOWN = { t: topTch, f: hold() }; if (!fingers && topY > 0 && topY < TOPH) { clearTimeout(topT); topT = setTimeout(topSettle, 130) } }, { passive: true, capture: true });
