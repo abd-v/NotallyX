@@ -14,7 +14,7 @@
 (() => {
   const A = window.JournalAndroid;
   if (!A || !A.quickKeep) return;   // (loaded before the page's own code: PHONE, J and the rest are looked at later)
-  const HEAD = /^## (\d{4}-\d{2}-\d{2})/, SEC = /^### \{([roygcbpkn])\} ?(.*)$/, EMB = /^\s*!\[/;
+  const HEAD = /^## (\d{4}-\d{2}-\d{2})/, SEC = /^### \{([a-z])\} ?(.*)$/, EMB = /^\s*!\[/;
   const EMBL = /^!\[(?:[^\]\\\n]|\\.)*\]\([^)\s]+(?:[ \t]+"(?:[^"\\\n]|\\.)*")?\)[ \t]*$/;   // (jsec's: a picture's line)
   const BEFORE = 2400, AFTER = 1400;
   const cv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -110,7 +110,7 @@
   // picTake). When Journal leaves the screen and the page still looks like that picture, the next opening shows it, with
   // only the line you go on in live for typing (Quick.kt), and the page opens under it in the same place (cy below), so
   // the first thing shown is what the page then shows. Otherwise the box is drawn as before.
-  let PIC = null, PEND = null, picT = 0, picBusy = 0, picLast = 0;
+  let PIC = null, PEND = null, picT = 0, picBusy = 0, picLast = 0, picBad = 0;
   const PIC_QUIET = 1200, PIC_GAP = 2500;
   const lineEl = (v, pos) => { try { const r = v.domAtPos(pos); let e = r.node.nodeType === 1 ? r.node : r.node.parentElement; e = e && e.closest('.cm-line'); return e && e.parentElement === v.contentDOM ? e : null } catch (x) { return null } };
   // the folds the next opening makes (jsec tidyFor) are the ones there now, none opened by hand
@@ -122,6 +122,17 @@
     catch (x) { return false }
     finally { S.tidy.clear(); for (const [k, n] of t0) S.tidy.set(k, n); S.reveal.clear(); for (const k of r0) S.reveal.add(k); S.tidyDate = d0 }
   }
+  // where the next opening puts the cursor: the spot, or just under the pictures there (jsec land/underMedia); a spot the
+  // opening must add a line for changes the journal, so it has no picture (null)
+  function opensAt(D) {
+    const sp = JSEC.spot(); if (!sp || sp.add) return null;
+    let at = sp.pos; const Ls = D.lineAt(Math.min(at, D.length));
+    if (EMBL.test(Ls.text)) { let n = Ls.number; while (n < D.lines && EMBL.test(D.line(n + 1).text)) n++; const nx = n < D.lines ? D.line(n + 1) : null; if (!nx || nx.text.trim()) return null; at = nx.from }
+    return at;
+  }
+  // how the writing is set, and which picture each group shows with what under it (a picture of the page is of one state only)
+  const setAs = v => { const c = getComputedStyle(v.contentDOM); let m = ''; try { m = (localStorage.getItem('journal.mland') || '') + (localStorage.getItem('journal.mmeta') || '') } catch (x) { }
+    return [c.fontSize, c.lineHeight, c.fontFamily, c.width, c.color, document.body.style.zoom, document.documentElement.style.cssText.replace(/--padh:[^;]*;?/, ''), m].join('|') };
   // the page as it is now, if a picture of it can stand for the next opening (null if not)
   function picInfo() {
     const v = J.view; if (!v || !PHONE || !window.JSEC || !JSEC.spot) return null;
@@ -129,15 +140,12 @@
     if (typeof T !== 'undefined' && T.cur !== T.list[0]) return null;
     if (!B.classList.contains('k-journal') || B.classList.contains('jpad') || (o && o.classList.contains('on')) || (typeof menuOn === 'function' && menuOn())) return null;
     if (typeof CV !== 'undefined' && CV.on) return null;
-    if (!B.classList.contains('nonav') || !B.classList.contains('noside') || document.querySelector('#qs.on, #set.on, dialog[open]')) return null;   // a side panel, the switcher, settings
+    if ((JSEC.S && JSEC.S.filter) || (typeof focF !== 'undefined' && v.state.field(focF, false))) return null;   // one colour only, zoomed in: not how it opens
+    if (!B.classList.contains('nonav') || !B.classList.contains('noside') || document.querySelector('#qs.on, #set.on, dialog[open], .jsheet.on, #jcmd.on, #jtbm.on, #jview.on, #jmcapm.on')) return null;   // a side panel, the switcher, settings
     const sel = v.state.selection; if (sel.ranges.length > 1 || !sel.main.empty) return null;
     const D = v.state.doc, head = sel.main.head, L = D.lineAt(head);
     if (HEAD.test(L.text) || SEC.test(L.text) || EMB.test(L.text)) return null;
-    // where the next opening puts the cursor: the spot, or just under the pictures there (jsec land/underMedia); a spot the
-    // opening must add a line for changes the journal, so it has no picture
-    const sp = JSEC.spot(); if (!sp || sp.add) return null;
-    let at = sp.pos; const Ls = D.lineAt(Math.min(at, D.length));
-    if (EMBL.test(Ls.text)) { let n = Ls.number; while (n < D.lines && EMBL.test(D.line(n + 1).text)) n++; const nx = n < D.lines ? D.line(n + 1) : null; if (!nx || nx.text.trim()) return null; at = nx.from }
+    const at = opensAt(D); if (at == null) return null;
     if (at !== head) return null;
     const c = v.coordsAtPos(head), el = lineEl(v, L.from); if (!c || !el) return null;
     const r = el.getBoundingClientRect(), cs = getComputedStyle(el), pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0, pt = parseFloat(cs.paddingTop) || 0;
@@ -157,13 +165,18 @@
         if (cp && cp.top - c0.top > 2 && Math.abs((cp.top + cp.bottom) / 2 - (c.top + c.bottom) / 2) < 2) { from = p; y += cp.top - c0.top; w = r.right - pr - cp.left; x = cp.left }
       }
     }
-    return { doc: D, head, from, text: D.sliceString(from, L.to), cur: head - from, date, sec, x: r1(x), y: r1(y), w: r1(w), cy: r1((c.top + c.bottom) / 2), W: innerWidth, st: Math.round(scrollerOf(v).scrollTop) };
+    return { doc: D, head, from, text: D.sliceString(from, L.to), cur: head - from, date, sec, x: r1(x), y: r1(y), w: r1(w), cy: r1((c.top + c.bottom) / 2), W: innerWidth, st: Math.round(scrollerOf(v).scrollTop), iso: dayOf(new Date()), set: setAs(v) };
   }
-  const picSame = (a, b) => a && b && a.doc === b.doc && a.head === b.head && a.W === b.W && a.st === b.st && Math.abs(a.cy - b.cy) < 0.6 && Math.abs(a.y - b.y) < 0.6 && Math.abs(a.x - b.x) < 0.6 && Math.abs(a.w - b.w) < 0.6;
-  // the picture kept, if the page still looks like it (and the folds are the opening's)
+  const picSame = (a, b) => a && b && a.doc === b.doc && a.head === b.head && a.W === b.W && a.st === b.st && a.set === b.set && Math.abs(a.cy - b.cy) < 0.6 && Math.abs(a.y - b.y) < 0.6 && Math.abs(a.x - b.x) < 0.6 && Math.abs(a.w - b.w) < 0.6;
+  // the picture kept, if the next opening still looks like it: the same journal, day, width and look, and the cursor put at the
+  // same place. 1.21.0: where the page is scrolled to as Journal is left, or the keyboard down, does not matter, since it
+  // opens where you go on writing, not there (left after reading, it opened through the splash)
   function picNow() {
     if (!PIC) return null;
-    try { const i = picInfo(); return i && picSame(PIC, i) && foldsSame(i.doc, i.head) ? PIC : null } catch (x) { return null }
+    try {
+      const v = J.view; if (typeof T !== 'undefined' && T.cur !== T.list[0]) return null;
+      return v.state.doc === PIC.doc && innerWidth === PIC.W && PIC.iso === dayOf(new Date()) && setAs(v) === PIC.set && opensAt(v.state.doc) === PIC.head ? PIC : null;
+    } catch (x) { return null }
   }
   function picSoon(ms) { clearTimeout(picT); picT = setTimeout(picTry, ms || PIC_QUIET + 100) }
   function picTry() {
@@ -184,14 +197,15 @@
   window.jQuickPic = (id, ok) => {
     document.body.classList.remove('jpic'); picBusy = 0;
     const i = PEND; if (!i || i.id !== id) return; PEND = null;
-    if (!ok) return;
+    if (!ok) { if (picBad++ < 3) picSoon(3000); return }   // not kept (the phone was busy): tried again
+    picBad = 0;
     let now = null; try { now = picInfo() } catch (x) { }
     if (picSame(i, now)) PIC = i; else picSoon();   // changed while it was taken: taken again in the next pause
   };
   function picSetup() {
     if (!A.quickPic) return;
     const st = document.createElement('style'); st.textContent = 'body.jpic .cm-content{caret-color:transparent!important}body.jpic .cm-cursorLayer{visibility:hidden!important}'; document.head.appendChild(st);
-    const soon = () => picSoon();
+    const soon = () => { picBad = 0; picSoon() };
     J.view.contentDOM.addEventListener('input', soon); J.view.contentDOM.addEventListener('keyup', soon);
     try { new MutationObserver(soon).observe(J.view.contentDOM, { childList: true, subtree: true, characterData: true }) } catch (x) { }
     document.addEventListener('touchend', soon, { passive: true });

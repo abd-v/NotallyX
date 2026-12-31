@@ -568,3 +568,54 @@ live line from the cursor's drawn line), `Quick.kt` (`plan`, `picReady`, `NO_DRA
 (`splashUnder`), the phone page no longer adds its day boxes (BOXP). Tests in the PC source: `test/media/view.mjs`,
 `test/sections/heights.mjs`, a long-paragraph case in `test/quick/pic.mjs`; the controls, media, sections and speed tests
 follow the new look and bar.
+
+## Less on the screen: a see-through bar, sections as colour alone, the top bar only fully up, more colours (1.21.0, PC 1.12.0)
+
+The user's words (2026-12-30): "Make the lower bar have transparency", "Remove the coloured sections title and bullet point
+thing. Remove the colored list in the bottom", "Make it feel more obsidianz the swipping to show things, the clean empty
+backgrounds make the text the focal point, there too much clutter for a phone screen", "Dont put the settings menu on the
+bottom bar", "Add more colours", "Also copy some of your UI elements, copy what's necessary that makes the whole system easy
+and intuitive", "Make the top notes tab, disapear. Its there when you go fully up", "Make colour the furthest to the right",
+"Remove all tips and hints they cause clutter".
+
+What Obsidian's app does was read from its public changelog and help pages (floating bars with the note behind them, bars
+that go while you read, sideways swipes on the bottom bar to the next note, sheets, side panels that follow the finger).
+Everything here is written for Journal: no code, icons or assets of Obsidian's or Claude's apps (the icons are Lucide's).
+
+- **The page**: the writing sits on the empty page, 24 px from the edges; a colour section is only its colour behind the
+  writing (no name, dot or outline), and the coloured list under a day is gone. The names are still in Journal.md, in the
+  right panel and in the Colour sheet, and the PC shows them as before. Fold marks show only where something is folded.
+- **The bar** floats over the page, see-through with a blur: Undo, Redo, Pictures and Colour, Colour at the right end (a ring
+  of colours, its middle the colour you are writing in). A swipe up on it draws up the sheet with every other tool; a swipe
+  down puts the keyboard away; a sideways swipe goes to the next or the previous open note.
+- **The sheet of tools** (`#jmore`): Voice note, Today, Cursor pad and Keyboard large, the rest under them, then Arrange the
+  bar and Settings. It is also behind ⋯ in the top bar. It follows the finger both ways.
+- **The Colour sheet** (`#jcol`): your kinds by name, 18 colours, and the section you are in (its menu has "Take the colour
+  off, keep the writing": the writing goes to the day's plain writing above its sections).
+- **The top bar** (files, tabs, ⋯, calendar) is the page's first strip: it goes up with the writing and is there only when
+  you are fully up. The journal opens with it away. A canvas, a picture and a transcript keep it.
+- **Pictures** have nothing drawn over them but a group's dots: ⋯ and + are in the large view (a tap), and a long press
+  opens the same menu.
+- **No tips and hints**: descriptions in Settings, the lists of gestures and keys, empty-page hints, search hints, names on a
+  long press, and messages that only said what was done. Errors, what needs you, and messages with Undo stay.
+- **The frame**: the status bar and the splash are in the page's colour. Side panels, menus and Settings are calmer (no lines
+  or boxes in boxes; menus and Settings come up from the bottom).
+- **Opening** (found in the emulator's films, 1.20.0 did both): the first opening after an update took longer than the
+  cover's 2.5 s, so the page was seen half made (empty panels) for about 3 s; the cover now stays until the page says it is
+  in (12 s at most). Brought back after Android had ended Journal in the background, there was neither the page's picture
+  nor the icon, only an empty screen; it now opens like any other time. The page's picture also stands after reading and
+  scrolling, and is thrown away when a setting or a group's picture changed.
+- **The page stays where it was** when the commands, Settings, search or a large picture close, and the keyboard comes back
+  only if it was up. (Android moves the page to the cursor by itself when a tap or the keyboard comes while the writing has
+  the focus.) ⋯ no longer brings the keyboard up, and a quick flick at the top no longer opens the commands.
+- **The keyboard is known**: the page took its tallest height so far for its height without the keyboard, so opened with the
+  keyboard already up (as it mostly is) a swipe down on the bar did nothing. The app now says how tall it is (`fullHeight`).
+  A swipe on the bar or a sheet counts by where the finger lifts, also when a busy phone sends its moves late; a pull or a
+  panel swipe given up halfway leaves the keyboard down; a tap on a picture after a long press on it opens it.
+- **Fixed on the way**: the tab row moved the page when it brought the open tab into view.
+
+How it is kept: `assets/web/jctl.js` (the bar, `moreDrag`, `sheetDrag`, `topPlace`/`topSettle`, `tabStep`), `jsec.js`
+(`colSheet`, `plain`, `tint`), `jmedia.js` (`actOf`, the view's ⋯ and +), `hold`/`quietClose` in `jctl.js`, `picNow`/`opensAt`/`setAs` in `jquick.js`, `tools/look_patch.py` (what changed in index.html,
+run once after the PC source's `sections/colours.py`), `tell()` in index.html (a message the phone does not show). The bar's
+arranging has a new setting (`journal.toolbar3`), so the four are the start for everyone. Emulator checks: `perf/ctl21.mjs` on
+the `journal-perf` branch.

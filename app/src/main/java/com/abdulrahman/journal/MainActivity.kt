@@ -116,7 +116,7 @@ class MainActivity : Activity() {
         private const val SYNC_TREE = 5
         private const val PICK_MEDIA = 6
         private const val MIC = 7
-        private val BAR = Color.rgb(0x26, 0x26, 0x26)
+        private val BAR = Color.rgb(0x1E, 0x1E, 0x1E)   // 1.21.0: the page's own colour (it was the bars'), so nothing frames the writing
         private const val KB_WAIT = 650L // the longest the splash waits for the keyboard (1.14.0)
         // 1.18.0: the quick box is let go of in a pause in typing at least this long (a key the keyboard sends in the moment
         // the page takes the keyboard can be dropped by Android, so it is done where a key is least likely), at most this late
@@ -230,7 +230,9 @@ class MainActivity : Activity() {
         // 1.18.0, user: "Is it possible to make it much quicker, much more? Like notally": opened from the icon, the app shows
         // at once its own box with where you go on writing (kept when Journal last left the screen), the keyboard comes up
         // for it and typing works; the page is started once that is drawn, and takes over when it is in place ([quickSend])
-        val plan = if (plain && savedInstanceState == null) try { Quick.plan(this) } catch (e: Exception) { null } else null
+        // (1.21.0: also when Android had ended Journal in the background and the icon brings it back, which gives a saved state;
+        // that opening had neither the page's picture nor the icon, just an empty dark screen until the page was in)
+        val plan = if (plain) try { Quick.plan(this) } catch (e: Exception) { null } else null
         if (plan != null) {
             covered = false
             window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
@@ -261,15 +263,21 @@ class MainActivity : Activity() {
             // transition to the app"): the splash (or on older phones a plain cover of the same colour) stays while the page starts,
             // puts the journal where you go on writing and draws it; the page then says ready() and the cover fades into it
             if (Build.VERSION.SDK_INT >= 31) {
-                if (plain && savedInstanceState == null) under = splashUnder()
-                splashScreen.setOnExitAnimationListener { v -> splashSeen(v); if (covered) cover = v else fadeAway(v) }
+                if (plain) under = splashUnder()
+                splashScreen.setOnExitAnimationListener { v ->
+                    splashSeen(v)
+                    // Android's splash without its icon (the case above): it fades to the app's own, which has it
+                    if (covered && under != null && v.iconView == null) fadeAway(v) else if (covered) cover = v else fadeAway(v)
+                }
             } else {
                 val c = FrameLayout(this)
                 c.setBackgroundColor(BAR)
                 root.addView(c, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
                 cover = c
             }
-            root.postDelayed({ reveal() }, 2500) // never longer than this, whatever the page does
+            // never longer than this, whatever the page does. 1.21.0: 12 s, was 2.5 s: the first opening after an update takes
+            // longer, and the cover then went before the page was in (the emulator's films: empty panels for 3 s, then the journal)
+            root.postDelayed({ reveal() }, 12000)
             root.postDelayed({ if (covered) waiting() }, 1500) // taking a while: the cover shows it is working (1.20.0: 1.5 s, was 0.7 s: on a phone the page is in at about 1 s, and the icon began to breathe just before it faded)
             loadWeb()
         }
@@ -329,7 +337,21 @@ class MainActivity : Activity() {
 
     /** The page between the status bar and the navigation bar, and above the keyboard while it is up. */
     @Suppress("DEPRECATION")
+    // 1.21.0: how tall the page is with the keyboard down, for the page (Bridge.fullHeight). It took its tallest height so
+    // far for that, so opened with the keyboard already up (as it mostly is) it did not know the keyboard was there: a swipe
+    // down on the bar did not put it away, and the keyboard button offered to show it
+    @Volatile private var fitRoot: View? = null
+    @Volatile private var fitBarsH = -1
+    private fun fullHeight(): Int {
+        val r = fitRoot ?: return 0
+        if (Build.VERSION.SDK_INT >= 30) return if (fitBarsH < 0 || r.height == 0) 0 else r.height - fitBarsH
+        val ins = r.rootWindowInsets ?: return 0
+        @Suppress("DEPRECATION")
+        return if (r.height == 0) 0 else r.rootView.height - ins.stableInsetTop - ins.stableInsetBottom
+    }
+
     private fun fitBars(root: View) {
+        fitRoot = root
         if (Build.VERSION.SDK_INT >= 30) {
             window.setDecorFitsSystemWindows(false)
             if (Build.VERSION.SDK_INT < 35) {
@@ -346,6 +368,7 @@ class MainActivity : Activity() {
                 if (quick != null && !quickImeSeen && insets.isVisible(WindowInsets.Type.ime())) { quickImeSeen = true; perf("keyboard-up") }
                 // 1.18.1: how much the keyboard takes, so the next quick box puts its cursor where the page will before it is up
                 if (insets.isVisible(WindowInsets.Type.ime())) Quick.keepIme(this, ime.bottom - bars.bottom)
+                fitBarsH = bars.top + bars.bottom
                 v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
                 // the keyboard up with no slide to wait for (animations off): the page has a moment to fit, then the cover goes
                 if (covered && kbBehind != 0L && !imeSliding && insets.isVisible(WindowInsets.Type.ime())) v.postDelayed({ keyboardUp() }, 120)
@@ -379,7 +402,7 @@ class MainActivity : Activity() {
      * stays while the page starts and puts the cursor where you go on writing; the keyboard the page asks for then slides up
      * behind it, while the page finishes drawing; when both are done the splash fades into the journal, the keyboard already
      * up, so nothing moves after it. (1.13.0 brought the keyboard up after the fade, and the page's bottom bar jumped up
-     * before the keyboard got there.) The keyboard is waited for at most [KB_WAIT] ms, the whole opening at most 2.5 s.
+     * before the keyboard got there.) The keyboard is waited for at most [KB_WAIT] ms, the page at most 12 s.
      */
     private fun revealSoon() {
         if (!covered || !saidReady) return
@@ -454,9 +477,9 @@ class MainActivity : Activity() {
 
     /** Opening takes a while (a big journal, a slow phone): the splash's icon breathes, or a small spinner turns, until it is in. */
     private fun waiting() {
-        val c = cover ?: return
-        if (Build.VERSION.SDK_INT >= 31 && c is SplashScreenView) {
-            val ic = c.iconView ?: return
+        val c = cover ?: under ?: return
+        val ic = if (Build.VERSION.SDK_INT >= 31 && c is SplashScreenView) c.iconView ?: return else if (c === under) (c as ViewGroup).getChildAt(0) ?: return else null
+        if (ic != null) {
             pulse = android.animation.ObjectAnimator.ofFloat(ic, View.ALPHA, 1f, 0.55f).apply {
                 duration = 650
                 repeatMode = android.animation.ValueAnimator.REVERSE
@@ -1288,6 +1311,7 @@ class MainActivity : Activity() {
         @JavascriptInterface fun keyboard() = runOnUiThread { if (quick == null) showKeyboard() }
 
         // 1.16.0: the keyboard down with the cursor kept where it is (the bar's keyboard button, the cursor pad)
+        @JavascriptInterface fun fullHeight(): Int = try { this@MainActivity.fullHeight() } catch (e: Exception) { 0 }
         @JavascriptInterface fun keyboardHide() = runOnUiThread { if (quick == null) hideKeyboard() }
 
         // 1.16.0: the cursor pad's Copy, Cut and Paste, as plain text
