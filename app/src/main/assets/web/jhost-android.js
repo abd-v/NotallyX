@@ -63,6 +63,8 @@
   if (A.ready) window.jHost.ready = () => { try { A.ready() } catch (x) {} };
   // 1.16.0: the keyboard down, the cursor kept (the bar's keyboard button, the cursor pad); the cursor pad's copy and paste
   if (A.keyboardHide) window.jHost.keyboardHide = () => { try { A.keyboardHide() } catch (x) {} };
+  // 1.21.0: how tall the page is with the keyboard down (0: not known)
+  if (A.fullHeight) window.jHost.fullHeight = () => { try { return A.fullHeight() / (window.devicePixelRatio || 1) } catch (x) { return 0 } };
   if (A.copyText) Object.assign(window.jHost, {
     copyText: (t) => { try { A.copyText(String(t)) } catch (x) {} },
     pasteText: () => { try { return Promise.resolve(String(A.pasteText() || '')) } catch (x) { return Promise.resolve('') } },

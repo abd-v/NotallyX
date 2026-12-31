@@ -608,6 +608,10 @@ Everything here is written for Journal: no code, icons or assets of Obsidian's o
 - **The page stays where it was** when the commands, Settings, search or a large picture close, and the keyboard comes back
   only if it was up. (Android moves the page to the cursor by itself when a tap or the keyboard comes while the writing has
   the focus.) ⋯ no longer brings the keyboard up, and a quick flick at the top no longer opens the commands.
+- **The keyboard is known**: the page took its tallest height so far for its height without the keyboard, so opened with the
+  keyboard already up (as it mostly is) a swipe down on the bar did nothing. The app now says how tall it is (`fullHeight`).
+  A swipe on the bar or a sheet counts by where the finger lifts, also when a busy phone sends its moves late; a pull or a
+  panel swipe given up halfway leaves the keyboard down; a tap on a picture after a long press on it opens it.
 - **Fixed on the way**: the tab row moved the page when it brought the open tab into view.
 
 How it is kept: `assets/web/jctl.js` (the bar, `moreDrag`, `sheetDrag`, `topPlace`/`topSettle`, `tabStep`), `jsec.js`

@@ -337,7 +337,21 @@ class MainActivity : Activity() {
 
     /** The page between the status bar and the navigation bar, and above the keyboard while it is up. */
     @Suppress("DEPRECATION")
+    // 1.21.0: how tall the page is with the keyboard down, for the page (Bridge.fullHeight). It took its tallest height so
+    // far for that, so opened with the keyboard already up (as it mostly is) it did not know the keyboard was there: a swipe
+    // down on the bar did not put it away, and the keyboard button offered to show it
+    @Volatile private var fitRoot: View? = null
+    @Volatile private var fitBarsH = -1
+    private fun fullHeight(): Int {
+        val r = fitRoot ?: return 0
+        if (Build.VERSION.SDK_INT >= 30) return if (fitBarsH < 0 || r.height == 0) 0 else r.height - fitBarsH
+        val ins = r.rootWindowInsets ?: return 0
+        @Suppress("DEPRECATION")
+        return if (r.height == 0) 0 else r.rootView.height - ins.stableInsetTop - ins.stableInsetBottom
+    }
+
     private fun fitBars(root: View) {
+        fitRoot = root
         if (Build.VERSION.SDK_INT >= 30) {
             window.setDecorFitsSystemWindows(false)
             if (Build.VERSION.SDK_INT < 35) {
@@ -354,6 +368,7 @@ class MainActivity : Activity() {
                 if (quick != null && !quickImeSeen && insets.isVisible(WindowInsets.Type.ime())) { quickImeSeen = true; perf("keyboard-up") }
                 // 1.18.1: how much the keyboard takes, so the next quick box puts its cursor where the page will before it is up
                 if (insets.isVisible(WindowInsets.Type.ime())) Quick.keepIme(this, ime.bottom - bars.bottom)
+                fitBarsH = bars.top + bars.bottom
                 v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
                 // the keyboard up with no slide to wait for (animations off): the page has a moment to fit, then the cover goes
                 if (covered && kbBehind != 0L && !imeSliding && insets.isVisible(WindowInsets.Type.ime())) v.postDelayed({ keyboardUp() }, 120)
@@ -1296,6 +1311,7 @@ class MainActivity : Activity() {
         @JavascriptInterface fun keyboard() = runOnUiThread { if (quick == null) showKeyboard() }
 
         // 1.16.0: the keyboard down with the cursor kept where it is (the bar's keyboard button, the cursor pad)
+        @JavascriptInterface fun fullHeight(): Int = try { this@MainActivity.fullHeight() } catch (e: Exception) { 0 }
         @JavascriptInterface fun keyboardHide() = runOnUiThread { if (quick == null) hideKeyboard() }
 
         // 1.16.0: the cursor pad's Copy, Cut and Paste, as plain text

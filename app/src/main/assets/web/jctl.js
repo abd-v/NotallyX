@@ -47,7 +47,9 @@ const JCTL = window.JCTL = (() => {
   const isOff = k => TB && Array.isArray(TB.off) ? TB.off.includes(k) : !BAR4.has(k);
   const offNow = () => order().filter(isOff);
 
-  /* ---------- the keyboard: up when the page is shorter than it was at its tallest (the app resizes for it) ---------- */
+  /* ---------- the keyboard: up when the page is shorter than it is without it (the app resizes for it) ---------- */
+  // 1.21.0: how tall that is, the app says (fullHeight); without it, the tallest the page has been. Opened with the keyboard
+  // already up, the page had never been taller, so a swipe down on the bar did not put the keyboard away
   let maxH = 0, maxW = 0, kbH = 0, wasUp = false;   // measured at the first frame (1.17.0: reading them while the page loaded made it lay itself out early)
   const kbUp = () => innerHeight < maxH - 120;
   // the keyboard down with the cursor kept (the phone hides it; the writing keeps its focus and cursor).
@@ -63,9 +65,11 @@ const JCTL = window.JCTL = (() => {
     const h = H(); if (h.keyboard) setTimeout(() => h.keyboard(), 30); else if (navigator.virtualKeyboard) try { navigator.virtualKeyboard.show() } catch (x) { }
   }
   function onResize() {
+    const first = !maxW, h = H(), full = h.fullHeight ? h.fullHeight() : 0;
     if (Math.abs(innerWidth - maxW) > 40) { maxW = innerWidth; maxH = innerHeight }   // turned: measured anew
-    if (innerHeight > maxH) maxH = innerHeight;
+    if (full > 0) maxH = Math.max(full, innerHeight); else if (innerHeight > maxH) maxH = innerHeight;
     const up = kbUp(); if (up) kbH = maxH - innerHeight;
+    if (first && up) { wasUp = true; B.classList.add('jkb'); pinDraw(false); return }   // opened with it up: the page is where it goes already
     if (up !== wasUp) {
       wasUp = up; B.classList.toggle('jkb', up); pinDraw(false);
       if (up && PAD.on && now() - PAD.at > 450) padClose(false);                       // typing again: the pad gives way
@@ -134,7 +138,8 @@ const JCTL = window.JCTL = (() => {
     }, { passive: true });
     kb.addEventListener('touchend', e => {
       const t = tt; tt = null; if (!t) return; TOUCHED = now();
-      const c = e.changedTouches && e.changedTouches[0];                   // a quick swipe whose moves never came (a busy phone): where it was lifted says it
+      const c = e.changedTouches && e.changedTouches[0];                   // a quick swipe whose moves came late or not at all (a busy phone): where it was lifted says it
+      if (c && t.moved) { t.ex = c.clientX; t.ey = c.clientY; if (t.d) t.d.move(c.clientY) }
       if (c && !t.moved) { const dx = c.clientX - t.x, dy = c.clientY - t.y;
         if (Math.hypot(dx, dy) > 22) { t.moved = true; t.ex = c.clientX; t.ey = c.clientY; t.k = Math.abs(dy) > 1.2 * Math.abs(dx) ? (dy < 0 ? 'up' : 'down') : kb.classList.contains('kbfew') ? 'tabs' : 'row' } }
       if (t.moved) {
@@ -479,15 +484,17 @@ const JCTL = window.JCTL = (() => {
   // or when flung; the touches are only looked at, so a tap in it stays a tap
   function sheetDrag(el, close) {
     const box = el.querySelector('.jshb'); let t = null;
-    box.addEventListener('touchstart', e => { const p = e.touches[0]; t = e.touches.length === 1 && box.scrollTop <= 0 ? { x: p.clientX, y: p.clientY, ly: p.clientY, lt: now(), v: 0, on: false } : null }, { passive: true });
+    box.addEventListener('touchstart', e => { const p = e.touches[0]; t = e.touches.length === 1 && box.scrollTop <= 0 ? { x: p.clientX, y: p.clientY, ly: p.clientY, lt: now(), t0: now(), v: 0, on: false } : null }, { passive: true });
     box.addEventListener('touchmove', e => {
       const p = e.touches[0]; if (!t || !p) return; const dx = p.clientX - t.x, dy = p.clientY - t.y, T = now();
       if (!t.on) { if (Math.hypot(dx, dy) < 9) return; if (dy <= 0 || dy < 1.2 * Math.abs(dx)) { t = null; return } t.on = true; t.y0 = p.clientY; el.classList.add('drag') }
       if (T - t.lt > 5) { t.v = .5 * t.v + .5 * (p.clientY - t.ly) / (T - t.lt); t.lt = T; t.ly = p.clientY }
       box.style.transform = `translateY(${Math.max(0, p.clientY - t.y0)}px)`;
     }, { passive: true });
-    const end = cancel => { const x = t; t = null; if (!x || !x.on) return; el.classList.remove('drag'); box.style.transform = ''; SHEETAT = now(); if (!cancel && (x.ly - x.y0 > box.offsetHeight * .33 || x.v > .45)) close() };
-    box.addEventListener('touchend', () => end(false), { passive: true }); box.addEventListener('touchcancel', () => end(true), { passive: true });
+    // p: where the finger was lifted (on a busy phone the moves come late, all at once or not at all)
+    const end = (cancel, p) => { const x = t; t = null; if (!x) return; const dx = p ? p.clientX - x.x : 0, dy = p ? p.clientY - x.y : 0, flung = dy > 60 && dy > 1.2 * Math.abs(dx) && dy / Math.max(1, now() - x.t0) > .45;
+      if (!x.on && !flung) return; el.classList.remove('drag'); box.style.transform = ''; SHEETAT = now(); if (!cancel && (dy > box.offsetHeight * .33 || x.v > .45 || flung)) close() };
+    box.addEventListener('touchend', e => end(false, e.changedTouches && e.changedTouches[0]), { passive: true }); box.addEventListener('touchcancel', () => end(true), { passive: true });
     box.addEventListener('click', e => { if (now() - SHEETAT < 350) { e.stopImmediatePropagation(); e.preventDefault() } }, true);   // the drag's lift is not a tap
   }
   let SHEETAT = -1e9;
