@@ -623,6 +623,7 @@ const JSEC = window.JSEC = (() => {
     const inb = el.querySelector('.jcin'); inb.hidden = !sec;
     if (sec) { inb.style.setProperty('--sc', cvar(sec.c || 'a')); inb.querySelector('span').textContent = sec.name; inb.setAttribute('aria-label', `This section: ${sec.name}`) }
     S.pick = { el, sheet: true, sec, sec0: !!sec, entry: o.entry || null, on: o.on || null, inp: null, back: document.activeElement, mode: 'sheet' };
+    if (window.JCTL && JCTL.handleOff) JCTL.handleOff();   // the phone: the cursor's handle is not drawn over the sheet
     el.classList.add('on'); return true;
   }
 

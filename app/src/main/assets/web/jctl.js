@@ -97,7 +97,12 @@ const JCTL = window.JCTL = (() => {
     // every other tool: ⋯ in the top bar (there when you are fully up), or a swipe up on this bar
     const tr0 = document.querySelector('#tabs .tr');
     more = document.createElement('button'); more.type = 'button'; more.className = 'tb tm'; more.innerHTML = ico('ellipsis'); more.setAttribute('aria-label', 'More tools'); more.setAttribute('aria-expanded', 'false');
-    more.addEventListener('mousedown', e => e.preventDefault()); more.addEventListener('click', () => moreToggle()); if (tr0) tr0.before(more);
+    more.addEventListener('mousedown', e => e.preventDefault()); if (tr0) tr0.before(more);
+    // its touchstart is cancelled as the bar's is: a plain tap here brought the keyboard up behind the sheet (seen on the emulator)
+    let mt = null; more.addEventListener('touchstart', e => { if (e.cancelable) e.preventDefault(); const t = e.touches[0]; mt = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null }, { passive: false });
+    more.addEventListener('touchmove', e => { const t = e.touches[0]; if (mt && Math.hypot(t.clientX - mt.x, t.clientY - mt.y) > 14) mt = null }, { passive: true });
+    more.addEventListener('touchend', () => { if (!mt) return; mt = null; TOUCHED = now(); moreToggle() }, { passive: true }); more.addEventListener('touchcancel', () => { mt = null }, { passive: true });
+    more.addEventListener('click', () => { if (now() - TOUCHED > 700) moreToggle() });
     kb.append(row); kb.classList.remove('kb2'); kb.classList.add('kb3'); barArrange();
     // our own buttons (the page's go to kbRun through its own listener on the bar)
     kb.addEventListener('click', e => {
@@ -310,12 +315,22 @@ const JCTL = window.JCTL = (() => {
     list.innerHTML = cmdItems.length ? cmdItems.map((c, i) => `<button type="button" class="jci${i === cmdSel ? ' on' : ''}" data-i="${i}" role="option" aria-selected="${i === cmdSel}">${c.dots ? WHEEL : ico(c.ic)}<span class="jcn">${esc(c.name)}</span></button>`).join('') : '<div class="jce">No command has that name</div>';
     if (keep) { const on = list.querySelector('.jci.on'); if (on) on.scrollIntoView({ block: 'nearest' }) }
   }
+  // Settings, the search box and the commands closed again: the page is where it was, and the keyboard is up only if it was up
+  // before they opened (they gave the writing the focus, which brought the keyboard up and moved the page to the cursor)
+  function quietClose() {
+    let set = true, qs = true; const w = (n, f) => { const o = window[n]; if (typeof o === 'function') window[n] = f(o) };
+    const still = (up, fn) => { if (up || typeof window.tabFocus !== 'function') return fn(); const f = window.tabFocus; window.tabFocus = () => { if (document.activeElement && document.activeElement !== B) document.activeElement.blur() }; try { return fn() } finally { window.tabFocus = f } };
+    w('setOpen', o => function () { if (!document.querySelector('#set.on')) set = kbUp(); return o.apply(this, arguments) });
+    w('setClose', o => function () { return still(set, () => o.apply(this, arguments)) });
+    w('qsOpen', o => function () { if (!document.querySelector('#qs.on')) qs = kbUp(); return o.apply(this, arguments) });
+    w('qsClose', o => function () { return still(qs, () => o.apply(this, arguments)) });
+  }
   function cmdOpen() {
-    if (!cmdEl) cmdMake(); if (typeof menuOff === 'function') menuOff();
+    if (!cmdEl) cmdMake(); if (!cmdEl.classList.contains('on')) CMD.kb = kbUp(); if (typeof menuOff === 'function') menuOff();
     CMD.v = view(); CMD.at = now(); CMD.sel = CMD.v && CMD.v.state.selection; cmdEl.classList.add('on'); const inp = cmdEl.querySelector('input'); inp.value = ''; cmdSel = 0; cmdDraw(); inp.focus(); LOG.push('cmd-open');
     const h = H(); if (h.keyboard) setTimeout(() => { if (document.activeElement === inp) h.keyboard() }, 60);   // the phone's keyboard for it, also when opened by a pull
   }
-  const CMD = { v: null, at: 0, sel: null };
+  const CMD = { v: null, at: 0, sel: null, kb: false };
   // the writing taking the focus right after the commands opened (the pull's lift on Android): the box takes it back, and the
   // writing's cursor goes back where it was
   document.addEventListener('focusin', e => {
@@ -323,7 +338,7 @@ const JCTL = window.JCTL = (() => {
     tr('focus back to the commands'); const i = cmdEl.querySelector('input'), v = CMD.v, sel = CMD.sel;
     setTimeout(() => { i.focus(); if (v && sel && !v.state.selection.eq(sel)) try { v.dispatch({ selection: sel }) } catch (x) { } }, 0);
   }, true);
-  function cmdClose(back) { if (!cmdEl || !cmdEl.classList.contains('on')) return; cmdEl.classList.remove('on'); if (document.activeElement === cmdEl.querySelector('input')) document.activeElement.blur(); if (back && CMD.v && writing()) CMD.v.focus() }
+  function cmdClose(back) { if (!cmdEl || !cmdEl.classList.contains('on')) return; cmdEl.classList.remove('on'); if (document.activeElement === cmdEl.querySelector('input')) document.activeElement.blur(); if (back && CMD.kb && CMD.v && writing()) CMD.v.focus() }
   function cmdRun(i) {
     const c = cmdItems[i]; if (!c) return; const rec = load('journal.cmdrecent', []).filter(x => x !== c.id); rec.unshift(c.id); store('journal.cmdrecent', rec.slice(0, 5));
     const v = CMD.v, tool = !!TN[c.id] && !['pad', 'cmd'].includes(c.id);
@@ -502,8 +517,10 @@ const JCTL = window.JCTL = (() => {
     moreEl.querySelector('.jmbox').innerHTML = `<div class="jmt">${big.map(o => btn(o, 'big')).join('')}</div><div class="jmg4">${rest.map(o => btn(o)).join('')}</div>`
       + `<div class="jml"><button type="button" data-k="tbm" aria-label="Arrange the bar">${ico('sliders-horizontal')}<span>Arrange the bar</span></button><button type="button" data-k="set" aria-label="Settings">${ico('settings')}<span>Settings</span></button></div>`;
   }
+  // Android draws the cursor's handle over everything, a sheet too: set again by the page, the cursor has none (until a tap)
+  function handleOff() { const v = view(), g = getSelection(); if (v && v.hasFocus && g && g.rangeCount && g.isCollapsed) try { g.collapse(g.focusNode, g.focusOffset) } catch (x) { } }
   const moreOn = () => !!moreEl && moreEl.classList.contains('on');
-  function moreReady() { if (!moreEl) moreMake(); if (typeof menuOff === 'function') menuOff(); moreDraw(); moreEl.querySelector('.jshb').scrollTop = 0 }
+  function moreReady() { handleOff(); if (!moreEl) moreMake(); if (typeof menuOff === 'function') menuOff(); moreDraw(); moreEl.querySelector('.jshb').scrollTop = 0 }
   function moreOpen() { moreReady(); void moreEl.offsetWidth; moreEl.classList.add('on'); if (more) more.setAttribute('aria-expanded', 'true'); LOG.push('more-open') }
   function moreClose() { if (!moreOn()) return; moreEl.classList.remove('on'); if (more) more.setAttribute('aria-expanded', 'false') }
   function moreToggle() { if (moreOn()) moreClose(); else moreOpen() }
@@ -527,7 +544,8 @@ const JCTL = window.JCTL = (() => {
   function topPlace() {
     const t = typeof T !== 'undefined' && T.cur, tabs = document.getElementById('tabs'), main = document.getElementById('main'); if (!t || !tabs || !main) return;
     const h = t.kind === 'journal' ? document.getElementById('col') : (t.kind === 'note' || t.kind === 'clip') && t.el ? t.el : main;
-    if (tabs.parentNode !== h) { h.prepend(tabs); B.classList.toggle('jtop', h !== main) }
+    if (tabs.parentNode !== h) { h.prepend(tabs); B.classList.toggle('jtop', h !== main);
+      const l = tabs.querySelector('.tlist'), on = l && l.querySelector('.tab.on'); if (on) l.scrollLeft = Math.max(0, on.offsetLeft - l.offsetLeft - (l.clientWidth - on.offsetWidth) / 2) }   // (moved, the row is at its start again)
     if (topHost !== h) { if (topHost) topHost.removeEventListener('scroll', topScroll); topHost = h === main ? null : h; if (topHost) topHost.addEventListener('scroll', topScroll, { passive: true }) }
     if (topHost && !topSeen.has(topHost)) { topSeen.add(topHost); topY = topHost.scrollTop; if (topY < TOPH) topHost.scrollTop = TOPH }
   }
@@ -623,13 +641,15 @@ body.phone.jtop #tabs{position:absolute;top:0;left:0;right:0;z-index:4}
 body.phone #col,body.phone #notes .pane:not(.trp){padding-top:48px}
 body.phone #col .cm-editor,body.phone #notes .pane.note .ed{min-height:100vh}
 body.phone #tabs .tlist{align-items:center;gap:6px}
-body.phone .tab{height:36px;border:0;border-radius:18px;background:transparent;padding:0 12px}body.phone .tab.on{background:#ffffff12}
+body.phone .tab{height:36px;border:0;border-radius:18px;background:transparent;padding:0 12px}body.phone .tab.on{background:#ffffff12}body.phone .tab:not(.pin){flex:0 0 auto;min-width:96px;max-width:46vw}body.phone .tab:not(.on) .tx{display:none}
 body.phone.k-canvas #tabs .tm,body.phone.k-image #tabs .tm,body.phone.k-clip #tabs .tm,body.phone.k-audio #tabs .tm{display:none}
 body.phone.k-canvas #tabs .tr,body.phone.k-image #tabs .tr{visibility:hidden}
 body.phone #tabs .tb{width:48px;height:48px;margin:0;align-self:center;border-radius:10px}body.phone #tabs .tb svg{width:23px;height:23px}
 body.phone #col,body.phone .pane{touch-action:pan-y;overscroll-behavior-y:none}
 body.phone .ed .jmgs{touch-action:pan-x pan-y}
 body.phone.jswipe #nav,body.phone.jswipe #side{will-change:transform}
+body.phone #qs .qf{display:none}body.phone #toast{border-radius:22px;padding-left:18px}body.phone #toast button{border-radius:14px}
+body.phone #jmrec{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));border:0;border-radius:26px;background:#2b2b2bf2;box-shadow:inset 0 0 0 1px #ffffff12,0 2px 14px #0005}
 /* the panels at the sides and Settings, as calm as the page: no boxes in boxes, no lines */
 body.phone #nav,body.phone #side{border:0;background:#232323}
 body.phone #nav{border-radius:0 22px 22px 0}body.phone #side{border-radius:22px 0 0 22px;overflow:hidden}
@@ -695,12 +715,12 @@ body.phone.jpad.k-journal #jpad,body.phone.jpad.k-note #jpad{display:grid}
     document.addEventListener('touchmove', onMove, { passive: true, capture: true });
     document.addEventListener('touchend', onEnd, { passive: false, capture: true });
     document.addEventListener('touchcancel', () => { tr('cancel ' + G.k); if (G.k === 'drawer') gEnd(true); else if (G.k === 'pull') gEnd(false); G.k = null }, { passive: true, capture: true });
-    panelsWatch(); setHook(); backHook();
+    panelsWatch(); setHook(); backHook(); quietClose();
     // the top bar goes with the page in view
     const ta = window.tabAct; window.tabAct = function () { const r = ta.apply(this, arguments); try { topPlace() } catch (x) { console.warn('top bar', x) } return r }; topPlace();
     for (const ev of ['touchstart', 'touchend', 'touchcancel']) document.addEventListener(ev, e => { fingers = e.touches.length; topTch = now(); if (!fingers && topY > 0 && topY < TOPH) { clearTimeout(topT); topT = setTimeout(topSettle, 130) } }, { passive: true, capture: true });
     // leaving the journal or a note for a page with no writing: the pad closes
     new MutationObserver(() => { if (PAD.on && !writing()) padClose(false) }).observe(B, { attributes: true, attributeFilter: ['class'] });
   }
-  return { init, LOG, TR, kbUp, barRoom, sheetDrag, topAway, topPlace, moreOpen, moreClose, tabStep, WHEEL, cmdOpen, cmdClose, padOpen, padClose, tbmOpen, runTool, commands, get pad() { return PAD.on }, clip: '' };
+  return { init, LOG, TR, kbUp, handleOff, barRoom, sheetDrag, topAway, topPlace, moreOpen, moreClose, tabStep, WHEEL, cmdOpen, cmdClose, padOpen, padClose, tbmOpen, runTool, commands, get pad() { return PAD.on }, clip: '' };
 })();
