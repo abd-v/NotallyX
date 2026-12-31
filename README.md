@@ -584,6 +584,10 @@ without telling me", "The dark background isnt there, is there anything you left
 - **The pull for the commands** also works in the middle of the page, from its top edge (`#jedge`, 40 px), as Obsidian's does when
   its bars are away. A tap there goes to the words under it; a quick flick there goes up the page.
 - **Settings and the menus** go down with the finger, as the sheets do.
+- **Found on the emulator:** a swipe the phone takes over (touchcancel) threw an error and left the panel half in, since 1.16.0;
+  a flick on a busy phone was timed by when the page got to it, now by the finger's own clock (`when()`); Settings pulled down
+  brought the keyboard up; a long press on a picture with the keyboard up moved the page to the cursor under the menu
+  (`menuKeep()`). The dark behind a panel has its own layer while it moves: the whole screen was drawn again for every frame.
 - **Black**: `tools/black_patch.py` (index.html's own colours, once, after `look_patch.py`) and the end of `jctl.js`'s styles; what
   lies over the page is set off by a thin line. The app's own screens (opening, status and navigation bars, the space around the
   page) are black too. A section is its colour at 15% on black. The PC keeps its greys.
