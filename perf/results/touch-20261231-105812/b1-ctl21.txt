@@ -1,0 +1,73 @@
+{"ok":true,"check":"opens with the top bar away","head":2460,"line":"Shop family week coffee plan notes lines squats wr","focus":true,"ih":530,"top":1408,"tabs":-1360,"len":871514,"more":false,"col":false,"view":false,"menu":false,"nav":false,"side":false,"kind":"journal","toast":""}
+{"check":"calibration","dpr":2.625,"off":{"x":-0.00002288818359375,"y":127.99997901916504},"sawTap":true}
+{"ok":true,"check":"a swipe down on the bar hides the keyboard","up":530,"down":842,"focus":true,"H":842}
+{"ok":true,"check":"a tool leaves it down","ih":842}
+{"ok":true,"check":"shown again","ih":530}
+{"ok":true,"check":"a swipe up on the bar draws up the sheet","a":365,"b":228,"ih":530,"up":530}
+{"ok":true,"check":"Bold from the sheet: done, the sheet gone, the keyboard still up","len":4,"ih":530,"focus":true}
+{"ok":true,"check":"Undo","len":0}
+{"ok":true,"check":"a quick swipe opens it too"}
+{"ok":true,"check":"pulled down it goes, the keyboard as it was","ih":530}
+{"ok":true,"check":"Colour opens its sheet","ih":530}
+{"ok":true,"check":"Teal: the cursor is in it, the keyboard still up","focus":true,"ih":530}
+{"ok":true,"check":"typed in the new section","s":"### {t} Teal\nmadeupteal"}
+{"ok":true,"check":"the section's own menu","menu":true}
+{"ok":true,"check":"the colour taken off, the writing kept"}
+{"ok":true,"check":"fully up: the top bar","top":0,"tabs":48}
+{"ok":true,"check":"a little down: gone","top":72,"tabs":-24}
+{"ok":true,"check":"up again: there","top":0}
+{"ok":true,"check":"⋯ opens the sheet, no keyboard","ih":842}
+{"ok":true,"check":"Back closes it"}
+{"ok":true,"check":"a quick flick at the top: no commands","tries":1,"ms":167}
+{"ok":true,"check":"pulled down at the top: the commands"}
+{"ok":true,"check":"the commands closed: still at the top, no keyboard","top":0,"ih":842}
+{"check":"what moved the page: commands","log":["62298 focusin ","63315 resize 530","65525 resize 842","66601 focusout "]}
+{"ok":true,"check":"a panel swipe given up: the page and the keyboard as they were","nav":false,"top":0,"ih":842}
+{"ok":true,"check":"a pull given up: the same","top":0,"ih":842}
+{"check":"group: left 200 px, 250 ms","a":[0,52,71,129,173,0],"end":0,"nav":false,"side":false,"tr":["98026 start 300,386 IMG","98061 done dx=-22 dy=0 dt=20","98344 end done pull=0 p=0.00"]}
+{"check":"group: left 200 px, 100 ms","a":[0,58,130,152,29,0],"end":0,"nav":false,"side":false,"tr":["101438 start 300,386 IMG","101461 done dx=-22 dy=0 dt=8","101665 end done pull=0 p=0.00"]}
+{"check":"group: left 290 px, 600 ms","a":[0,27,34,132,162,197,236,240,376],"end":376,"nav":false,"side":false,"tr":["104716 start 340,386 IMG","104761 done dx=-18 dy=0 dt=29","105421 end done pull=0 p=0.00"]}
+{"check":"group: right 200 px, 250 ms","a":[376,349,318,294,222,228,366,376],"end":376,"nav":false,"side":false,"tr":["108511 start 100,386 IMG","108548 done dx=18 dy=0 dt=23","109019 end done pull=0 p=0.00"]}
+{"check":"group: right 290 px, 600 ms","a":[376,345,339,308,253,221,179,144,0],"end":0,"nav":false,"side":false,"tr":["112089 start 50,386 IMG","112127 done dx=15 dy=0 dt=23","112786 end done pull=0 p=0.00"]}
+{"check":"group: right, a finger","a":[376,334,309,284,259,234,209,184,0],"end":0,"nav":false,"side":false,"tr":["115869 start 90,386 IMG","115894 done dx=26 dy=1 dt=20","117152 end done pull=0 p=0.00"]}
+{"ok":true,"check":"a swipe right: the files"}
+{"ok":true,"check":"and back"}
+{"ok":true,"check":"a swipe left: calendar and entries"}
+{"ok":true,"check":"and back"}
+{"ok":true,"check":"Settings closed: the page where it was, no keyboard","ih":842,"top":0,"t0":0}
+{"ok":true,"check":"the search closed: the same","ih":842,"top":0}
+{"ok":true,"check":"a quick flick right, 100 px","tr":["138371 start 90,420 cm-line jsb top","138394 drawer nav open","138481 end drawer pull=0 p=0.27","138481 let go p=0.27 to=0.69"]}
+{"ok":true,"check":"a quick flick left, 100 px","tr":["140624 start 330,420 cm-line jsb top","140661 drawer side open","140851 end drawer pull=0 p=0.26","140851 let go p=0.26 to=0.51"]}
+{"ok":true,"check":"right, 35 degrees down","tr":["142993 start 90,380 cm-line jsb top","143027 drawer nav open","143375 end drawer pull=0 p=0.50","143375 let go p=0.50 to=0.73"]}
+{"ok":true,"check":"left, 35 degrees down","tr":["145511 start 330,380 cm-line jsb top","145544 drawer side open","145872 end drawer pull=0 p=0.50","145872 let go p=0.50 to=0.50"]}
+{"ok":true,"check":"left, 35 degrees up","tr":["148066 start 330,506 cm-line jsb top","148094 drawer side open","148456 end drawer pull=0 p=0.50","148456 let go p=0.50 to=0.50"]}
+{"ok":true,"check":"right, slow","tr":["150585 start 90,420 cm-line jsb top","150677 drawer nav open","152253 end drawer pull=0 p=0.56","152253 let go p=0.56 to=0.56"]}
+{"ok":true,"check":"a thumb's arc","tr":["154397 start 80,380 cm-line jsb top","154428 drawer nav open","155522 end drawer pull=0 p=0.61","155522 let go p=0.61 to=0.61"]}
+{"ok":true,"check":"held halfway: the panel is at the finger, with the entries in it","l":253.15048217773438,"rows":365}
+{"check":"frames while a panel follows the finger","f":{"n":13,"med":75,"p95":132}}
+{"ok":true,"check":"with the keyboard up: the panel comes, the keyboard goes","side":true,"ih":842}
+{"ok":true,"check":"and back: the keyboard is there again","side":false,"ih":530}
+{"ok":true,"check":"pulled down from the top edge in the middle of the page: the commands"}
+{"ok":true,"check":"closed: the page where it was, no keyboard","top":2400,"y0":2400,"ih":842}
+{"ok":true,"check":"Settings pulled down with the finger: closed, no keyboard","on":false,"ih":842}
+{"ok":true,"check":"a tap: large"}
+{"ok":true,"check":"its ⋯"}
+{"ok":true,"check":"Back: the menu first"}
+{"ok":true,"check":"then the view, the page where it was","view":false,"top":376,"p0":376}
+{"check":"what moved the page: large picture","log":[]}
+{"ok":true,"check":"a long press: its menu, there after the lift","menu":true,"view":false}
+{"ok":true,"check":"under the menu the page stays","top":376,"q0":376}
+{"ok":true,"check":"a swipe right on a group's second picture: the first","s0":376,"s1":0}
+{"ok":true,"check":"and once more, from the first: the files","tr":["202725 start 100,386 IMG","202761 drawer nav open","203129 end drawer pull=0 p=0.56","203129 let go p=0.56 to=0.66"]}
+{"check":"keyboard for 6b","ih":842,"focus":false}
+{"ok":true,"check":"keyboard up: a tap: large"}
+{"ok":true,"check":"and closed: the page where it was","view":false,"top":376,"p0":376,"ih":842}
+{"check":"what moved the page: large picture, keyboard up","log":[]}
+{"ok":true,"check":"keyboard up, a long press: the menu, the page where it was","menu":true,"top":506,"p0":506,"ih":530}
+{"ok":true,"check":"closed: the same","menu":false,"top":506,"p0":506,"ih":842}
+{"ok":true,"check":"a swipe the phone takes over: the panel goes back","half":138,"tr":["229224 start 80,420 cm-line jsb jsbe","229360 drawer nav open","230061 cancel drawer","230061 let go p=0.43 to=0.43"]}
+{"ok":true,"check":"a swipe left on the bar: the note","kind":"note"}
+{"ok":true,"check":"a swipe right: the journal","kind":"journal","top":0}
+{"check":"frames","blur":{"n":58,"med":17,"p95":95},"noBlur":{"n":62,"med":17,"p95":68}}
+{"check":"page errors","e":[]}
+{"check":"total","good":58,"bad":0}
