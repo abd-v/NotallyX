@@ -30,6 +30,7 @@ seed() { adb shell "run-as $PKG sh -c 'mkdir -p files/Journal/attachments && cp 
 typed() { adb shell input text "made%sup%swords"; }
 for a in b*.apk; do
   L=$(basename $a .apk); echo "$L = $(cat $L.ref)" >> $OUT/builds.txt
+  [ "$a" = b1.apk ] && [ -f b2.apk ] && continue    # the older build is only there to be updated over (P)
   adb uninstall $PKG > /dev/null 2>&1; adb install -g $a || { echo "install failed: $L"; continue; }
   seed
   cold; film U 14 "$START"; shot U-end
@@ -38,6 +39,8 @@ for a in b*.apk; do
   sleep 4; home; adb logcat -c
   film W 9 "$START"; shot W-end                     # back from the background after a few seconds
   sleep 3; home
+  adb shell am kill $PKG; sleep 2; adb logcat -c; film S 13 "$START"; shot S-end   # Android ended it in the background, opened from the icon
+  sleep 5; home
   ev "AWAY.at=Date.now()-20*60e3;return AWAY.at"     # as if it had been 20 minutes away
   adb logcat -c; film A 10 "$START"; shot A-end
   sleep 3; typed; sleep 7; shot T-before; home
