@@ -157,6 +157,9 @@ const JMED = window.JMED = (() => {
   }
 
   /* ---------- a strip: one picture or video at a time, swiped (or ‹ ›) through ---------- */
+  // 1.21.0 (user, 2026-12-31: "there too much clutter for a phone screen"): on the phone nothing is drawn over a picture but a
+  // group's dots; its ⋯ and + are in the large view (a tap), and a long press opens the same menu
+  const MORE = `<button type="button" class="jmmo" title="Title, description, delete…" aria-label="Options: title, description, delete">${DOTS}</button>`;
   function itemHTML(it, i) {
     const a = esc(it.alt || ''), d = `data-i="${i}" data-src="${esc(it.src)}"`;
     if (it.k === 'vid') {
@@ -172,10 +175,10 @@ const JMED = window.JMED = (() => {
     const n = items.length, one = n === 1, el = document.createElement('div');
     el.className = 'jmg' + (one ? ' one' : ''); el.setAttribute('role', 'group'); el.setAttribute('aria-label', one ? 'A video' : `A group of ${n}`);
     el.innerHTML = `<div class="jmgs">${items.map(itemHTML).join('')}</div>`
-      + (one ? '' : `<div class="jmgd" aria-hidden="true">${items.map((_, i) => `<i></i>`).join('')}</div><span class="jmgc"></span>`
-        + `<button type="button" class="jmgp jmgl" data-d="-1" aria-label="The one before">${svgI('<path d="M10 3.5L5.5 8l4.5 4.5"/>', 16)}</button><button type="button" class="jmgp jmgr" data-d="1" aria-label="The next one">${svgI('<path d="M6 3.5L10.5 8 6 12.5"/>', 16)}</button>`)
-      + `<button type="button" class="jmga" title="Add pictures or videos ${one ? 'beside it (a group)' : 'to this group'}" aria-label="Add pictures or videos">${PLUS}</button>`
-      + `<button type="button" class="jmmo" title="Title, description, delete…" aria-label="Options: title, description, delete">${DOTS}</button><div class="jmcap"></div>`;
+      + (one ? '' : `<div class="jmgd" aria-hidden="true">${items.map((_, i) => `<i></i>`).join('')}</div>${PHONE ? '' : '<span class="jmgc"></span>'}`
+        + (PHONE ? '' : `<button type="button" class="jmgp jmgl" data-d="-1" aria-label="The one before">${svgI('<path d="M10 3.5L5.5 8l4.5 4.5"/>', 16)}</button><button type="button" class="jmgp jmgr" data-d="1" aria-label="The next one">${svgI('<path d="M6 3.5L10.5 8 6 12.5"/>', 16)}</button>`))
+      + (PHONE ? '' : `<button type="button" class="jmga" title="Add pictures or videos ${one ? 'beside it (a group)' : 'to this group'}" aria-label="Add pictures or videos">${PLUS}</button>${MORE}`)
+      + `<div class="jmcap"></div>`;
     wire(view, el, items);
     for (const vd of el.querySelectorAll('video')) vd.addEventListener('error', () => vd.parentNode.classList.add('bad'));
     if (host()) for (const it of items) if (it.k === 'vid' && !(metaOf(it.src) || {}).th) askInfo(it.src);
@@ -202,9 +205,9 @@ const JMED = window.JMED = (() => {
       if (el._lp) { el._lp = false; return }
       const it = e.target.closest('.jmgi'); if (!it) return;
       if (it.classList.contains('vid') && host()) { playVideo(items[+it.dataset.i]); return }
-      if (!it.classList.contains('vid') && (PHONE || e.detail >= 2)) openPic(items[+it.dataset.i], items, j => { land = j; go(j) });
+      if (!it.classList.contains('vid') && (PHONE || e.detail >= 2)) openPic(items[+it.dataset.i], items, j => { land = j; go(j) }, actOf(view, el));
     });
-    el.addEventListener('dblclick', e => { const it = e.target.closest('.jmgi'); if (it && !PHONE && !it.classList.contains('vid')) openPic(items[+it.dataset.i], items, j => { land = j; go(j) }) });
+    el.addEventListener('dblclick', e => { const it = e.target.closest('.jmgi'); if (it && !PHONE && !it.classList.contains('vid')) openPic(items[+it.dataset.i], items, j => { land = j; go(j) }, actOf(view, el)) });
     el.addEventListener('contextmenu', e => { const it = e.target.closest('.jmgi'); if (!it) return; e.preventDefault(); itemMenu(view, el, +it.dataset.i, e.clientX, e.clientY) });
     // the phone: a long press is the menu
     let lpi = 0; longPress(el, e => { const it = e.target.closest('.jmgi'); if (it) lpi = +it.dataset.i; return !!it }, (x, y) => { el._lp = true; itemMenu(view, el, lpi, x, y + 10) });
@@ -214,7 +217,7 @@ const JMED = window.JMED = (() => {
   function picEl(view, it) {
     const el = document.createElement('div'); el.className = 'jmp'; el.dataset.src = it.src; el.setAttribute('role', 'img'); el.setAttribute('aria-label', it.alt || 'A picture');
     el.innerHTML = `<div class="jmpi"><img src="${esc(srcUrl(it.src))}" alt="${esc(it.alt || '')}" decoding="async" draggable="false">`
-      + `<button type="button" class="jmmo" title="Title, description, delete…" aria-label="Options: title, description, delete">${DOTS}</button></div><div class="jmcap"></div>`;
+      + `${PHONE ? '' : MORE}</div><div class="jmcap"></div>`;
     capDraw(el.querySelector('.jmcap'), it);
     const box = el.querySelector('.jmpi'), im = box.querySelector('img');
     const size = (w, h) => { box.style.setProperty('--r', String(w / h)); box.style.setProperty('--w', w + 'px'); box.classList.add('sized') };
@@ -226,9 +229,9 @@ const JMED = window.JMED = (() => {
       if (el._lp) { el._lp = false; return }
       const b = e.target.closest('.jmmo'); if (b) { const r = b.getBoundingClientRect(); itemMenu(view, el, 0, r.left, r.bottom + 4); return }
       if (e.target.closest('.jmcap')) { capEdit(view, el, 0); return }
-      if (PHONE && e.target.closest('.jmpi') && !el.classList.contains('bad')) openPic(it);
+      if (PHONE && e.target.closest('.jmpi') && !el.classList.contains('bad')) openPic(it, null, null, actOf(view, el));
     });
-    el.addEventListener('dblclick', e => { if (!PHONE && e.target.closest('.jmpi')) openPic(it) });
+    el.addEventListener('dblclick', e => { if (!PHONE && e.target.closest('.jmpi')) openPic(it, null, null, actOf(view, el)) });
     el.addEventListener('contextmenu', e => { e.preventDefault(); itemMenu(view, el, 0, e.clientX, e.clientY) });
     longPress(el, e => !e.target.closest('button'), (x, y) => { el._lp = true; itemMenu(view, el, 0, x, y + 10) });
     return el;
@@ -236,10 +239,10 @@ const JMED = window.JMED = (() => {
   // a picture inside a line of text: its ⋯ and menu (Delete; onto a line of its own, where it can join a group)
   function inPicEl(view, it) {
     const el = document.createElement('span'); el.className = 'jmip'; el.dataset.src = it.src;
-    el.innerHTML = `<img src="${esc(srcUrl(it.src))}" alt="${esc(it.alt || '')}" decoding="async" draggable="false"><button type="button" class="jmmo" title="Title, description, delete…" aria-label="Options: title, description, delete">${DOTS}</button>`;
+    el.innerHTML = `<img src="${esc(srcUrl(it.src))}" alt="${esc(it.alt || '')}" decoding="async" draggable="false">${PHONE ? '' : MORE}`;
     el.querySelector('img').addEventListener('error', () => el.classList.add('bad'));
     const menu = (x, y) => inMenu(view, el, it, x, y);
-    el.addEventListener('click', e => { if (el._lp) { el._lp = false; return } const b = e.target.closest('.jmmo'); if (b) { e.preventDefault(); const r = b.getBoundingClientRect(); menu(r.left, r.bottom + 4); return } if (PHONE) openPic(it) });
+    el.addEventListener('click', e => { if (el._lp) { el._lp = false; return } const b = e.target.closest('.jmmo'); if (b) { e.preventDefault(); const r = b.getBoundingClientRect(); menu(r.left, r.bottom + 4); return } if (PHONE) openPic(it, null, null, { menu: (i, x, y) => inMenu(view, el, it, x, y, true) }) });
     el.addEventListener('contextmenu', e => { e.preventDefault(); menu(e.clientX, e.clientY) });
     longPress(el, e => !e.target.closest('button'), (x, y) => { el._lp = true; menu(x, y + 10) });
     return el;
@@ -251,15 +254,15 @@ const JMED = window.JMED = (() => {
     for (let i = L.text.indexOf('!['); i >= 0; i = L.text.indexOf('![', i + 1)) { const m = INL.exec(L.text.slice(i)); if (m && m[2] === src && Math.abs(L.from + i - pos) <= 1) return { from: L.from + i, to: L.from + i + m[0].length, L } }
     return null;
   }
-  function inMenu(view, el, it, x, y) {
+  function inMenu(view, el, it, x, y, big) {
     if (!inAt(view, el, it.src)) return;
-    menuAt(x, y, [
-      { t: 'Open it large', fn: () => openPic(it) },
+    menuAt(x, y, inBig(big, [
+      ...(big ? [] : [{ t: 'Open it large', fn: () => openPic(it) }]),
       { t: capHTML(it) || it.desc ? 'Change the title or description' : 'Add a title or description', fn: () => { const r = inAt(view, el, it.src); if (r) capOpen(view, it, r) } },
       { t: 'Move it onto a line of its own', fn: () => { const r = inAt(view, el, it.src); if (!r) return; const md = view.state.doc.sliceString(r.from, r.to), a = view.state.doc.sliceString(r.L.from, r.from).replace(/[ \t]+$/, ''), b = view.state.doc.sliceString(r.to, r.L.to).replace(/^[ \t]+/, ''); view.dispatch({ changes: { from: r.L.from, to: r.L.to, insert: (a ? a + '\n' : '') + md + (b ? '\n' + b : '') }, userEvent: 'input' }) } },
       '-',
       { t: 'Delete the picture', danger: true, fn: () => { const r = inAt(view, el, it.src); if (!r) return; const D = view.state.doc, lone = !D.sliceString(r.L.from, r.from).trim() && !D.sliceString(r.to, r.L.to).trim(); view.dispatch({ changes: lone ? { from: r.L.from, to: Math.min(D.length, r.L.to + 1) } : { from: r.from, to: r.to }, userEvent: 'delete' }); toast('Picture deleted', { t: 'Undo', fn: () => undo(view) }) } },
-    ]);
+    ]));
   }
   // the phone: a long press (a finger held still) on el is its menu
   function longPress(el, ok, fn) {
@@ -273,16 +276,20 @@ const JMED = window.JMED = (() => {
   // it, you can swipe with the groups"): a picture opens large over the page, not in a tab of its own; a group's pictures
   // and videos are swiped through there (a video plays as it did, with the phone's player); the one swiped to is the one the
   // group lands on afterwards. Back, ✕, a tap beside the picture, or Escape close it.
+  // act: what the large view's ⋯ and + do (this picture's menu; pictures added beside it), the view closed first
+  const inBig = (big, L) => big ? L.map(o => o === '-' || o.stay ? o : { ...o, fn: () => { vwClose(); o.fn() } }) : L;
+  const actOf = (view, el) => ({ menu: (i, x, y) => itemMenu(view, el, i, x, y, true), add: () => add(view, el) });
   let VW = null;
-  function openPic(it, list, onLand) {
+  function openPic(it, list, onLand, act) {
     list = list && list.length ? list : [it]; const at = Math.max(0, list.indexOf(it));
     if (!VW) vwMake();
-    VW.list = list; VW.onLand = onLand || null; VW.at = at; VW.start = at;
+    VW.list = list; VW.onLand = onLand || null; VW.at = at; VW.start = at; VW.act = act || null;
     const sc = VW.el.querySelector('.jvs');
     sc.innerHTML = list.map((x, i) => { const v = x.k === 'vid', m = v ? metaOf(x.src) : null, src = v ? (m && m.th ? srcUrl(enc(m.th)) : '') : srcUrl(x.src);
       return `<div class="jvi${v ? ' vid' : ''}" data-i="${i}">${src ? `<img src="${esc(src)}" alt="${esc(x.alt || '')}" draggable="false" decoding="async">` : '<div class="jvn"></div>'}${v ? `<button type="button" class="jvp" aria-label="Play the video">${PLAY}</button>` : ''}</div>` }).join('');
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();   // the keyboard goes while it is looked at
-    VW.el.classList.add('on'); VW.el.classList.toggle('one', list.length < 2);
+    VW.el.classList.add('on'); document.body.classList.add('jm-view'); VW.el.classList.toggle('one', list.length < 2);
+    VW.el.classList.toggle('nomenu', !(act && act.menu)); VW.el.classList.toggle('noadd', !(act && act.add));
     requestAnimationFrame(() => { sc.scrollLeft = at * sc.clientWidth; vwShow(at) });
   }
   function vwShow(i) {
@@ -291,14 +298,14 @@ const JMED = window.JMED = (() => {
     const c = VW.el.querySelector('.jvcap'), h = capHTML(x); c.innerHTML = h; c.classList.toggle('none', !h);
   }
   function vwClose() {
-    if (!VW || !VW.el.classList.contains('on')) return false; VW.el.classList.remove('on');
+    if (!VW || !VW.el.classList.contains('on')) return false; VW.el.classList.remove('on'); document.body.classList.remove('jm-view'); if (typeof menuOn === 'function' && menuOn()) menuOff();
     const i = VW.at; if (i !== VW.start && VW.list[i]) { landed(VW.list[i].src); if (VW.onLand) try { VW.onLand(i) } catch (x) { } }
     VW.el.querySelector('.jvs').innerHTML = ''; return true;
   }
   const vwOn = () => !!(VW && VW.el.classList.contains('on'));
   function vwMake() {
     const el = document.createElement('div'); el.id = 'jview'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Picture');
-    el.innerHTML = `<div class="jvs"></div><div class="jvt"><span class="jvc"></span><button type="button" class="jvx" aria-label="Close" title="Close (Esc)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`
+    el.innerHTML = `<div class="jvs"></div><div class="jvt"><span class="jvc"></span><button type="button" class="jvb jva" aria-label="Add pictures or videos" title="Add pictures or videos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="jvb jvm" aria-label="Options: title, description, delete" title="Title, description, delete…"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><button type="button" class="jvb jvx" aria-label="Close" title="Close (Esc)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`
       + `<button type="button" class="jvg" data-d="-1" aria-label="Previous">‹</button><button type="button" class="jvg" data-d="1" aria-label="Next">›</button><div class="jvcap none"></div>`;
     document.body.append(el); VW = { el, list: [], at: 0, start: 0, onLand: null };
     const sc = el.querySelector('.jvs'), idx = () => Math.round(sc.scrollLeft / Math.max(1, sc.clientWidth));
@@ -307,12 +314,14 @@ const JMED = window.JMED = (() => {
     el.addEventListener('click', e => {
       const b = e.target.closest('button');
       if (b && b.classList.contains('jvx')) return vwClose();
+      if (b && b.classList.contains('jva')) { const a = VW.act; vwClose(); if (a && a.add) a.add(); return }
+      if (b && b.classList.contains('jvm')) { const r = b.getBoundingClientRect(); if (VW.act && VW.act.menu) VW.act.menu(VW.at, r.right - 200, r.bottom + 4); return }
       if (b && b.classList.contains('jvg')) return go(+b.dataset.d);
       if (b && b.classList.contains('jvp')) { const x = VW.list[+b.closest('.jvi').dataset.i]; if (x) playVideo(x); return }
       if (!e.target.closest('img') && !e.target.closest('.jvcap')) vwClose();   // a tap beside the picture
     });
     el.addEventListener('mousedown', e => { if (e.target.closest('button') || e.target.closest('img')) e.preventDefault() });
-    document.addEventListener('keydown', e => { if (!vwOn()) return; if (e.key === 'Escape') { e.preventDefault(); vwClose() } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1) } }, true);
+    document.addEventListener('keydown', e => { if (!vwOn()) return; if (typeof menuOn === 'function' && menuOn()) return; if (e.key === 'Escape') { e.preventDefault(); vwClose() } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1) } }, true);
     addEventListener('resize', () => { if (vwOn()) sc.scrollLeft = VW.at * sc.clientWidth });
   }
   function playVideo(it) {
@@ -330,12 +339,12 @@ const JMED = window.JMED = (() => {
     if (after) { insert += (insert ? '\n\n' : '') + after; const nx = D.lineAt(g.to).number < D.lines ? D.line(D.lineAt(g.to).number + 1) : null; if (nx && nx.text.trim()) insert += '\n' }
     view.dispatch({ changes: { from: g.from, to, insert }, userEvent: 'input' });
   }
-  function itemMenu(view, el, i, x, y) {
+  function itemMenu(view, el, i, x, y, big) {
     const g = here(view, el); if (!g) return;
     const n = g.items.length, it = g.items[i]; if (!it) return;
     const vid = it.k === 'vid', what = vid ? 'video' : 'picture', has = (it.alt && capHTML(it)) || it.desc;
-    menuAt(x, y, [
-      { t: vid ? (host() ? 'Play it' : 'Play it · pause it') : 'Open it large', fn: () => vid ? playVideo(it) : openPic(it, g.items) },
+    menuAt(x, y, inBig(big, [
+      ...(big && !vid ? [] : [{ stay: true, t: vid ? (host() ? 'Play it' : 'Play it · pause it') : 'Open it large', fn: () => vid ? playVideo(it) : openPic(it, g.items, null, actOf(view, el)) }]),
       { t: has ? 'Change the title or description' : 'Add a title or description', fn: () => capEdit(view, el, i) },
       ...(vid && !host() && J.host && J.host.openPath && !/^(data:|blob:|https?:)/.test(it.src) ? [{ t: 'Open it in the video player', fn: () => J.host.openPath(pathOf(it.src)) }] : []),
       ...(n > 1 && i > 0 ? [{ t: 'Move it left', fn: () => { const L = lines(view, g); [L[i - 1], L[i]] = [L[i], L[i - 1]]; landed(it.src); rewrite(view, g, L) } }] : []),
@@ -345,7 +354,7 @@ const JMED = window.JMED = (() => {
       ...(S.clip && host() ? [{ t: 'Paste the copied picture into the group', fn: () => { S.target = { view, src: it.src, at: Date.now() }; host().clipIn() } }] : []),
       '-',
       { t: `Delete the ${what}`, danger: true, fn: () => delItem(view, g, i, what) },
-    ]);
+    ]));
   }
   // out of the entry (its file stays in attachments, so Undo, and the other device, still have it)
   function delItem(view, g, i, what) {
@@ -421,7 +430,7 @@ const JMED = window.JMED = (() => {
     }
     bsClear(); S.bs = { view, from: P.from, text: P.text, t: now, last: now };
     bsMark(view, g, Math.max(0, i));
-    toast(`Backspace again deletes the ${what}`, { t: 'Delete it', fn: () => { const c = S.bs; if (!c) return; c.last = 0; c.t = Date.now(); bsKey(view) } });
+    if (!PHONE) toast(`Backspace again deletes the ${what}`, { t: 'Delete it', fn: () => { const c = S.bs; if (!c) return; c.last = 0; c.t = Date.now(); bsKey(view) } });
     return true;
   }
   // typing on a file's line (the phone): the words go on a line of their own beside it, never into its link
@@ -471,7 +480,7 @@ const JMED = window.JMED = (() => {
     const t = S.target && Date.now() - S.target.at < 30 * 60e3 ? S.target : null; S.target = null;
     const v = (t && t.view && t.view.dom.isConnected ? t.view : null) || journalView(); if (!v) return;
     insert(v, refs, { src: t && t.src });
-    if (refs.length > 1) toast(`${refs.length} added: a group to swipe through`);
+    if (refs.length > 1) tell(`${refs.length} added: a group to swipe through`);
   }
   function add(view, el) {
     const g = el ? here(view, el) : null, src = g ? g.items[g.items.length - 1].src : null;
@@ -646,7 +655,7 @@ const JMED = window.JMED = (() => {
       if (!tp || e.touches.length) return; const g = tp; tp = null;
       if (g.moved || performance.now() - g.t > 350) return;
       const v = journalView(); if (!v) return;
-      const ok = (g.n >= 3 ? redo : undo)(v); toast(ok ? (g.n >= 3 ? 'Redone · three fingers again: more' : 'Undone · two fingers again: more') : (g.n >= 3 ? 'Nothing to redo' : 'Nothing to undo'));
+      const ok = (g.n >= 3 ? redo : undo)(v); if (!ok) tell(g.n >= 3 ? 'Nothing to redo' : 'Nothing to undo');
     }, { passive: true, capture: true });
     document.addEventListener('touchcancel', () => { tp = null }, { passive: true, capture: true });
   }
@@ -686,8 +695,8 @@ const JMED = window.JMED = (() => {
 #jview .jvn{width:60%;aspect-ratio:16/9;background:#222;border-radius:8px}
 #jview .jvp{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border:0;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center}#jview .jvp svg{width:30px;height:30px}
 #jview .jvt{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 6px 0 16px;height:56px;background:linear-gradient(#000a,transparent);pointer-events:none}
-#jview .jvc{font:600 14px var(--font);color:#ddd}
-#jview .jvx{pointer-events:auto;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center}#jview .jvx:active{background:#ffffff22}
+#jview .jvc{font:600 14px var(--font);color:#ddd;flex:1}body.jm-view #menu{z-index:98}#jview.nomenu .jvm,#jview.noadd .jva{display:none}
+#jview .jvb{pointer-events:auto;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center}#jview .jvb:active{background:#ffffff22}
 #jview .jvg{position:absolute;top:50%;width:48px;height:72px;margin-top:-36px;border:0;border-radius:10px;background:#0006;color:#fff;font:400 34px/1 var(--font);display:grid;place-items:center;cursor:pointer;opacity:.7}
 #jview .jvg[data-d="-1"]{left:10px}#jview .jvg[data-d="1"]{right:10px}#jview .jvg:hover{opacity:1}
 body.phone #jview .jvg,#jview.one .jvg{display:none}
@@ -821,7 +830,7 @@ body.phone #jmcapm button{height:44px;padding:0 20px;font-size:15px}
     const ja = window.jAu; window.jAu = s => { try { if (ja) ja(s) } catch (x) { console.warn(x) } try { auState(s) } catch (x) { console.warn('voice', x) } };
     const js = window.jAuShow; window.jAuShow = () => { const s = AU() && AU().state(); if (s && s.page && String(s.page).startsWith('voice:')) { if (typeof toJournalTab === 'function') toJournalTab(); else if (T.cur !== T.list[0]) tabAct(T.list[0], { focus: false }); return } if (js) js() };
     // Back: the title sheet closes; a voice note being recorded stops and is kept (1.14.0: Back sent Journal away instead)
-    const jb = window.jBack; window.jBack = () => { if (vwClose()) return true; if (capOn()) { capClose(); return true } if (S.rec) { recStop(true); return true } return jb ? jb() : false };
+    const jb = window.jBack; window.jBack = () => { if (vwOn() && typeof menuOn === 'function' && menuOn()) { menuOff(); return true } if (vwClose()) return true; if (capOn()) { capClose(); return true } if (S.rec) { recStop(true); return true } return jb ? jb() : false };
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && capOn()) { e.preventDefault(); capClose() } });
     if (PHONE) {
       phoneUndo(); simpleBar();

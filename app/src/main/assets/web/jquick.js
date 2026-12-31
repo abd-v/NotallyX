@@ -14,7 +14,7 @@
 (() => {
   const A = window.JournalAndroid;
   if (!A || !A.quickKeep) return;   // (loaded before the page's own code: PHONE, J and the rest are looked at later)
-  const HEAD = /^## (\d{4}-\d{2}-\d{2})/, SEC = /^### \{([roygcbpkn])\} ?(.*)$/, EMB = /^\s*!\[/;
+  const HEAD = /^## (\d{4}-\d{2}-\d{2})/, SEC = /^### \{([a-z])\} ?(.*)$/, EMB = /^\s*!\[/;
   const EMBL = /^!\[(?:[^\]\\\n]|\\.)*\]\([^)\s]+(?:[ \t]+"(?:[^"\\\n]|\\.)*")?\)[ \t]*$/;   // (jsec's: a picture's line)
   const BEFORE = 2400, AFTER = 1400;
   const cv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -129,7 +129,7 @@
     if (typeof T !== 'undefined' && T.cur !== T.list[0]) return null;
     if (!B.classList.contains('k-journal') || B.classList.contains('jpad') || (o && o.classList.contains('on')) || (typeof menuOn === 'function' && menuOn())) return null;
     if (typeof CV !== 'undefined' && CV.on) return null;
-    if (!B.classList.contains('nonav') || !B.classList.contains('noside') || document.querySelector('#qs.on, #set.on, dialog[open]')) return null;   // a side panel, the switcher, settings
+    if (!B.classList.contains('nonav') || !B.classList.contains('noside') || document.querySelector('#qs.on, #set.on, dialog[open], .jsheet.on, #jcmd.on, #jtbm.on, #jview.on, #jmcapm.on')) return null;   // a side panel, the switcher, settings
     const sel = v.state.selection; if (sel.ranges.length > 1 || !sel.main.empty) return null;
     const D = v.state.doc, head = sel.main.head, L = D.lineAt(head);
     if (HEAD.test(L.text) || SEC.test(L.text) || EMB.test(L.text)) return null;

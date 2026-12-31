@@ -10,8 +10,8 @@ android {
         applicationId = "com.abdulrahman.journal"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 12000
-        versionName = "1.20.0"
+        versionCode = 12100
+        versionName = "1.21.0"
     }
 
     // Every build (Android Studio's, or GitHub's) is signed with this project's own key, journal.keystore, so a new

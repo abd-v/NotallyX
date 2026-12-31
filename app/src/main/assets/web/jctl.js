@@ -1,10 +1,17 @@
-// Journal for Android 1.16.0: the phone's controls, made after Obsidian's Android app as its public help pages describe it
-// (none of Obsidian's code or files is used; this is our own code):
-//  · one bar of icons above the keyboard that scrolls sideways, the most used first, with a keyboard button pinned at its end
+// Journal for Android 1.16.0: the phone's controls, made after Obsidian's Android app as its public help pages and changelog
+// describe it (none of Obsidian's code or files is used; this is our own code). 1.21.0 (user, 2026-12-30: "Make the lower bar
+// have transparency", "Make it feel more obsidian, the swiping to show things, the clean empty backgrounds make the text the
+// focal point", "Dont put the settings menu on the bottom bar", "Make the top notes tab disappear. Its there when you go
+// fully up", "Make colour the furthest to the right", "Remove all tips and hints"):
+//  · the bar floats over the page and the writing goes on behind it: Undo, Redo, Pictures, and the colour at the right
+//  · swipe up on it: every other tool, in a sheet that follows the finger; swipe down on it: the keyboard goes; sideways:
+//    the next open note, as Obsidian's bar
+//  · the top bar (the files, the open notes, the tools, the calendar) is the page's first strip: it scrolls away with it,
+//    and is there when you are fully up; the journal opens with it just out of sight
 //  · a sideways swipe opens the side panels (right: the files; left: the calendar and the entries), following the finger
 //  · pull down at the top: every command in a list you can search
 //  · a cursor pad in the keyboard's place: arrows, words, line ends, select, copy, cut, paste, move and indent lines
-//  · the bar can be arranged (order, shown or not); a tool taken off the bar stays in the commands
+//  · the bar can be arranged (order, shown or not); a tool not on the bar is in the sheet and in the commands
 // Icons: Lucide (ISC licence; the ones derived from Feather, MIT), see licenses/Lucide-LICENSE.txt.
 // The page calls JCTL.init() once its bar is built (after JMED.init); phone only.
 const JCTL = window.JCTL = (() => {
@@ -21,21 +28,21 @@ const JCTL = window.JCTL = (() => {
 
   /* ---------- the tools: the bar's order (most used first) and their names; the page runs them (kbRun) ---------- */
   const TOOLS = [
-    ['undo', 'Undo', 'undo-2'], ['redo', 'Redo', 'redo-2'], ['sec', 'Colour section', null], ['pic', 'Pictures or videos', 'image'],
-    ['rec', 'Voice note', 'mic'], ['paste', 'Paste the copied picture', 'clipboard-paste'], ['entry', 'Today’s section (where you left off)', 'calendar-plus'],
+    ['undo', 'Undo', 'undo-2'], ['redo', 'Redo', 'redo-2'], ['pic', 'Pictures or videos', 'image'],
+    ['rec', 'Voice note', 'mic'], ['paste', 'Paste the copied picture', 'clipboard-paste'], ['entry', 'Today', 'calendar-plus'],
     ['pad', 'Cursor pad', 'gamepad-directional'], ['cmd', 'Commands', 'square-terminal'],
     ['h', 'Heading', 'heading'], ['b', 'Bold', 'bold'], ['i', 'Italic', 'italic'], ['hl', 'Highlight', 'highlighter'],
     ['ul', 'List', 'list'], ['ol', 'Numbered list', 'list-ordered'], ['task', 'Task', 'square-check'], ['link', 'Link to a note', 'link'],
     ['col', 'The entry’s colour', 'palette'], ['in', 'In a level', 'indent-increase'], ['out', 'Out a level', 'indent-decrease'],
     ['up', 'Move up', 'move-up'], ['down', 'Move down', 'move-down'], ['fold', 'Fold or unfold', 'chevrons-down-up'], ['zoom', 'Zoom in on it', 'focus'],
+    ['sec', 'Colour section', null],                             // the bar's right end, whatever else is put on it (it can be dragged)
   ];
   const TN = Object.fromEntries(TOOLS.map(t => [t[0], t]));
   const NOTE_OFF = new Set(['sec', 'rec', 'entry', 'col']);     // journal-only tools (the page hides them on a note)
-  // 1.20.0 (user, 2026-12-30: "make the bottom tab simpler thee undo buttons colour and image are enough, the others are
-  // hidden somewhere"): the bar shows Undo, Redo, the colour section and the pictures, and a More button; every other tool
-  // (and the keyboard's button) is under More, in the commands, and can be put back on the bar (Settings › Toolbar)
-  const BAR4 = new Set(['undo', 'redo', 'sec', 'pic']);
-  let TB = load('journal.toolbar2', null);                       // {order:[ids], off:[ids]} once arranged (1.20.0: a new key, so the four are the start)
+  // 1.20.0: four tools on the bar (user: "thee undo buttons colour and image are enough, the others are hidden somewhere");
+  // 1.21.0: the colour last ("Make colour the furthest to the right"), and nothing but them; the rest is in the sheet
+  const BAR4 = new Set(['undo', 'redo', 'pic', 'sec']);
+  let TB = load('journal.toolbar3', null);                       // {order:[ids], off:[ids]} once arranged (1.21.0: a new key, so the four are the start)
   const order = () => { const o = (TB && Array.isArray(TB.order) ? TB.order : []).filter(k => TN[k]); for (const t of TOOLS) if (!o.includes(t[0])) o.splice(TOOLS.indexOf(t), 0, t[0]); return o };
   const isOff = k => TB && Array.isArray(TB.off) ? TB.off.includes(k) : !BAR4.has(k);
   const offNow = () => order().filter(isOff);
@@ -62,14 +69,18 @@ const JCTL = window.JCTL = (() => {
     if (up !== wasUp) {
       wasUp = up; B.classList.toggle('jkb', up); pinDraw(false);
       if (up && PAD.on && now() - PAD.at > 450) padClose(false);                       // typing again: the pad gives way
-      if (up) { const v = view(); if (v && v.hasFocus) for (const t of [60, 320]) setTimeout(() => keepCursor(v), t) }
+      if (up) { const v = view(); if (v && v.hasFocus && topHost && topHost.scrollTop < TOPH) topHost.scrollTop = TOPH; if (v && v.hasFocus) for (const t of [60, 320]) setTimeout(() => keepCursor(v), t) }
     }
   }
   // the cursor above the bar (and the pad), not under it
-  function keepCursor(v) { try { v.dispatch({ effects: EditorView.scrollIntoView(v.state.selection.main.head, { y: 'nearest', yMargin: 48 }) }) } catch (x) { } }
+  function keepCursor(v) { try { v.dispatch({ effects: EditorView.scrollIntoView(v.state.selection.main.head, { y: 'nearest', yMargin: 12 }) }) } catch (x) { } }
+  // 1.21.0: the bar floats over the page: what comes into view goes above it (the page's editors ask this)
+  const BARH = 52, BARGAP = 8, barRoom = () => BARH + 2 * BARGAP;
 
   /* ---------- the bar: one row of icons that scrolls sideways (as Obsidian's), the keyboard button pinned at the end ---------- */
-  let row = null, pin = null, more = null, tip = null, TOUCHED = -1e9;
+  let row = null, pin = null, more = null, TOUCHED = -1e9;
+  // the colour button: a ring of colours, with the colour you are writing in at its middle (jsec.js sets it)
+  const WHEEL = '<span class="jcb"><b></b><i></i></span>';
   function barBuild() {
     const kb = document.getElementById('kb'); if (!kb || kb.classList.contains('kb3')) return;
     const old = new Map([...kb.querySelectorAll('button[data-k]')].map(b => [b.dataset.k, b]));
@@ -77,20 +88,22 @@ const JCTL = window.JCTL = (() => {
     for (const [k, name, ic] of TOOLS) {
       let b = old.get(k);
       if (!b) { b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.title = name; b.setAttribute('aria-label', name) }
-      b.innerHTML = ic ? ico(ic) : '<span class="kbsd"><i style="--sc:var(--c-g)"></i><i style="--sc:var(--c-b)"></i><i style="--sc:var(--c-o)"></i></span>';
+      b.innerHTML = ic ? ico(ic) : WHEEL;
       b.dataset.n = name; b.classList.remove('on'); old.delete(k); row.append(b);
     }
     for (const [k, b] of old) if (k !== 'more') row.append(b); else b.remove();       // anything else the page had stays, at the end
     for (const c of [...kb.children]) if (c !== row) c.remove();                     // the old two rows (More's row) go: their buttons are all in the one row
     B.classList.remove('kb-more');
-    more = document.createElement('button'); more.type = 'button'; more.className = 'kbmore'; more.dataset.k = 'jmore'; more.innerHTML = ico('ellipsis');
-    more.title = 'More tools'; more.dataset.n = 'More tools'; more.setAttribute('aria-label', 'More tools'); more.setAttribute('aria-expanded', 'false');
+    // every other tool: ⋯ in the top bar (there when you are fully up), or a swipe up on this bar
+    const tr0 = document.querySelector('#tabs .tr');
+    more = document.createElement('button'); more.type = 'button'; more.className = 'tb tm'; more.innerHTML = ico('ellipsis'); more.setAttribute('aria-label', 'More tools'); more.setAttribute('aria-expanded', 'false');
+    more.addEventListener('mousedown', e => e.preventDefault()); more.addEventListener('click', () => moreToggle()); if (tr0) tr0.before(more);
     kb.append(row); kb.classList.remove('kb2'); kb.classList.add('kb3'); barArrange();
     // our own buttons (the page's go to kbRun through its own listener on the bar)
     kb.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      if ((tip && tip.used) || now() - TOUCHED < 700) { e.stopImmediatePropagation(); e.preventDefault(); return }   // done already at the lift
-      const k = b.dataset.k; if (k === 'kbd') kbToggle(); else if (k === 'pad') padToggle(); else if (k === 'cmd') cmdOpen(); else if (k === 'jmore') moreToggle();
+      if (now() - TOUCHED < 700) { e.stopImmediatePropagation(); e.preventDefault(); return }   // done already at the lift
+      const k = b.dataset.k; if (k === 'kbd') kbToggle(); else if (k === 'pad') padToggle(); else if (k === 'cmd') cmdOpen();
     }, true);
     kb.addEventListener('contextmenu', e => e.preventDefault());
     // on a phone the bar takes the finger itself (its touchstart is cancelled): a tap that reaches the page as a tap, or one
@@ -104,47 +117,46 @@ const JCTL = window.JCTL = (() => {
       const t = e.touches[0]; tt = { b: e.target.closest('button'), x: t.clientX, y: t.clientY, sl: row.scrollLeft, moved: false, lx: t.clientX, lt: now(), v: 0, inRow: !!e.target.closest('.kbrow') };
     }, { passive: false });
     kb.addEventListener('touchmove', e => {
-      const t = e.touches[0]; if (!tt || !t) return; const dx = t.clientX - tt.x;
-      if (!tt.moved && Math.hypot(dx, t.clientY - tt.y) > 8) { tt.moved = true; if (tip) { clearTimeout(tip.t); if (tip.el) { tip.el.remove(); tip.el = null } } }
-      if (tt.moved && tt.inRow) { row.scrollLeft = tt.sl - dx; const T = now(); if (T > tt.lt) { tt.v = .6 * tt.v + .4 * (t.clientX - tt.lx) / (T - tt.lt); tt.lx = t.clientX; tt.lt = T } }
+      const t = e.touches[0]; if (!tt || !t) return; const dx = t.clientX - tt.x, dy = t.clientY - tt.y, T = now();
+      if (!tt.moved && Math.hypot(dx, dy) > 8) {
+        tt.moved = true; const few = kb.classList.contains('kbfew');
+        tt.k = Math.abs(dy) > 1.2 * Math.abs(dx) ? (dy < 0 ? 'sheet' : 'down') : few ? 'tabs' : 'row';
+        if (tt.k === 'sheet') tt.d = moreDrag(tt.y);                      // the tools come up with the finger
+      }
+      if (tt.k === 'sheet') { if (tt.d) tt.d.move(t.clientY) }
+      else if (tt.k === 'row' && tt.inRow) { row.scrollLeft = tt.sl - dx; if (T > tt.lt) { tt.v = .6 * tt.v + .4 * (t.clientX - tt.lx) / (T - tt.lt); tt.lx = t.clientX; tt.lt = T } }
+      tt.ex = t.clientX; tt.ey = t.clientY;
     }, { passive: true });
     kb.addEventListener('touchend', () => {
       const t = tt; tt = null; if (!t) return; TOUCHED = now();
-      if (t.moved) { if (t.inRow && Math.abs(t.v) > .15 && now() - t.lt < 80) { let v = -t.v * 16, last = now(); const step = T => { const d = Math.min(40, T - last); last = T; row.scrollLeft += v * d / 16; v *= Math.pow(.94, d / 16); glide = Math.abs(v) > .4 ? requestAnimationFrame(step) : 0 }; glide = requestAnimationFrame(step) } return }
-      if (tip && tip.used) return; if (!t.b) return; tr('tool ' + t.b.dataset.k); t.b.classList.add('hit'); setTimeout(() => t.b.classList.remove('hit'), 140); toolTap(t.b);
+      if (t.moved) {
+        if (t.k === 'sheet') { if (t.d) t.d.end() }
+        else if (t.k === 'down') { if (t.ey - t.y > 22) { tr('bar down'); if (PAD.on) padClose(false); else if (kbUp()) kbHide() } }
+        else if (t.k === 'tabs') { const d = t.ex - t.x; if (Math.abs(d) > 46) tabStep(d < 0 ? 1 : -1) }
+        else if (t.inRow && Math.abs(t.v) > .15 && now() - t.lt < 80) { let v = -t.v * 16, last = now(); const step = T => { const d = Math.min(40, T - last); last = T; row.scrollLeft += v * d / 16; v *= Math.pow(.94, d / 16); glide = Math.abs(v) > .4 ? requestAnimationFrame(step) : 0 }; glide = requestAnimationFrame(step) }
+        return;
+      }
+      if (!t.b) return; tr('tool ' + t.b.dataset.k); t.b.classList.add('hit'); setTimeout(() => t.b.classList.remove('hit'), 140); toolTap(t.b);
     }, { passive: true });
-    kb.addEventListener('touchcancel', () => { tt = null }, { passive: true });
-    // a long press on a tool says its name (the bar has no words, as Obsidian's)
-    kb.addEventListener('pointerdown', e => {
-      const b = e.target.closest('button'); if (!b) return; tipOff();
-      tip = { b, x: e.clientX, y: e.clientY, used: false, t: setTimeout(() => tipShow(b), 450) };
-    });
-    // let go: the name goes; a click the long press makes right after is not a tap (the next touch starts afresh)
-    const stop = () => { if (tip) { const t = tip; clearTimeout(t.t); if (t.el) { t.el.remove(); t.el = null } setTimeout(() => { t.used = false }, 600) } };
-    kb.addEventListener('pointerup', stop); kb.addEventListener('pointercancel', stop);
-    kb.addEventListener('pointermove', e => { if (tip && !tip.el && Math.hypot(e.clientX - tip.x, e.clientY - tip.y) > 10) clearTimeout(tip.t) });
-    row.addEventListener('scroll', () => { if (tip && !tip.el) clearTimeout(tip.t) }, { passive: true });
+    kb.addEventListener('touchcancel', () => { if (tt && tt.d) tt.d.end(true); tt = null }, { passive: true });
   }
-  function toolTap(b) { const k = b.dataset.k; if (k !== 'jmore') moreClose(); if (k === 'kbd') kbToggle(); else if (k === 'pad') padToggle(); else if (k === 'cmd') cmdOpen(); else if (k === 'jmore') moreToggle(); else kbRun(k) }
-  function tipShow(b) { if (!tip) return; const r = b.getBoundingClientRect(), el = document.createElement('div'); el.className = 'jtip'; el.textContent = b.dataset.n || b.title; document.body.append(el);
-    const w = el.offsetWidth; el.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px'; el.style.top = (r.top - 40) + 'px'; tip.el = el; tip.used = true }
-  function tipOff() { if (tip) { clearTimeout(tip.t); if (tip.el) tip.el.remove(); tip = null } }
+  function toolTap(b) { const k = b.dataset.k; moreClose(); if (k === 'kbd') kbToggle(); else if (k === 'pad') padToggle(); else if (k === 'cmd') cmdOpen(); else kbRun(k) }
   function barArrange() {
     if (!row) return; for (const k of order()) { const b = row.querySelector(`[data-k="${k}"]`); if (b) { row.append(b); b.classList.toggle('kbhid', isOff(k)) } }
-    if (more) row.append(more);
     // a few tools: they share the bar's width (bigger to tap); many: the row scrolls sideways as before
     const kb = document.getElementById('kb'); if (kb) kb.classList.toggle('kbfew', order().filter(k => !isOff(k)).length <= 6);
   }
   // (measure false: the last known state, so that drawing it at the opening does not make the page lay itself out early)
-  function pinDraw(measure) { if (!pin) return; const up = (measure === false ? wasUp : kbUp()) && !KBOFF; pin.innerHTML = ico(up ? 'keyboard-off' : 'keyboard'); const n = up ? 'Hide the keyboard' : 'Show the keyboard'; pin.title = n; pin.dataset.n = n; pin.setAttribute('aria-label', n) }
+  function pinDraw(measure) { if (!pin) return; const up = (measure === false ? wasUp : kbUp()) && !KBOFF; pin.innerHTML = ico(up ? 'keyboard-off' : 'keyboard'); const n = up ? 'Hide the keyboard' : 'Show the keyboard'; pin.setAttribute('aria-label', n) }
   function kbToggle() { if (PAD.on) { padClose(true); return } if (kbUp() && !KBOFF) kbHide(); else kbShow(); pinDraw() }
   // a tool by its id, from the bar or the commands
   function runTool(k) {
     if (k === 'pad') return padToggle(); if (k === 'cmd') return cmdOpen(); if (k === 'kbd') return kbToggle();
-    if (k === 'col') { const b = row && row.querySelector('[data-k=col]'); if (!b || !b.offsetWidth || b.getBoundingClientRect().right > innerWidth - 50) return colMenu() }
+    if (k === 'col') return colMenu();
     kbRun(k);
   }
-  function colMenu() { const v = view(); if (!v || typeof menuAt !== 'function') return; menuAt(16, Math.max(60, innerHeight / 2 - 200), [...CK.map(c => ({ t: COL[c], fn: () => { colourHere(c)(v); v.focus() } })), '-', { t: 'No colour', fn: () => { colourHere('')(v); v.focus() } }]) }
+  // the day's colour: the sheet of colours (jsec.js), with none
+  function colMenu() { const v = view(); if (!v || !window.JSEC || !JSEC.colSheet) return; const e = entryAt(v.state.doc, v.state.selection.main.head); JSEC.colSheet({ cur: e ? e.c : '', none: true, on: c => { colourHere(c)(v); v.focus() } }) }
 
   /* ---------- sideways swipes for the side panels, and pull down at the top for the commands ---------- */
   const G = { k: null };
@@ -153,7 +165,7 @@ const JCTL = window.JCTL = (() => {
   // things that move sideways themselves keep the finger: picture strips, chips, wide maths or tables, the canvas, sliders
   function sideways(t, stopAt) {
     for (let el = t; el && el !== stopAt && el !== document.body; el = el.parentElement) {
-      if (el.matches && el.matches('.jmgs,.jschips,#cv,#cvbar,input,textarea,select,.jmvb,.trpr,.tlist,#jpad,#kb,.jmrec,#jmrec')) return true;
+      if (el.matches && el.matches('.jmgs,#cv,#cvbar,input,textarea,select,.jmvb,.trpr,.tlist,#jpad,#kb,.jmrec,#jmrec,.jsheet')) return true;
       if (el.scrollWidth > el.clientWidth + 2 && !el.matches('.cm-scroller,.cm-editor,#col,.pane')) { const o = getComputedStyle(el).overflowX; if (o === 'auto' || o === 'scroll') return true }
     }
     return false;
@@ -163,7 +175,7 @@ const JCTL = window.JCTL = (() => {
     if (KBOFF && !PAD.on && e.target && e.target.closest && e.target.closest('.cm-content')) kbAllow();
     if (e.touches.length !== 1) { if (G.k === 'drawer' || G.k === 'pull') gEnd(true); G.k = null; return }
     const t = e.touches[0], tg = e.target; if (!tg || !tg.closest) { G.k = null; return }
-    if (document.querySelector('#jcmd.on,#jtbm.on,#qs.on,#set.on') || (typeof menuOn === 'function' && menuOn())) { G.k = null; return }
+    if (document.querySelector('#jcmd.on,#jtbm.on,#qs.on,#set.on,.jsheet.on') || (typeof menuOn === 'function' && menuOn())) { G.k = null; return }
     const open = navOpen() ? 'nav' : sideOpen() ? 'side' : null;
     const inMain = !!tg.closest('#main,#tabs') && !tg.closest('#kb');
     const inPanel = open && !!(tg.closest('#' + open) || tg.closest('#scrim'));
@@ -236,7 +248,7 @@ const JCTL = window.JCTL = (() => {
   // a panel closed: the keyboard comes back if it was up when the swipe opened the panel
   function panelsWatch() {
     let was = navOpen() || sideOpen();
-    new MutationObserver(() => { const o = navOpen() || sideOpen(); if (was && !o && REKB) { const same = REKB === true || (typeof T !== 'undefined' && T.cur === REKB); REKB = false; const v = view(); if (v && writing() && same) setTimeout(kbShow, 60) } if (o && !was) tipOff(); was = o })
+    new MutationObserver(() => { const o = navOpen() || sideOpen(); if (was && !o && REKB) { const same = REKB === true || (typeof T !== 'undefined' && T.cur === REKB); REKB = false; const v = view(); if (v && writing() && same) setTimeout(kbShow, 60) } was = o })
       .observe(B, { attributes: true, attributeFilter: ['class'] });
   }
 
@@ -253,24 +265,24 @@ const JCTL = window.JCTL = (() => {
   let cmdEl = null, cmdItems = [], cmdSel = 0;
   function commands() {
     const L = [];
-    for (const k of order()) { if (k === 'cmd') continue; const [, name, ic] = TN[k]; if (k === 'paste' && !B.classList.contains('jm-clip')) continue; if (NOTE_OFF.has(k) && !B.classList.contains('k-journal')) continue; if (!writing()) continue; L.push({ id: k, name, ic: ic || 'palette', dots: k === 'sec', run: () => runTool(k), tag: isOff(k) ? 'off the bar' : '' }) }
+    for (const k of order().sort((a, b) => (b === 'sec') - (a === 'sec'))) { if (k === 'cmd') continue; const [, name, ic] = TN[k]; if (k === 'paste' && !B.classList.contains('jm-clip')) continue; if (NOTE_OFF.has(k) && !B.classList.contains('k-journal')) continue; if (!writing()) continue; L.push({ id: k, name, ic: ic || 'palette', dots: k === 'sec', run: () => runTool(k) }) }
     const kbn = kbUp() ? 'Hide the keyboard' : 'Show the keyboard';
     L.push(
       { id: 'kbd', name: kbn, ic: kbUp() ? 'keyboard-off' : 'keyboard', run: kbToggle, when: writing },
       { id: 'search', name: 'Search the journal', ic: 'search', run: () => { sideShow(true); setTimeout(() => { const q = document.querySelector('#side .sq'); if (q) q.focus() }, 60) }, when: writing },
       { id: 'find', name: 'Search the notes and the journal', ic: 'file-search', run: () => qsOpen('all') },
       { id: 'open', name: 'Open a file by its name', ic: 'folder-open', run: () => qsOpen('name') },
-      { id: 'files', name: 'The files (left panel)', ic: 'panel-left', run: () => navShow(true) },
-      { id: 'cal', name: 'The calendar and the entries (right panel)', ic: 'calendar', run: () => sideShow(true), when: writing },
+      { id: 'files', name: 'The files', ic: 'panel-left', run: () => navShow(true) },
+      { id: 'cal', name: 'The calendar and the entries', ic: 'calendar', run: () => sideShow(true), when: writing },
       { id: 'top', name: 'Go to the top', ic: 'arrow-up-to-line', run: () => { const c = document.getElementById('col'); if (c) c.scrollTop = 0 }, when: () => B.classList.contains('k-journal') },
-      { id: 'tbm', name: 'Arrange the toolbar', ic: 'sliders-horizontal', run: tbmOpen },
+      { id: 'tbm', name: 'Arrange the bar', ic: 'sliders-horizontal', run: tbmOpen },
       { id: 'set', name: 'Settings', ic: 'settings', run: () => setOpen() },
     );
     return L.filter(c => !c.when || c.when());
   }
   function cmdMake() {
     cmdEl = document.createElement('div'); cmdEl.id = 'jcmd'; cmdEl.setAttribute('role', 'dialog'); cmdEl.setAttribute('aria-label', 'Commands');
-    cmdEl.innerHTML = `<div class="jcbox"><div class="jcin">${ico('search', 20)}<input type="text" placeholder="Type a command…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Type a command"><button type="button" class="jcx" aria-label="Close">${ico('x', 20)}</button></div><div class="jcl" role="listbox"></div></div>`;
+    cmdEl.innerHTML = `<div class="jcbox"><div class="jcin">${ico('search', 20)}<input type="text" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Type a command"><button type="button" class="jcx" aria-label="Close">${ico('x', 20)}</button></div><div class="jcl" role="listbox"></div></div>`;
     document.body.append(cmdEl);
     const inp = cmdEl.querySelector('input');
     inp.addEventListener('input', () => { cmdSel = 0; cmdDraw() });
@@ -295,11 +307,11 @@ const JCTL = window.JCTL = (() => {
     else cmdItems = all.map(c => ({ c, s: score(c.name, q) })).filter(x => x.s >= 0).sort((a, b) => a.s - b.s).map(x => x.c);
     cmdSel = Math.min(cmdSel, Math.max(0, cmdItems.length - 1));
     const list = cmdEl.querySelector('.jcl');
-    list.innerHTML = cmdItems.length ? cmdItems.map((c, i) => `<button type="button" class="jci${i === cmdSel ? ' on' : ''}" data-i="${i}" role="option" aria-selected="${i === cmdSel}">${c.dots ? '<span class="kbsd"><i style="--sc:var(--c-g)"></i><i style="--sc:var(--c-b)"></i><i style="--sc:var(--c-o)"></i></span>' : ico(c.ic)}<span class="jcn">${esc(c.name)}</span>${c.recent ? '<small>recent</small>' : c.tag ? `<small>${esc(c.tag)}</small>` : ''}</button>`).join('') : '<div class="jce">No command has that name</div>';
+    list.innerHTML = cmdItems.length ? cmdItems.map((c, i) => `<button type="button" class="jci${i === cmdSel ? ' on' : ''}" data-i="${i}" role="option" aria-selected="${i === cmdSel}">${c.dots ? WHEEL : ico(c.ic)}<span class="jcn">${esc(c.name)}</span></button>`).join('') : '<div class="jce">No command has that name</div>';
     if (keep) { const on = list.querySelector('.jci.on'); if (on) on.scrollIntoView({ block: 'nearest' }) }
   }
   function cmdOpen() {
-    if (!cmdEl) cmdMake(); if (typeof menuOff === 'function') menuOff(); tipOff();
+    if (!cmdEl) cmdMake(); if (typeof menuOff === 'function') menuOff();
     CMD.v = view(); CMD.at = now(); CMD.sel = CMD.v && CMD.v.state.selection; cmdEl.classList.add('on'); const inp = cmdEl.querySelector('input'); inp.value = ''; cmdSel = 0; cmdDraw(); inp.focus(); LOG.push('cmd-open');
     const h = H(); if (h.keyboard) setTimeout(() => { if (document.activeElement === inp) h.keyboard() }, 60);   // the phone's keyboard for it, also when opened by a pull
   }
@@ -390,7 +402,7 @@ const JCTL = window.JCTL = (() => {
     if (r.empty) { const L = st.doc.lineAt(r.head); from = L.from; to = Math.min(st.doc.length, L.to + 1) }      // nothing chosen: the line
     const text = st.sliceDoc(from, to); clipWrite(text);
     if (cut) v.dispatch({ changes: { from, to }, selection: { anchor: from }, userEvent: 'delete.cut', scrollIntoView: true });
-    padSel(false); if (typeof toast === 'function' && !SYSCOPY) toast(cut ? 'Cut' : 'Copied');
+    padSel(false); 
   }
   function clipWrite(text) { LOG.push('copy'); const h = H(); if (h.copyText) h.copyText(text); else if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => { }) ; JCTL.clip = text }
   async function padPaste(v) {
@@ -399,7 +411,7 @@ const JCTL = window.JCTL = (() => {
     if (!text && navigator.clipboard) try { text = await navigator.clipboard.readText(); src = 'web' } catch (x) { text = '' }   // the WebView's own read
     if (!text && JCTL.clip && !h.pasteText) { text = JCTL.clip; src = 'pad' }                                                   // no phone: what the pad copied
     LOG.push('paste:' + (text ? src : 'none'));
-    if (!text) { if (B.classList.contains('jm-clip') && window.JMED) JMED.clipIn(); else if (typeof toast === 'function') toast('Nothing to paste'); return }
+    if (!text) { if (B.classList.contains('jm-clip') && window.JMED) JMED.clipIn(); return }
     const r = v.state.selection.main; v.dispatch({ changes: { from: r.from, to: r.to, insert: text }, selection: { anchor: r.from + text.length }, userEvent: 'input.paste', scrollIntoView: true }); padSel(false);
   }
 
@@ -407,14 +419,14 @@ const JCTL = window.JCTL = (() => {
   let tbm = null;
   function tbmOpen() {
     if (!tbm) {
-      tbm = document.createElement('div'); tbm.id = 'jtbm'; tbm.setAttribute('role', 'dialog'); tbm.setAttribute('aria-label', 'Arrange the toolbar');
-      tbm.innerHTML = `<div class="box"><div class="hd"><b>Toolbar</b><button type="button" class="b" data-a="reset">Reset</button><button type="button" class="b ok" data-a="done">Done</button></div><div class="ls"></div><p>Drag ⠿ to change the order. A tool taken off the bar is under More (⋯) and in the commands (pull down at the top).</p></div>`;
+      tbm = document.createElement('div'); tbm.id = 'jtbm'; tbm.setAttribute('role', 'dialog'); tbm.setAttribute('aria-label', 'Arrange the bar');
+      tbm.innerHTML = `<div class="box"><div class="hd"><b>The bar</b><button type="button" class="b" data-a="reset">Reset</button><button type="button" class="b ok" data-a="done">Done</button></div><div class="ls"></div></div>`;
       document.body.append(tbm);
       tbm.addEventListener('click', e => {
         if (e.target === tbm) return tbmClose(); const b = e.target.closest('button'); if (!b) return;
         if (b.dataset.a === 'done') return tbmClose();
-        if (b.dataset.a === 'reset') { TB = null; store('journal.toolbar2', null); barArrange(); tbmDraw(); return }
-        const r = b.closest('.r'); if (r && b.classList.contains('eye')) { const k = r.dataset.k, off = new Set(offNow()); if (off.has(k)) off.delete(k); else off.add(k); TB = { order: order(), off: [...off] }; store('journal.toolbar2', TB); barArrange(); tbmDraw() }
+        if (b.dataset.a === 'reset') { TB = null; store('journal.toolbar3', null); barArrange(); tbmDraw(); return }
+        const r = b.closest('.r'); if (r && b.classList.contains('eye')) { const k = r.dataset.k, off = new Set(offNow()); if (off.has(k)) off.delete(k); else off.add(k); TB = { order: order(), off: [...off] }; store('journal.toolbar3', TB); barArrange(); tbmDraw() }
       });
       // drag by the grip
       let D = null; const ls = tbm.querySelector('.ls');
@@ -424,54 +436,117 @@ const JCTL = window.JCTL = (() => {
         for (const o of rows) { if (o === D.r) continue; const b = o.getBoundingClientRect(); if (y > b.top && y < b.bottom) { if (y < b.top + b.height / 2) ls.insertBefore(D.r, o); else ls.insertBefore(D.r, o.nextSibling); break } }
         const lb = ls.getBoundingClientRect(); if (y < lb.top + 30) ls.scrollTop -= 8; else if (y > lb.bottom - 30) ls.scrollTop += 8;
       });
-      const end = e => { if (!D) return; D.r.classList.remove('drag'); D = null; const off = offNow(); TB = { order: [...ls.children].map(o => o.dataset.k), off }; store('journal.toolbar2', TB); barArrange() };
+      const end = e => { if (!D) return; D.r.classList.remove('drag'); D = null; const off = offNow(); TB = { order: [...ls.children].map(o => o.dataset.k), off }; store('journal.toolbar3', TB); barArrange() };
       ls.addEventListener('pointerup', end); ls.addEventListener('pointercancel', end);
     }
     tbmDraw(); tbm.classList.add('on'); LOG.push('tbm-open');
   }
   function tbmDraw() {
     tbm.querySelector('.ls').innerHTML = order().map(k => { const [, name, ic] = TN[k], off = isOff(k);
-      return `<div class="r${off ? ' off' : ''}" data-k="${k}"><span class="g" aria-label="Drag to move">${ico('grip-vertical', 20)}</span>${ic ? ico(ic) : '<span class="kbsd"><i style="--sc:var(--c-g)"></i><i style="--sc:var(--c-b)"></i><i style="--sc:var(--c-o)"></i></span>'}<span class="n">${esc(name)}</span><button type="button" class="eye" aria-pressed="${!off}" aria-label="${off ? 'Put it on the bar' : 'Take it off the bar'}">${ico(off ? 'eye-off' : 'eye', 20)}</button></div>` }).join('');
+      return `<div class="r${off ? ' off' : ''}" data-k="${k}"><span class="g" aria-label="Drag to move">${ico('grip-vertical', 20)}</span>${ic ? ico(ic) : WHEEL}<span class="n">${esc(name)}</span><button type="button" class="eye" aria-pressed="${!off}" aria-label="${off ? 'Put it on the bar' : 'Take it off the bar'}">${ico(off ? 'eye-off' : 'eye', 20)}</button></div>` }).join('');
   }
   function tbmClose() { if (tbm) tbm.classList.remove('on') }
 
-  /* ---------- 1.20.0: More: every tool not on the bar, in a grid above it, each with its name ---------- */
+  /* ---------- 1.21.0: sheets that come up from the bottom, as the Claude app's: a grip at the top, the finger moves them ---------- */
+  // a sheet (.jsheet > .jshb) pulled down with a finger anywhere on it: it follows, and closes past a third of its height
+  // or when flung; the touches are only looked at, so a tap in it stays a tap
+  function sheetDrag(el, close) {
+    const box = el.querySelector('.jshb'); let t = null;
+    box.addEventListener('touchstart', e => { const p = e.touches[0]; t = e.touches.length === 1 && box.scrollTop <= 0 ? { x: p.clientX, y: p.clientY, ly: p.clientY, lt: now(), v: 0, on: false } : null }, { passive: true });
+    box.addEventListener('touchmove', e => {
+      const p = e.touches[0]; if (!t || !p) return; const dx = p.clientX - t.x, dy = p.clientY - t.y, T = now();
+      if (!t.on) { if (Math.hypot(dx, dy) < 9) return; if (dy <= 0 || dy < 1.2 * Math.abs(dx)) { t = null; return } t.on = true; t.y0 = p.clientY; el.classList.add('drag') }
+      if (T - t.lt > 5) { t.v = .5 * t.v + .5 * (p.clientY - t.ly) / (T - t.lt); t.lt = T; t.ly = p.clientY }
+      box.style.transform = `translateY(${Math.max(0, p.clientY - t.y0)}px)`;
+    }, { passive: true });
+    const end = cancel => { const x = t; t = null; if (!x || !x.on) return; el.classList.remove('drag'); box.style.transform = ''; SHEETAT = now(); if (!cancel && (x.ly - x.y0 > box.offsetHeight * .33 || x.v > .45)) close() };
+    box.addEventListener('touchend', () => end(false), { passive: true }); box.addEventListener('touchcancel', () => end(true), { passive: true });
+    box.addEventListener('click', e => { if (now() - SHEETAT < 350) { e.stopImmediatePropagation(); e.preventDefault() } }, true);   // the drag's lift is not a tap
+  }
+  let SHEETAT = -1e9;
+
+  /* ---------- the tools not on the bar, in a sheet: a swipe up on the bar (it comes with the finger), or ⋯ in the top bar ---------- */
   const SHORT = { rec: 'Voice note', paste: 'Paste picture', entry: 'Today', pad: 'Cursor pad', cmd: 'Commands', h: 'Heading', b: 'Bold', i: 'Italic',
     hl: 'Highlight', ul: 'List', ol: 'Numbered', task: 'Task', link: 'Link', col: 'Day colour', in: 'Indent', out: 'Outdent', up: 'Move up', down: 'Move down',
-    fold: 'Fold', zoom: 'Zoom in', undo: 'Undo', redo: 'Redo', sec: 'Section', pic: 'Pictures' };
+    fold: 'Fold', zoom: 'Zoom in', undo: 'Undo', redo: 'Redo', sec: 'Colour', pic: 'Pictures' };
+  const BIG = ['rec', 'entry', 'pad', 'kbd'];                          // the row of large ones at the top
   let moreEl = null;
   function moreItems() {
     const L = [];
     for (const k of order()) { if (!isOff(k)) continue; if (k === 'paste' && !B.classList.contains('jm-clip')) continue; if (NOTE_OFF.has(k) && !B.classList.contains('k-journal')) continue; const [, name, ic] = TN[k]; L.push({ k, name, short: SHORT[k] || name, ic }) }
     const up = kbUp() && !KBOFF; L.push({ k: 'kbd', name: up ? 'Hide the keyboard' : 'Show the keyboard', short: 'Keyboard', ic: up ? 'keyboard-off' : 'keyboard' });
-    L.push({ k: 'tbm', name: 'Arrange the toolbar', short: 'Arrange', ic: 'sliders-horizontal' });
     return L;
   }
   function moreMake() {
-    moreEl = document.createElement('div'); moreEl.id = 'jmore'; moreEl.setAttribute('role', 'dialog'); moreEl.setAttribute('aria-label', 'More tools');
-    moreEl.innerHTML = '<div class="jmbk"></div><div class="jmbox" role="toolbar"></div>'; document.body.append(moreEl);
-    const box = moreEl.querySelector('.jmbox'), bk = moreEl.querySelector('.jmbk');
+    moreEl = document.createElement('div'); moreEl.id = 'jmore'; moreEl.className = 'jsheet'; moreEl.setAttribute('role', 'dialog'); moreEl.setAttribute('aria-label', 'More tools');
+    moreEl.innerHTML = '<div class="jshb"><div class="jshg"></div><div class="jmbox"></div></div>'; document.body.append(moreEl);
+    const sh = moreEl.querySelector('.jshb');
     // as the bar: the finger is taken here (no tap reaches the writing, so the keyboard stays as it is); a tap runs the tool
-    // as it lifts, a moving finger scrolls the grid; a tap beside it closes it
+    // as it lifts, a moving finger scrolls the sheet or pulls it down; a tap beside it closes it
     let t = null;
-    bk.addEventListener('touchstart', e => { if (e.cancelable) e.preventDefault(); moreClose() }, { passive: false });
-    bk.addEventListener('mousedown', e => { e.preventDefault(); moreClose() });
-    box.addEventListener('touchstart', e => { if (e.touches.length !== 1) { t = null; return } if (e.cancelable) e.preventDefault(); const p = e.touches[0]; t = { b: e.target.closest('button'), y: p.clientY, x: p.clientX, st: box.scrollTop, moved: false } }, { passive: false });
-    box.addEventListener('touchmove', e => { const p = e.touches[0]; if (!t || !p) return; if (!t.moved && Math.hypot(p.clientX - t.x, p.clientY - t.y) > 8) t.moved = true; if (t.moved) box.scrollTop = t.st - (p.clientY - t.y) }, { passive: true });
-    box.addEventListener('touchend', () => { const x = t; t = null; TOUCHED = now(); if (!x || x.moved || !x.b) return; x.b.classList.add('hit'); setTimeout(() => moreRun(x.b.dataset.k), 60) }, { passive: true });
-    box.addEventListener('touchcancel', () => { t = null }, { passive: true });
-    box.addEventListener('mousedown', e => e.preventDefault());
-    box.addEventListener('click', e => { if (now() - TOUCHED < 700) return; const b = e.target.closest('button'); if (b) moreRun(b.dataset.k) });
+    moreEl.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) { t = null; return } if (e.cancelable) e.preventDefault();
+      if (e.target === moreEl) { t = null; moreClose(); return }
+      const p = e.touches[0]; t = { b: e.target.closest('button'), y: p.clientY, x: p.clientX, st: sh.scrollTop, moved: false };
+    }, { passive: false });
+    moreEl.addEventListener('touchmove', e => { const p = e.touches[0]; if (!t || !p) return; if (!t.moved && Math.hypot(p.clientX - t.x, p.clientY - t.y) > 9) t.moved = true; if (t.moved && !moreEl.classList.contains('drag')) sh.scrollTop = t.st - (p.clientY - t.y) }, { passive: true });
+    moreEl.addEventListener('touchend', () => { const x = t; t = null; TOUCHED = now(); if (!x || x.moved || !x.b) return; x.b.classList.add('hit'); setTimeout(() => moreRun(x.b.dataset.k), 60) }, { passive: true });
+    moreEl.addEventListener('touchcancel', () => { t = null }, { passive: true });
+    moreEl.addEventListener('mousedown', e => { e.preventDefault(); if (e.target === moreEl) moreClose() });
+    moreEl.addEventListener('click', e => { if (now() - TOUCHED < 700) return; const b = e.target.closest('button'); if (b) moreRun(b.dataset.k) });
+    sheetDrag(moreEl, moreClose);
   }
   function moreDraw() {
-    moreEl.querySelector('.jmbox').innerHTML = moreItems().map(o => `<button type="button" data-k="${o.k}" title="${esc(o.name)}" aria-label="${esc(o.name)}">${o.ic ? ico(o.ic) : '<span class="kbsd"><i style="--sc:var(--c-g)"></i><i style="--sc:var(--c-b)"></i><i style="--sc:var(--c-o)"></i></span>'}<span class="jmn">${esc(o.short)}</span></button>`).join('');
+    const L = moreItems(), btn = (o, c) => `<button type="button" data-k="${o.k}" class="${c || ''}" aria-label="${esc(o.name)}">${o.ic ? ico(o.ic) : WHEEL}<span class="jmn">${esc(o.short)}</span></button>`;
+    const big = BIG.map(k => L.find(o => o.k === k)).filter(Boolean), rest = L.filter(o => !BIG.includes(o.k));
+    moreEl.querySelector('.jmbox').innerHTML = `<div class="jmt">${big.map(o => btn(o, 'big')).join('')}</div><div class="jmg4">${rest.map(o => btn(o)).join('')}</div>`
+      + `<div class="jml"><button type="button" data-k="tbm" aria-label="Arrange the bar">${ico('sliders-horizontal')}<span>Arrange the bar</span></button><button type="button" data-k="set" aria-label="Settings">${ico('settings')}<span>Settings</span></button></div>`;
   }
-  function moreOpen() { if (!moreEl) moreMake(); tipOff(); if (typeof menuOff === 'function') menuOff(); moreDraw(); moreEl.classList.add('on'); if (more) { more.classList.add('on'); more.setAttribute('aria-expanded', 'true') } LOG.push('more-open') }
-  function moreClose() { if (!moreEl || !moreEl.classList.contains('on')) return; moreEl.classList.remove('on'); if (more) { more.classList.remove('on'); more.setAttribute('aria-expanded', 'false') } }
-  function moreToggle() { if (moreEl && moreEl.classList.contains('on')) moreClose(); else moreOpen() }
-  function moreRun(k) { moreClose(); tr('more ' + k); if (k === 'tbm') return tbmOpen(); runTool(k) }
+  const moreOn = () => !!moreEl && moreEl.classList.contains('on');
+  function moreReady() { if (!moreEl) moreMake(); if (typeof menuOff === 'function') menuOff(); moreDraw(); moreEl.querySelector('.jshb').scrollTop = 0 }
+  function moreOpen() { moreReady(); void moreEl.offsetWidth; moreEl.classList.add('on'); if (more) more.setAttribute('aria-expanded', 'true'); LOG.push('more-open') }
+  function moreClose() { if (!moreOn()) return; moreEl.classList.remove('on'); if (more) more.setAttribute('aria-expanded', 'false') }
+  function moreToggle() { if (moreOn()) moreClose(); else moreOpen() }
+  // the sheet drawn up by a finger on the bar: it follows it, and stays open past a quarter of its height, or when flung
+  function moreDrag(y0) {
+    moreReady(); const sh = moreEl.querySelector('.jshb'); moreEl.classList.add('drag', 'on'); const h = sh.offsetHeight; let y = y0, ly = y0, lt = now(), v = 0; tr('sheet drag');
+    const put = () => { sh.style.transform = `translateY(${Math.max(0, h - (y0 - y) * 1.25)}px)`; moreEl.style.setProperty('--sa', String(Math.min(1, Math.max(0, (y0 - y) * 1.25 / h)))) }; put();
+    return {
+      move(Y) { y = Y; const T = now(); if (T - lt > 5) { v = .5 * v + .5 * (ly - Y) / (T - lt); ly = Y; lt = T } put() },   // (two moves in the same moment say nothing about its speed)
+      end(cancel) { const open = !cancel && ((y0 - y) * 1.25 > h * .25 || (v > .3 && y0 - y > 14)); moreEl.classList.remove('drag'); sh.style.transform = ''; moreEl.style.removeProperty('--sa'); if (open) { if (more) more.setAttribute('aria-expanded', 'true'); LOG.push('more-open') } else moreEl.classList.remove('on') },
+    };
+  }
+  function moreRun(k) { moreClose(); tr('more ' + k); if (k === 'tbm') return tbmOpen(); if (k === 'set') return setOpen(); runTool(k) }
 
-  /* ---------- Settings: the controls in a few words, and the bar's arranging ---------- */
+  /* ---------- 1.21.0: the top bar is the page's first strip ----------
+     User: "Make the top notes tab, disapear. Its there when you go fully up." It sits in the page that scrolls (each page
+     keeps its room at the top), so it goes up with the first lines and is there again only when you are fully up. The
+     journal and a note open with it just above the screen; let go with it half shown, it goes the nearer way. The canvas, a
+     picture and a transcript's player do not scroll as a page: it stays there. */
+  const TOPH = 48; let topHost = null, topT = 0, topY = 0, topUp = false, fingers = 0, topTch = -1e9; const topSeen = new WeakSet();
+  function topPlace() {
+    const t = typeof T !== 'undefined' && T.cur, tabs = document.getElementById('tabs'), main = document.getElementById('main'); if (!t || !tabs || !main) return;
+    const h = t.kind === 'journal' ? document.getElementById('col') : (t.kind === 'note' || t.kind === 'clip') && t.el ? t.el : main;
+    if (tabs.parentNode !== h) { h.prepend(tabs); B.classList.toggle('jtop', h !== main) }
+    if (topHost !== h) { if (topHost) topHost.removeEventListener('scroll', topScroll); topHost = h === main ? null : h; if (topHost) topHost.addEventListener('scroll', topScroll, { passive: true }) }
+    if (topHost && !topSeen.has(topHost)) { topSeen.add(topHost); topY = topHost.scrollTop; if (topY < TOPH) topHost.scrollTop = TOPH }
+  }
+  // near the top after the page was put somewhere (the opening): the strip above the screen
+  function topAway(v) {
+    const c = document.getElementById('col'), go = () => { if (topHost === c && c.scrollTop < TOPH) c.scrollTop = TOPH };
+    v.requestMeasure({ key: 'jtop', read: () => c.scrollTop, write: go }); requestAnimationFrame(() => { go(); requestAnimationFrame(go) });
+  }
+  function topScroll() { const h = topHost; if (!h) return; const y = h.scrollTop; if (y !== topY) topUp = y < topY; topY = y; clearTimeout(topT); if (y > 0 && y < TOPH) topT = setTimeout(topSettle, 130) }
+  // (only after a finger's scroll: where the page itself puts the writing, as at the opening, it stays)
+  function topSettle() { const h = topHost; if (!h || fingers || now() - topTch > 4000) return; const y = h.scrollTop; if (y > 0 && y < TOPH) h.scrollTo({ top: topUp ? 0 : TOPH, behavior: 'smooth' }) }
+  // the next or the previous open note (a sideways swipe on the bar, as Obsidian's); the page comes in from that side
+  function tabStep(d) {
+    if (typeof T === 'undefined' || T.list.length < 2) return; const t = T.list[T.list.indexOf(T.cur) + d]; if (!t) return;
+    tr('tab ' + (d > 0 ? 'next' : 'prev')); tabAct(t, { focus: false }); const p = topHost || document.getElementById('panes');
+    if (p && p.animate) p.animate([{ transform: `translateX(${d * 34}px)`, opacity: .35 }, { transform: 'none', opacity: 1 }], { duration: 170, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+
+  /* ---------- Settings: the bar's arranging ---------- */
   function setHook() {
     const sd = window.setDraw; if (typeof sd !== 'function' || sd.jctl) return;
     const w = function () { const r = sd.apply(this, arguments); try { setAdd() } catch (x) { } return r }; w.jctl = true; window.setDraw = w;
@@ -479,8 +554,7 @@ const JCTL = window.JCTL = (() => {
   function setAdd() {
     const box = document.querySelector('#set .box'); if (!box || box.querySelector('.jctlset')) return;
     const s = document.createElement('div'); s.className = 'jctlset';
-    s.innerHTML = `<h3>Controls</h3><div class="row"><div class="lab">Toolbar<small>The order of the tools above the keyboard, and which are on it</small></div><button type="button" class="b" data-j="tbm">Arrange</button></div>
-      <div class="keys"><kbd>Swipe right</kbd><span>The files</span><kbd>Swipe left</kbd><span>The calendar and the entries</span><kbd>Pull down at the top</kbd><span>Commands: every tool, searched as you type</span><kbd>${ico('gamepad-directional', 15)}</kbd><span>The cursor pad: move the cursor, select, copy and paste without the keyboard</span><kbd>Long press a tool</kbd><span>Its name</span><kbd>Two fingers tap · three</kbd><span>Undo · redo</span><kbd>Back</kbd><span>Closes what is open first</span></div>`;
+    s.innerHTML = `<h3>Controls</h3><div class="row"><div class="lab">The bar</div><button type="button" class="b" data-j="tbm">Arrange</button></div>`;
     const keys = [...box.querySelectorAll('h3')].find(h => h.textContent === 'Keys'); if (keys) box.insertBefore(s, keys); else box.append(s);
     s.querySelector('[data-j=tbm]').addEventListener('click', () => { setClose(); tbmOpen() });
   }
@@ -489,7 +563,7 @@ const JCTL = window.JCTL = (() => {
   function backHook() {
     const prev = window.jBack;
     window.jBack = () => {
-      if (moreEl && moreEl.classList.contains('on')) { moreClose(); return true }
+      if (moreOn()) { moreClose(); return true }
       if (tbm && tbm.classList.contains('on')) { tbmClose(); return true }
       if (cmdEl && cmdEl.classList.contains('on')) { cmdClose(true); return true }
       if (PAD.on) { padClose(false); return true }
@@ -499,43 +573,78 @@ const JCTL = window.JCTL = (() => {
 
   /* ---------- the look ---------- */
   const CSS = `
-:root{--tbh:54px;--padh:260px}
-body.phone.k-journal #kb.kb3,body.phone.k-note #kb.kb3{display:flex;flex-direction:row;align-items:stretch;height:calc(var(--tbh) + env(safe-area-inset-bottom));padding:0 0 env(safe-area-inset-bottom);overflow:visible;gap:0}
-body.phone #kb.kb3 .kbrow{flex:1;min-width:0;display:flex;align-items:center;gap:2px;padding:0 4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
+:root{--padh:260px}
+body.phone{--sheet:#2b2b2b;--glass:color-mix(in srgb,#303030 56%,transparent)}
+/* the bar: floating, see-through, the writing behind it */
+body.phone.k-journal #kb.kb3,body.phone.k-note #kb.kb3{display:flex;flex-direction:row;align-items:stretch;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));height:52px;padding:0;overflow:hidden;gap:0;border:0;border-radius:26px;background:var(--glass);-webkit-backdrop-filter:blur(9px) saturate(1.3);backdrop-filter:blur(9px) saturate(1.3);box-shadow:inset 0 0 0 1px #ffffff12,0 2px 14px #0005}
+body.phone #kb.kb3 .kbrow{flex:1;min-width:0;display:flex;align-items:center;gap:2px;padding:0 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
 body.phone #kb.kb3 .kbrow::-webkit-scrollbar{display:none}
-body.phone #kb.kb3 button{flex:none;width:50px;min-width:0;height:48px;padding:0;margin:0;border-radius:10px;display:grid;place-items:center;color:var(--ink);background:transparent;-webkit-tap-highlight-color:transparent}
+body.phone #kb.kb3 button{flex:none;width:50px;min-width:0;height:46px;padding:0;margin:0;border-radius:23px;display:grid;place-items:center;color:var(--ink);background:transparent;-webkit-tap-highlight-color:transparent}
 body.phone #kb.kb3 button svg{width:23px;height:23px}
 body.phone #kb.kb3 button:active,body.phone #kb.kb3 button.on,body.phone #kb.kb3 button.hit{background:#ffffff1c}
 body.phone #kb.kb3 button.on{color:var(--accent)}
 body.phone #kb.kb3 .kbhid{display:none}
 body.phone #kb.kb3 [data-k=paste]{display:none;background:color-mix(in srgb,var(--accent) 22%,transparent)}body.phone.jm-clip #kb.kb3 [data-k=paste]:not(.kbhid){display:grid}
 body.phone #kb.kb3 [data-k=rec] svg{color:#ff8a8e}
-body.phone #kb.kb3 .kbsd,#jcmd .kbsd,#jtbm .kbsd{display:inline-flex;gap:3px;height:22px;align-items:center}
-body.phone #kb.kb3 .kbsd i,#jcmd .kbsd i,#jtbm .kbsd i{display:block;width:7px;height:7px;margin:0;border-radius:50%;background:var(--sc)}
+.jcb{position:relative;display:block;flex:none;width:24px;height:24px}
+.jcb b{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fb464c,#e9973f,#e0de71,#44cf6e,#53dfdd,#5aa9ff,#a882ff,#fa99cd,#fb464c);-webkit-mask:radial-gradient(circle,transparent 8px,#000 8.8px);mask:radial-gradient(circle,transparent 8px,#000 8.8px)}
+.jcb i,body.phone #kb.kb3 .jcb i{position:absolute;left:6.5px;top:6.5px;width:11px;height:11px;margin:0;border-radius:50%;background:var(--cur,transparent)}
 body.phone #kb.kb3 .kbpin{width:56px;height:auto;border-radius:0;border-left:1px solid var(--line);color:var(--muted)}
-body.phone #kb.kb3.kbfew .kbrow{-webkit-mask-image:none;gap:4px;padding:0 6px}
-body.phone #kb.kb3.kbfew .kbrow button{flex:1 1 0;width:auto;height:48px}
-body.phone #kb.kb3.kbfew .kbrow button svg{width:25px;height:25px}
-body.phone #kb.kb3 .kbmore{color:var(--muted)}body.phone #kb.kb3 .kbmore.on{color:var(--accent);background:#ffffff14}
-#jmore{position:fixed;inset:0;z-index:29;display:none}#jmore.on{display:block}
-#jmore .jmbk{position:absolute;inset:0;background:#0006}
-#jmore .jmbox{position:absolute;left:8px;right:8px;bottom:calc(var(--tbh) + env(safe-area-inset-bottom) + 6px);max-height:calc(100% - var(--tbh) - 64px);overflow-y:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;box-sizing:border-box;border-radius:16px;background:var(--bg3);box-shadow:0 0 0 1px #474747,0 16px 40px #000c;scrollbar-width:none;touch-action:none}
-body.jpad #jmore .jmbox{bottom:calc(var(--tbh) + var(--padh) + env(safe-area-inset-bottom) + 6px)}
-#jmore .jmbox button{min-width:0;height:64px;padding:4px 2px 2px;border:0;border-radius:12px;background:transparent;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;-webkit-tap-highlight-color:transparent}
-#jmore .jmbox button svg{width:23px;height:23px;flex:none}#jmore .jmbox button:active,#jmore .jmbox button.hit{background:#ffffff1c}
-#jmore .jmbox [data-k=rec] svg{color:#ff8a8e}
+body.phone #kb.kb3.kbfew .kbrow{-webkit-mask-image:none;gap:2px;padding:0 6px}
+body.phone #kb.kb3.kbfew .kbrow button{flex:1 1 0;width:auto;height:46px}
+body.phone #kb.kb3.kbfew .kbrow button svg{width:24px;height:24px}
+/* a sheet: up from the bottom, over a dimmed page */
+.jsheet{position:fixed;inset:0;z-index:71;visibility:hidden;pointer-events:none;transition:visibility 0s .26s}   /* going down it takes no taps */
+.jsheet::before{content:'';position:absolute;inset:0;background:#000;opacity:0;transition:opacity .24s;pointer-events:none}
+.jsheet .jshb{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:none;padding:0 0 calc(12px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--sheet);transform:translateY(102%);transition:transform .26s cubic-bezier(.32,.72,0,1);user-select:none;-webkit-user-select:none}
+.jsheet .jshb::-webkit-scrollbar{display:none}
+.jsheet.on{visibility:visible;pointer-events:auto;transition:none}.jsheet.on::before{opacity:.5}.jsheet.on .jshb{transform:none}
+.jsheet.drag .jshb{transition:none}.jsheet.drag::before{transition:none;opacity:calc(.5*var(--sa,1))}
+.jshg{width:36px;height:4px;margin:10px auto 14px;border-radius:2px;background:#ffffff30}
+#jmore .jmt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 14px 8px}
+#jmore .jmt:empty{display:none}
+#jmore .jmg4{display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:0 8px 6px}
+#jmore button{min-width:0;padding:0;border:0;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+#jmore .jmt button,#jmore .jmg4 button{flex-direction:column;gap:7px;height:66px;border-radius:16px}
+#jmore .jmt button{height:78px;background:#ffffff0c}
+#jmore button svg{width:23px;height:23px;flex:none}#jmore button:active,#jmore button.hit{background:#ffffff1c}
 #jmore .jmn{max-width:100%;font:500 11px/1.15 var(--font);color:var(--muted);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#jmore .kbsd{display:inline-flex;gap:3px;height:23px;align-items:center}#jmore .kbsd i{display:block;width:7px;height:7px;border-radius:50%;background:var(--sc)}
-body.phone.k-journal #main,body.phone.k-note #main{padding-bottom:calc(var(--tbh) + env(safe-area-inset-bottom))}
-body.phone.jpad.k-journal #main,body.phone.jpad.k-note #main{padding-bottom:calc(var(--tbh) + var(--padh) + env(safe-area-inset-bottom))}
-body.phone.jpad #kb.kb3{bottom:calc(var(--padh) + env(safe-area-inset-bottom));padding-bottom:0;height:var(--tbh)}
-body.phone #toast{bottom:calc(var(--tbh) + 18px)}body.phone #jgo{bottom:calc(var(--tbh) + 14px)}
-body.phone.jpad #toast{bottom:calc(var(--tbh) + var(--padh) + 18px)}body.phone.jpad #jgo{bottom:calc(var(--tbh) + var(--padh) + 14px)}
+#jmore .jml{margin:2px 14px 0;border-top:1px solid #ffffff12;padding-top:6px}
+#jmore .jml button{justify-content:flex-start;gap:16px;width:100%;height:50px;padding:0 10px;border-radius:14px;font:500 15.5px var(--font)}#jmore .jml svg{color:var(--muted)}
+/* the page goes on under the bar; only the cursor pad takes its room */
+body.phone.k-journal #main,body.phone.k-note #main{padding-bottom:0}
+body.phone.jpad.k-journal #main,body.phone.jpad.k-note #main{padding-bottom:calc(var(--padh) + env(safe-area-inset-bottom))}
+body.phone.jpad.k-journal #kb.kb3,body.phone.jpad.k-note #kb.kb3{bottom:calc(var(--padh) + env(safe-area-inset-bottom) + 8px)}
+body.phone #toast{bottom:calc(76px + env(safe-area-inset-bottom))}body.phone #jgo{bottom:calc(74px + env(safe-area-inset-bottom))}
+body.phone.jpad #toast,body.phone.jpad #jgo{bottom:calc(var(--padh) + 76px)}
+/* the top bar: the page's first strip (it scrolls away with it); in the page's colour, no line under it */
+body.phone #tabs{height:48px;align-items:center;background:var(--bg);border:0;padding:0 4px}
+body.phone.jtop #tabs{position:absolute;top:0;left:0;right:0;z-index:4}
+body.phone #col,body.phone #notes .pane:not(.trp){padding-top:48px}
+body.phone #col .cm-editor,body.phone #notes .pane.note .ed{min-height:100vh}
+body.phone #tabs .tlist{align-items:center;gap:6px}
+body.phone .tab{height:36px;border:0;border-radius:18px;background:transparent;padding:0 12px}body.phone .tab.on{background:#ffffff12}
+body.phone.k-canvas #tabs .tm,body.phone.k-image #tabs .tm,body.phone.k-clip #tabs .tm,body.phone.k-audio #tabs .tm{display:none}
+body.phone.k-canvas #tabs .tr,body.phone.k-image #tabs .tr{visibility:hidden}
 body.phone #tabs .tb{width:48px;height:48px;margin:0;align-self:center;border-radius:10px}body.phone #tabs .tb svg{width:23px;height:23px}
 body.phone #col,body.phone .pane{touch-action:pan-y;overscroll-behavior-y:none}
-body.phone .ed .jmgs,body.phone .ed .jschips{touch-action:pan-x pan-y}
+body.phone .ed .jmgs{touch-action:pan-x pan-y}
 body.phone.jswipe #nav,body.phone.jswipe #side{will-change:transform}
-.jtip{position:fixed;z-index:95;padding:6px 10px;border-radius:8px;background:var(--bg3);color:var(--ink);font:600 13px var(--font);box-shadow:0 0 0 1px #444,0 8px 20px #000a;pointer-events:none;white-space:nowrap}
+/* the panels at the sides and Settings, as calm as the page: no boxes in boxes, no lines */
+body.phone #nav,body.phone #side{border:0;background:#232323}
+body.phone #nav{border-radius:0 22px 22px 0}body.phone #side{border-radius:22px 0 0 22px;overflow:hidden}
+body.phone #nav .nh{border:0;height:56px;justify-content:space-between;padding:0 10px}body.phone #nav .nh button{width:46px;height:46px;border-radius:14px;color:var(--muted)}body.phone #nav .nh button svg{width:20px;height:20px}
+body.phone #nav .nf{border:0;padding:6px 10px calc(8px + env(safe-area-inset-bottom))}body.phone #nav .nf button{width:46px;height:44px;border-radius:14px;color:var(--muted)}body.phone #nav .nf button svg{width:20px;height:20px}
+body.phone #nav .ntree{padding:0 10px 40px}body.phone .nr{height:44px;border-radius:12px}
+body.phone #side .sj .sq{height:42px;margin:12px 14px 8px;padding:0 16px;border:0;border-radius:21px;background:#ffffff0f;font-size:15px}
+body.phone #side .sj .sq+.scols{border:0;padding-top:4px}body.phone #side .scols{gap:12px;padding:4px 18px 8px}body.phone #side .scols:empty{display:none}body.phone #side .scols button{width:22px;height:22px;opacity:.9}
+body.phone #side .cal{border:0}body.phone #side .shd{border:0;height:48px}body.phone #side .sf{border:0;padding:6px 10px calc(8px + env(safe-area-inset-bottom))}body.phone #side .sf button{min-width:42px;height:42px;border-radius:14px;display:grid;place-items:center}
+body.phone #side .sh:has(+.sbls:empty){display:none}
+body.phone #side .se{border-radius:12px}
+body.phone #set{align-items:flex-end}body.phone #set .box{width:100vw;max-height:88vh;padding:2px 20px calc(18px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--sheet);box-shadow:none;outline:0;animation:jmenu .24s cubic-bezier(.32,.72,0,1)}
+body.phone #set .sth{background:var(--sheet);padding:14px 0 6px}body.phone #set .sth button{width:44px;height:44px;margin-right:-10px}
+body.phone #set input.ft,body.phone #set select.ft{border:0;border-radius:12px;background:#ffffff0f;min-height:44px}body.phone #set button.b{min-width:46px;height:42px;border:0;border-radius:12px;background:#ffffff12;font-size:14px}
+body.phone #set .drop{border:0;border-radius:12px;background:#ffffff0a}body.phone #set .row{border:0}
 #jpull{position:fixed;left:50%;top:48px;z-index:29;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg3);color:var(--muted);box-shadow:0 4px 16px #0009;opacity:0;transform:translate(-50%,-44px);pointer-events:none;transition:transform .18s,opacity .18s}
 #jpull.on{transition:none}
 #jpull .jpr{position:absolute;inset:0;width:44px;height:44px;transform:rotate(-90deg)}
@@ -550,8 +659,8 @@ body.phone.jswipe #nav,body.phone.jswipe #side{will-change:transform}
 #jcmd .jcx{flex:none;width:48px;height:48px;border:0;border-radius:10px;background:transparent;color:var(--muted);display:grid;place-items:center}
 #jcmd .jcl{overflow-y:auto;overscroll-behavior:contain;padding:4px}
 #jcmd .jci{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:15px var(--font);text-align:left}
-#jcmd .jci svg{flex:none;color:var(--muted)}#jcmd .jci .kbsd{flex:none;width:22px;justify-content:center}
-#jcmd .jci .jcn{flex:1;min-width:0}#jcmd .jci small{flex:none;font:12px var(--font);color:var(--faint)}
+#jcmd .jci svg{flex:none;color:var(--muted)}#jcmd .jci .jcb{width:22px;height:22px}
+#jcmd .jci .jcn{flex:1;min-width:0}
 #jcmd .jci.on{background:#ffffff12}#jcmd .jci:active{background:#ffffff1c}
 #jcmd .jce{padding:18px 14px;color:var(--muted);font:14px var(--font)}
 #jpad{position:fixed;left:0;right:0;bottom:0;z-index:31;height:calc(var(--padh) + env(safe-area-inset-bottom));display:none;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box;background:var(--bg2);border-top:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none}
@@ -573,7 +682,6 @@ body.phone.jpad.k-journal #jpad,body.phone.jpad.k-note #jpad{display:grid}
 #jtbm .r.drag{background:#ffffff14;box-shadow:0 4px 14px #0008}
 #jtbm .r .eye{width:48px;height:48px;border:0;border-radius:10px;background:transparent;color:var(--muted);display:grid;place-items:center}
 #jtbm p{margin:0;padding:10px 18px 14px;font:13px/1.4 var(--font);color:var(--muted)}
-#set .jctlset .keys kbd svg{vertical-align:-3px}
 `;
 
   function init() {
@@ -588,8 +696,11 @@ body.phone.jpad.k-journal #jpad,body.phone.jpad.k-note #jpad{display:grid}
     document.addEventListener('touchend', onEnd, { passive: false, capture: true });
     document.addEventListener('touchcancel', () => { tr('cancel ' + G.k); if (G.k === 'drawer') gEnd(true); else if (G.k === 'pull') gEnd(false); G.k = null }, { passive: true, capture: true });
     panelsWatch(); setHook(); backHook();
+    // the top bar goes with the page in view
+    const ta = window.tabAct; window.tabAct = function () { const r = ta.apply(this, arguments); try { topPlace() } catch (x) { console.warn('top bar', x) } return r }; topPlace();
+    for (const ev of ['touchstart', 'touchend', 'touchcancel']) document.addEventListener(ev, e => { fingers = e.touches.length; topTch = now(); if (!fingers && topY > 0 && topY < TOPH) { clearTimeout(topT); topT = setTimeout(topSettle, 130) } }, { passive: true, capture: true });
     // leaving the journal or a note for a page with no writing: the pad closes
     new MutationObserver(() => { if (PAD.on && !writing()) padClose(false) }).observe(B, { attributes: true, attributeFilter: ['class'] });
   }
-  return { init, LOG, TR, kbUp, cmdOpen, cmdClose, padOpen, padClose, tbmOpen, runTool, commands, get pad() { return PAD.on }, clip: '' };
+  return { init, LOG, TR, kbUp, barRoom, sheetDrag, topAway, topPlace, moreOpen, moreClose, tabStep, WHEEL, cmdOpen, cmdClose, padOpen, padClose, tbmOpen, runTool, commands, get pad() { return PAD.on }, clip: '' };
 })();

@@ -320,7 +320,7 @@ const JSY = (() => {
       await push();
       SY.last = Date.now(); SY.err = ''; SY.errShown = '';
       if (window.JSEC) JSEC.afterSync();
-      if (got) { SY.lastFrom = from.join(', '); toast(`Synced from ${SY.lastFrom}: ${got} change${got === 1 ? '' : 's'} brought in`) }
+      if (got) { SY.lastFrom = from.join(', '); tell(`Synced from ${SY.lastFrom}: ${got} change${got === 1 ? '' : 's'} brought in`) }
     } catch (x) {
       SY.err = String((x && x.message) || x);
       if (SY.err !== SY.errShown) { SY.errShown = SY.err; toast('Sync: ' + SY.err) }
@@ -361,7 +361,7 @@ const JSY = (() => {
   const hhmm = t => t ? `${pad(new Date(t).getHours())}:${pad(new Date(t).getMinutes())}` : '';
   function section() {
     const I = SY.info, on = SY.on; let sm;
-    if (!on) sm = `Off. When it is on, Journal keeps its writing in a folder that Syncthing shares with ${other()} and brings in what was written there, so the two journals become one. Nothing is overwritten: what changed on both is kept from both.`;
+    if (!on) sm = PHONE ? 'Off' : `Off. When it is on, Journal keeps its writing in a folder that Syncthing shares with ${other()} and brings in what was written there, so the two journals become one. Nothing is overwritten: what changed on both is kept from both.`;
     else if (I && I.ok === false) sm = `The folder can’t be reached: ${esc(I.folder || '')}${I.err ? ' (' + esc(I.err) + ')' : ''}`;
     else {
       const peers = [...SY.bases.values()].filter(Boolean).map(b => `${esc(b.label || 'another device')} wrote at ${hhmm(b.made)}${dayOf(new Date(b.made || 0)) === dayOf(new Date()) ? '' : ' on ' + esc(dayOf(new Date(b.made || 0)))}`);
@@ -388,7 +388,7 @@ const JSY = (() => {
         if (a === 'now') { toast('Syncing…'); SY.seen.clear(); const k = await tick(true); if (!k && !SY.err) toast('Synced: nothing new came in'); return }
         if (a === 'on') SY.info = await (PHONE ? S().pick() : S().on());
         else if (a === 'pick') SY.info = await S().pick();
-        else if (a === 'off') { await saveAll(); if (SY.on) await tick(); SY.info = await S().off(); toast('Sync is off; the journal here stays as it is') }
+        else if (a === 'off') { await saveAll(); if (SY.on) await tick(); SY.info = await S().off(); tell('Sync is off; the journal here stays as it is') }
       } catch (x) { toast('Sync: ' + ((x && x.message) || x)) }
       if (SY.info && SY.info.pending) return;   // the phone's folder picker answers later (jSyncChanged)
       SY.bases.clear(); await refresh();

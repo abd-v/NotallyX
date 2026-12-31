@@ -22,7 +22,7 @@
   function list() { try { return JSON.parse(J.host.timingsList() || '[]') } catch (x) { return [] } }
   function when(t) { const d = new Date(t), now = new Date(), hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; return (d.toDateString() === now.toDateString() ? 'Today' : `${d.getDate()} ${MO[d.getMonth()]}`) + ' ' + hm }
   function rows() {
-    const L = list(); if (!L.length) return '<div class="lab"><small>None yet: open Journal again and they show here.</small></div>';
+    const L = list(); if (!L.length) return '<div class="lab"><small>None yet</small></div>';
     return L.slice(0, 5).map(o => {
       const all = { ...(o.page || {}), ...(o.steps || {}) }, done = all.quick != null ? all.quick : all.shown || all.ready;
       const st = STEPS.filter(([k]) => all[k] != null).sort((a, b) => all[a[0]] - all[b[0]]).map(([k, n]) => `<span>${n} <b>${sec(all[k])}</b></span>`).join('');
@@ -32,7 +32,7 @@
   function add() {
     const box = document.querySelector('#set .box'); if (!box || box.querySelector('.jfastset')) return;
     const s = document.createElement('div'); s.className = 'jfastset';
-    s.innerHTML = `<h3>Opening times</h3><div class="lab"><small>How long each step of the last openings took, in seconds from the tap. No journal text is in them, so a screenshot of them can be sent to find what is slow.</small></div>${rows()}`;
+    s.innerHTML = `<h3>Opening times</h3>${rows()}`;
     box.append(s);
   }
   const sd = window.setDraw; if (typeof sd === 'function' && !sd.jfast) { const w = function () { const r = sd.apply(this, arguments); try { add() } catch (x) { } return r }; w.jfast = true; for (const k of Object.keys(sd)) w[k] = sd[k]; window.setDraw = w }

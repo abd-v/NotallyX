@@ -19,13 +19,18 @@
 // on with the day's one of that kind.
 // The right section lists each day's sections under it; a kind's chip there shows only that kind, everywhere.
 // Folding (a section, or the earlier paragraphs of a long day on the phone) only changes what is shown, never the text.
+// Phone 1.21.0 (user, 2026-12-30: "Remove the coloured sections title and bullet point thing. Remove the colored list in the
+// bottom", "the clean empty backgrounds make the text the focal point", "Add more colours", "Remove all tips and hints"): on
+// the phone a section is only its colour behind the writing (its name stays in the text and in the right panel), the writing
+// in no section has no block, there is no row of kinds under the day, and the colour button opens a sheet of colours: a tap
+// and you write in it. The PC keeps its names and its row; both have the 18 colours.
 'use strict';
 const JSEC = window.JSEC = (() => {
   const { Decoration, WidgetType, EditorView, Prec, keymap, Transaction } = CM;
   const SECRE = /^### \{([a-z])\}(?:[ \t]+(.*?))?[ \t]*$/;
   const isSec = t => t.length > 6 && t.charCodeAt(4) === 123 && t.startsWith('### {') && SECRE.test(t);
   const keyOf = n => String(n || '').trim().replace(/\s+/g, ' ').toLowerCase();
-  const NEWC = ['g', 'b', 'o', 'p', 'c', 'y', 'k', 'r', 'n'];          // colours offered to a new kind, in this order
+  const NEWC = ['g', 'b', 'o', 'p', 'c', 'y', 'k', 'r', 'n', 't', 'd', 'v', 'l', 'i', 'h', 's', 'm', 'a'];          // colours offered to a new kind, in this order
   const TIDY_AT = 6, TIDY_KEEP = 3;                                      // a part longer than 6 paragraphs shows its last 3
   const AWAY_MS = 15 * 60e3, RECENT_MS = 3 * 3600e3;
   const S = { filter: null, cache: null, tidy: new Map(), reveal: new Set(), lastw: null, peers: new Map(), frontAt: 0,
@@ -143,7 +148,9 @@ const JSEC = window.JSEC = (() => {
     eq(x) { return x.s === this.s }
     toDOM(view) {
       const o = this.o, e = document.createElement('span'); e.className = 'jsec-h'; e.style.setProperty('--sc', o.c ? cvar(o.c) : 'var(--muted)');
-      e.innerHTML = `${PHONE ? '' : `<b class="jsf${o.f ? ' on' : ''}" title="${o.f ? 'Show it' : 'Fold it away (only what is shown changes)'}">${CHEV}</b>`}<i class="jsdot" title="${esc(o.name)}: a ${PHONE ? 'tap' : 'click'} for more"></i>${o.raw ? '' : `<span class="jsnm">${esc(o.name)}</span>`}`;
+      // 1.21.0, the phone: no dot and no name, only the space above the writing (its name for a screen reader)
+      if (PHONE) { e.setAttribute('role', 'img'); e.setAttribute('aria-label', o.name); return e }
+      e.innerHTML = `<b class="jsf${o.f ? ' on' : ''}" title="${o.f ? 'Show it' : 'Fold it away (only what is shown changes)'}">${CHEV}</b><i class="jsdot" title="${esc(o.name)}: a click for more"></i>${o.raw ? '' : `<span class="jsnm">${esc(o.name)}</span>`}`;
       e.addEventListener('mousedown', ev => {
         ev.preventDefault(); ev.stopPropagation();
         const pos = view.posAtDOM(e), L = view.state.doc.lineAt(pos);
@@ -163,10 +170,12 @@ const JSEC = window.JSEC = (() => {
       const o = this.o, e = document.createElement('div');
       if (o.t === 'tidy') {
         e.className = 'jtidy'; if (o.c) e.style.setProperty('--sc', cvar(o.c));
-        e.innerHTML = `<div class="jtidyi"><span>⋯ ${o.n} earlier paragraph${o.n === 1 ? '' : 's'}</span><small>${PHONE ? 'tap' : 'click'} to show</small></div>`;
+        const n = `${o.n} earlier paragraph${o.n === 1 ? '' : 's'}`;
+        if (PHONE) { e.setAttribute('role', 'button'); e.setAttribute('aria-label', n + ': show them'); e.innerHTML = `<div class="jtidyi"><b></b><span>${o.n}</span><b></b></div>` }
+        else e.innerHTML = `<div class="jtidyi"><span>⋯ ${n}</span><small>click to show</small></div>`;
         e.addEventListener('mousedown', ev => { ev.preventDefault(); ev.stopPropagation(); S.reveal.add(o.p); redraw() });
       } else {
-        e.className = 'jsoth'; e.textContent = o.n ? `⋯ ${o.n} word${o.n === 1 ? '' : 's'} of other writing` : '⋯';
+        e.className = 'jsoth'; e.textContent = PHONE ? '⋯' : o.n ? `⋯ ${o.n} word${o.n === 1 ? '' : 's'} of other writing` : '⋯';
         e.title = 'Not shown: only one kind of section is · a click shows everything';
         e.addEventListener('mousedown', ev => { ev.preventDefault(); ev.stopPropagation(); setFilter(null) });
       }
@@ -219,7 +228,7 @@ const JSEC = window.JSEC = (() => {
         if (s.from >= from && s.from <= to) {
           // 1.19.0 (user: "The obsidian ## behavior and stuff like that is unnecessary and annoying"): the section's line is
           // a part of the journal, never its text: its dot and name are drawn in its place, and the cursor goes round it
-          out.push(lineOf('jsh' + (s.idx === 0 && s.line === hl + 1 ? ' jsh1' : ''), sc).range(s.from));
+          out.push(lineOf('jsh' + (s.idx === 0 && s.line === hl + 1 ? ' jsh1' : '') + (PHONE && isFoldedAt(st, s.hto) ? ' jshf' : ''), sc).range(s.from));
           if (s.hto > s.from) out.push(Decoration.replace({ widget: new Head({ c: s.c, name: s.name, raw: false, f: isFoldedAt(st, s.hto) }) }).range(s.from, s.hto));
         }
         const a = Math.max(s.line + 1, D.lineAt(Math.max(from, s.from)).number), b = Math.min(s.lastT, D.lineAt(Math.min(to, D.length)).number);
@@ -300,7 +309,7 @@ const JSEC = window.JSEC = (() => {
   // each section's block, behind its writing (from its line to its last line with words), for what is on screen; the
   // writing is inset by the line classes above (jsh, jsb, jsbe)
   // (1.20.0: every block of a day has the same width, out to the screen's edge less 10 px on a phone)
-  const GAP = 8, OUTL = () => PHONE ? 20 : 20, OUTR = () => PHONE ? 20 : 20;
+  const GAP = 8, OUTL = () => PHONE ? 14 : 20, OUTR = () => PHONE ? 14 : 20;
   const textBlock = b => Array.isArray(b.type) ? (b.type.find(x => !x.widget) || b) : b;
   function lineEl(v, pos) {
     try {
@@ -328,7 +337,7 @@ const JSEC = window.JSEC = (() => {
         out.push({ y: Math.round(y0 + GAP), h: Math.max(0, Math.round(y1 - y0 - GAP)), x: Math.round(x), w: Math.round(w), c: s.c });
       }
       // the writing in no section, each entry's (not with one kind shown: the rest stands in a thin line then)
-      if (!S.filter) for (let i = firstE(E, vp.from); i < E.length && E[i].from <= vp.to; i++) {
+      if (!S.filter && !PHONE) for (let i = firstE(E, vp.from); i < E.length && E[i].from <= vp.to; i++) {
         const e = E[i], L = leadOf(D, e); if (!L) continue;
         // not shown (the entry folded, filtered out): a block other than a tidy day's earlier paragraphs stands for it
         const pa = D.line(L.a).from, pz = D.line(L.z).from, a = v.lineBlockAt(pa); if (a.from > pa || (a.widget && !(a.widget instanceof Bar) && (a.widget.k === 'fold' || a.widget.k === 'hid'))) continue;
@@ -336,9 +345,6 @@ const JSEC = window.JSEC = (() => {
         const y0 = ea ? ea.getBoundingClientRect().top - sr.top + v.scrollDOM.scrollTop : top + a.top, y1 = ez ? ez.getBoundingClientRect().bottom - sr.top + v.scrollDOM.scrollTop : top + z.bottom;
         out.push({ y: Math.round(y0 + GAP), h: Math.max(0, Math.round(y1 - y0 - GAP)), x: Math.round(x), w: Math.round(w), c: e.c || '', n: 1 });
       }
-      // a new day not written in yet (the phone's empty line for today, before its date is written)
-      const g = PHONE && v.contentDOM.querySelector('.cm-line.jghost');
-      if (g) { const r = g.getBoundingClientRect(); out.push({ y: Math.round(r.top - sr.top + v.scrollDOM.scrollTop), h: Math.round(r.height), x: Math.round(x), w: Math.round(w), c: '', n: 1 }) }
       return out;
     }
     write(R) {
@@ -353,7 +359,7 @@ const JSEC = window.JSEC = (() => {
   // block standing in) what one kind shown, or a tidy day, leaves out
   function deco(st, E, out, folded, R, curL, line, mk) {
     const D = st.doc, P = parse(D, E), F = S.filter;   // read here with the page's own entries (no second read of them)
-    if (!F) chipsDeco(D, P, E, out, R);
+    if (!F && !PHONE) chipsDeco(D, P, E, out, R);
     if (!F && !S.tidy.size) return;
     const sel = (a, b) => R.some(r => r.from >= a && r.from <= b + 1 && r.to >= a);
     const hide = (a, b, o) => { if (b < a) return; out.push(Decoration.replace({ widget: new Bar(o), block: true }).range(a, b)); folded.push([a, b]) };
@@ -494,7 +500,7 @@ const JSEC = window.JSEC = (() => {
     const e = targetEntry(want); if (!e) return;
     let D = v.state.doc; const key = keyOf(k.name);
     const day = parse(D).byDate.get(e.date) || [], have = day.find(s => s.key === key);
-    if (have) { goSec(have); toast(`${have.name}: going on with today’s`); return }
+    if (have) { goSec(have); tell(`${have.name}: going on with today’s`); return }
     const c = k.c || nextColour(D), h = `### {${c}} ${k.name.trim()}`;
     const head = v.state.selection.main.head, L = D.lineAt(head), hl = D.lineAt(e.hto).number;
     const inBody = head > e.hto && head <= e.to;
@@ -514,9 +520,9 @@ const JSEC = window.JSEC = (() => {
   function rename(key, name) {
     name = String(name || '').trim(); if (!name) return;
     const n = rewrite(key, s => ({ c: s.c, name })); if (S.filter === key) S.filter = keyOf(name);
-    toast(`${n} section${n === 1 ? '' : 's'} renamed “${name}” · Ctrl+Z: as it was`); sideDraw();
+    tell(`${n} section${n === 1 ? '' : 's'} renamed “${name}” · Ctrl+Z: as it was`); sideDraw();
   }
-  function recolour(key, c) { const n = rewrite(key, s => ({ c, name: s.raw || s.name })); toast(`${n} section${n === 1 ? '' : 's'} now ${COL[c].toLowerCase()}`); sideDraw() }
+  function recolour(key, c) { const n = rewrite(key, s => ({ c, name: s.raw || s.name })); tell(`${n} section${n === 1 ? '' : 's'} now ${COL[c].toLowerCase()}`); sideDraw() }
   // one kind shown (again: everything)
   function setFilter(key, quiet) {
     S.filter = key && S.filter !== key ? key : null; S.cache = null;
@@ -524,15 +530,15 @@ const JSEC = window.JSEC = (() => {
     if (!v) return;
     if (S.filter) {
       const k = parse(v.state.doc).kinds.get(S.filter);
-      if (!quiet) toast(`Only “${k ? k.name : key}” sections · ${PHONE ? 'tap its chip again' : 'Esc or its chip again'}: everything`);
+      if (!quiet) tell(`Only “${k ? k.name : key}” sections · Esc or its chip again: everything`);
       // the cursor where it can be seen: the end of the newest of them
       const s = parse(v.state.doc).all.find(x => x.key === S.filter);
       const cur = sectionAt(v.state.doc, v.state.selection.main.head);
       if (s && (!cur || cur.key !== S.filter)) v.dispatch({ selection: { anchor: endOf(v.state.doc, s).pos }, effects: EditorView.scrollIntoView(s.from, { y: 'start', yMargin: 80 }) });
-    } else if (!quiet) toast('Everything shown');
+    } else if (!quiet) tell('Everything shown');
   }
   function foldSec(v, from) {
-    if (!hasFold()) return; const L = v.state.doc.lineAt(from), r = foldable(v.state, L.from, L.to); if (!r) { toast('Nothing in it to fold'); return }
+    if (!hasFold()) return; const L = v.state.doc.lineAt(from), r = foldable(v.state, L.from, L.to); if (!r) { tell('Nothing in it to fold'); return }
     let f = null; foldedRanges(v.state).between(r.from, r.from, (a, b) => { if (a === r.from) f = { from: a, to: b } });
     v.dispatch({ effects: f ? unfoldEffect.of(f) : foldEffect.of(r) });
   }
@@ -545,13 +551,79 @@ const JSEC = window.JSEC = (() => {
       '-',
       { t: `Rename “${k.name}” (every day’s)…`, fn: () => askName(`Rename “${k.name}”`, k.name, n => rename(s.key, n)) },
       { t: 'Its colour…', fn: () => colourMenu(s.key, x, y) },
+      ...(PHONE ? [{ t: 'Take the colour off, keep the writing', fn: () => plain(s) }] : []),
     ]);
+  }
+  // 1.21.0: a section's colour taken off: its writing goes to the day's plain writing (above its sections; a section runs to
+  // the next one, so plain writing between two would take the colour of the one above). With no section above it, only its
+  // line goes. One change: Undo brings it back
+  function plain(s) {
+    const v = view(), D = v.state.doc, P = parse(D), cur = P.all.find(x => x.from === s.from); if (!cur) return;
+    const list = P.byE.get(cur.e.from) || [cur], first = list[0], h = v.state.selection.main.head, end = Math.min(D.length, cur.hto + 1);
+    if (first.from === cur.from) { v.dispatch({ changes: { from: cur.from, to: end }, userEvent: 'section.plain' }) }
+    else {
+      const body = D.sliceString(end, Math.max(end, cur.lastT ? D.line(cur.lastT).to : cur.to)).replace(/^\n+|\s+$/g, ''), off = Math.max(0, Math.min(body.length, h - end));
+      // after the plain writing above the first section, one blank line apart, and one before that section
+      let n = D.lineAt(first.from).number - 1; const e0 = D.lineAt(cur.e.from).number; while (n > e0 && !D.line(n).text.trim()) n--;
+      const at = D.line(n).to, lead = n > e0 ? '\n\n' : '\n', from = cur.from, to = Math.min(D.length, (cur.idx === list.length - 1 && cur.lastT ? D.line(cur.lastT).to : cur.to) + 1);   // (the last one leaves the blank line before the next date)
+      v.dispatch({ changes: [...(body ? [{ from: at, insert: lead + body + (first.from - at > 1 ? '' : '\n') }] : []), { from, to }], selection: { anchor: body ? at + lead.length + off : at }, userEvent: 'section.plain', scrollIntoView: true });
+    }
+    v.focus(); sideDraw();
   }
   function colourMenu(key, x, y) {
     const k = parse(view().state.doc).kinds.get(key); if (!k) return;
-    menuAt(x, y, CK.map(c => ({ t: (k.c === c ? '✓ ' : '') + COL[c], fn: () => recolour(key, c) })));
+    if (PHONE) { colSheet({ cur: k.c, on: c => recolour(key, c) }); return }
+    menuAt(x, y, CKO.map(c => ({ t: (k.c === c ? '✓ ' : '') + COL[c], fn: () => recolour(key, c) })));
     // the menu's own words are plain; its rows get the colours as dots
-    const m = $('#menu'); [...m.querySelectorAll('button')].forEach((b, i) => { const d = document.createElement('i'); d.className = 'jsmdot'; d.style.background = cvar(CK[i]); b.prepend(d) });
+    const m = $('#menu'); [...m.querySelectorAll('button')].forEach((b, i) => { const d = document.createElement('i'); d.className = 'jsmdot'; d.style.background = cvar(CKO[i]); b.prepend(d) });
+  }
+
+  /* ---------- 1.21.0, the phone: the sheet of colours ----------
+     A tap on a colour and you write in it: the day's section of that colour if it has one, else a new one where you are.
+     Every colour keeps its place in the sheet; the one you are in has a ring. The kinds you have named are above the
+     colours by their names; the section you are in is at the bottom, with what can be done with it. The same sheet picks a
+     kind's colour, or a day's (jctl.js). */
+  function sheetEl() {
+    let el = $('#jcol'); if (el) return el;
+    el = document.createElement('div'); el.id = 'jcol'; el.className = 'jsheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Colour');
+    el.innerHTML = '<div class="jshb"><div class="jshg"></div><div class="jcnm"></div><div class="jcgr"></div><button type="button" class="jcin"><i></i><span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>';
+    document.body.append(el);
+    el.addEventListener('mousedown', e => { e.preventDefault(); if (e.target === el) pickClose(true) });   // the writing keeps the focus (and the keyboard)
+    el.addEventListener('click', e => {
+      const b = e.target.closest('button'), P = S.pick; if (!b || !P || !P.sheet) return;
+      if (b.classList.contains('jcin')) { const s = P.sec; pickClose(false); if (s) kindMenu(s, 0, innerHeight); return }
+      const c = b.dataset.c, k = b.dataset.k; pickClose(!P.sec0 && !!P.on);
+      if (P.on) { P.on(c || ''); return }
+      const kinds = kindList(view().state.doc);
+      if (k != null) { const x = kinds.find(x => x.key === k); if (x) start(x, P.entry); return }
+      startColour(c, P.entry);
+    });
+    if (window.JCTL && JCTL.sheetDrag) JCTL.sheetDrag(el, () => pickClose(true));
+    return el;
+  }
+  // the kind a colour stands for: the one you are in, the day's, or the last used of that colour; else a new one named by it
+  function kindOf(c, date) {
+    const D = view().state.doc, P = parse(D), day = P.byDate.get(date) || [], h = day.find(s => s.c === c);
+    if (h) return P.kinds.get(h.key) || { key: h.key, name: h.name, c };
+    const of = [...P.kinds.values()].filter(k => k.c === c).sort((a, b) => b.last.localeCompare(a.last) || b.n - a.n);
+    return of[0] || { key: keyOf(COL[c]), name: COL[c], c };
+  }
+  function startColour(c, ent) {
+    const v = view(); if (!v || !COL[c]) return; const e = ent || entryAt(v.state.doc, v.state.selection.main.head);
+    start({ ...kindOf(c, e ? e.date : dayOf(new Date())), c }, ent);
+  }
+  function colSheet(o) {
+    const v = view(); if (!v) return true;
+    const el = sheetEl(), D = v.state.doc, sec = o.on ? null : sectionAt(D, v.state.selection.main.head), cur = o.on ? o.cur : sec && sec.c;
+    if (S.pick) pickClose(false);
+    const named = o.on ? [] : kindList(D).filter(k => k.key !== keyOf(COL[k.c] || 'Section')).sort((a, b) => b.last.localeCompare(a.last) || b.n - a.n);
+    el.querySelector('.jcnm').innerHTML = named.map(k => `<button type="button" data-k="${esc(k.key)}" class="${sec && sec.key === k.key ? 'on' : ''}" style="--sc:${cvar(k.c || 'a')}"><i></i>${esc(k.name)}</button>`).join('');
+    el.querySelector('.jcgr').innerHTML = CKO.map(c => `<button type="button" data-c="${c}" class="${c === cur ? 'on' : ''}" style="--sc:${cvar(c)}" aria-label="${COL[c]}"><i></i></button>`).join('')
+      + (o.none ? `<button type="button" data-c="" class="jcno${cur ? '' : ' on'}" aria-label="No colour"><i></i></button>` : '');
+    const inb = el.querySelector('.jcin'); inb.hidden = !sec;
+    if (sec) { inb.style.setProperty('--sc', cvar(sec.c || 'a')); inb.querySelector('span').textContent = sec.name; inb.setAttribute('aria-label', `This section: ${sec.name}`) }
+    S.pick = { el, sheet: true, sec, sec0: !!sec, entry: o.entry || null, on: o.on || null, inp: null, back: document.activeElement, mode: 'sheet' };
+    el.classList.add('on'); return true;
   }
 
   /* ---------- the picker: the kinds (1–9), or a new one named, with its colour ---------- */
@@ -577,27 +649,28 @@ const JSEC = window.JSEC = (() => {
     const P = S.pick, el = P.el, q = P.inp.value.trim(), L = pickItems(), exact = L.some(k => k.key === keyOf(q));
     if (P.i >= L.length + (q && !exact ? 1 : 0)) P.i = 0;
     el.querySelector('.jsph span').textContent = P.mode === 'name' ? '' : P.day;
-    el.querySelector('.jsph b').textContent = P.mode === 'name' ? P.title : 'A colour section';
+    el.querySelector('.jsph b').textContent = P.mode === 'name' ? (PHONE ? 'Name' : P.title) : PHONE ? 'New section' : 'A colour section';
     const list = el.querySelector('.jspl');
-    if (P.mode === 'name') list.innerHTML = '';
+    if (P.mode === 'name' || PHONE) list.innerHTML = '';
     else list.innerHTML = L.map((k, j) => `<button type="button" role="option" data-i="${P.kinds.indexOf(P.kinds.find(x => x.key === k.key))}" class="${j === P.i ? 'on' : ''}" style="--sc:${cvar(k.c || 'n')}">`
       + `<kbd>${k.num <= 9 ? k.num : ''}</kbd><i></i><span>${esc(k.name)}</span><small>${P.today.has(k.key) ? 'today: go on' : k.days.size + ' day' + (k.days.size === 1 ? '' : 's')}</small></button>`).join('')
       + (q && !exact ? `<button type="button" data-i="-1" class="jspnew${P.i === L.length ? ' on' : ''}" style="--sc:${cvar(P.c)}"><kbd>↵</kbd><i></i><span>New: “${esc(q)}”</span><small>${COL[P.c]}</small></button>` : '')
       + (!P.kinds.length && !q ? '<div class="jspe">No sections yet. Name the first kind below, for example “Health &amp; gym” or “Study”, and pick its colour.</div>' : '');
-    el.querySelector('.jspc').innerHTML = P.mode === 'name' ? '' : CK.map(c => `<button type="button" data-c="${c}" class="${P.c === c ? 'on' : ''}" style="--sc:${cvar(c)}" title="${COL[c]}" aria-label="${COL[c]}"></button>`).join('');
-    P.inp.placeholder = P.mode === 'name' ? 'Its name' : P.kinds.length ? 'Or a new kind: its name' : 'A name, e.g. Health & gym';
+    el.querySelector('.jspc').innerHTML = P.mode === 'name' ? '' : CKO.map(c => `<button type="button" data-c="${c}" class="${P.c === c ? 'on' : ''}" style="--sc:${cvar(c)}" title="${COL[c]}" aria-label="${COL[c]}"></button>`).join('');
+    P.inp.placeholder = PHONE ? 'Name' : P.mode === 'name' ? 'Its name' : P.kinds.length ? 'Or a new kind: its name' : 'A name, e.g. Health & gym';
     el.querySelector('.jspf').innerHTML = P.mode === 'name' ? (PHONE ? '' : '<kbd>Enter</kbd> rename · <kbd>Esc</kbd> no')
-      : PHONE ? 'A kind the day already has: you go on with it' : '<kbd>1</kbd>–<kbd>9</kbd> or <kbd>↑↓</kbd> <kbd>Enter</kbd> pick · type a new name · <kbd>Tab</kbd> its colour · <kbd>Esc</kbd> close';
+      : PHONE ? '' : '<kbd>1</kbd>–<kbd>9</kbd> or <kbd>↑↓</kbd> <kbd>Enter</kbd> pick · type a new name · <kbd>Tab</kbd> its colour · <kbd>Esc</kbd> close';
     const on = list.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' });
   }
   function pickOpen(o) {
     const v = view(); if (!v) return true;
-    o = o || {}; const el = pickerEl(), D = v.state.doc, kinds = kindList(D), today = dayOf(new Date());
+    o = o || {}; if (PHONE && !o.fresh && (o.mode || 'pick') === 'pick') return colSheet(o);
+    const el = pickerEl(), D = v.state.doc, kinds = kindList(D), today = dayOf(new Date());
     const e = o.entry || entryAt(D, v.state.selection.main.head), d = e ? e.date : today;
     S.pick = { el, inp: el.querySelector('input'), kinds, i: 0, c: nextColour(D), mode: o.mode || 'pick', title: o.title || '', cb: o.cb || null, entry: o.entry || null,
       today: new Set((parse(D).byDate.get(d) || []).map(s => s.key)), day: d === today ? 'Today' : longDate(d), back: document.activeElement };
     S.pick.inp.value = o.value || '';
-    el.classList.toggle('name', S.pick.mode === 'name');
+    el.classList.toggle('name', S.pick.mode === 'name'); el.classList.toggle('fresh', PHONE && S.pick.mode === 'pick');
     pickDraw(); el.classList.add('on');
     // on a PC beside the cursor; on the phone a sheet over the keyboard bar
     const box = el.querySelector('.jspbox');
@@ -612,6 +685,7 @@ const JSEC = window.JSEC = (() => {
   }
   function pickClose(back) {
     const P = S.pick; if (!P) return; P.el.classList.remove('on'); S.pick = null;
+    if (P.sheet) { if (back && P.back !== document.activeElement) { const v = view(); if (v && P.back === v.contentDOM) v.focus() } return }
     if (back) { const v = view(); if (v && (P.back === v.contentDOM || P.inp === document.activeElement || PHONE)) { v.focus(); keyboard() } }
   }
   function pickGo(i) {
@@ -628,7 +702,7 @@ const JSEC = window.JSEC = (() => {
     if (P.mode === 'name') { if (e.key === 'Enter') { e.preventDefault(); pickGo(0) } return }
     if (e.key === 'ArrowDown') { e.preventDefault(); P.i = n ? (P.i + 1) % n : 0; pickDraw(); return }
     if (e.key === 'ArrowUp') { e.preventDefault(); P.i = n ? (P.i - 1 + n) % n : 0; pickDraw(); return }
-    if (e.key === 'Tab') { e.preventDefault(); const i = CK.indexOf(P.c); P.c = CK[(i + (e.shiftKey ? CK.length - 1 : 1)) % CK.length]; pickDraw(); return }
+    if (e.key === 'Tab') { e.preventDefault(); const i = CKO.indexOf(P.c); P.c = CKO[(i + (e.shiftKey ? CKO.length - 1 : 1)) % CKO.length]; pickDraw(); return }
     if (e.altKey && /^[1-9]$/.test(e.key)) { e.preventDefault(); P.c = CK[+e.key - 1] || P.c; pickDraw(); return }
     if (!q && /^[1-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey) { const k = P.kinds[+e.key - 1]; if (k) { e.preventDefault(); pickGo(+e.key - 1) } return }
     if (e.key === 'Enter') {
@@ -777,7 +851,7 @@ const JSEC = window.JSEC = (() => {
   function inSight(v, p) {
     const c = v.coordsAtPos(p); if (!c) return false;
     const col = $('#col'), top = col ? col.getBoundingClientRect().top : 0, kb = innerHeight < screen.height * .8;
-    return c.top >= top + 24 && c.bottom <= (kb ? innerHeight - 64 : innerHeight * .5);
+    return c.top >= top + 24 && c.bottom <= (kb ? innerHeight - 78 : innerHeight * .5);
   }
   // opening: the journal, the cursor where you go on, ready to type
   function front(why) {
@@ -804,6 +878,7 @@ const JSEC = window.JSEC = (() => {
     const fx = [REDRAW.of(null)];
     if (sp.add) land(0, { insert: { from: sp.pos, insert: '\n' }, ...at, flash: false, fx });
     else land(sp.pos, { ...at, flash: why !== 'open' || !PHONE, fx });
+    if (PHONE && window.JCTL && JCTL.topAway) JCTL.topAway(v);   // 1.21.0: opened near the top, the top bar stays above the page
     // coming back to the phone after a while: if the page moved to where you go on, it fades in there instead of jumping
     if (PHONE && why === 'back' && col && col.animate) requestAnimationFrame(() => { if (Math.abs(col.scrollTop - top0) > 40) col.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }) });
     return true;
@@ -833,7 +908,7 @@ const JSEC = window.JSEC = (() => {
     const b = bestRec(); if (!b || (S.frontRec && b.t <= S.frontRec.t) || b === S.lastw) return;
     const v = view(); if (!v) return; const pos = resolve(v.state.doc, b); if (pos == null) return;
     S.frontRec = b; tidyFor(v.state.doc, pos); land(pos, { y: 'center' }); S.moved = false; redraw();
-    toast(`Where you wrote on ${b.dev === 'Phone' ? 'the phone' : 'the PC'}`);
+    tell(`Where you wrote on ${b.dev === 'Phone' ? 'the phone' : 'the PC'}`);
   }
   const quiet = () => Date.now() < S.quietTill;
 
@@ -841,7 +916,7 @@ const JSEC = window.JSEC = (() => {
   function jumpEl() {
     let b = $('#jgo'); if (b) return b;
     b = document.createElement('button'); b.type = 'button'; b.id = 'jgo'; b.setAttribute('aria-label', 'Back to where you write');
-    b.innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.8v10M3.8 8.6L8 12.8l4.2-4.2"/></svg><span>Back to writing</span>`;
+    b.innerHTML = `<svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.8v10M3.8 8.6L8 12.8l4.2-4.2"/></svg>`;
     b.addEventListener('mousedown', e => e.preventDefault());
     b.addEventListener('click', () => { const v = view(); if (!v) return; const p = jumpPos(); if (p == null) return; tidyFor(v.state.doc, p); land(p, { y: 'center' }); redraw(); jumpCheck() });
     document.body.append(b); return b;
@@ -866,6 +941,12 @@ const JSEC = window.JSEC = (() => {
     });
   }
 
+  // the colour button on the phone's bar has the colour you are writing in at its middle (jctl.js)
+  function tint(st) {
+    const s = sectionAt(st.doc, st.selection.main.head), c = s ? s.c || 'a' : ''; if (c === S.tint) return;
+    const kb = $('#kb'); if (!kb) return; S.tint = c; if (c) kb.style.setProperty('--cur', cvar(c)); else kb.style.removeProperty('--cur');
+  }
+
   /* ---------- the editor's part: where you write is kept; Alt+S; Esc shows everything again ---------- */
   function ext() {
     return [
@@ -875,6 +956,7 @@ const JSEC = window.JSEC = (() => {
         if (typed) { const r = rec(u.state, u.state.selection.main.head); if (r) keepLast(r) }
         if (typed || u.transactions.some(tr => tr.isUserEvent('select') || tr.isUserEvent('input'))) S.moved = true;
         if (PHONE && (u.docChanged || u.selectionSet || u.viewportChanged || u.geometryChanged)) jumpCheck();
+        if (PHONE && (u.docChanged || u.selectionSet || S.tint == null)) tint(u.state);
       }),
       lookPlugin, boxPlugin, heightPlugin,
       EditorView.atomicRanges.of(v => v.state.facet(MAINF) ? spans(v.state.doc).set : Decoration.none),
@@ -959,25 +1041,41 @@ body:not(.phone) .ed .jschips{opacity:.55;transition:opacity .15s}body:not(.phon
 #jsp .jspc button.on{opacity:1;box-shadow:0 0 0 2px #262626,0 0 0 4px var(--sc)}
 #jsp .jspf{padding:4px 14px 10px;color:var(--faint);font:11px var(--font)}#jsp .jspf:empty{display:none}
 #jsp .jspf kbd{font:10.5px var(--mono);padding:0 3px;border-radius:3px;background:#ffffff10;color:var(--muted)}
+/* the phone (1.21.0): only the colour behind the writing; no line round it, no name, no dot; the text on the empty page */
+body.phone .jsboxes .jsbox{border-radius:18px;box-shadow:none;background:color-mix(in srgb,var(--sc) 15%,var(--bg))}
+body.phone #ed .cm-line.jsh{padding:0!important;height:23px;font-size:0;line-height:0;overflow:hidden}
+body.phone .ed .jsec-h{margin:0;vertical-align:top}
+body.phone #ed .cm-line.jsh.jshf{height:52px;padding:15px 0 0!important;font-size:16px;line-height:24px}
+body.phone #ed .cm-line.jsb.jsbe{padding-bottom:15px!important}
+body.phone #ed .cm-line.jnb.jnbs{padding-top:0!important}body.phone #ed .cm-line.jnb.jnbe{padding-bottom:6px!important}
+body.phone #ed .cm-line.jnbe.jend,body.phone #ed .cm-line.jsbe.jend{padding-bottom:15px!important}
+body.phone #ed .cm-line.jghost{padding-top:0!important;padding-bottom:12px!important}
+body.phone .ed .jtidy{padding:2px 0 10px}
+body.phone .ed .jtidy .jtidyi{align-items:center;gap:12px;padding:6px 0;background:none;color:var(--faint);font:500 12px var(--font)}
+body.phone .ed .jtidy .jtidyi b{flex:1;height:1px;background:color-mix(in srgb,var(--sc,#888) 26%,transparent)}
+body.phone .ed .jsoth{padding:2px 0 8px;text-align:center;font:16px/1 var(--font);letter-spacing:.15em}
 body.phone #jsp{background:#0007}
-body.phone #jsp .jspbox{left:0;right:0;bottom:0;width:auto;max-height:70vh;border-radius:16px 16px 0 0;border-width:1px 0 0;padding-bottom:6px}
-body.phone #jsp .jsph{padding:14px 18px 8px;font-size:14px}
-body.phone #jsp .jspl{padding:2px 10px}
-body.phone #jsp .jspl button{padding:11px 10px;font-size:15px}body.phone #jsp .jspl button kbd{display:none}
-body.phone #jsp .jspl button i{width:12px;height:12px}
-body.phone #jsp .jspn{padding:10px 16px 8px}body.phone #jsp .jspn input{padding:10px 12px;font-size:15px}
-body.phone #jsp .jspc{gap:10px}body.phone #jsp .jspc button{width:28px;height:28px}
-body.phone #jsp .jspf{padding:2px 18px 8px;font-size:12px}
+body.phone #jsp .jspbox{left:0;right:0;bottom:0;width:auto;max-height:70vh;border:0;border-radius:24px 24px 0 0;background:var(--sheet,#2b2b2b);box-shadow:none;padding:4px 0 calc(10px + env(safe-area-inset-bottom))}
+body.phone #jsp .jsph{padding:16px 20px 6px;font-size:16px}body.phone #jsp .jsph span{display:none}
+body.phone #jsp .jspl{display:none}
+body.phone #jsp .jspn{gap:16px;padding:8px 18px 12px;border-top:0}body.phone #jsp .jspn input{height:50px;padding:0 16px;border:0;border-radius:14px;background:#ffffff10;font-size:16px}
+body.phone #jsp .jspc{display:grid;grid-template-columns:repeat(6,1fr);gap:14px 0;justify-items:center}body.phone #jsp .jspc button{width:36px;height:36px;opacity:1}
+body.phone #jsp .jspc button.on{box-shadow:0 0 0 3px var(--sheet,#2b2b2b),0 0 0 5px var(--sc)}
+/* the sheet of colours */
+#jcol .jcnm{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 18px 14px}#jcol .jcnm::-webkit-scrollbar{display:none}#jcol .jcnm:empty{display:none}
+#jcol .jcnm button{flex:none;display:flex;align-items:center;gap:9px;height:42px;padding:0 16px 0 13px;border:0;border-radius:21px;background:color-mix(in srgb,var(--sc) 16%,#ffffff08);color:var(--ink);font:500 15px var(--font)}
+#jcol .jcnm button i{width:11px;height:11px;border-radius:50%;background:var(--sc)}#jcol .jcnm button.on{box-shadow:inset 0 0 0 1.5px var(--sc)}
+#jcol .jcgr{display:grid;grid-template-columns:repeat(6,1fr);padding:0 10px 8px}
+#jcol .jcgr button{height:58px;padding:0;border:0;background:transparent;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+#jcol .jcgr button i{width:40px;height:40px;border-radius:50%;background:var(--sc);transition:transform .12s}#jcol .jcgr button:active i{transform:scale(.88)}
+#jcol .jcgr button.on i{box-shadow:0 0 0 3px var(--sheet,#2b2b2b),0 0 0 5.5px var(--sc)}
+#jcol .jcgr .jcno i{background:linear-gradient(135deg,transparent calc(50% - 1px),#fb464c calc(50% - 1px),#fb464c calc(50% + 1px),transparent calc(50% + 1px)),#ffffff12}#jcol .jcgr .jcno.on i{box-shadow:0 0 0 3px var(--sheet,#2b2b2b),0 0 0 5.5px #888}
+#jcol .jcin{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);height:52px;margin:2px 12px 0;padding:0 14px;border:0;border-radius:16px;background:#ffffff0a;color:var(--ink);font:500 16px var(--font);text-align:left}#jcol .jcin[hidden]{display:none}
+#jcol .jcin i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--sc)}#jcol .jcin span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#jcol .jcin svg{color:var(--muted)}#jcol .jcin:active{background:#ffffff16}
 body.phone #side .ssec{padding:4px 12px 10px;gap:7px}body.phone #side .ssec button{padding:6px 12px 6px 9px;font-size:13.5px}
 body.phone #side .sse{padding:7px 8px;font-size:13.5px}
-body.phone .ed .jsec-h .jsdot{width:12px;height:12px}
-body.phone .ed .cm-line.jsh{padding:20px 0 4px!important;font-size:1.08em}
-body.phone #ed .cm-line.jnbe.jend,body.phone #ed .cm-line.jsbe.jend{padding-bottom:12px!important}
-body.phone #ed .cm-line.jghost{padding-top:12px!important;padding-bottom:12px!important}body.phone #ed .cm-line.jghost::before{top:12px}
-body.phone .ed .jschips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:12px 0 6px;margin-right:-6px}body.phone .ed .jschips::-webkit-scrollbar{display:none}
-body.phone .ed .jschips button{flex:none;padding:7px 13px 7px 10px;font-size:13.5px}body.phone .ed .jschips button i{width:9px;height:9px}
-#jgo{position:fixed;right:14px;bottom:62px;z-index:31;display:none;align-items:center;gap:6px;padding:9px 14px 9px 11px;border:0;border-radius:2em;background:color-mix(in srgb,var(--accent) 26%,#2a2a2a);color:var(--ink);font:600 13px var(--font);box-shadow:0 4px 18px #000a}
-#jgo.on{display:flex}#jgo.up svg{transform:rotate(180deg)}#jgo:active{filter:brightness(1.2)}
+#jgo{position:fixed;left:50%;bottom:76px;z-index:31;display:none;place-items:center;width:42px;height:42px;margin-left:-21px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,#3a3a3a 72%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 0 0 1px #ffffff14,0 4px 16px #0007}
+#jgo.on{display:grid}#jgo.up svg{transform:rotate(180deg)}#jgo:active{filter:brightness(1.2)}
 `;
 
   /* ---------- the start (called by the page's boot, once its functions are there) ---------- */
@@ -1016,6 +1114,6 @@ body.phone .ed .jschips button{flex:none;padding:7px 13px 7px 10px;font-size:13.
   }
 
   return { init, isSec, deco, next, shown: shownE, ext, opened, shownAgain, quiet, peer, afterSync, front, pick: pickOpen, pickKey: () => pickOpen(),
-    start, goSec, setFilter, rename, recolour, parse, resolve, rec, spot, tidyFor, lastw: () => S.lastw, S, SECRE, keyOf,
+    start, startColour, colSheet, plain, sectionAt, goSec, setFilter, rename, recolour, parse, resolve, rec, spot, tidyFor, lastw: () => S.lastw, S, SECRE, keyOf,
     grouped: (D, date) => { try { return parse(D).byDate.has(date) } catch (x) { return false } }, spans };
 })();
