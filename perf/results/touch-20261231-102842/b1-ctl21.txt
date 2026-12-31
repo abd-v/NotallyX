@@ -1,0 +1,73 @@
+{"ok":true,"check":"opens with the top bar away","head":2460,"line":"Shop family week coffee plan notes lines squats wr","focus":true,"ih":530,"top":1408,"tabs":-1360,"len":871514,"more":false,"col":false,"view":false,"menu":false,"nav":false,"side":false,"kind":"journal","toast":""}
+{"check":"calibration","dpr":2.625,"off":{"x":-0.00002288818359375,"y":127.99997901916504},"sawTap":true}
+{"ok":true,"check":"a swipe down on the bar hides the keyboard","up":530,"down":842,"focus":true,"H":842}
+{"ok":true,"check":"a tool leaves it down","ih":842}
+{"ok":true,"check":"shown again","ih":530}
+{"ok":true,"check":"a swipe up on the bar draws up the sheet","a":365,"b":228,"ih":530,"up":530}
+{"ok":true,"check":"Bold from the sheet: done, the sheet gone, the keyboard still up","len":4,"ih":530,"focus":true}
+{"ok":true,"check":"Undo","len":0}
+{"ok":true,"check":"a quick swipe opens it too"}
+{"ok":true,"check":"pulled down it goes, the keyboard as it was","ih":530}
+{"ok":true,"check":"Colour opens its sheet","ih":530}
+{"ok":true,"check":"Teal: the cursor is in it, the keyboard still up","focus":true,"ih":530}
+{"ok":true,"check":"typed in the new section","s":"### {t} Teal\nmadeupteal"}
+{"ok":true,"check":"the section's own menu","menu":true}
+{"ok":true,"check":"the colour taken off, the writing kept"}
+{"ok":true,"check":"fully up: the top bar","top":0,"tabs":48}
+{"ok":true,"check":"a little down: gone","top":72,"tabs":-24}
+{"ok":true,"check":"up again: there","top":0}
+{"ok":true,"check":"⋯ opens the sheet, no keyboard","ih":842}
+{"ok":true,"check":"Back closes it"}
+{"ok":false,"check":"a quick flick at the top: no commands"}
+{"check":"gestures at: a quick flick at the top: no commands","r":[842,false,"nonav noside k-journal phone jtop","58183 end done pull=0 p=0.00","60273 start 200,400 cm-line jsb","60426 done dx=0 dy=45 dt=153","60716 end done pull=0 p=0.00","62335 start 332,24 circle top","62336 end wait pull=0 p=0.00","66126 start 200,200 cm-line jsh top","66146 pull","66523 end pull pull=488 p=0.00"]}
+{"ok":true,"check":"pulled down at the top: the commands"}
+{"ok":true,"check":"the commands closed: still at the top, no keyboard","top":0,"ih":842}
+{"check":"what moved the page: commands","log":["55584 resize 530","59322 resize 842","60893 focusout "]}
+{"ok":true,"check":"a panel swipe given up: the page and the keyboard as they were","nav":false,"top":0,"ih":842}
+{"ok":true,"check":"a pull given up: the same","top":0,"ih":842}
+{"ok":true,"check":"a swipe right: the files"}
+{"ok":true,"check":"and back"}
+{"ok":true,"check":"a swipe left: calendar and entries"}
+{"ok":true,"check":"and back"}
+{"ok":true,"check":"Settings closed: the page where it was, no keyboard","ih":842,"top":0,"t0":0}
+{"ok":true,"check":"the search closed: the same","ih":842,"top":0}
+{"ok":false,"check":"a quick flick right, 100 px","tr":["91855 end drawer pull=0 p=0.18","103082 start 90,420 cm-line jsb top","103109 drawer nav open","103565 end drawer pull=0 p=0.26"]}
+{"check":"gestures at: a quick flick right, 100 px","r":[842,false,"k-journal phone jtop nonav noside","89029 start 340,420 cm-line jsb top","89057 drawer side open","89550 end drawer pull=0 p=0.76","91385 start 90,420 cd has open=side","91407 drawer side close","91855 end drawer pull=0 p=0.18","103082 start 90,420 cm-line jsb top","103109 drawer nav open","103565 end drawer pull=0 p=0.26"]}
+{"ok":false,"check":"a quick flick left, 100 px","tr":["103565 end drawer pull=0 p=0.26","105757 start 330,420 cm-line jsb top","105790 drawer side open","105864 end drawer pull=0 p=0.26"]}
+{"check":"gestures at: a quick flick left, 100 px","r":[842,false,"k-journal phone jtop nonav noside","91385 start 90,420 cd has open=side","91407 drawer side close","91855 end drawer pull=0 p=0.18","103082 start 90,420 cm-line jsb top","103109 drawer nav open","103565 end drawer pull=0 p=0.26","105757 start 330,420 cm-line jsb top","105790 drawer side open","105864 end drawer pull=0 p=0.26"]}
+{"ok":false,"check":"right, 35 degrees down","tr":["105864 end drawer pull=0 p=0.26","108050 start 90,380 cm-line jsb top","108090 done dx=24 dy=16 dt=40","108308 end done pull=0 p=0.00"]}
+{"check":"gestures at: right, 35 degrees down","r":[842,false,"k-journal phone jtop nonav noside","103082 start 90,420 cm-line jsb top","103109 drawer nav open","103565 end drawer pull=0 p=0.26","105757 start 330,420 cm-line jsb top","105790 drawer side open","105864 end drawer pull=0 p=0.26","108050 start 90,380 cm-line jsb top","108090 done dx=24 dy=16 dt=40","108308 end done pull=0 p=0.00"]}
+{"ok":false,"check":"left, 35 degrees down","tr":["108308 end done pull=0 p=0.00","110490 start 330,380 cm-line jsb top","110526 done dx=-19 dy=14 dt=35","110759 end done pull=0 p=0.00"]}
+{"check":"gestures at: left, 35 degrees down","r":[842,false,"k-journal phone jtop nonav noside","105757 start 330,420 cm-line jsb top","105790 drawer side open","105864 end drawer pull=0 p=0.26","108050 start 90,380 cm-line jsb top","108090 done dx=24 dy=16 dt=40","108308 end done pull=0 p=0.00","110490 start 330,380 cm-line jsb top","110526 done dx=-19 dy=14 dt=35","110759 end done pull=0 p=0.00"]}
+{"ok":false,"check":"left, 35 degrees up","tr":["110759 end done pull=0 p=0.00","113013 start 330,506 cm-line jsb top","113043 done dx=-19 dy=-13 dt=30","113282 end done pull=0 p=0.00"]}
+{"check":"gestures at: left, 35 degrees up","r":[842,false,"k-journal phone jtop nonav noside","108050 start 90,380 cm-line jsb top","108090 done dx=24 dy=16 dt=40","108308 end done pull=0 p=0.00","110490 start 330,380 cm-line jsb top","110526 done dx=-19 dy=14 dt=35","110759 end done pull=0 p=0.00","113013 start 330,506 cm-line jsb top","113043 done dx=-19 dy=-13 dt=30","113282 end done pull=0 p=0.00"]}
+{"ok":true,"check":"right, slow","tr":["113282 end done pull=0 p=0.00","115433 start 90,420 cm-line jsb top","115590 drawer nav open","117077 end drawer pull=0 p=0.55"]}
+{"ok":true,"check":"a thumb's arc","tr":["117077 end drawer pull=0 p=0.55","119244 start 80,380 cm-line jsb top","119290 drawer nav open","120653 end drawer pull=0 p=0.60"]}
+{"ok":true,"check":"held halfway: the panel is at the finger, with the entries in it","l":255.23046875,"rows":365}
+{"check":"frames while a panel follows the finger","f":{"n":9,"med":100,"p95":222}}
+{"ok":true,"check":"with the keyboard up: the panel comes, the keyboard goes","side":true,"ih":842}
+{"ok":true,"check":"and back: the keyboard is there again","side":false,"ih":530}
+{"ok":false,"check":"pulled down from the top edge in the middle of the page: the commands"}
+{"check":"gestures at: pulled down from the top edge in the middle of the page: the commands","r":[842,false,"k-journal phone jtop nonav noside","132714 start 330,300 cm-line jsb top","132791 drawer side open","132986 end drawer pull=0 p=0.58","135969 start 90,300 cd has open=side","135991 drawer side close","136367 end drawer pull=0 p=0.33","141339 start 200,14 cm-line jsh","141390 done dx=0 dy=18 dt=51","142180 end done pull=0 p=0.00"]}
+{"ok":false,"check":"closed: the page where it was, no keyboard","top":2150,"y0":2400,"ih":842}
+{"check":"gestures at: closed: the page where it was, no keyboard","r":[842,false,"k-journal phone jtop nonav noside","132714 start 330,300 cm-line jsb top","132791 drawer side open","132986 end drawer pull=0 p=0.58","135969 start 90,300 cd has open=side","135991 drawer side close","136367 end drawer pull=0 p=0.33","141339 start 200,14 cm-line jsh","141390 done dx=0 dy=18 dt=51","142180 end done pull=0 p=0.00"]}
+{"ok":false,"check":"Settings pulled down with the finger: closed, no keyboard","on":true,"ih":842}
+{"check":"gestures at: Settings pulled down with the finger: closed, no keyboard","r":[842,false,"k-journal phone jtop nonav noside","132714 start 330,300 cm-line jsb top","132791 drawer side open","132986 end drawer pull=0 p=0.58","135969 start 90,300 cd has open=side","135991 drawer side close","136367 end drawer pull=0 p=0.33","141339 start 200,14 cm-line jsh","141390 done dx=0 dy=18 dt=51","142180 end done pull=0 p=0.00"]}
+{"ok":false,"check":"a tap: large"}
+{"check":"gestures at: a tap: large","r":[842,false,"k-journal phone jtop nonav noside","132714 start 330,300 cm-line jsb top","132791 drawer side open","132986 end drawer pull=0 p=0.58","135969 start 90,300 cd has open=side","135991 drawer side close","136367 end drawer pull=0 p=0.33","141339 start 200,14 cm-line jsh","141390 done dx=0 dy=18 dt=51","142180 end done pull=0 p=0.00"]}
+{"ok":false,"check":"its ⋯"}
+{"check":"gestures at: its ⋯","r":[842,false,"k-journal phone jtop nonav noside","132714 start 330,300 cm-line jsb top","132791 drawer side open","132986 end drawer pull=0 p=0.58","135969 start 90,300 cd has open=side","135991 drawer side close","136367 end drawer pull=0 p=0.33","141339 start 200,14 cm-line jsh","141390 done dx=0 dy=18 dt=51","142180 end done pull=0 p=0.00"]}
+{"ok":false,"check":"Back: the menu first"}
+{"check":"gestures at: Back: the menu first","r":[842,false,"k-journal phone jtop nonav noside","132791 drawer side open","132986 end drawer pull=0 p=0.58","135969 start 90,300 cd has open=side","135991 drawer side close","136367 end drawer pull=0 p=0.33","141339 start 200,14 cm-line jsh","141390 done dx=0 dy=18 dt=51","142180 end done pull=0 p=0.00","153579 page back to 2150"]}
+{"ok":false,"check":"then the view, the page where it was","view":false,"top":2150,"p0":376}
+{"check":"gestures at: then the view, the page where it was","r":[842,false,"k-journal phone jtop nonav noside","132791 drawer side open","132986 end drawer pull=0 p=0.58","135969 start 90,300 cd has open=side","135991 drawer side close","136367 end drawer pull=0 p=0.33","141339 start 200,14 cm-line jsh","141390 done dx=0 dy=18 dt=51","142180 end done pull=0 p=0.00","153579 page back to 2150"]}
+{"check":"what moved the page: large picture","log":["140319 set 2150 at Object.set (/jctl.js:335:188) < at still (/jctl.js:339:114) < at /jctl.js:341:45 < at window.jBack (/index.html:1521:153) < at window.jBack (/index.html:1749:91)","140319 focusout box","140338 scroll 2150"]}
+file:///home/runner/work/NotallyX/NotallyX/perf-branch/perf/ctl21.mjs:85
+    const g2 = await at('.jmg .jmgs, .jmp .jmpi'), q0 = (await S()).top; await press(g2.x, Math.min(g2.y, H - 160), 1000, 1500); st = await S(); ok(st.menu && !st.view, 'a long press: its menu, there after the lift', { menu: st.menu, view: st.view }); ok(Math.abs(st.top - q0) < 3, 'under the menu the page stays', { top: st.top, q0 }); shot('picture-menu'); if (st.menu) { adb('shell input keyevent 4'); await sleep(900) }
+                                                                                        ^
+
+TypeError: Cannot read properties of null (reading 'x')
+    at file:///home/runner/work/NotallyX/NotallyX/perf-branch/perf/ctl21.mjs:85:89
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.24.0
