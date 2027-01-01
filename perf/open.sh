@@ -42,11 +42,16 @@ findicon() { drawer; adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; 
 START='if [ -n "$ICON" ]; then adb shell input tap $ICON; else adb shell am start -n $PKG/.MainActivity > /dev/null; fi'
 seed() { adb shell "run-as $PKG sh -c 'mkdir -p files/Journal/attachments && cp /data/local/tmp/journal/Journal.md files/Journal/ && cp /data/local/tmp/journal/attachments/* files/Journal/attachments/'"; }
 typed() { adb shell input text "made%sup%swords"; }
+# phone 1.25.0's themes: perf/open-theme.txt names one (dark, sepia, black) to film the openings in; kept as the app keeps a pick
+TH=$(tr -d ' \n' < $P/open-theme.txt 2>/dev/null); echo "theme: ${TH:-paper}" | tee -a $OUT/device.txt
+setth() { [ -z "$TH" ] && return; printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n    <string name="name">%s</string>\n</map>\n' "$TH" > theme.xml
+  adb push theme.xml /data/local/tmp/theme.xml > /dev/null; adb shell chmod 644 /data/local/tmp/theme.xml
+  adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/theme.xml shared_prefs/theme.xml'"; }
 for a in b*.apk; do
   L=$(basename $a .apk); echo "$L = $(cat $L.ref)" >> $OUT/builds.txt
   [ "$a" = b1.apk ] && [ -f b2.apk ] && continue    # the older build is only there to be updated over (P)
   adb uninstall $PKG > /dev/null 2>&1; adb install -g $a || { echo "install failed: $L"; continue; }
-  seed
+  seed; setth
   findicon; cold; film U 14 "$START"; shot U-end
   sleep 6; home                                     # (the page's picture is taken in a pause, the keyboard up)
   cold; film Q 13 "$START"; shot Q-end
@@ -82,7 +87,7 @@ done
 if [ -f b1.apk ] && [ -f b2.apk ]; then
   L=p; adb uninstall $PKG > /dev/null 2>&1; adb install -g b1.apk; seed
   cold; adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 12; typed; sleep 8; home
-  adb shell am force-stop $PKG; adb install -r -g b2.apk; adb shell input keyevent 3; sleep 3; adb logcat -c
+  adb shell am force-stop $PKG; adb install -r -g b2.apk; setth; adb shell input keyevent 3; sleep 3; adb logcat -c
   film P 14 "$START"; shot P-end
   sleep 4; typed; sleep 8; home
   cold; film P2 13 "$START"; shot P2-end
