@@ -13,9 +13,9 @@ for a in b*.apk; do
   adb shell input keyevent 3; sleep 2; adb shell am start -W -n $PKG/.MainActivity > /dev/null; sleep 14
   adb shell input keyevent 3; sleep 3; adb shell am force-stop $PKG; sleep 2; adb logcat -c; adb shell am start -W -n $PKG/.MainActivity > /dev/null; sleep 9
   adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1
-  (for i in 1 2 3; do adb shell "screenrecord --time-limit 175 --size 632x1390 --bit-rate 1500000 /sdcard/k$i.mp4"; done) & REC=$!
+  (for i in 1 2 3 4; do adb shell "screenrecord --time-limit 178 --size 632x1390 --bit-rate 1500000 /sdcard/k$i.mp4"; done) & REC=$!
   (cd tools && timeout 900 node $P/cur.mjs $PKG $OUT $L > $OUT/$L-cur.txt 2>&1); cut -c1-260 $OUT/$L-cur.txt
-  adb shell pkill -INT screenrecord; sleep 3; kill $REC 2>/dev/null; for i in 1 2 3; do adb pull /sdcard/k$i.mp4 $OUT/$L-cfilm$i.mp4 > /dev/null 2>&1; done
+  adb shell pkill -INT screenrecord; sleep 3; kill $REC 2>/dev/null; for i in 1 2 3 4; do adb pull /sdcard/k$i.mp4 $OUT/$L-cfilm$i.mp4 > /dev/null 2>&1; done
   adb logcat -d -v time | grep -i "ImeTracker\|chromium\|JournalQuick\|JournalPerf" | tail -400 > $OUT/$L-log.txt
   adb shell am force-stop $PKG
 done

@@ -26,7 +26,9 @@ jobs:
         run: |
           i=0
           for r in $(cat perf-branch/perf/refs-cur.txt); do
-            i=$((i+1)); git clone -q --no-checkout "https://github.com/${{ github.repository }}" b$i && (cd b$i && git checkout -q "$r")
+            i=$((i+1)); git clone -q --no-checkout "https://github.com/${{ github.repository }}" b$i && (cd b$i && git checkout -q "${r%+*}")
+            # "+noec": the same build with the editor's newer way of taking text (EditContext) off
+            case "$r" in *+noec) sed -i 's/J\.view=new EditorView(/EditorView.EDIT_CONTEXT=false;J.view=new EditorView(/' b$i/app/src/main/assets/web/index.html; grep -c EDIT_CONTEXT=false b$i/app/src/main/assets/web/index.html;; esac
             python3 perf-branch/perf/prepare.py b$i
             (cd b$i && chmod +x gradlew && ./gradlew --no-daemon -q assembleRelease)
             cp b$i/app/build/outputs/apk/release/*.apk b$i.apk; echo "$r" > b$i.ref; if grep -q moreDrag b$i/app/src/main/assets/web/jctl.js; then echo 1 > b$i.new; fi
