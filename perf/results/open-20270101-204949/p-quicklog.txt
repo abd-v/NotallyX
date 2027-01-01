@@ -1,0 +1,35 @@
+--------- beginning of main
+01-01 20:48:14.966 I/JournalQuick( 8988): splash icon ImageView at 344,1102 576x576; own at 200,958 864x864
+01-01 20:48:15.490 I/JournalQuick( 8988): keyboard covers 312.0, 285 ms
+ls: files/quick: No such file or directory
+== p P
+--------- beginning of main
+01-01 20:49:04.374 I/JournalQuick( 9694): splash icon ImageView at 344,1102 576x576; own at 200,958 864x864
+01-01 20:49:05.312 I/JournalQuick( 9694): keyboard covers 312.0, 285 ms
+01-01 20:49:10.053 I/JournalQuick( 9694): pic 1798836547354 not kept 2256 ms
+01-01 20:49:13.521 I/JournalQuick( 9694): pic 1798836553062 kept 458 ms
+01-01 20:49:21.426 I/JournalQuick( 9694): pic 1798836561075 kept 350 ms
+total 536
+drwx------ 2 u0_a217 u0_a217   4096 2027-01-01 20:49 .
+drwxrwxrwx 4 u0_a217 u0_a217   4096 2027-01-01 20:48 ..
+-rw------- 1 u0_a217 u0_a217 525572 2027-01-01 20:49 pic.png
+== p P2
+--------- beginning of main
+01-01 20:49:36.502 I/JournalQuick(10071): box: the page's picture
+01-01 20:49:37.088 I/JournalQuick(10071): picture in: true
+01-01 20:49:38.016 I/JournalQuick(10071): keyboard covers 312.0, 285 ms
+01-01 20:49:38.232 I/JournalQuick(10071): splash icon ImageView at 344,1102 576x576; own at 0,0 nullxnull
+01-01 20:49:39.827 I/JournalQuick(10071): take 1
+01-01 20:49:41.601 I/JournalQuick(10071): ack 1/1 true at=2444
+01-01 20:49:41.667 I/JournalQuick(10071): take 2
+01-01 20:49:41.675 I/JournalQuick(10071): ack 2/2 true at=2444
+01-01 20:49:41.676 I/JournalQuick(10071): begin acks=2 changed=false quiet=441390
+01-01 20:49:41.676 I/JournalQuick(10071): ack 2/2 true at=2444
+01-01 20:49:44.153 I/JournalQuick(10071): drawn cap 2477 ms
+01-01 20:49:44.177 I/JournalQuick(10071): pic 1798836583054 not now: busy=false ime=true alone=false box=false covered=false
+01-01 20:49:47.640 I/JournalQuick(10071): pic 1798836587237 kept 402 ms
+total 580
+drwx------ 2 u0_a217 u0_a217   4096 2027-01-01 20:49 .
+drwxrwxrwx 4 u0_a217 u0_a217   4096 2027-01-01 20:48 ..
+-rw------- 1 u0_a217 u0_a217  38309 2027-01-01 20:49 bottom.png
+-rw------- 1 u0_a217 u0_a217 525572 2027-01-01 20:49 pic.png

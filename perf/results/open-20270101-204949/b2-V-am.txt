@@ -1,0 +1,95 @@
+--------- beginning of system
+01-01 20:44:05.740 I/ActivityManager(  665): Background started FGS: Allowed [callingPackage: com.google.android.apps.messaging; callingUid: 10146; uidState: LAST; uidBFSL: n/a; intent: Intent { xflg=0x4 cmp=com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_FGS_PERMISSION; tempAllowListReason:<null>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+01-01 20:44:06.778 W/ActivityManager(  665): Foreground service started from background can not have location/camera/microphone access: service com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService
+01-01 20:44:07.139 W/ActivityTaskManager(  665): callingPackage for (uid=2000, pid=4434) has no WPC
+01-01 20:44:07.484 I/ActivityTaskManager(  665): START u0 {flg=0x10000000 xflg=0x5 cmp=com.abdulrahman.journal/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 20:44:09.002 W/ActivityManager(  665): Slow operation: 76ms so far, now at startProcess: done creating new process record
+01-01 20:44:09.002 W/ActivityManager(  665): Slow operation: 76ms so far, now at startProcess: stepping in to startProcess
+01-01 20:44:09.002 W/ActivityManager(  665): Slow operation: 77ms so far, now at startProcess: done starting proc!
+01-01 20:44:09.151 W/ActivityManager(  665): Slow operation: 149ms so far, now at startProcess: returned from zygote!
+01-01 20:44:09.450 W/ActivityManager(  665): Slow operation: 448ms so far, now at startProcess: done updating battery stats
+01-01 20:44:09.450 W/ActivityManager(  665): Slow operation: 449ms so far, now at startProcess: building log message
+01-01 20:44:09.451 I/ActivityManager(  665): Start proc 4451:com.abdulrahman.journal/u0a216 for next-top-activity {com.abdulrahman.journal/com.abdulrahman.journal.MainActivity}
+01-01 20:44:09.451 W/ActivityManager(  665): Slow operation: 449ms so far, now at startProcess: starting to update pids map
+01-01 20:44:09.476 I/ActivityManager(  665): ProcessObserver broadcast disabled
+01-01 20:44:09.476 W/ActivityManager(  665): Slow operation: 474ms so far, now at startProcess: done updating pids map
+01-01 20:44:09.521 W/ActivityManager(  665): Foreground service started from background can not have location/camera/microphone access: service com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService
+01-01 20:44:09.521 I/ActivityManager(  665): Background started FGS: Allowed [callingPackage: com.google.android.apps.messaging; callingUid: 10146; uidState: FGS ; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService }; code:PROC_STATE_FGS; tempAllowListReason:<null>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:1; bindFromPackage:null: isBindService:false] (Called on SHORT_SERVICE)
+01-01 20:44:10.072 W/ActivityManager(  665): Slow operation: 69ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+01-01 20:44:10.072 W/ActivityManager(  665): Slow operation: 69ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+--------- beginning of main
+01-01 20:44:10.371 E/chromium( 4451): [0101/204410.371016:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+01-01 20:44:10.372 I/chromium( 4451): [0101/204410.372522:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-01 20:44:10.522 I/ActivityManager(  665): Start proc 4546:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.abdulrahman.journal/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 20:44:10.526 I/ActivityManager(  665): ProcessObserver broadcast disabled
+01-01 20:44:10.722 W/chromium( 4451): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-01 20:44:11.057 W/ActivityManager(  665): Slow operation: 129ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+01-01 20:44:11.059 W/ActivityManager(  665): Slow operation: 130ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+01-01 20:44:11.666 I/ActivityManager(  665): Waited long enough for: ServiceRecord{90adb32 u0 com.android.settings/.SettingsDumpService c:com.android.settings}
+01-01 20:44:12.261 W/ActivityManager(  665): Slow operation: 101ms so far, now at startProcess: done creating new process record
+01-01 20:44:12.261 W/ActivityManager(  665): Slow operation: 101ms so far, now at startProcess: stepping in to startProcess
+01-01 20:44:12.262 W/ActivityManager(  665): Slow operation: 101ms so far, now at startProcess: done starting proc!
+01-01 20:44:12.325 W/ActivityManager(  665): Slow operation: 63ms so far, now at startProcess: returned from zygote!
+01-01 20:44:12.325 W/ActivityManager(  665): Slow operation: 63ms so far, now at startProcess: done updating battery stats
+01-01 20:44:12.325 W/ActivityManager(  665): Slow operation: 63ms so far, now at startProcess: building log message
+01-01 20:44:12.325 I/ActivityManager(  665): Start proc 4629:com.google.android.ext.services/u0a207 for service {com.google.android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl}
+01-01 20:44:12.325 W/ActivityManager(  665): Slow operation: 64ms so far, now at startProcess: starting to update pids map
+01-01 20:44:12.325 I/ActivityManager(  665): ProcessObserver broadcast disabled
+01-01 20:44:12.325 W/ActivityManager(  665): Slow operation: 64ms so far, now at startProcess: done updating pids map
+01-01 20:44:12.412 I/ActivityTaskManager(  665): Displayed com.abdulrahman.journal/.MainActivity for user 0: +5s323ms
+01-01 20:44:13.207 W/chromium( 4546): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-01 20:44:13.207 W/chromium( 4546): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-01 20:44:13.207 W/chromium( 4546): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-01 20:44:13.468 W/chromium( 4451): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-01 20:44:14.743 I/ActivityManager(  665): Start proc 4726:com.google.android.apps.messaging:rcs/u0a146 for service {com.google.android.apps.messaging/com.google.android.ims.service.JibeService}
+01-01 20:44:14.743 I/ActivityManager(  665): ProcessObserver broadcast disabled
+01-01 20:44:15.072 W/ActivityManager(  665): Slow operation: 80ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+01-01 20:44:16.982 W/ActivityManager(  665): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.apps.stargate/.endpointservice.GrpcEndpointService } U=0: not found
+01-01 20:44:16.985 W/ActivityManager(  665): Unbind failed: could not find connection for android.os.BinderProxy@6094a41
+01-01 20:44:17.451 W/ActivityManager(  665): Foreground service started from background can not have location/camera/microphone access: service com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService
+01-01 20:44:17.867 W/ActivityManager(  665): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.apps.stargate/.endpointservice.GrpcEndpointService } U=0: not found
+01-01 20:44:17.867 W/ActivityManager(  665): Unbind failed: could not find connection for android.os.BinderProxy@6cb71de
+01-01 20:44:18.728 W/ActivityManager(  665): Receiver with filter android.content.IntentFilter@2d779ab already registered for pid 4726, callerPackage is com.google.android.apps.messaging
+01-01 20:44:18.787 W/ActivityManager(  665): Receiver with filter android.content.IntentFilter@190dd already registered for pid 4726, callerPackage is com.google.android.apps.messaging
+01-01 20:44:19.030 W/chromium( 1808): [0101/204419.030084:WARNING:url_request_context_config.cc(715)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+01-01 20:44:19.030 W/chromium( 1808): 
+01-01 20:44:19.298 I/ActivityManager(  665): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-01 20:44:19.298 I/ActivityManager(  665): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-01 20:44:19.336 I/ActivityManager(  665): Broadcast completed: result=0
+01-01 20:44:19.560 W/ActivityManager(  665): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.apps.stargate/.endpointservice.GrpcEndpointService } U=0: not found
+01-01 20:44:19.562 W/ActivityManager(  665): Unbind failed: could not find connection for android.os.BinderProxy@32b7d24
+01-01 20:44:21.330 I/ActivityManager(  665): Start proc 4915:com.google.android.adservices.api/u0a194 for service {com.google.android.adservices.api/com.android.adservices.common.AdServicesCommonService}
+01-01 20:44:21.330 I/ActivityManager(  665): ProcessObserver broadcast disabled
+01-01 20:44:22.062 W/ActivityManager(  665): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.apps.stargate/.endpointservice.GrpcEndpointService } U=0: not found
+01-01 20:44:22.062 W/ActivityManager(  665): Unbind failed: could not find connection for android.os.BinderProxy@9f3733d
+01-01 20:44:22.699 I/ActivityManager(  665): Start proc 4962:com.google.android.googlequicksearchbox:googleapp/u0a147 for service {com.google.android.googlequicksearchbox/com.google.frameworks.client.data.android.server.tiktok.GoogleappProcessEndpointService}
+01-01 20:44:22.699 W/ActivityManager(  665): Slow operation: 59ms so far, now at startProcess: starting to update pids map
+01-01 20:44:22.699 I/ActivityManager(  665): ProcessObserver broadcast disabled
+01-01 20:44:22.699 W/ActivityManager(  665): Slow operation: 60ms so far, now at startProcess: done updating pids map
+01-01 20:44:23.276 I/ActivityTaskManager(  665): Fully drawn com.abdulrahman.journal/.MainActivity: +16s96ms
+01-01 20:44:23.600 W/ActivityManager(  665): pid 1749 com.google.android.gms sent binder code 1 with flags 2 to frozen apps and got error -2147483646
+01-01 20:44:26.437 W/ActivityManager(  665): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.apps.stargate/.endpointservice.GrpcEndpointService } U=0: not found
+01-01 20:44:26.451 W/ActivityManager(  665): Unbind failed: could not find connection for android.os.BinderProxy@67864c4
+01-01 20:44:26.466 I/chromium( 4962): [0101/204426.459889:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-01 20:44:26.466 I/chromium( 4962): [0101/204426.466330:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-01 20:44:26.845 W/ActivityManager(  665): Slow operation: 281ms so far, now at startProcess: returned from zygote!
+01-01 20:44:26.876 W/ActivityManager(  665): Slow operation: 312ms so far, now at startProcess: done updating battery stats
+01-01 20:44:26.877 W/ActivityManager(  665): Slow operation: 314ms so far, now at startProcess: building log message
+01-01 20:44:26.879 I/ActivityManager(  665): Start proc 5081:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 20:44:26.879 W/ActivityManager(  665): Slow operation: 316ms so far, now at startProcess: starting to update pids map
+01-01 20:44:26.879 I/ActivityManager(  665): ProcessObserver broadcast disabled
+01-01 20:44:26.879 W/ActivityManager(  665): Slow operation: 316ms so far, now at startProcess: done updating pids map
+01-01 20:44:27.670 W/chromium( 5081): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-01 20:44:27.671 W/chromium( 5081): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-01 20:44:27.671 W/chromium( 5081): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-01 20:44:28.002 W/chromium( 4962): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-01 20:44:28.293 W/chromium( 4962): [0101/204428.293252:WARNING:components/cronet/url_request_context_config.cc:769] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+01-01 20:44:28.293 W/chromium( 4962): 
+01-01 20:44:30.205 I/ActivityManager(  665): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-01 20:44:30.206 I/ActivityManager(  665): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-01 20:44:30.270 I/ActivityManager(  665): Broadcast completed: result=0
+01-01 20:44:32.202 W/ActivityManager(  665): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.apps.stargate/.endpointservice.GrpcEndpointService } U=0: not found
+01-01 20:44:32.203 W/ActivityManager(  665): Unbind failed: could not find connection for android.os.BinderProxy@a08141e
+01-01 20:44:37.241 I/ActivityManager(  665): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-01 20:44:37.278 I/ActivityManager(  665): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-01 20:44:37.301 I/ActivityManager(  665): Broadcast completed: result=0

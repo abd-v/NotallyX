@@ -1,0 +1,77 @@
+--------- beginning of main
+01-01 20:44:53.562 E/MediaCodec( 5856): Media Quality Service not found.
+--------- beginning of kernel
+01-01 20:44:53.744 E/servicemanager(    0): VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: media_quality
+01-01 20:44:53.591 E/screenrecord( 5856): Failed to query component interface for required system resources: 6
+01-01 20:44:53.845 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:44:53.882 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:44:53.892 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:44:54.013 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=316: unexpected standardMetadataType=21
+01-01 20:44:54.062 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=317: unexpected standardMetadataType=21
+01-01 20:44:54.088 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=318: unexpected standardMetadataType=21
+01-01 20:44:54.174 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:44:54.225 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=319: unexpected standardMetadataType=21
+01-01 20:44:54.330 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=320: unexpected standardMetadataType=21
+01-01 20:44:54.358 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=321: unexpected standardMetadataType=21
+01-01 20:44:54.484 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=322: unexpected standardMetadataType=21
+01-01 20:44:54.532 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=323: unexpected standardMetadataType=21
+01-01 20:44:54.720 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=316: unexpected standardMetadataType=21
+01-01 20:44:54.803 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=327: unexpected standardMetadataType=21
+01-01 20:44:54.848 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=317: unexpected standardMetadataType=21
+01-01 20:44:54.939 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=328: unexpected standardMetadataType=21
+01-01 20:44:55.054 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=332: unexpected standardMetadataType=21
+01-01 20:44:55.096 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=333: unexpected standardMetadataType=21
+01-01 20:44:55.170 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=334: unexpected standardMetadataType=21
+01-01 20:44:55.227 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=335: unexpected standardMetadataType=21
+01-01 20:44:55.323 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=336: unexpected standardMetadataType=21
+01-01 20:44:55.583 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=318: unexpected standardMetadataType=21
+01-01 20:44:55.754 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=319: unexpected standardMetadataType=21
+01-01 20:44:55.806 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=320: unexpected standardMetadataType=21
+01-01 20:44:55.825 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=337: unexpected standardMetadataType=21
+01-01 20:44:55.966 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=321: unexpected standardMetadataType=21
+01-01 20:44:56.175 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=339: unexpected standardMetadataType=21
+01-01 20:44:56.288 E/MDDSuperpacks( 1640): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 20:44:56.388 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=338: unexpected standardMetadataType=21
+01-01 20:44:56.546 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=322: unexpected standardMetadataType=21
+01-01 20:44:56.588 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=323: unexpected standardMetadataType=21
+01-01 20:44:57.004 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=327: unexpected standardMetadataType=21
+01-01 20:44:57.192 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=316: unexpected standardMetadataType=21
+01-01 20:44:57.303 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=317: unexpected standardMetadataType=21
+01-01 20:44:57.688 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=328: unexpected standardMetadataType=21
+01-01 20:44:57.714 E/MDDSuperpacks( 1640): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+--------- beginning of system
+01-01 20:44:57.717 E/TaskPersister(  665): File error accessing recents directory (directory doesn't exist?).
+01-01 20:44:57.784 E/MDDSuperpacks( 1640): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 20:44:57.869 E/WifiService(  665): Attempt to retrieve passpoint with invalid scanResult List
+01-01 20:44:57.965 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=332: unexpected standardMetadataType=21
+01-01 20:44:57.970 E/MDD     ( 1640): LogUtil.e():151 DownloadListener: onFailure
+01-01 20:44:57.970 E/MDD     ( 1640): java.util.concurrent.CancellationException: Task was cancelled.
+01-01 20:44:57.970 E/MDD     ( 1640): 	at qcq.r(PG:33)
+01-01 20:44:57.970 E/MDD     ( 1640): 	at qcq.get(PG:3)
+01-01 20:44:57.970 E/MDD     ( 1640): 	at qeg.get(PG:1)
+01-01 20:44:57.970 E/MDD     ( 1640): 	at a.k(PG:2)
+01-01 20:44:57.970 E/MDD     ( 1640): 	at pqu.E(PG:10)
+01-01 20:44:57.970 E/MDD     ( 1640): 	at qek.run(PG:88)
+01-01 20:44:57.970 E/MDD     ( 1640): 	at qfj.run(PG:74)
+01-01 20:44:57.970 E/MDD     ( 1640): 	at jab.run(PG:51)
+01-01 20:44:57.970 E/MDD     ( 1640): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 20:44:57.970 E/MDD     ( 1640): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 20:44:57.970 E/MDD     ( 1640): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:44:57.970 E/MDD     ( 1640): 	at izq.run(PG:8)
+01-01 20:44:58.142 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=334: unexpected standardMetadataType=21
+01-01 20:44:58.280 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=333: unexpected standardMetadataType=21
+01-01 20:44:58.347 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=335: unexpected standardMetadataType=21
+01-01 20:44:58.830 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=336: unexpected standardMetadataType=21
+01-01 20:44:59.327 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=318: unexpected standardMetadataType=21
+01-01 20:44:59.812 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=319: unexpected standardMetadataType=21
+01-01 20:44:59.918 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:44:59.931 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:44:59.960 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:44:59.995 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:45:00.148 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=320: unexpected standardMetadataType=21
+01-01 20:45:00.358 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=337: unexpected standardMetadataType=21
+01-01 20:45:00.815 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=321: unexpected standardMetadataType=21
+01-01 20:45:01.322 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=339: unexpected standardMetadataType=21
+01-01 20:45:01.824 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=338: unexpected standardMetadataType=21
+01-01 20:45:02.324 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=322: unexpected standardMetadataType=21
+01-01 20:45:02.798 E/mapper.ranchu( 5856): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=323: unexpected standardMetadataType=21

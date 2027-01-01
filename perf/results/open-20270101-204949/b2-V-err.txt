@@ -1,0 +1,150 @@
+01-01 20:44:29.668 E/ashmem  ( 3000): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 20:44:29.776 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:44:29.802 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=214: unexpected standardMetadataType=21
+01-01 20:44:29.826 E/StorageManager( 1695): Failed to set extended attributes for /storage/emulated/0/Android to set project id.: Operation not permitted
+01-01 20:44:29.827 E/StorageManager( 1695): Failed to set extended attributes for /storage/emulated/0/Android/media to set project id.: Operation not permitted
+01-01 20:44:29.957 E/ashmem  ( 3829): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): Cannot write token, exception in Context lookup [CONTEXT service_id=130 ]
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): java.io.FileNotFoundException: /data/user/0/com.google.android.gsf/files/security_token: open failed: ENOENT (No such file or directory)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:259)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at android.app.ContextImpl.openFileOutput(ContextImpl.java:794)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at atym.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1738)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at atzw.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):834)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at com.google.android.gms.checkin.CheckinIntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):30)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at aumo.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at vzd.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):64)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at vzc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):132)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at libcore.io.Linux.open(Native Method)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8953)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	... 13 more
+01-01 20:44:30.194 E/ConfigUpdater( 3829): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-01 20:44:30.414 E/ConfigUpdater( 3829): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-01 20:44:30.416 E/ConfigUpdater( 3829): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-01 20:44:30.601 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:44:30.639 E/SatelliteController( 1276): registerForSatelliteCommunicationAccessStateChanged: SatelliteManager is null
+01-01 20:44:30.646 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:44:30.657 E/system_server(  665): No package ID 7f found for resource ID 0x7f080489.
+01-01 20:44:30.667 E/system_server(  665): No package ID 7f found for resource ID 0x7f15129d.
+01-01 20:44:30.667 E/system_server(  665): No package ID 7f found for resource ID 0x7f15129d.
+01-01 20:44:30.667 E/system_server(  665): No package ID 7f found for resource ID 0x7f15129c.
+01-01 20:44:30.900 E/MediaCodec( 5269): Media Quality Service not found.
+01-01 20:44:31.087 E/servicemanager(    0): VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: media_quality
+01-01 20:44:30.913 E/screenrecord( 5269): Failed to query component interface for required system resources: 6
+01-01 20:44:30.987 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=261: unexpected standardMetadataType=21
+01-01 20:44:31.278 E/MetadataRetrieverClient(  615): offset (0) bigger than file size (0)
+01-01 20:44:31.281 E/MetadataRetrieverClient(  615): offset (0) bigger than file size (0)
+01-01 20:44:31.323 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=261: unexpected standardMetadataType=21
+01-01 20:44:31.396 E/acjl    ( 1808): Attempt to overwrite completionTime
+01-01 20:44:31.397 E/acjl    ( 1808): Attempt to overwrite workProxyEndState
+01-01 20:44:31.398 E/acjl    ( 1808): Attempt to overwrite delegationTime
+01-01 20:44:31.601 E/SpeechMicro( 1808): Hotword model is single-channel neuralnet.
+01-01 20:44:31.643 E/SpeechMicro( 1808): Hotword model is single-channel neuralnet.
+01-01 20:44:31.650 E/akww    ( 1808): Soda silent enrollment failed.
+01-01 20:44:31.650 E/akww    ( 1808): java.lang.IllegalStateException: No account found.
+01-01 20:44:31.650 E/akww    ( 1808): 	at sjh.apply(PG:31)
+01-01 20:44:31.650 E/akww    ( 1808): 	at fcqt.apply(PG:13)
+01-01 20:44:31.650 E/akww    ( 1808): 	at fmnz.e(PG:3)
+01-01 20:44:31.650 E/akww    ( 1808): 	at fmob.run(PG:38)
+01-01 20:44:31.650 E/akww    ( 1808): 	at djui.run(PG:5)
+01-01 20:44:31.650 E/akww    ( 1808): 	at fler.run(PG:44)
+01-01 20:44:31.650 E/akww    ( 1808): 	at djtz.run(PG:42)
+01-01 20:44:31.650 E/akww    ( 1808): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:44:31.650 E/akww    ( 1808): 	at djvl.run(PG:62)
+01-01 20:44:31.835 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=261: unexpected standardMetadataType=21
+01-01 20:44:32.111 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=261: unexpected standardMetadataType=21
+01-01 20:44:32.184 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=264: unexpected standardMetadataType=21
+01-01 20:44:32.200 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=267: unexpected standardMetadataType=21
+01-01 20:44:32.227 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=271: unexpected standardMetadataType=21
+01-01 20:44:32.310 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=272: unexpected standardMetadataType=21
+01-01 20:44:32.351 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=273: unexpected standardMetadataType=21
+01-01 20:44:32.369 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=274: unexpected standardMetadataType=21
+01-01 20:44:32.526 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=261: unexpected standardMetadataType=21
+01-01 20:44:32.592 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=264: unexpected standardMetadataType=21
+01-01 20:44:32.645 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=275: unexpected standardMetadataType=21
+01-01 20:44:32.852 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=267: unexpected standardMetadataType=21
+01-01 20:44:33.068 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=271: unexpected standardMetadataType=21
+01-01 20:44:33.314 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=272: unexpected standardMetadataType=21
+01-01 20:44:33.349 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=273: unexpected standardMetadataType=21
+01-01 20:44:33.461 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=274: unexpected standardMetadataType=21
+01-01 20:44:33.523 E/rdv     ( 1808): onError
+01-01 20:44:33.523 E/rdv     ( 1808): afvv: errorCode: 65561, engine: 2
+01-01 20:44:33.523 E/rdv     ( 1808): 	at auki.a(PG:23)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at abhl.hv(PG:13)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at fyqd.e(PG:9)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at ahbi.d(PG:154)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at ahbi.iW(PG:26)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at abhm.c(PG:102)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at abhn.run(PG:1)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at aggv.run(PG:20)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at aght.run(PG:3)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at aght.run(PG:3)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at aggj.run(PG:42)
+01-01 20:44:33.523 E/rdv     ( 1808): Caused by: afvx: errorCode: 65586, engine: 2
+01-01 20:44:33.523 E/rdv     ( 1808): 	at abhl.hv(PG:6)
+01-01 20:44:33.523 E/rdv     ( 1808): 	... 14 more
+01-01 20:44:33.523 E/rdv     ( 1808): Caused by: afvt: errorCode: 401, engine: 2
+01-01 20:44:33.523 E/rdv     ( 1808): 	at rds.b(PG:30)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at abii.hJ(PG:11)
+01-01 20:44:33.523 E/rdv     ( 1808): 	at ahbi.d(PG:129)
+01-01 20:44:33.523 E/rdv     ( 1808): 	... 12 more
+01-01 20:44:33.540 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=261: unexpected standardMetadataType=21
+01-01 20:44:33.776 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=264: unexpected standardMetadataType=21
+01-01 20:44:33.815 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=275: unexpected standardMetadataType=21
+01-01 20:44:33.871 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=278: unexpected standardMetadataType=21
+01-01 20:44:34.013 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=267: unexpected standardMetadataType=21
+01-01 20:44:34.066 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=279: unexpected standardMetadataType=21
+01-01 20:44:34.286 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=271: unexpected standardMetadataType=21
+01-01 20:44:34.440 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=272: unexpected standardMetadataType=21
+01-01 20:44:34.492 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=273: unexpected standardMetadataType=21
+01-01 20:44:34.539 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=274: unexpected standardMetadataType=21
+01-01 20:44:34.550 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=261: unexpected standardMetadataType=21
+01-01 20:44:34.865 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=264: unexpected standardMetadataType=21
+01-01 20:44:34.998 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=275: unexpected standardMetadataType=21
+01-01 20:44:35.085 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=278: unexpected standardMetadataType=21
+01-01 20:44:35.249 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=280: unexpected standardMetadataType=21
+01-01 20:44:35.279 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=281: unexpected standardMetadataType=21
+01-01 20:44:35.310 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=282: unexpected standardMetadataType=21
+01-01 20:44:35.488 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=283: unexpected standardMetadataType=21
+01-01 20:44:35.630 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=284: unexpected standardMetadataType=21
+01-01 20:44:35.691 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=267: unexpected standardMetadataType=21
+01-01 20:44:35.816 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=287: unexpected standardMetadataType=21
+01-01 20:44:35.916 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=288: unexpected standardMetadataType=21
+01-01 20:44:36.130 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=279: unexpected standardMetadataType=21
+01-01 20:44:36.615 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=271: unexpected standardMetadataType=21
+01-01 20:44:36.766 E/SingleDataFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.768 E/PhFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.773 E/PhFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.774 E/PhFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.774 E/PhFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.774 E/PhFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.775 E/PhFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.779 E/PhFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.779 E/PhFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.780 E/SingleDataFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.905 E/SingleDataFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.905 E/PhFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.905 E/PhFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.905 E/PhFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.905 E/PhFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.905 E/PhFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.906 E/PhFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.906 E/PhFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.906 E/PhFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:36.907 E/SingleDataFileGroupPop( 1808): Failed to add file group 
+01-01 20:44:37.122 E/mapper.ranchu( 5269): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=272: unexpected standardMetadataType=21

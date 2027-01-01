@@ -1,0 +1,26 @@
+--------- beginning of system
+01-01 20:47:49.692 W/ActivityTaskManager(  665): callingPackage for (uid=2000, pid=8546) has no WPC
+01-01 20:47:49.703 I/ActivityTaskManager(  665): START u0 {flg=0x10000000 xflg=0x5 cmp=com.abdulrahman.journal/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+01-01 20:47:49.767 W/ActivityManager(  665): Slow operation: 53ms so far, now at startProcess: returned from zygote!
+01-01 20:47:49.778 W/ActivityManager(  665): Slow operation: 65ms so far, now at startProcess: done updating battery stats
+01-01 20:47:49.778 W/ActivityManager(  665): Slow operation: 65ms so far, now at startProcess: building log message
+01-01 20:47:49.778 I/ActivityManager(  665): Start proc 8555:com.abdulrahman.journal/u0a216 for next-top-activity {com.abdulrahman.journal/com.abdulrahman.journal.MainActivity}
+01-01 20:47:49.778 W/ActivityManager(  665): Slow operation: 65ms so far, now at startProcess: starting to update pids map
+01-01 20:47:49.778 I/ActivityManager(  665): ProcessObserver broadcast disabled
+01-01 20:47:49.778 W/ActivityManager(  665): Slow operation: 65ms so far, now at startProcess: done updating pids map
+--------- beginning of main
+01-01 20:47:51.174 E/chromium( 8555): [0101/204751.173811:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+01-01 20:47:51.174 I/chromium( 8555): [0101/204751.174353:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-01 20:47:51.232 I/ActivityManager(  665): Start proc 8626:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i8 for  {com.abdulrahman.journal/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 20:47:51.232 I/ActivityManager(  665): ProcessObserver broadcast disabled
+01-01 20:47:51.245 W/chromium( 8555): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-01 20:47:51.267 W/ActivityManager(  665): Slow operation: 51ms so far, now at startProcess: returned from zygote!
+01-01 20:47:51.732 I/ActivityTaskManager(  665): Displayed com.abdulrahman.journal/.MainActivity for user 0: +2s48ms
+01-01 20:47:52.192 W/chromium( 8626): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-01 20:47:52.192 W/chromium( 8626): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-01 20:47:52.192 W/chromium( 8626): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-01 20:47:52.477 W/chromium( 8555): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-01 20:47:59.424 I/ActivityTaskManager(  665): Fully drawn com.abdulrahman.journal/.MainActivity: +9s749ms
+01-01 20:48:02.611 I/ActivityManager(  665): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-01 20:48:02.612 I/ActivityManager(  665): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-01 20:48:02.618 I/ActivityManager(  665): Broadcast completed: result=0

@@ -1,0 +1,24 @@
+--------- beginning of system
+01-01 20:46:28.251 W/ActivityTaskManager(  665): callingPackage for (uid=2000, pid=7307) has no WPC
+01-01 20:46:28.259 I/ActivityTaskManager(  665): START u0 {flg=0x10000000 xflg=0x5 cmp=com.abdulrahman.journal/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 20:46:28.283 I/ActivityManager(  665): Start proc 7313:com.abdulrahman.journal/u0a216 for next-top-activity {com.abdulrahman.journal/com.abdulrahman.journal.MainActivity}
+01-01 20:46:28.284 I/ActivityManager(  665): ProcessObserver broadcast disabled
+--------- beginning of main
+01-01 20:46:29.265 E/chromium( 7313): [0101/204629.265116:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+01-01 20:46:29.265 I/chromium( 7313): [0101/204629.265702:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-01 20:46:29.321 W/chromium( 7313): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-01 20:46:29.339 I/ActivityManager(  665): Start proc 7366:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {com.abdulrahman.journal/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 20:46:29.341 W/ActivityManager(  665): Slow operation: 52ms so far, now at startProcess: starting to update pids map
+01-01 20:46:29.341 I/ActivityManager(  665): ProcessObserver broadcast disabled
+01-01 20:46:29.341 W/ActivityManager(  665): Slow operation: 52ms so far, now at startProcess: done updating pids map
+01-01 20:46:29.341 W/ActivityManager(  665): Slow operation: 53ms so far, now at startProcess: returned from zygote!
+01-01 20:46:29.358 E/chromium( 7313): [ERROR:simple_version_upgrade.cc(151)] Failed to write a new fake index.
+01-01 20:46:29.528 W/chromium( 7366): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-01 20:46:29.528 W/chromium( 7366): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-01 20:46:29.528 W/chromium( 7366): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-01 20:46:29.612 W/chromium( 7313): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-01 20:46:30.105 I/ActivityTaskManager(  665): Displayed com.abdulrahman.journal/.MainActivity for user 0: +1s849ms
+01-01 20:46:36.283 I/ActivityTaskManager(  665): Fully drawn com.abdulrahman.journal/.MainActivity: +8s28ms
+01-01 20:46:40.089 I/ActivityManager(  665): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-01 20:46:40.089 I/ActivityManager(  665): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-01 20:46:40.094 I/ActivityManager(  665): Broadcast completed: result=0

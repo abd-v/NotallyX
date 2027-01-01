@@ -1,0 +1,150 @@
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): Retrieving snapshot for com.google.android.gms.playlog.uploader failed
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): java.util.concurrent.TimeoutException: Timed out waiting for Task
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): 	at eque.o(:com.google.android.gms@252635038@25.26.35 (260800-783060121):53)
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): 	at eeaf.f(:com.google.android.gms@252635038@25.26.35 (260800-783060121):11)
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): 	at eeaf.j(:com.google.android.gms@252635038@25.26.35 (260800-783060121):42)
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): 	at eeaf.h(:com.google.android.gms@252635038@25.26.35 (260800-783060121):4)
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): 	at com.google.android.gms.clearcut.init.ClearcutInitChimeraIntentService.b(:com.google.android.gms@252635038@25.26.35 (260800-783060121):60)
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): 	at augs.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):58)
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): 	at com.google.android.gms.clearcut.init.DefaultPriorityClearcutInitChimeraIntentService.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):11)
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): 	at aumo.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): 	at vzd.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):64)
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): 	at vzc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):132)
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 20:44:25.438 E/PhenotypeFlagCommitter( 1749): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:44:25.453 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:44:25.658 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:44:25.682 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=212: unexpected standardMetadataType=21
+01-01 20:44:25.751 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=213: unexpected standardMetadataType=21
+01-01 20:44:26.181 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=214: unexpected standardMetadataType=21
+01-01 20:44:26.271 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=215: unexpected standardMetadataType=21
+01-01 20:44:26.360 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=223: unexpected standardMetadataType=21
+01-01 20:44:26.413 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=224: unexpected standardMetadataType=21
+01-01 20:44:26.463 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=225: unexpected standardMetadataType=21
+01-01 20:44:26.600 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=212: unexpected standardMetadataType=21
+01-01 20:44:26.648 E/ocessService0:0( 5081): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:44:26.709 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=213: unexpected standardMetadataType=21
+01-01 20:44:26.744 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=226: unexpected standardMetadataType=21
+01-01 20:44:26.884 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=227: unexpected standardMetadataType=21
+01-01 20:44:26.907 E/PickerDbFacade( 1695): Could not get first date taken millis for media id: 16
+01-01 20:44:27.022 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=214: unexpected standardMetadataType=21
+01-01 20:44:27.120 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=215: unexpected standardMetadataType=21
+01-01 20:44:27.210 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=223: unexpected standardMetadataType=21
+01-01 20:44:27.293 E/ashmem  ( 4962): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 20:44:27.372 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=224: unexpected standardMetadataType=21
+01-01 20:44:27.476 E/adservices( 4915): Measurement API is disabled
+01-01 20:44:27.476 E/adservices( 4915): Measurement API is disabled
+01-01 20:44:27.510 E/adservices( 4962): Failed to bind to measurement service: com.android.adservices.shared.common.exception.ServiceUnavailableException: Service is not available.
+01-01 20:44:27.799 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=225: unexpected standardMetadataType=21
+01-01 20:44:27.851 E/MESA    ( 4962): Failed to open rendernode: No such file or directory
+01-01 20:44:28.058 E/agtu    ( 1746): Error locating SCO method
+01-01 20:44:28.058 E/agtu    ( 1746): java.lang.NoSuchMethodException: android.bluetooth.BluetoothHeadset.startScoUsingVirtualVoiceCall [class android.bluetooth.BluetoothDevice]
+01-01 20:44:28.058 E/agtu    ( 1746): 	at java.lang.Class.getMethod(Class.java:2940)
+01-01 20:44:28.058 E/agtu    ( 1746): 	at java.lang.Class.getMethod(Class.java:2440)
+01-01 20:44:28.058 E/agtu    ( 1746): 	at agtq.<clinit>(PG:13)
+01-01 20:44:28.058 E/agtu    ( 1746): 	at agtn.onServiceConnected(PG:1)
+01-01 20:44:28.058 E/agtu    ( 1746): 	at android.bluetooth.BluetoothAdapter$ProfileConnection.lambda$connect$0(BluetoothAdapter.java:916)
+01-01 20:44:28.058 E/agtu    ( 1746): 	at android.bluetooth.BluetoothAdapter$ProfileConnection.$r8$lambda$hMSj6DHUqt7YX73SazN4nT4TGpw(Unknown Source:0)
+01-01 20:44:28.058 E/agtu    ( 1746): 	at android.bluetooth.BluetoothAdapter$ProfileConnection$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-01 20:44:28.058 E/agtu    ( 1746): 	at android.bluetooth.BluetoothUtils.lambda$executeFromBinder$0(BluetoothUtils.java:343)
+01-01 20:44:28.058 E/agtu    ( 1746): 	at android.bluetooth.BluetoothUtils$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+01-01 20:44:28.058 E/agtu    ( 1746): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-01 20:44:28.058 E/agtu    ( 1746): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-01 20:44:28.058 E/agtu    ( 1746): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 20:44:28.058 E/agtu    ( 1746): 	at android.os.Looper.loop(Looper.java:338)
+01-01 20:44:28.058 E/agtu    ( 1746): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-01 20:44:28.058 E/agtu    ( 1746): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 20:44:28.058 E/agtu    ( 1746): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-01 20:44:28.058 E/agtu    ( 1746): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-01 20:44:28.294 E/.gms.persistent( 1449): hiddenapi: Accessing hidden method Landroid/net/ConnectivityManager;->isNetworkSupported(I)Z (runtime_flags=0, domain=platform, api=max-target-p) from Laztk; (domain=app) using reflection: denied
+01-01 20:44:28.300 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=212: unexpected standardMetadataType=21
+01-01 20:44:28.392 E/ashmem  ( 4629): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 20:44:28.507 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=213: unexpected standardMetadataType=21
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): Cannot write token, exception in Context lookup [CONTEXT service_id=130 ]
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): java.io.FileNotFoundException: /data/user/0/com.google.android.gsf/files/security_token: open failed: ENOENT (No such file or directory)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:259)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at android.app.ContextImpl.openFileOutput(ContextImpl.java:794)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at atym.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1738)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at atzw.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):834)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at com.google.android.gms.checkin.CheckinIntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):30)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at aumo.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at vzd.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):64)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at vzc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):132)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at libcore.io.Linux.open(Native Method)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8953)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+01-01 20:44:28.597 E/GoogleSettingsUtils( 1749): 	... 13 more
+01-01 20:44:28.655 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:44:28.667 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:44:28.685 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:44:28.785 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:44:28.797 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=226: unexpected standardMetadataType=21
+01-01 20:44:29.307 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=227: unexpected standardMetadataType=21
+01-01 20:44:29.488 E/Binder  (  665): Outgoing transactions from this process must be FLAG_ONEWAY
+01-01 20:44:29.488 E/Binder  (  665): java.lang.Throwable
+01-01 20:44:29.488 E/Binder  (  665): 	at android.os.BinderProxy.transact(BinderProxy.java:549)
+01-01 20:44:29.488 E/Binder  (  665): 	at android.content.ContentProviderProxy.openTypedAssetFile(ContentProviderNative.java:812)
+01-01 20:44:29.488 E/Binder  (  665): 	at android.content.ContentResolver.openTypedAssetFileDescriptor(ContentResolver.java:2045)
+01-01 20:44:29.488 E/Binder  (  665): 	at android.content.ContentResolver.openAssetFileDescriptor(ContentResolver.java:1860)
+01-01 20:44:29.488 E/Binder  (  665): 	at android.content.ContentResolver.openInputStream(ContentResolver.java:1530)
+01-01 20:44:29.488 E/Binder  (  665): 	at com.android.providers.settings.SettingsProvider.openRingtone(SettingsProvider.java:880)
+01-01 20:44:29.488 E/Binder  (  665): 	at com.android.providers.settings.SettingsProvider.lambda$mutateSystemSetting$1(SettingsProvider.java:2083)
+01-01 20:44:29.488 E/Binder  (  665): 	at com.android.providers.settings.SettingsProvider.$r8$lambda$GoSUyNcBSpTkjjY_Ryr8POnmkTA(SettingsProvider.java:0)
+01-01 20:44:29.488 E/Binder  (  665): 	at com.android.providers.settings.SettingsProvider$$ExternalSyntheticLambda0.runOrThrow(R8$$SyntheticClass:0)
+01-01 20:44:29.488 E/Binder  (  665): 	at android.os.Binder.withCleanCallingIdentity(Binder.java:475)
+01-01 20:44:29.488 E/Binder  (  665): 	at com.android.providers.settings.SettingsProvider.mutateSystemSetting(SettingsProvider.java:2082)
+01-01 20:44:29.488 E/Binder  (  665): 	at com.android.providers.settings.SettingsProvider.insertSystemSetting(SettingsProvider.java:1955)
+01-01 20:44:29.488 E/Binder  (  665): 	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:488)
+01-01 20:44:29.488 E/Binder  (  665): 	at android.content.ContentProvider.call(ContentProvider.java:2709)
+01-01 20:44:29.488 E/Binder  (  665): 	at android.content.ContentProvider$Transport.call(ContentProvider.java:638)
+01-01 20:44:29.488 E/Binder  (  665): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:307)
+01-01 20:44:29.488 E/Binder  (  665): 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+01-01 20:44:29.488 E/Binder  (  665): 	at android.os.Binder.execTransact(Binder.java:1365)
+01-01 20:44:29.649 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:44:29.667 E/SettingsToPropertiesMapper(  665): key=persist.device_config.storage_native_boot.transcode_compat_manifest value=com.yelp.android,0,com.yy.biu,0,com.groupme.android,0,air.tv.douyu.android,0,com.baidu.mbaby,0,com.vlocker.locker,0,com.znxh.hyhuo,0,com.yixia.xiaokaxiu,0 exceeds system property max length.
+01-01 20:44:29.668 E/ashmem  ( 3000): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 20:44:29.776 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:44:29.802 E/mapper.ranchu( 5011): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=214: unexpected standardMetadataType=21
+01-01 20:44:29.826 E/StorageManager( 1695): Failed to set extended attributes for /storage/emulated/0/Android to set project id.: Operation not permitted
+01-01 20:44:29.827 E/StorageManager( 1695): Failed to set extended attributes for /storage/emulated/0/Android/media to set project id.: Operation not permitted
+01-01 20:44:29.957 E/ashmem  ( 3829): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): Cannot write token, exception in Context lookup [CONTEXT service_id=130 ]
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): java.io.FileNotFoundException: /data/user/0/com.google.android.gsf/files/security_token: open failed: ENOENT (No such file or directory)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:259)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at android.app.ContextImpl.openFileOutput(ContextImpl.java:794)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at atym.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1738)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at atzw.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):834)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at com.google.android.gms.checkin.CheckinIntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):30)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at aumo.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at vzd.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):64)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at vzc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):132)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at libcore.io.Linux.open(Native Method)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8953)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+01-01 20:44:30.112 E/GoogleSettingsUtils( 1749): 	... 13 more
+01-01 20:44:30.194 E/ConfigUpdater( 3829): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-01 20:44:30.414 E/ConfigUpdater( 3829): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-01 20:44:30.416 E/ConfigUpdater( 3829): Content URL or Metadata URL from flag is empty, ignoring flag change.

@@ -1,0 +1,24 @@
+--------- beginning of system
+01-01 20:45:36.276 W/ActivityTaskManager(  665): callingPackage for (uid=2000, pid=6527) has no WPC
+01-01 20:45:36.282 I/ActivityTaskManager(  665): START u0 {flg=0x10000000 xflg=0x5 cmp=com.abdulrahman.journal/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+01-01 20:45:37.858 W/ActivityManager(  665): Unable to start service Intent { act=com.google.android.play.core.splitinstall.BIND_SPLIT_INSTALL_SERVICE xflg=0x4 pkg=com.android.vending } U=0: not found
+01-01 20:45:38.740 E/ActivityManager(  665): Unable to freeze binder for 4083: -11
+01-01 20:45:38.742 I/ActivityManager(  665): Killing 4083:com.google.android.settings.intelligence/u0a137 (adj 250): change com.google.android.settings.intelligence
+01-01 20:45:38.886 W/ActivityManager(  665): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService in 1000ms for connection
+01-01 20:45:38.886 W/ActivityManager(  665): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.appsearchindexing.impl.AppSearchIndexUpdateJobService in 11000ms for connection
+01-01 20:45:38.899 W/ActivityManager(  665): pid 1449 com.google.android.gms.persistent sent binder code 3 with flags 0 to frozen apps and got error -2147483646
+01-01 20:45:38.984 W/ActivityManager(  665): ProcessRecord{47ee03b 0:com.google.android.settings.intelligence/u0a137} is attached to a previous process 4083
+01-01 20:45:39.087 W/ActivityManager(  665): Slow operation: 102ms so far, now at startProcess: asking zygote to start proc
+01-01 20:45:39.119 W/ActivityManager(  665): Slow operation: 134ms so far, now at startProcess: returned from zygote!
+01-01 20:45:39.119 W/ActivityManager(  665): Slow operation: 135ms so far, now at startProcess: done updating battery stats
+01-01 20:45:39.119 W/ActivityManager(  665): Slow operation: 135ms so far, now at startProcess: building log message
+01-01 20:45:39.119 I/ActivityManager(  665): Start proc 6593:com.google.android.settings.intelligence/u0a137 for service {com.google.android.settings.intelligence/androidx.work.impl.background.systemjob.SystemJobService}
+01-01 20:45:39.119 W/ActivityManager(  665): Slow operation: 135ms so far, now at startProcess: starting to update pids map
+01-01 20:45:39.122 I/ActivityManager(  665): ProcessObserver broadcast disabled
+01-01 20:45:39.122 W/ActivityManager(  665): Slow operation: 138ms so far, now at startProcess: done updating pids map
+01-01 20:45:43.188 I/ActivityManager(  665): Start proc 6691:com.google.android.googlequicksearchbox:search/u0a147 for service {com.google.android.googlequicksearchbox/com.google.android.apps.gsa.publicsearch.PublicSearchService}
+01-01 20:45:43.188 I/ActivityManager(  665): ProcessObserver broadcast disabled
+--------- beginning of main
+01-01 20:45:45.142 I/ActivityManager(  665): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-01 20:45:45.142 I/ActivityManager(  665): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-01 20:45:45.154 I/ActivityManager(  665): Broadcast completed: result=0

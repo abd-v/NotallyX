@@ -1,0 +1,10 @@
+--------- beginning of main
+01-01 20:43:34.906 I/JournalPerf( 3075): create 962
+01-01 20:43:37.304 I/JournalPerf( 3075): web 3360
+01-01 20:43:39.589 I/JournalQuick( 3075): splash icon ImageView at 344,1102 576x576; own at 200,958 864x864
+01-01 20:43:40.492 I/JournalPerf( 3075): keyboard-asked 6548
+01-01 20:43:41.680 I/JournalPerf( 3075): load-asked 7736
+01-01 20:43:43.753 I/JournalPerf( 3075): load-done 9810
+01-01 20:43:45.837 I/JournalPerf( 3075): page 11893
+01-01 20:43:45.894 I/JournalPerf( 3075): ready 11951
+01-01 20:43:45.894 I/JournalPerf( 3075): shown 11951

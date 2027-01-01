@@ -1,0 +1,150 @@
+01-01 20:43:39.384 E/SingleDataFileGroupPop( 1808): Failed to add file group 
+01-01 20:43:39.418 E/chromium( 3312): [0101/204339.417864:ERROR:aw_component_update_service.cc(285)] No directory found for component llkgjffcdpffmhiakmfcdcblohccpfmo
+01-01 20:43:39.428 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=58: unexpected standardMetadataType=21
+01-01 20:43:39.842 E/.apps.wallpaper( 3438): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:43:39.948 E/TaskPersister(  665): File error accessing recents directory (directory doesn't exist?).
+01-01 20:43:40.185 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=62: unexpected standardMetadataType=21
+01-01 20:43:40.571 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=78: unexpected standardMetadataType=21
+01-01 20:43:40.804 E/system_server(  665): No package ID 7f found for resource ID 0x7f080e45.
+01-01 20:43:40.804 E/system_server(  665): No package ID 7f found for resource ID 0x7f152534.
+01-01 20:43:40.804 E/system_server(  665): No package ID 7f found for resource ID 0x7f080e53.
+01-01 20:43:40.804 E/system_server(  665): No package ID 7f found for resource ID 0x7f152535.
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): No service published for: ethernet
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:203)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at android.app.SystemServiceRegistry$149.createService(SystemServiceRegistry.java:2232)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:2343)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1918)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2315)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:964)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1862)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2843)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2817)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:564)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at com.android.networkstack.tethering.Tethering.lambda$new$4(Tethering.java:357)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at com.android.networkstack.tethering.Tethering.$r8$lambda$4V1rGOzF7AkW0XBFoABAQmt9cHM(Tethering.java:0)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at com.android.networkstack.tethering.Tethering$$ExternalSyntheticLambda10.accept(R8$$SyntheticClass:0)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at com.android.networkstack.tethering.util.VersionedBroadcastListener$Receiver.lambda$onReceive$0(VersionedBroadcastListener.java:107)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at com.android.networkstack.tethering.util.VersionedBroadcastListener$Receiver.$r8$lambda$_Z7KkSifencKcebyQaai-Spxf2M(VersionedBroadcastListener.java:0)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at com.android.networkstack.tethering.util.VersionedBroadcastListener$Receiver$$ExternalSyntheticLambda0.run(R8$$SyntheticClass:0)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at android.os.Looper.loop(Looper.java:338)
+01-01 20:43:40.918 E/SystemServiceRegistry( 1191): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+01-01 20:43:41.182 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=64: unexpected standardMetadataType=21
+01-01 20:43:41.322 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:43:41.494 E/system_server(  665): No package ID 7f found for resource ID 0x7f080351.
+01-01 20:43:41.494 E/system_server(  665): No package ID 7f found for resource ID 0x7f1503a8.
+01-01 20:43:41.494 E/system_server(  665): No package ID 7f found for resource ID 0x7f1503a7.
+01-01 20:43:41.539 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:41.577 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=63: unexpected standardMetadataType=21
+01-01 20:43:41.598 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:43:41.615 E/android.traceur( 3507): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:43:41.699 E/system_server(  665): No package ID 7f found for resource ID 0x7f0803c4.
+01-01 20:43:41.699 E/system_server(  665): No package ID 7f found for resource ID 0x7f141bda.
+01-01 20:43:41.763 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:41.865 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:41.869 E/system_server(  665): No package ID 7f found for resource ID 0x7f0803c3.
+01-01 20:43:41.869 E/system_server(  665): No package ID 7f found for resource ID 0x7f050064.
+01-01 20:43:41.869 E/system_server(  665): No package ID 7f found for resource ID 0x7f1408c0.
+01-01 20:43:41.869 E/ShortcutService(  665): Ignoring excessive intent tag.
+01-01 20:43:41.869 E/system_server(  665): No package ID 7f found for resource ID 0x7f0803c2.
+01-01 20:43:41.869 E/system_server(  665): No package ID 7f found for resource ID 0x7f141267.
+01-01 20:43:41.891 E/system_server(  665): No package ID 7f found for resource ID 0x7f0803c4.
+01-01 20:43:41.891 E/system_server(  665): No package ID 7f found for resource ID 0x7f141bda.
+01-01 20:43:41.891 E/system_server(  665): No package ID 7f found for resource ID 0x7f0803c3.
+01-01 20:43:41.891 E/system_server(  665): No package ID 7f found for resource ID 0x7f050064.
+01-01 20:43:41.891 E/system_server(  665): No package ID 7f found for resource ID 0x7f1408c0.
+01-01 20:43:41.891 E/ShortcutService(  665): Ignoring excessive intent tag.
+01-01 20:43:41.891 E/system_server(  665): No package ID 7f found for resource ID 0x7f0803c2.
+01-01 20:43:41.891 E/system_server(  665): No package ID 7f found for resource ID 0x7f141267.
+01-01 20:43:41.912 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:41.931 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:42.082 E/timeinitializer( 3533): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:43:42.086 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:42.117 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:42.138 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:42.172 E/native  ( 1749): E0000 00:00:1798836222.172028    2640 score-accumulator.cc:255] No scoring data for corpus [0]
+01-01 20:43:42.192 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:42.223 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:42.322 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:43:42.352 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:43:42.402 E/SingleDataFileGroupPop( 1808): Failed to add file group 
+01-01 20:43:42.446 E/ashmem  ( 3438): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 20:43:42.492 E/android.camera2( 3563): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:43:43.133 E/vicediagnostics( 3603): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:43:43.136 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=65: unexpected standardMetadataType=21
+01-01 20:43:43.581 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=66: unexpected standardMetadataType=21
+01-01 20:43:43.664 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=67: unexpected standardMetadataType=21
+01-01 20:43:43.778 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=68: unexpected standardMetadataType=21
+01-01 20:43:43.842 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=60: unexpected standardMetadataType=21
+01-01 20:43:43.873 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=57: unexpected standardMetadataType=21
+01-01 20:43:43.971 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=61: unexpected standardMetadataType=21
+01-01 20:43:43.988 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=69: unexpected standardMetadataType=21
+01-01 20:43:44.479 E/JobServiceContext(  665): Binding died for com.android.devicelockcontroller but no running job on this context
+01-01 20:43:44.490 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=71: unexpected standardMetadataType=21
+01-01 20:43:44.632 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:44.648 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=75: unexpected standardMetadataType=21
+01-01 20:43:44.667 E/droid.dynsystem( 3693): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:43:44.690 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:44.943 E/JobScheduler.Component(  665): Job exists for non-existent package: com.android.devicelockcontroller
+01-01 20:43:45.079 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=70: unexpected standardMetadataType=21
+01-01 20:43:45.116 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:43:45.228 E/com.android.nfc( 3726): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:43:45.229 E/ystem:dynsystem( 3722): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:43:45.263 E/SmsApplication( 1359): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:45.315 E/SmsApplication( 1359): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:45.582 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=77: unexpected standardMetadataType=21
+01-01 20:43:45.952 E/SingleDataFileGroupPop( 1808): Failed to add file group 
+01-01 20:43:46.037 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=58: unexpected standardMetadataType=21
+01-01 20:43:46.089 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:46.095 E/SingleDataFileGroupPop( 1808): Failed to add file group 
+01-01 20:43:46.219 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=76: unexpected standardMetadataType=21
+01-01 20:43:46.267 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=62: unexpected standardMetadataType=21
+01-01 20:43:46.276 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:46.344 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:43:46.356 E/SingleDataFileGroupPop( 1808): Failed to add file group 
+01-01 20:43:46.358 E/SingleDataFileGroupPop( 1808): Failed to add file group 
+01-01 20:43:46.361 E/ashmem  ( 1607): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 20:43:46.602 E/m.android.shell( 3774): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:43:46.867 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=78: unexpected standardMetadataType=21
+01-01 20:43:46.877 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:47.013 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:47.014 E/SurfaceSyncGroup( 1640): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[InputMethod]#0) as ready
+01-01 20:43:47.015 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=64: unexpected standardMetadataType=21
+01-01 20:43:47.017 E/SurfaceSyncGroup( 1640): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[InputMethod]#1) as ready
+01-01 20:43:47.094 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:43:47.161 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=63: unexpected standardMetadataType=21
+01-01 20:43:47.373 E/WorkSourceUtil( 1449): Could not find package: com.google.android.gms.westworld
+01-01 20:43:47.486 E/d.configupdater( 3829): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:43:47.654 E/ConfigUpdater( 3829): ignoring update request
+01-01 20:43:47.669 E/ConfigUpdater( 3829): ignoring update request
+01-01 20:43:47.690 E/ConfigUpdater( 3829): ignoring update request
+01-01 20:43:47.726 E/ConfigUpdater( 3829): ignoring update request
+01-01 20:43:47.732 E/ConfigUpdater( 3829): ignoring update request
+01-01 20:43:47.754 E/ConfigUpdater( 3829): ignoring update request
+01-01 20:43:47.765 E/ConfigUpdater( 3829): ignoring update request
+01-01 20:43:47.767 E/ConfigUpdater( 3829): ignoring update request
+01-01 20:43:47.772 E/ConfigUpdater( 3829): ignoring update request
+01-01 20:43:47.785 E/ConfigUpdater( 3829): ignoring update request
+01-01 20:43:47.787 E/ConfigUpdater( 3829): ignoring update request
+01-01 20:43:47.832 E/ConfigUpdater( 3829): ignoring update request
+01-01 20:43:47.911 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:43:47.915 E/mapper.ranchu( 3039): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=65: unexpected standardMetadataType=21
+01-01 20:43:47.948 E/ederatedcompute( 3855): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:43:48.128 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:43:48.214 E/ashmem  ( 2670): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 20:43:48.490 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:43:48.722 E/nect.controller( 3871): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:43:49.203 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:49.214 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:43:49.218 E/gle.android.nfc( 3901): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:43:49.258 E/RoleControllerServiceImpl(  665): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:43:49.273 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:49.373 E/dvjc$a  ( 1808): (REDACTED) %s: getSharedFile called on file that doesn't exist! Key = %s
+01-01 20:43:49.510 E/dvjc$a  ( 1808): (REDACTED) %s: Missing file. Logging and deleting file group.
+01-01 20:43:49.800 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:49.839 E/SmsApplication( 1276): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:43:49.874 E/zation.services( 3934): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:43:50.046 E/ajwr    ( 1808): Couldn't get logged in Google account.
