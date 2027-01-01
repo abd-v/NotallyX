@@ -31,7 +31,9 @@ html.paper .md .we-hrw{border-top:1px solid var(--rule)}
 html.paper .md .we-img img{border-radius:2px}
 /* small labels: quiet grey words in sentence case, never shouted in capitals */
 html.paper #side .sh,html.paper #side .shd,html.paper #side .ssec .ssech,html.paper .ed .jschips .jscl,html.paper #top .tw,
-html.paper .ed .jdate .jdw,html.paper #qs .qh,html.paper #set .sh,html.paper #set h3,html.paper #set .sec{text-transform:none!important;letter-spacing:0!important}
+html.paper .ed .jdate .jdw,html.paper #qs .qh,html.paper #set h3,html.paper .clip .cbk,html.paper .clip .cbday,html.paper .trp .trk{text-transform:none!important;letter-spacing:0!important}
+html.paper #set h3,html.paper #qs .qh,html.paper .clip .cbk,html.paper .clip .cbday,html.paper .trp .trk,html.paper .ed .jschips .jscl,html.paper #side .ssec .ssech{font-weight:400;font-size:12.5px;color:var(--faint)}
+html.paper .clip .cbday.t{color:var(--accent)}
 
 /* ---------- a day: its date as the sheet's title, the weekday a small grey label at the right, a hairline above ---------- */
 html.paper body.phone .ed .jdate{align-items:baseline;column-gap:12px;row-gap:0}
@@ -136,3 +138,10 @@ html.paper #jcol .jcgr button.on[style*="var(--c-w)"] i{box-shadow:inset 0 0 0 1
 html.paper #side .ssec button[style*="var(--c-w)"],html.paper #jcol .jcnm button[style*="var(--c-w)"],html.paper .ed .jschips button[style*="var(--c-w)"]{box-shadow:inset 0 0 0 1px var(--line)}
 html.paper #side .sse[style*="var(--c-w)"] .ssn,html.paper [style*="var(--c-w)"] .jsnm,html.paper #side .sh .jsfl[style*="var(--c-w)"]{color:var(--ink)}
 html.paper #jtle .jtenow.jtenone{background:transparent}
+
+/* ---------- the Clipboard page and a transcript's page: titles like the days', each copy a white card on the paper ---------- */
+html.paper .clip .cbt,html.paper .trp .trt{font-weight:500;letter-spacing:-.025em}
+html.paper .clip .cbi{border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+html.paper .clip .cbi:active{background:#f3f2ed}
+html.paper .clip .cbbtn,html.paper #cbr .cbbtn{color:#fff}
+html.paper .clip .cbq,html.paper .clip .cbset{background:#f3f2ed;box-shadow:none}

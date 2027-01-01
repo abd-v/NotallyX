@@ -569,6 +569,30 @@ live line from the cursor's drawn line), `Quick.kt` (`plan`, `picReady`, `NO_DRA
 `test/sections/heights.mjs`, a long-paragraph case in `test/quick/pic.mjs`; the controls, media, sections and speed tests
 follow the new look and bar.
 
+## The paper look (1.24.0, PC unchanged)
+
+The user's words (2027-01-01), with a picture of a printed product sheet: "Copy this minimilst clear appealing visual design, take your
+time and redo everything." Only the look changed; every feature, gesture and fix stays.
+
+- **What it takes from the sheet:** warm paper (`#faf9f5`), near-black ink (`#21201c`), one cobalt accent (`#3150c9`: the cursor,
+  links, tags, today's label), hairlines in place of boxes (`#e4e2dc`, days apart by a rule `#d9d7d0`), small grey labels (`#8f8e89`,
+  never in capitals), white sheets with a soft shadow for what lies on the paper (panels, sheets, menus, Settings, the white section),
+  and Inter as the type (SIL Open Font License, `assets/web/fonts/inter-*.woff2`, `assets/licenses/Inter-LICENSE.txt`). A font picked in
+  Settings still comes first.
+- **The page:** each day's date is its title (23 px), the weekday and time a small grey label at its right ("Today · Friday" in cobalt),
+  a hairline above every day but the first. Colour sections are paper tinted 12% in their colour (10 px corners); the colours are a
+  little deeper than the dark look's so a dot or tint holds on the paper; the colour icon keeps its three dots in their own colours.
+  Timelines are drawn like the sheet's measurements: a hairline card, a ruled track with ends, solid spans. The bar is a see-through
+  white strip (64%, blurred); the picture viewer is paper too, its count a grey "1 / 2".
+- **Where:** `tools/paper_patch.py` (run once on 1.23.2's page: every colour written in `index.html`'s styles and in `jctl.js`,
+  `jsec.js`, `jmedia.js`, `jtl.js`, `jfast.js` turned by what it does: page, surface, raised sheet, line, text, shadow); `jpaper.css` (the
+  look's own design, linked after the page's styles, selectors under `html.paper`); `index.html` `:root`; `MainActivity.kt` (`BAR`, the
+  status and navigation bars' icons drawn dark), `Quick.kt`, `Player.kt` (a lighter cobalt on its black), `AuService.kt`,
+  `res/values/colors.xml`, the themes (Material Light, so the phone's own dialogs, such as the time picker, are light). The page, the
+  splash and the WebView's background are one colour, or the opening blinks.
+- **Shared files:** `jsec.js`, `jmedia.js` and `jtl.js` here now carry the paper's colours; the PC's copies (its source zip) keep the
+  dark ones. Copying them to the PC would turn half of the PC's page to paper.
+
 ## The original colours again (1.23.2, PC unchanged)
 
 The user's words (2027-01-01), after the black of 1.22.0: "Revert the colours back background and everything, make them more
