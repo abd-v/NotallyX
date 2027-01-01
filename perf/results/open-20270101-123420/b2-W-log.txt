@@ -1,0 +1,3 @@
+--------- beginning of main
+01-01 12:29:31.337 I/JournalQuick( 4733): keyboard covers 0.0, 220 ms
+01-01 12:29:31.845 I/JournalQuick( 4733): keyboard covers 312.0, 285 ms
