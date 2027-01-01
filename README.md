@@ -589,6 +589,13 @@ a tap switches at once, and the pick is kept by the page (`localStorage` `journa
   bars, its own splash and the quick opening's box in the theme's colour, the clock and buttons dark on a light theme, light on a dark
   one; the page's picture for the quick opening is kept with its theme and shown only in it. On Android 13+ Android's splash takes the
   theme too (`setSplashScreenTheme`, kept by Android from one opening to the next); Android 12 can't, so there its splash stays paper.
+- **When Android brings Journal back** after ending it in the background, it shows a plain window from the manifest's theme before the
+  app runs: with a dark pick that was paper for about 2 s (emulator films). On Android 12+ the app now sets its night mode from the pick
+  (`UiModeManager.setApplicationNightMode`, kept by Android), and `values-night-v31` gives `Theme.Journal` the dark colours, so a
+  dark pick opens dark there too. Only the very first opening after an install is paper, since nothing has been picked yet.
+- **A crash found in the same films** (there since 1.22.1, now and then): Journal closed about a second after opening, as the keyboard
+  started to slide up. The keyboard's `onStart` took the opening's cover out of the window while Android was handing that start to each
+  view in turn (`NullPointerException` in `ViewGroup.dispatchWindowInsetsAnimationStart`). The cover now goes a frame later.
 - **Tests:** `test/theme/ui.mjs` in the PC source (the four themes, the app's pick first, the picker, every var given a value).
 
 ## The paper look (1.24.0, PC unchanged)
