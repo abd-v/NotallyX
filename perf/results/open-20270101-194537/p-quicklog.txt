@@ -1,0 +1,34 @@
+--------- beginning of main
+01-01 19:44:02.848 I/JournalQuick( 9215): splash icon ImageView at 392,1150 480x480; own at 200,958 864x864
+01-01 19:44:03.319 I/JournalQuick( 9215): keyboard covers 312.0, 285 ms
+ls: files/quick: No such file or directory
+== p P
+--------- beginning of main
+01-01 19:44:51.433 I/JournalQuick( 9877): splash icon ImageView at 392,1150 480x480; own at 200,958 864x864
+01-01 19:44:54.104 I/JournalQuick( 9877): keyboard covers 312.0, 285 ms
+01-01 19:44:58.718 I/JournalQuick( 9877): pic 1798832695762 kept 1098 ms
+01-01 19:45:08.369 I/JournalQuick( 9877): pic 1798832708010 kept 359 ms
+total 528
+drwx------ 2 u0_a217 u0_a217   4096 2027-01-01 19:45 .
+drwxrwxrwx 4 u0_a217 u0_a217   4096 2027-01-01 19:44 ..
+-rw------- 1 u0_a217 u0_a217 517781 2027-01-01 19:45 pic.png
+== p P2
+--------- beginning of main
+01-01 19:45:23.572 I/JournalQuick(10281): box: the page's picture
+01-01 19:45:24.108 I/JournalQuick(10281): picture in: true
+01-01 19:45:24.635 I/JournalQuick(10281): splash icon ImageView at 392,1150 480x480; own at 0,0 nullxnull
+01-01 19:45:25.278 I/JournalQuick(10281): keyboard covers 312.0, 285 ms
+01-01 19:45:25.972 I/JournalQuick(10281): take 1
+01-01 19:45:27.655 I/JournalQuick(10281): ack 1/1 true at=2452
+01-01 19:45:27.682 I/JournalQuick(10281): take 2
+01-01 19:45:30.235 I/JournalQuick(10281): ack 2/2 true at=2452
+01-01 19:45:30.235 I/JournalQuick(10281): begin acks=2 changed=false quiet=443958
+01-01 19:45:30.235 I/JournalQuick(10281): ack 2/2 true at=2452
+01-01 19:45:30.381 I/JournalQuick(10281): pic 1798832729727 not now: busy=false ime=true alone=false box=true covered=false
+01-01 19:45:30.507 I/JournalQuick(10281): drawn page 271 ms
+01-01 19:45:32.573 I/JournalQuick(10281): pic 1798832732275 kept 297 ms
+total 560
+drwx------ 2 u0_a217 u0_a217   4096 2027-01-01 19:45 .
+drwxrwxrwx 4 u0_a217 u0_a217   4096 2027-01-01 19:44 ..
+-rw------- 1 u0_a217 u0_a217  26783 2027-01-01 19:45 bottom.png
+-rw------- 1 u0_a217 u0_a217 517582 2027-01-01 19:45 pic.png

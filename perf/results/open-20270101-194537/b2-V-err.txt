@@ -1,0 +1,150 @@
+01-01 19:40:21.042 E/mapper.ranchu( 5121): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=298: unexpected standardMetadataType=21
+01-01 19:40:21.288 E/mapper.ranchu( 5121): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=291: unexpected standardMetadataType=21
+01-01 19:40:21.402 E/mapper.ranchu( 5121): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=300: unexpected standardMetadataType=21
+01-01 19:40:21.524 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:40:21.622 E/mapper.ranchu( 5121): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=288: unexpected standardMetadataType=21
+01-01 19:40:21.807 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 19:40:21.998 E/ZeroStateWebSuggestDataLoader( 1369): Failed to fetch suggestions from AppSearch
+01-01 19:40:21.998 E/ZeroStateWebSuggestDataLoader( 1369): java.util.NoSuchElementException: No value present
+01-01 19:40:21.998 E/ZeroStateWebSuggestDataLoader( 1369): 	at java.util.Optional.get(Optional.java:143)
+01-01 19:40:21.998 E/ZeroStateWebSuggestDataLoader( 1369): 	at y2.x.onResult(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:33)
+01-01 19:40:21.998 E/ZeroStateWebSuggestDataLoader( 1369): 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 9d1b0eb8afe1d0bca7ff6f98d5e450578c137217f678797f24205462b21ce4f6:144)
+01-01 19:40:21.998 E/ZeroStateWebSuggestDataLoader( 1369): 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 9d1b0eb8afe1d0bca7ff6f98d5e450578c137217f678797f24205462b21ce4f6:1)
+01-01 19:40:21.998 E/ZeroStateWebSuggestDataLoader( 1369): 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 9d1b0eb8afe1d0bca7ff6f98d5e450578c137217f678797f24205462b21ce4f6:22)
+01-01 19:40:21.998 E/ZeroStateWebSuggestDataLoader( 1369): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-01 19:40:21.998 E/ZeroStateWebSuggestDataLoader( 1369): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-01 19:40:21.998 E/ZeroStateWebSuggestDataLoader( 1369): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 19:40:21.998 E/ZeroStateWebSuggestDataLoader( 1369): 	at android.os.Looper.loop(Looper.java:338)
+01-01 19:40:21.998 E/ZeroStateWebSuggestDataLoader( 1369): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+01-01 19:40:22.129 E/mapper.ranchu( 5121): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=289: unexpected standardMetadataType=21
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): Cannot write token, exception in Context lookup [CONTEXT service_id=130 ]
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): java.io.FileNotFoundException: /data/user/0/com.google.android.gsf/files/security_token: open failed: EACCES (Permission denied)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:259)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at android.app.ContextImpl.openFileOutput(ContextImpl.java:794)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at atym.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1738)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at atzw.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):834)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at com.google.android.gms.checkin.CheckinIntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):30)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at aumo.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at vzd.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):64)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at vzc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):132)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): Caused by: android.system.ErrnoException: open failed: EACCES (Permission denied)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at libcore.io.Linux.open(Native Method)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8953)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+01-01 19:40:22.316 E/GoogleSettingsUtils( 1573): 	... 13 more
+01-01 19:40:22.434 E/ConfigUpdater( 3795): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-01 19:40:22.455 E/rdv     ( 2060): onError
+01-01 19:40:22.455 E/rdv     ( 2060): afvv: errorCode: 65561, engine: 2
+01-01 19:40:22.455 E/rdv     ( 2060): 	at auki.a(PG:23)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at abhl.hv(PG:13)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at fyqd.e(PG:9)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at ahbi.d(PG:154)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at ahbi.iW(PG:26)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at abhm.c(PG:102)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at abhn.run(PG:1)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at aggv.run(PG:20)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at aght.run(PG:3)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at aght.run(PG:3)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at aggj.run(PG:42)
+01-01 19:40:22.455 E/rdv     ( 2060): Caused by: afvx: errorCode: 65586, engine: 2
+01-01 19:40:22.455 E/rdv     ( 2060): 	at abhl.hv(PG:6)
+01-01 19:40:22.455 E/rdv     ( 2060): 	... 14 more
+01-01 19:40:22.455 E/rdv     ( 2060): Caused by: afvt: errorCode: 401, engine: 2
+01-01 19:40:22.455 E/rdv     ( 2060): 	at rds.b(PG:30)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at abii.hJ(PG:11)
+01-01 19:40:22.455 E/rdv     ( 2060): 	at ahbi.d(PG:129)
+01-01 19:40:22.455 E/rdv     ( 2060): 	... 12 more
+01-01 19:40:22.483 E/ChimeraRcvrProxy( 1573): com.google.android.gms.backup.GmsBackupStatusChangeReceiver dropping broadcast com.google.gservices.intent.action.GSERVICES_CHANGED
+01-01 19:40:22.606 E/mapper.ranchu( 5121): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=273: unexpected standardMetadataType=21
+01-01 19:40:22.717 E/DowngradeHelper( 1573): isModuleDowngradeRequired false
+01-01 19:40:22.750 E/mapper.ranchu( 5121): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=282: unexpected standardMetadataType=21
+01-01 19:40:22.821 E/ConfigUpdater( 3795): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-01 19:40:22.826 E/ConfigUpdater( 3795): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-01 19:40:22.827 E/ConfigUpdater( 3795): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-01 19:40:23.132 E/mapper.ranchu( 5121): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=283: unexpected standardMetadataType=21
+01-01 19:40:23.809 E/MDDSuperpacks( 1695): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 19:40:23.841 E/humv    ( 1573): *~*~*~ Previous channel {0} was garbage collected without being shut down! ~*~*~*
+01-01 19:40:23.841 E/humv    ( 1573):     Make sure to call shutdown()/shutdownNow()
+01-01 19:40:23.841 E/humv    ( 1573): java.lang.RuntimeException: ManagedChannel allocation site
+01-01 19:40:23.841 E/humv    ( 1573): 	at humu.<init>(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-01 19:40:23.841 E/humv    ( 1573): 	at humv.<init>(:com.google.android.gms@252635038@25.26.35 (260800-783060121):10)
+01-01 19:40:23.841 E/humv    ( 1573): 	at humt.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):250)
+01-01 19:40:23.841 E/humv    ( 1573): 	at htxu.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+01-01 19:40:23.841 E/humv    ( 1573): 	at azji.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):70)
+01-01 19:40:23.841 E/humv    ( 1573): 	at aziz.u(:com.google.android.gms@252635038@25.26.35 (260800-783060121):119)
+01-01 19:40:23.841 E/humv    ( 1573): 	at aziz.e(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+01-01 19:40:23.841 E/humv    ( 1573): 	at enei.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):45)
+01-01 19:40:23.841 E/humv    ( 1573): 	at endn.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):20)
+01-01 19:40:23.841 E/humv    ( 1573): 	at endn.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):3)
+01-01 19:40:23.841 E/humv    ( 1573): 	at augc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+01-01 19:40:23.841 E/humv    ( 1573): 	at azpj.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):50)
+01-01 19:40:23.841 E/humv    ( 1573): 	at azpj.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):70)
+01-01 19:40:23.841 E/humv    ( 1573): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:40:23.841 E/humv    ( 1573): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:40:23.841 E/humv    ( 1573): 	at azva.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-01 19:40:23.841 E/humv    ( 1573): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:40:23.947 E/MDD     ( 1695): LogUtil.e():137 FileGroupManager downloadFileGroup __KLP_manifest_delight__en-US com.google.android.inputmethod.latin can't finish!
+01-01 19:40:23.947 E/MDD     ( 1695): LogUtil.e():123 FileGroupManager: Expecting DownloadException's in AggregateException
+01-01 19:40:23.947 E/DownloadManager( 1695): DownloadManager.startDownload():531 error downloading __KLP_manifest_delight__en-US
+01-01 19:40:23.947 E/DownloadManager( 1695): mxs: Failed to download file group __KLP_manifest_delight__en-US
+01-01 19:40:23.947 E/DownloadManager( 1695): 	at ncc.E(PG:30)
+01-01 19:40:23.947 E/DownloadManager( 1695): 	at dxw.a(PG:597)
+01-01 19:40:23.947 E/DownloadManager( 1695): 	at qdi.a(PG:57)
+01-01 19:40:23.947 E/DownloadManager( 1695): 	at qcs.e(PG:3)
+01-01 19:40:23.947 E/DownloadManager( 1695): 	at qcu.run(PG:38)
+01-01 19:40:23.947 E/DownloadManager( 1695): 	at qfj.run(PG:74)
+01-01 19:40:23.947 E/DownloadManager( 1695): 	at jab.run(PG:51)
+01-01 19:40:23.947 E/DownloadManager( 1695): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:40:23.947 E/DownloadManager( 1695): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:40:23.947 E/DownloadManager( 1695): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:40:23.947 E/DownloadManager( 1695): 	at izq.run(PG:8)
+01-01 19:40:23.947 E/DownloadManager( 1695): Caused by: java.util.concurrent.CancellationException: Task was cancelled.
+01-01 19:40:23.947 E/DownloadManager( 1695): 	at qcq.r(PG:33)
+01-01 19:40:23.947 E/DownloadManager( 1695): 	at qcq.get(PG:3)
+01-01 19:40:23.947 E/DownloadManager( 1695): 	at a.k(PG:2)
+01-01 19:40:23.947 E/DownloadManager( 1695): 	at pqu.E(PG:10)
+01-01 19:40:23.947 E/DownloadManager( 1695): 	at mxs.b(PG:18)
+01-01 19:40:23.947 E/DownloadManager( 1695): 	... 11 more
+01-01 19:40:23.951 E/MDD     ( 1695): LogUtil.e():151 DownloadListener: onFailure
+01-01 19:40:23.951 E/MDD     ( 1695): mxs: Failed to download file group __KLP_manifest_delight__en-US
+01-01 19:40:23.951 E/MDD     ( 1695): 	at ncc.E(PG:30)
+01-01 19:40:23.951 E/MDD     ( 1695): 	at dxw.a(PG:597)
+01-01 19:40:23.951 E/MDD     ( 1695): 	at qdi.a(PG:57)
+01-01 19:40:23.951 E/MDD     ( 1695): 	at qcs.e(PG:3)
+01-01 19:40:23.951 E/MDD     ( 1695): 	at qcu.run(PG:38)
+01-01 19:40:23.951 E/MDD     ( 1695): 	at qfj.run(PG:74)
+01-01 19:40:23.951 E/MDD     ( 1695): 	at jab.run(PG:51)
+01-01 19:40:23.951 E/MDD     ( 1695): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:40:23.951 E/MDD     ( 1695): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:40:23.951 E/MDD     ( 1695): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:40:23.951 E/MDD     ( 1695): 	at izq.run(PG:8)
+01-01 19:40:23.951 E/MDD     ( 1695): Caused by: java.util.concurrent.CancellationException: Task was cancelled.
+01-01 19:40:23.951 E/MDD     ( 1695): 	at qcq.r(PG:33)
+01-01 19:40:23.951 E/MDD     ( 1695): 	at qcq.get(PG:3)
+01-01 19:40:23.951 E/MDD     ( 1695): 	at a.k(PG:2)
+01-01 19:40:23.951 E/MDD     ( 1695): 	at pqu.E(PG:10)
+01-01 19:40:23.951 E/MDD     ( 1695): 	at mxs.b(PG:18)
+01-01 19:40:23.951 E/MDD     ( 1695): 	... 11 more
+01-01 19:40:24.041 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:24.057 E/system_server(  670): No package ID 7f found for resource ID 0x7f080489.
+01-01 19:40:24.057 E/system_server(  670): No package ID 7f found for resource ID 0x7f15129d.
+01-01 19:40:24.057 E/system_server(  670): No package ID 7f found for resource ID 0x7f15129d.
+01-01 19:40:24.057 E/system_server(  670): No package ID 7f found for resource ID 0x7f15129c.
+01-01 19:40:24.061 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:40:24.072 E/SatelliteController( 1286): registerForSatelliteCommunicationAccessStateChanged: SatelliteManager is null
+01-01 19:40:24.083 E/ZappPhoneskyConn( 1573): Unable to bind to Phonesky
+01-01 19:40:24.106 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)

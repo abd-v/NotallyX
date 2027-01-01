@@ -1,0 +1,150 @@
+01-01 19:40:00.137 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=179: unexpected standardMetadataType=21
+01-01 19:40:00.181 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=158: unexpected standardMetadataType=21
+01-01 19:40:00.229 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=183: unexpected standardMetadataType=21
+01-01 19:40:00.257 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=159: unexpected standardMetadataType=21
+01-01 19:40:00.388 E/MendelPackageState( 2060): Failed to fetch after encountering old config
+01-01 19:40:00.388 E/MendelPackageState( 2060): fmrw: Timed out (timeout delayed by 134 ms after scheduled time): fmqq@5406db2[status=PENDING, info=[delegate=[fmnr@7872103[status=PENDING, info=[inputFuture=[dmni@bea2880[status=PENDING, info=[cynm@e0a6eb9]]], exceptionType=[class cwlg], fallback=[dzre@443b2fe]]]]]]
+01-01 19:40:00.388 E/MendelPackageState( 2060): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-01 19:40:00.388 E/MendelPackageState( 2060): 	at tk_trace.Fetching experiments for account(Unknown Source:0)
+01-01 19:40:00.388 E/MendelPackageState( 2060): 	at tk_trace.PropagatingContext(Unknown Source:0)
+01-01 19:40:00.388 E/MendelPackageState( 2060): 	at tk_trace.assistant.mobile.robin.android.FlagSyncingServiceSync(Unknown Source:0)
+01-01 19:40:00.388 E/MendelPackageState( 2060): 	Suppressed: fcrk: 
+01-01 19:40:00.388 E/MendelPackageState( 2060): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+01-01 19:40:00.533 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=188: unexpected standardMetadataType=21
+01-01 19:40:00.688 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 19:40:00.722 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=165: unexpected standardMetadataType=21
+01-01 19:40:00.764 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=166: unexpected standardMetadataType=21
+01-01 19:40:00.882 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=167: unexpected standardMetadataType=21
+01-01 19:40:00.967 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=170: unexpected standardMetadataType=21
+01-01 19:40:01.025 E/MendelPackageState( 1885): Failed to fetch after encountering old config
+01-01 19:40:01.025 E/MendelPackageState( 1885): fmrw: Timed out: fmqq@f367ddd[status=PENDING, info=[delegate=[fmnr@a7b1d52[status=PENDING, info=[inputFuture=[dmni@8c6a823[status=PENDING, info=[cynm@1e27120]]], exceptionType=[class cwlg], fallback=[dzre@aa21ad9]]]]]]
+01-01 19:40:01.025 E/MendelPackageState( 1885): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-01 19:40:01.025 E/MendelPackageState( 1885): 	at tk_trace.Fetching experiments for account(Unknown Source:0)
+01-01 19:40:01.025 E/MendelPackageState( 1885): 	at tk_trace.BroadcastReceiverServiceMessenger.onServiceConnected(Unknown Source:0)
+01-01 19:40:01.025 E/MendelPackageState( 1885): 	Suppressed: fcrk: 
+01-01 19:40:01.025 E/MendelPackageState( 1885): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+01-01 19:40:01.030 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=171: unexpected standardMetadataType=21
+01-01 19:40:01.041 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.041 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.041 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.041 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.041 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.041 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.041 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.041 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.041 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.041 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.041 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.041 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.041 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.041 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.042 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.042 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.042 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.042 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.044 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.044 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.044 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.044 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.044 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.044 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.044 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.044 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.044 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.044 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.045 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.045 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.045 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.045 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.045 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.045 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.045 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.045 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.045 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.045 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.045 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.045 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.045 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.045 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.045 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.046 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.046 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.046 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.046 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.046 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.046 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.046 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.046 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.046 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.046 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.046 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.046 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.046 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.046 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.046 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.046 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.047 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.047 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.047 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.047 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.047 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.047 E/gs.intelligence( 4069): No package ID ff found for resource ID 0xffffffff.
+01-01 19:40:01.168 E/ShortcutService(  670): Ignoring excessive intent tag.
+01-01 19:40:01.168 E/ShortcutService(  670): Ignoring excessive intent tag.
+01-01 19:40:01.361 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=172: unexpected standardMetadataType=21
+01-01 19:40:01.586 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:40:01.587 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:01.782 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=173: unexpected standardMetadataType=21
+01-01 19:40:01.872 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:01.987 E/MendelPackageState( 2060): Failed to fetch after encountering old config
+01-01 19:40:01.987 E/MendelPackageState( 2060): fmrw: Timed out: fmqq@6148798[status=PENDING, info=[delegate=[fmnr@f9e3bf1[status=PENDING, info=[inputFuture=[dmni@a0923d6[status=PENDING, info=[cynm@c53a657]]], exceptionType=[class cwlg], fallback=[dzre@a968544]]]]]]
+01-01 19:40:01.987 E/MendelPackageState( 2060): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-01 19:40:01.987 E/MendelPackageState( 2060): 	at tk_trace.Fetching experiments for account(Unknown Source:0)
+01-01 19:40:01.987 E/MendelPackageState( 2060): 	at tk_trace.PropagatingContext(Unknown Source:0)
+01-01 19:40:01.987 E/MendelPackageState( 2060): 	at tk_trace.java.com.google.android.apps.search.assistant.surfaces.voice.robin.eligibility.EligibilityServiceMaybeUpdateEligibility(Unknown Source:0)
+01-01 19:40:01.987 E/MendelPackageState( 2060): 	Suppressed: fcrk: 
+01-01 19:40:01.987 E/MendelPackageState( 2060): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+01-01 19:40:02.141 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 19:40:02.209 E/ShortcutService(  670): Ignoring excessive intent tag.
+01-01 19:40:02.209 E/ShortcutService(  670): Ignoring excessive intent tag.
+01-01 19:40:02.306 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:02.401 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:03.042 E/MendelPackageState( 2060): Failed to fetch after encountering old config
+01-01 19:40:03.042 E/MendelPackageState( 2060): fmrw: Timed out: fmqq@840d7ae[status=PENDING, info=[delegate=[fmnr@3e7094f[status=PENDING, info=[inputFuture=[dmni@4f38dc[status=PENDING, info=[cynm@b366de5]]], exceptionType=[class cwlg], fallback=[dzre@fc6c0ba]]]]]]
+01-01 19:40:03.042 E/MendelPackageState( 2060): 	at tk_trace.<missing root>:PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-01 19:40:03.042 E/MendelPackageState( 2060): 	at tk_trace.<missing root>:Fetching experiments for account(Unknown Source:0)
+01-01 19:40:03.042 E/MendelPackageState( 2060): 	at tk_trace.<missing root>(Unknown Source:0)
+01-01 19:40:03.042 E/MendelPackageState( 2060): 	at tk_trace.Missing root trace(Unknown Source:0)
+01-01 19:40:04.158 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:04.208 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=160: unexpected standardMetadataType=21
+01-01 19:40:04.276 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:40:04.336 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:04.410 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=162: unexpected standardMetadataType=21
+01-01 19:40:04.430 E/GoogleApiManager( 4220): Failed to get service from broker. 
+01-01 19:40:04.430 E/GoogleApiManager( 4220): java.lang.SecurityException: Unknown calling package name 'com.google.android.gms'.
+01-01 19:40:04.430 E/GoogleApiManager( 4220): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3340)
+01-01 19:40:04.430 E/GoogleApiManager( 4220): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-01 19:40:04.430 E/GoogleApiManager( 4220): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-01 19:40:04.430 E/GoogleApiManager( 4220): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-01 19:40:04.430 E/GoogleApiManager( 4220): 	at aywi.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):36)
+01-01 19:40:04.430 E/GoogleApiManager( 4220): 	at ayup.z(:com.google.android.gms@252635038@25.26.35 (260800-783060121):143)
+01-01 19:40:04.430 E/GoogleApiManager( 4220): 	at aybo.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):42)
+01-01 19:40:04.430 E/GoogleApiManager( 4220): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-01 19:40:04.430 E/GoogleApiManager( 4220): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-01 19:40:04.430 E/GoogleApiManager( 4220): 	at cirt.mw(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+01-01 19:40:04.430 E/GoogleApiManager( 4220): 	at cirt.dispatchMessage(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+01-01 19:40:04.430 E/GoogleApiManager( 4220): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 19:40:04.430 E/GoogleApiManager( 4220): 	at android.os.Looper.loop(Looper.java:338)
+01-01 19:40:04.430 E/GoogleApiManager( 4220): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+01-01 19:40:04.444 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=174: unexpected standardMetadataType=21
+01-01 19:40:04.577 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 19:40:04.622 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=175: unexpected standardMetadataType=21
+01-01 19:40:04.752 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=177: unexpected standardMetadataType=21
+01-01 19:40:05.276 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:05.431 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:40:05.475 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:05.793 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 19:40:05.831 E/ajwr    ( 2060): Couldn't get logged in Google account.
+01-01 19:40:06.181 E/libprocessgroup(    0): Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_4186/cgroup.kill: No such file or directory
+01-01 19:40:06.184 E/libprocessgroup(    0): Failed to open /sys/fs/cgroup/system/uid_1000/pid_4186/cgroup.procs: No such file or directory
+01-01 19:40:06.189 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION

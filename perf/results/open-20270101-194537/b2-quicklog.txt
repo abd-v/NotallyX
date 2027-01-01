@@ -1,0 +1,109 @@
+ls: files/quick: No such file or directory
+== b2 U
+--------- beginning of main
+01-01 19:39:29.871 I/JournalQuick( 3194): splash icon ImageView at 392,1150 480x480; own at 200,958 864x864
+01-01 19:39:39.790 I/JournalQuick( 3194): pic 1798832374785 not now: busy=false ime=false alone=true box=false covered=false
+01-01 19:39:39.794 I/JournalQuick( 3194): pic 1798832378583 not now: busy=false ime=false alone=true box=false covered=false
+01-01 19:39:39.797 I/JournalQuick( 3194): keyboard covers 312.0, 285 ms
+01-01 19:39:44.086 I/JournalQuick( 3194): pic 1798832382801 kept 1284 ms
+total 528
+drwx------ 2 u0_a216 u0_a216   4096 2027-01-01 19:39 .
+drwxrwxrwx 4 u0_a216 u0_a216   4096 2027-01-01 19:39 ..
+-rw------- 1 u0_a216 u0_a216 516534 2027-01-01 19:39 pic.png
+== b2 Q
+== b2 B
+== b2 V
+== b2 B2
+== b2 W
+== b2 S
+== b2 A
+--------- beginning of main
+01-01 19:41:38.060 I/JournalQuick( 6147): pic 1798832497725 kept 335 ms
+total 572
+drwx------ 2 u0_a216 u0_a216   4096 2027-01-01 19:41 .
+drwxrwxrwx 4 u0_a216 u0_a216   4096 2027-01-01 19:39 ..
+-rw------- 1 u0_a216 u0_a216  26783 2027-01-01 19:40 bottom.png
+-rw------- 1 u0_a216 u0_a216 529788 2027-01-01 19:41 pic.png
+== b2 T
+--------- beginning of main
+01-01 19:41:52.615 I/JournalQuick( 7059): box: the page's picture
+01-01 19:41:53.191 I/JournalQuick( 7059): picture in: true
+01-01 19:41:53.717 I/JournalQuick( 7059): splash icon ImageView at 392,1150 480x480; own at 0,0 nullxnull
+01-01 19:41:55.108 I/JournalQuick( 7059): take 1
+01-01 19:41:56.823 I/JournalQuick( 7059): ack 1/1 true at=2452
+01-01 19:41:56.868 I/JournalQuick( 7059): keyboard covers 312.0, 285 ms
+01-01 19:41:57.157 I/JournalQuick( 7059): take 2
+01-01 19:42:01.087 I/JournalQuick( 7059): ack 2/2 true at=2452
+01-01 19:42:01.087 I/JournalQuick( 7059): begin acks=2 changed=false quiet=234810
+01-01 19:42:01.087 I/JournalQuick( 7059): ack 2/2 true at=2452
+01-01 19:42:01.088 I/JournalQuick( 7059): pic 1798832518655 not now: busy=false ime=true alone=false box=true covered=false
+01-01 19:42:01.420 I/JournalQuick( 7059): drawn page 333 ms
+01-01 19:42:03.448 I/JournalQuick( 7059): pic 1798832522640 kept 569 ms
+total 572
+drwx------ 2 u0_a216 u0_a216   4096 2027-01-01 19:42 .
+drwxrwxrwx 4 u0_a216 u0_a216   4096 2027-01-01 19:39 ..
+-rw------- 1 u0_a216 u0_a216  27939 2027-01-01 19:42 bottom.png
+-rw------- 1 u0_a216 u0_a216 529751 2027-01-01 19:42 pic.png
+== b2 F
+--------- beginning of main
+01-01 19:42:18.271 I/JournalQuick( 7472): splash icon ImageView at 392,1150 480x480; own at 200,958 864x864
+01-01 19:42:20.918 I/JournalQuick( 7472): keyboard covers 312.0, 285 ms
+01-01 19:42:26.442 I/JournalQuick( 7472): pic 1798832543433 kept 1112 ms
+01-01 19:42:30.206 I/JournalQuick( 7472): pic 1798832549869 kept 337 ms
+total 564
+drwx------ 2 u0_a216 u0_a216   4096 2027-01-01 19:42 .
+drwxrwxrwx 4 u0_a216 u0_a216   4096 2027-01-01 19:39 ..
+-rw------- 1 u0_a216 u0_a216  27939 2027-01-01 19:42 bottom.png
+-rw------- 1 u0_a216 u0_a216 520413 2027-01-01 19:42 pic.png
+== b2 E
+--------- beginning of main
+01-01 19:42:45.535 I/JournalQuick( 7964): box: the page's picture
+01-01 19:42:46.013 I/JournalQuick( 7964): picture in: true
+01-01 19:42:46.732 I/JournalQuick( 7964): splash icon ImageView at 392,1150 480x480; own at 0,0 nullxnull
+01-01 19:42:47.567 I/JournalQuick( 7964): keyboard covers 312.0, 285 ms
+01-01 19:42:48.685 I/JournalQuick( 7964): take 1
+01-01 19:42:48.709 I/JournalQuick( 7964): ack 1/1 true at=2487
+01-01 19:42:48.790 I/JournalQuick( 7964): take 2
+01-01 19:42:48.806 I/JournalQuick( 7964): ack 2/2 true at=2487
+01-01 19:42:48.812 I/JournalQuick( 7964): begin acks=2 changed=false quiet=282535
+01-01 19:42:48.812 I/JournalQuick( 7964): ack 2/2 true at=2487
+01-01 19:42:48.826 I/JournalQuick( 7964): drawn page 14 ms
+01-01 19:42:53.375 I/JournalQuick( 7964): pic 1798832573375 not now: busy=true ime=true alone=true box=false covered=false
+01-01 19:42:53.593 I/JournalQuick( 7964): pic 1798832570127 kept 1335 ms
+01-01 19:42:56.679 I/JournalQuick( 7964): pic 1798832576384 kept 294 ms
+01-01 19:43:00.445 I/JournalQuick( 7964): keyboard covers 0.0, 285 ms
+01-01 19:43:04.299 I/JournalQuick( 7964): pic 1798832584299 not now: busy=false ime=false alone=true box=false covered=false
+total 564
+drwx------ 2 u0_a216 u0_a216   4096 2027-01-01 19:42 .
+drwxrwxrwx 4 u0_a216 u0_a216   4096 2027-01-01 19:39 ..
+-rw------- 1 u0_a216 u0_a216  27939 2027-01-01 19:42 bottom.png
+-rw------- 1 u0_a216 u0_a216 520413 2027-01-01 19:42 pic.png
+== b2 K
+== b2 R
+--------- beginning of main
+01-01 19:43:38.621 I/JournalQuick( 8798): box: the page's picture
+01-01 19:43:38.999 I/JournalQuick( 8798): picture in: true
+01-01 19:43:40.739 I/JournalQuick( 8798): keyboard covers 312.0, 285 ms
+01-01 19:43:41.370 I/JournalQuick( 8798): take 1
+01-01 19:43:43.076 I/JournalQuick( 8798): take 2
+01-01 19:43:43.226 I/JournalQuick( 8798): ack 1/2 true at=2487
+01-01 19:43:46.035 I/JournalQuick( 8798): ack 2/2 true at=2487
+01-01 19:43:46.035 I/JournalQuick( 8798): begin acks=2 changed=false quiet=339758
+01-01 19:43:46.035 I/JournalQuick( 8798): ack 2/2 true at=2487
+01-01 19:43:46.112 I/JournalQuick( 8798): pic 1798832624741 not now: busy=false ime=true alone=false box=true covered=false
+01-01 19:43:46.453 I/JournalQuick( 8798): drawn page 418 ms
+01-01 19:43:48.462 I/JournalQuick( 8798): pic 1798832627601 kept 692 ms
+total 564
+drwx------ 2 u0_a216 u0_a216   4096 2027-01-01 19:43 .
+drwxrwxrwx 4 u0_a216 u0_a216   4096 2027-01-01 19:39 ..
+-rw------- 1 u0_a216 u0_a216  27939 2027-01-01 19:43 bottom.png
+-rw------- 1 u0_a216 u0_a216 520387 2027-01-01 19:43 pic.png
+== b2 N
+--------- beginning of main
+01-01 19:44:02.848 I/JournalQuick( 9215): splash icon ImageView at 392,1150 480x480; own at 200,958 864x864
+01-01 19:44:03.319 I/JournalQuick( 9215): keyboard covers 312.0, 285 ms
+total 564
+drwx------ 2 u0_a216 u0_a216   4096 2027-01-01 19:43 .
+drwxrwxrwx 4 u0_a216 u0_a216   4096 2027-01-01 19:39 ..
+-rw------- 1 u0_a216 u0_a216  27939 2027-01-01 19:43 bottom.png
+-rw------- 1 u0_a216 u0_a216 520387 2027-01-01 19:43 pic.png

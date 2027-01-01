@@ -1,0 +1,22 @@
+--------- beginning of system
+01-01 19:41:51.226 W/ActivityTaskManager(  670): callingPackage for (uid=2000, pid=7052) has no WPC
+01-01 19:41:51.233 I/ActivityTaskManager(  670): START u0 {flg=0x10000000 xflg=0x5 cmp=com.abdulrahman.journal/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 19:41:51.253 I/ActivityManager(  670): Start proc 7059:com.abdulrahman.journal/u0a216 for next-top-activity {com.abdulrahman.journal/com.abdulrahman.journal.MainActivity}
+01-01 19:41:51.284 I/ActivityManager(  670): ProcessObserver broadcast disabled
+--------- beginning of main
+01-01 19:41:52.445 E/chromium( 7059): [0101/194152.444513:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+01-01 19:41:52.459 I/chromium( 7059): [INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-01 19:41:52.497 W/chromium( 7059): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-01 19:41:52.520 I/ActivityManager(  670): Start proc 7122:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.abdulrahman.journal/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 19:41:52.520 I/ActivityManager(  670): ProcessObserver broadcast disabled
+01-01 19:41:53.198 I/ActivityTaskManager(  670): Displayed com.abdulrahman.journal/.MainActivity for user 0: +1s970ms
+01-01 19:41:53.473 W/chromium( 7059): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-01 19:41:53.535 W/chromium( 7122): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-01 19:41:53.535 W/chromium( 7122): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-01 19:41:53.535 W/chromium( 7122): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-01 19:41:53.641 W/chromium( 6914): [0101/194153.641580:WARNING:url_request_context_config.cc(715)] Unrecognized Cronet experimental option "enable_telemetry" with params "true
+01-01 19:41:53.641 W/chromium( 6914): 
+01-01 19:42:01.529 I/ActivityTaskManager(  670): Fully drawn com.abdulrahman.journal/.MainActivity: +10s303ms
+01-01 19:42:03.319 I/ActivityManager(  670): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-01 19:42:03.320 I/ActivityManager(  670): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-01 19:42:03.326 I/ActivityManager(  670): Broadcast completed: result=0

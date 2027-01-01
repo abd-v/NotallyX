@@ -1,0 +1,150 @@
+01-01 19:39:28.462 E/afwh    ( 2060): java.util.concurrent.TimeoutException: Waited 1800000000 nanoseconds (plus 135760525 nanoseconds delay) for fmqq@2f9509a[status=PENDING, info=[delegate=[fmqq@bd26dcb[status=PENDING, info=[delegate=[fmsa@c0ec9a8[status=PENDING, info=[task=[running=[NOT STARTED YET], propagating=[ewmr@3ad3cc1]]]]]]]]]]
+01-01 19:39:28.462 E/afwh    ( 2060): 	at fmnv.u(PG:366)
+01-01 19:39:28.462 E/afwh    ( 2060): 	at fmnu.get(PG:2)
+01-01 19:39:28.462 E/afwh    ( 2060): 	at ager.h(PG:21)
+01-01 19:39:28.462 E/afwh    ( 2060): 	at afwh.a(PG:45)
+01-01 19:39:28.462 E/afwh    ( 2060): 	at agyv.a(PG:358)
+01-01 19:39:28.462 E/afwh    ( 2060): 	at ahau.a(PG:9)
+01-01 19:39:28.462 E/afwh    ( 2060): 	at ahat.run(PG:7)
+01-01 19:39:28.462 E/afwh    ( 2060): 	at dnqr.run(PG:9)
+01-01 19:39:28.462 E/afwh    ( 2060): 	at agie.b(PG:3)
+01-01 19:39:28.462 E/afwh    ( 2060): 	at agih.run(PG:1)
+01-01 19:39:28.462 E/afwh    ( 2060): 	at djui.run(PG:5)
+01-01 19:39:28.462 E/afwh    ( 2060): 	at fler.run(PG:44)
+01-01 19:39:28.462 E/afwh    ( 2060): 	at djtz.run(PG:42)
+01-01 19:39:28.462 E/afwh    ( 2060): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:39:28.462 E/afwh    ( 2060): 	at djvl.run(PG:62)
+01-01 19:39:28.462 E/afwh    ( 2060): Hotword model config fetched from protodatastore is empty!
+01-01 19:39:28.470 E/agyw    ( 2060): Failed to receive valid config from MDD.
+01-01 19:39:28.696 E/system_server(  670): No package ID 7f found for resource ID 0x7f0803c4.
+01-01 19:39:28.696 E/system_server(  670): No package ID 7f found for resource ID 0x7f141bda.
+01-01 19:39:28.696 E/system_server(  670): No package ID 7f found for resource ID 0x7f0803c3.
+01-01 19:39:28.696 E/system_server(  670): No package ID 7f found for resource ID 0x7f050064.
+01-01 19:39:28.696 E/system_server(  670): No package ID 7f found for resource ID 0x7f1408c0.
+01-01 19:39:28.696 E/ShortcutService(  670): Ignoring excessive intent tag.
+01-01 19:39:28.696 E/system_server(  670): No package ID 7f found for resource ID 0x7f0803c2.
+01-01 19:39:28.696 E/system_server(  670): No package ID 7f found for resource ID 0x7f141267.
+01-01 19:39:28.697 E/system_server(  670): No package ID 7f found for resource ID 0x7f0803c4.
+01-01 19:39:28.697 E/system_server(  670): No package ID 7f found for resource ID 0x7f141bda.
+01-01 19:39:28.697 E/system_server(  670): No package ID 7f found for resource ID 0x7f0803c3.
+01-01 19:39:28.697 E/system_server(  670): No package ID 7f found for resource ID 0x7f050064.
+01-01 19:39:28.698 E/system_server(  670): No package ID 7f found for resource ID 0x7f1408c0.
+01-01 19:39:28.698 E/ShortcutService(  670): Ignoring excessive intent tag.
+01-01 19:39:28.698 E/system_server(  670): No package ID 7f found for resource ID 0x7f0803c2.
+01-01 19:39:28.698 E/system_server(  670): No package ID 7f found for resource ID 0x7f141267.
+01-01 19:39:28.717 E/chromium( 3385): [0101/193928.717302:ERROR:aw_component_update_service.cc(285)] No directory found for component llkgjffcdpffmhiakmfcdcblohccpfmo
+01-01 19:39:28.722 E/mapper.ranchu( 3141): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=60: unexpected standardMetadataType=21
+01-01 19:39:29.551 E/mapper.ranchu( 3141): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=63: unexpected standardMetadataType=21
+01-01 19:39:29.613 E/mapper.ranchu( 3141): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=86: unexpected standardMetadataType=21
+01-01 19:39:29.731 E/timeinitializer( 3514): Not starting debugger since process cannot load the jdwp agent.
+01-01 19:39:29.777 E/mapper.ranchu( 3141): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=59: unexpected standardMetadataType=21
+01-01 19:39:29.787 E/ahbb    ( 2060): (REDACTED) Hotword file group is null with group name: %s, locale: %s
+01-01 19:39:30.272 E/mapper.ranchu( 3141): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=69: unexpected standardMetadataType=21
+01-01 19:39:30.530 E/android.camera2( 3546): Not starting debugger since process cannot load the jdwp agent.
+01-01 19:39:30.549 E/humv    ( 1573): *~*~*~ Previous channel {0} was garbage collected without being shut down! ~*~*~*
+01-01 19:39:30.549 E/humv    ( 1573):     Make sure to call shutdown()/shutdownNow()
+01-01 19:39:30.549 E/humv    ( 1573): java.lang.RuntimeException: ManagedChannel allocation site
+01-01 19:39:30.549 E/humv    ( 1573): 	at humu.<init>(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-01 19:39:30.549 E/humv    ( 1573): 	at humv.<init>(:com.google.android.gms@252635038@25.26.35 (260800-783060121):10)
+01-01 19:39:30.549 E/humv    ( 1573): 	at humt.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):250)
+01-01 19:39:30.549 E/humv    ( 1573): 	at htxu.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+01-01 19:39:30.549 E/humv    ( 1573): 	at azji.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):70)
+01-01 19:39:30.549 E/humv    ( 1573): 	at aziz.u(:com.google.android.gms@252635038@25.26.35 (260800-783060121):119)
+01-01 19:39:30.549 E/humv    ( 1573): 	at aziz.e(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+01-01 19:39:30.549 E/humv    ( 1573): 	at enei.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):45)
+01-01 19:39:30.549 E/humv    ( 1573): 	at endk.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):7)
+01-01 19:39:30.549 E/humv    ( 1573): 	at endk.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):3)
+01-01 19:39:30.549 E/humv    ( 1573): 	at augc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+01-01 19:39:30.549 E/humv    ( 1573): 	at azpj.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):50)
+01-01 19:39:30.549 E/humv    ( 1573): 	at azpj.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):70)
+01-01 19:39:30.549 E/humv    ( 1573): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:39:30.549 E/humv    ( 1573): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:39:30.549 E/humv    ( 1573): 	at azva.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-01 19:39:30.549 E/humv    ( 1573): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:39:30.596 E/mapper.ranchu( 3141): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=70: unexpected standardMetadataType=21
+01-01 19:39:30.862 E/.apps.wallpaper( 3571): Not starting debugger since process cannot load the jdwp agent.
+01-01 19:39:30.911 E/mapper.ranchu( 3141): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=61: unexpected standardMetadataType=21
+01-01 19:39:31.039 E/mapper.ranchu( 3141): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=71: unexpected standardMetadataType=21
+01-01 19:39:31.430 E/vicediagnostics( 3597): Not starting debugger since process cannot load the jdwp agent.
+01-01 19:39:31.565 E/CannedAnimCoordinator( 1369): Trying to play two animations together, H2.w@b80462e and null
+01-01 19:39:31.839 E/mapper.ranchu( 3141): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=72: unexpected standardMetadataType=21
+01-01 19:39:32.144 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:39:32.228 E/dimh    ( 2060): [SRM] [Hotword] MDD get/download file group returned empty.
+01-01 19:39:32.234 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:39:32.255 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:39:32.357 E/SmsApplication( 1349): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:39:32.369 E/mapper.ranchu( 3141): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=73: unexpected standardMetadataType=21
+01-01 19:39:32.375 E/SmsApplication( 1349): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:39:32.706 E/ashmem  ( 3571): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 19:39:32.894 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 19:39:33.001 E/mapper.ranchu( 3141): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=74: unexpected standardMetadataType=21
+01-01 19:39:33.034 E/droid.dynsystem( 3674): Not starting debugger since process cannot load the jdwp agent.
+01-01 19:39:33.064 E/mapper.ranchu( 3141): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=75: unexpected standardMetadataType=21
+01-01 19:39:33.227 E/mapper.ranchu( 3141): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=80: unexpected standardMetadataType=21
+01-01 19:39:33.276 E/ystem:dynsystem( 3708): Not starting debugger since process cannot load the jdwp agent.
+01-01 19:39:33.329 E/com.android.nfc( 3720): Not starting debugger since process cannot load the jdwp agent.
+01-01 19:39:33.346 E/dimh    ( 2060): [SRM] [Hotword] Model not present. Returning empty HotwordInfo.
+01-01 19:39:33.380 E/dimh    ( 2060): [SRM] [Hotword] MDD get/download file group returned empty.
+01-01 19:39:33.415 E/rdv     ( 2060): onError
+01-01 19:39:33.415 E/rdv     ( 2060): afvv: errorCode: 65561, engine: 2
+01-01 19:39:33.415 E/rdv     ( 2060): 	at auki.a(PG:23)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at abhl.hv(PG:13)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at fyqd.e(PG:9)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at ahbi.d(PG:154)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at ahbi.iW(PG:26)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at abhm.c(PG:102)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at abhn.run(PG:1)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at aggv.run(PG:20)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at aght.run(PG:3)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at aght.run(PG:3)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at aggj.run(PG:42)
+01-01 19:39:33.415 E/rdv     ( 2060): Caused by: afvx: errorCode: 65586, engine: 2
+01-01 19:39:33.415 E/rdv     ( 2060): 	at abhl.hv(PG:6)
+01-01 19:39:33.415 E/rdv     ( 2060): 	... 14 more
+01-01 19:39:33.415 E/rdv     ( 2060): Caused by: afvt: errorCode: 401, engine: 2
+01-01 19:39:33.415 E/rdv     ( 2060): 	at rds.b(PG:30)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at abii.hJ(PG:11)
+01-01 19:39:33.415 E/rdv     ( 2060): 	at ahbi.d(PG:129)
+01-01 19:39:33.415 E/rdv     ( 2060): 	... 12 more
+01-01 19:39:33.568 E/m.android.shell( 3749): Not starting debugger since process cannot load the jdwp agent.
+01-01 19:39:33.611 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:39:33.628 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:39:33.930 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:39:33.955 E/esut    ( 2060): [SRM] [Hotword] Returning null hotword model.
+01-01 19:39:33.956 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 19:39:34.492 E/d.configupdater( 3795): Not starting debugger since process cannot load the jdwp agent.
+01-01 19:39:34.731 E/ConfigUpdater( 3795): ignoring update request
+01-01 19:39:34.736 E/ConfigUpdater( 3795): ignoring update request
+01-01 19:39:34.737 E/ConfigUpdater( 3795): ignoring update request
+01-01 19:39:34.738 E/ConfigUpdater( 3795): ignoring update request
+01-01 19:39:34.739 E/ConfigUpdater( 3795): ignoring update request
+01-01 19:39:34.740 E/ConfigUpdater( 3795): ignoring update request
+01-01 19:39:34.741 E/ConfigUpdater( 3795): ignoring update request
+01-01 19:39:34.742 E/ConfigUpdater( 3795): ignoring update request
+01-01 19:39:34.745 E/ConfigUpdater( 3795): ignoring update request
+01-01 19:39:34.749 E/ConfigUpdater( 3795): ignoring update request
+01-01 19:39:34.750 E/ConfigUpdater( 3795): ignoring update request
+01-01 19:39:34.754 E/ConfigUpdater( 3795): ignoring update request
+01-01 19:39:34.803 E/ashmem  ( 1885): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 19:39:34.857 E/ashmem  ( 1732): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 19:39:35.094 E/ederatedcompute( 3829): Not starting debugger since process cannot load the jdwp agent.
+01-01 19:39:35.120 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:39:35.140 E/ashmem  ( 2598): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 19:39:35.262 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:39:35.444 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:39:35.615 E/nect.controller( 3856): Not starting debugger since process cannot load the jdwp agent.
+01-01 19:39:36.407 E/libprocessgroup(    0): Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_3335/cgroup.kill: No such file or directory
+01-01 19:39:36.413 E/libprocessgroup(    0): Failed to open /sys/fs/cgroup/system/uid_1000/pid_3335/cgroup.procs: No such file or directory
+01-01 19:39:36.255 E/SurfaceSyncGroup( 1695): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[InputMethod]#0) as ready
+01-01 19:39:36.255 E/SurfaceSyncGroup( 1695): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[InputMethod]#1) as ready
+01-01 19:39:36.385 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 19:39:36.953 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:39:36.958 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:39:36.987 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:39:37.044 E/ctxmgr  ( 1433): [ShushGestureSensor] Context hub handle not found [CONTEXT service_id=47 ]
+01-01 19:39:37.068 E/ahbb    ( 2060): (REDACTED) Hotword file group is null with group name: %s, locale: %s

@@ -1,0 +1,150 @@
+01-01 19:40:24.428 E/DownloadManager( 1695): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:40:24.428 E/DownloadManager( 1695): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:40:24.428 E/DownloadManager( 1695): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:40:24.428 E/DownloadManager( 1695): 	at izq.run(PG:8)
+01-01 19:40:24.428 E/DelightKLPDownloader( 1695): DelightKLPDownloader$2.onFailure():228 Error downloading klp for en_US
+01-01 19:40:24.428 E/DelightKLPDownloader( 1695): mxz: Nothing to download for file group: __KLP_manifest_delight__en-US
+01-01 19:40:24.428 E/DelightKLPDownloader( 1695): 	at ori.a(PG:32)
+01-01 19:40:24.428 E/DelightKLPDownloader( 1695): 	at mzi.a(PG:47)
+01-01 19:40:24.428 E/DelightKLPDownloader( 1695): 	at qdi.a(PG:57)
+01-01 19:40:24.428 E/DelightKLPDownloader( 1695): 	at qcs.e(PG:3)
+01-01 19:40:24.428 E/DelightKLPDownloader( 1695): 	at qcu.run(PG:38)
+01-01 19:40:24.428 E/DelightKLPDownloader( 1695): 	at qfj.run(PG:74)
+01-01 19:40:24.428 E/DelightKLPDownloader( 1695): 	at jab.run(PG:51)
+01-01 19:40:24.428 E/DelightKLPDownloader( 1695): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:40:24.428 E/DelightKLPDownloader( 1695): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:40:24.428 E/DelightKLPDownloader( 1695): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:40:24.428 E/DelightKLPDownloader( 1695): 	at izq.run(PG:8)
+01-01 19:40:24.769 E/HwcComposer(  543): getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-01 19:40:24.769 E/HWComposer(  543): getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+01-01 19:40:25.466 E/HandwritingSuperpacksUtil( 1695): HandwritingSuperpacksUtil.getPackMappingPackName():40 No pack mapping pack found in []
+01-01 19:40:25.775 E/MediaCodec( 5408): Media Quality Service not found.
+01-01 19:40:25.921 E/servicemanager(    0): VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: media_quality
+01-01 19:40:25.780 E/screenrecord( 5408): Failed to query component interface for required system resources: 6
+01-01 19:40:25.909 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=317: unexpected standardMetadataType=21
+01-01 19:40:26.175 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=323: unexpected standardMetadataType=21
+01-01 19:40:26.252 E/.adservices.api( 5435): Not starting debugger since process cannot load the jdwp agent.
+01-01 19:40:26.646 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=317: unexpected standardMetadataType=21
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): Cannot write token, exception in Context lookup [CONTEXT service_id=130 ]
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): java.io.FileNotFoundException: /data/user/0/com.google.android.gsf/files/security_token: open failed: EACCES (Permission denied)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:259)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at android.app.ContextImpl.openFileOutput(ContextImpl.java:794)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at atym.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1738)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at atzw.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):834)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at com.google.android.gms.checkin.CheckinIntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):30)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at aumo.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at vzd.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):64)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at vzc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):132)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): Caused by: android.system.ErrnoException: open failed: EACCES (Permission denied)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at libcore.io.Linux.open(Native Method)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8953)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+01-01 19:40:26.704 E/GoogleSettingsUtils( 1573): 	... 13 more
+01-01 19:40:26.824 E/ashmem  ( 5435): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 19:40:27.009 E/fcpw$a  ( 2060): Duplicate trace
+01-01 19:40:27.009 E/fcpw$a  ( 2060): fcll: Starting new trace ProcessWebDataPrefillerWorker#startWork when already associated with a trace. For more help, see http://go/tiktok-tracing#fixing-duplicate-trace-issues
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at fcqb.g(PG:51)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at fcqb.a(PG:7)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at fcpj.e(PG:13)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at enip.b(PG:5)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at fbhc.a(PG:13)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at fcqs.a(PG:13)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at fcqs.a(PG:13)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at fmry.a(PG:3)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at fmrb.run(PG:19)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at fmsa.run(PG:5)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at fmpq.execute(PG:1)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at fmsc.u(PG:6)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at fckl.a(PG:77)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at fbhw.e(PG:50)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at fbhd.b(PG:17)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at com.google.apps.tiktok.contrib.work.TikTokListenableWorker.d(PG:72)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at kwf.b(PG:96)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at gcdz.s(PG:12)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at gcnf.run(PG:110)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at android.os.Looper.loop(Looper.java:338)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 	Suppressed: fcrl: 
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 		at tk_trace.NoAccountWorkerFactory startWork()(Unknown Source:0)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 		at tk_trace.com.google.android.libraries.search.integrations.web.migration.ProcessWebDataPrefillerWorker startWork()(Unknown Source:0)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 		at tk_trace.com.google.android.libraries.search.integrations.web.migration.ProcessWebDataPrefillerWorker startWork()(Unknown Source:0)
+01-01 19:40:27.009 E/fcpw$a  ( 2060): 		at tk_trace.WorkManager:TikTokListenableWorker startWork(Unknown Source:0)
+01-01 19:40:27.040 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=323: unexpected standardMetadataType=21
+01-01 19:40:27.117 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=317: unexpected standardMetadataType=21
+01-01 19:40:27.390 E/chbox:googleapp( 5483): Not starting debugger since process cannot load the jdwp agent.
+01-01 19:40:27.417 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=323: unexpected standardMetadataType=21
+01-01 19:40:27.534 E/PickerDbFacade( 1852): Could not get first date taken millis for media id: 19
+01-01 19:40:27.573 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=317: unexpected standardMetadataType=21
+01-01 19:40:27.690 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=326: unexpected standardMetadataType=21
+01-01 19:40:27.781 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=328: unexpected standardMetadataType=21
+01-01 19:40:27.884 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=329: unexpected standardMetadataType=21
+01-01 19:40:27.993 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=330: unexpected standardMetadataType=21
+01-01 19:40:28.068 E/dvjc$a  ( 2060): (REDACTED) %s downloadFileGroup %s %s can't finish!
+01-01 19:40:28.114 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=331: unexpected standardMetadataType=21
+01-01 19:40:28.179 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=332: unexpected standardMetadataType=21
+01-01 19:40:28.199 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=333: unexpected standardMetadataType=21
+01-01 19:40:28.257 E/MetadataRetrieverClient(  619): offset (0) bigger than file size (0)
+01-01 19:40:28.262 E/MetadataRetrieverClient(  619): offset (0) bigger than file size (0)
+01-01 19:40:28.266 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=335: unexpected standardMetadataType=21
+01-01 19:40:28.300 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=336: unexpected standardMetadataType=21
+01-01 19:40:28.321 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=323: unexpected standardMetadataType=21
+01-01 19:40:28.512 E/SpeechMicro( 2060): Hotword model is single-channel neuralnet.
+01-01 19:40:28.632 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=317: unexpected standardMetadataType=21
+01-01 19:40:28.848 E/SpeechMicro( 2060): Hotword model is single-channel neuralnet.
+01-01 19:40:28.863 E/akww    ( 2060): Soda silent enrollment failed.
+01-01 19:40:28.863 E/akww    ( 2060): java.lang.IllegalStateException: No account found.
+01-01 19:40:28.863 E/akww    ( 2060): 	at sjh.apply(PG:31)
+01-01 19:40:28.863 E/akww    ( 2060): 	at fcqt.apply(PG:13)
+01-01 19:40:28.863 E/akww    ( 2060): 	at fmnz.e(PG:3)
+01-01 19:40:28.863 E/akww    ( 2060): 	at fmob.run(PG:38)
+01-01 19:40:28.863 E/akww    ( 2060): 	at djui.run(PG:5)
+01-01 19:40:28.863 E/akww    ( 2060): 	at fler.run(PG:44)
+01-01 19:40:28.863 E/akww    ( 2060): 	at djtz.run(PG:42)
+01-01 19:40:28.863 E/akww    ( 2060): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:40:28.863 E/akww    ( 2060): 	at djvl.run(PG:62)
+01-01 19:40:28.867 E/dvjc$a  ( 2060): (REDACTED) %s downloadFileGroup %s %s can't finish!
+01-01 19:40:29.137 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=326: unexpected standardMetadataType=21
+01-01 19:40:29.268 E/dvjc$a  ( 2060): (REDACTED) %s downloadFileGroup %s %s can't finish!
+01-01 19:40:29.430 E/SingleDataFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:29.430 E/PhFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:29.430 E/PhFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:29.430 E/PhFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:29.430 E/PhFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:29.430 E/PhFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:29.438 E/PhFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:29.438 E/PhFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:29.438 E/PhFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:29.439 E/SingleDataFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:29.634 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=328: unexpected standardMetadataType=21
+01-01 19:40:29.716 E/ocessService0:0( 5577): Not starting debugger since process cannot load the jdwp agent.
+01-01 19:40:29.852 E/ashmem  ( 5483): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 19:40:29.923 E/adservices( 5435): Measurement API is disabled
+01-01 19:40:29.923 E/adservices( 5435): Measurement API is disabled
+01-01 19:40:29.949 E/adservices( 5483): Failed to bind to measurement service: com.android.adservices.shared.common.exception.ServiceUnavailableException: Service is not available.
+01-01 19:40:30.166 E/MESA    ( 5483): Failed to open rendernode: No such file or directory
+01-01 19:40:30.331 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=329: unexpected standardMetadataType=21
+01-01 19:40:30.607 E/mapper.ranchu( 5408): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=330: unexpected standardMetadataType=21
+01-01 19:40:31.493 E/SingleDataFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:31.804 E/PhFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:31.804 E/PhFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:31.807 E/PhFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:31.807 E/PhFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:31.807 E/PhFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:31.807 E/PhFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:31.807 E/PhFileGroupPop( 2060): Failed to add file group 
+01-01 19:40:31.807 E/PhFileGroupPop( 2060): Failed to add file group 

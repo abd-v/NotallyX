@@ -1,0 +1,12 @@
+--------- beginning of main
+01-01 19:41:02.066 I/JournalPerf( 6147): create 596
+01-01 19:41:02.727 I/JournalPerf( 6147): web 1257
+01-01 19:41:04.179 I/JournalPerf( 6147): keyboard-asked 2710
+01-01 19:41:05.460 I/JournalPerf( 6147): load-asked 3991
+01-01 19:41:05.473 I/JournalPerf( 6147): load-done 4004
+01-01 19:41:06.699 I/JournalQuick( 6147): keyboard covers 312.0, 285 ms
+01-01 19:41:06.705 I/JournalPerf( 6147): keyboard-up 5236
+01-01 19:41:07.067 I/JournalPerf( 6147): ready 5598
+01-01 19:41:07.067 I/JournalPerf( 6147): shown 5598
+01-01 19:41:07.072 I/JournalPerf( 6147): page 5603
+01-01 19:41:12.271 I/JournalQuick( 6147): pic 1798832468399 kept 1210 ms

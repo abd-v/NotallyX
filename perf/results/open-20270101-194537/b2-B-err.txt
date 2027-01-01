@@ -1,0 +1,150 @@
+01-01 19:40:10.450 E/PhenotypeFlagCommitter( 1433): 	at azpj.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):50)
+01-01 19:40:10.450 E/PhenotypeFlagCommitter( 1433): 	at azpj.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):70)
+01-01 19:40:10.450 E/PhenotypeFlagCommitter( 1433): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:40:10.450 E/PhenotypeFlagCommitter( 1433): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:40:10.450 E/PhenotypeFlagCommitter( 1433): 	at azva.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-01 19:40:10.450 E/PhenotypeFlagCommitter( 1433): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): Failed to get synced settings field. [CONTEXT service_id=177 ]
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): java.util.concurrent.TimeoutException: Waited 8000 milliseconds (plus 6 milliseconds, 373961 nanoseconds delay) for ggbk@8bcd47a[status=PENDING, info=[inputFuture=[ggbk@17fd42b[status=PENDING, setFuture=[ggbl@a54a088[status=PENDING, info=[inputFuture=[ggbk@21fa21[status=PENDING, setFuture=[ggbl@f33be46[status=PENDING, info=[inputFuture=[ggdv@d258807[status=PENDING, info=[delegate=[ggfl@4d73d34[status=PENDING, setFuture=[ggbk@e83175d[status=PENDING, setFuture=[ggdv@ddd78d2[status=PENDING, info=[delegate=[ggfl@6889da3[status=PENDING, setFuture=[ggcx@744f8a0[status=PENDING, info=[futures=[ggbk@7decc59[status=PENDING, setFuture=[ggbk@1f6501e[status=PENDING, info=[inputFuture=[ggbk@77d70ff[status=PENDING, info=[inputFuture=[ggbk@d10fecc[status=PENDING, setFuture=[ggfi@ba6d515[status=PENDING, info=[inputFuture=[ggfd@e33502a[status=PENDING]], remaining delay=[2016 ms]]]]]], function=[propagating=[fmdo@8c21e1b]]]]], function=[propagating=[fmdm@3b53bb8]]]]]]]]]]]]]]]]]]]]]], function=[Functions.constant(null)]]]]]], function=[answ@4acad91]]]]]], function=[anth@98e44f6]]]
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at ggbi.v(:com.google.android.gms@252635038@25.26.35 (260800-783060121):371)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at anto.f(:com.google.android.gms@252635038@25.26.35 (260800-783060121):28)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at anqt.av(:com.google.android.gms@252635038@25.26.35 (260800-783060121):3)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at anqt.E(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at anoc.E(:com.google.android.gms@252635038@25.26.35 (260800-783060121):3)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at ancw.m(:com.google.android.gms@252635038@25.26.35 (260800-783060121):175)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at ancw.onFillRequest(:com.google.android.gms@252635038@25.26.35 (260800-783060121):36)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at android.service.autofill.AutofillService$1$$ExternalSyntheticLambda3.accept(D8$$SyntheticClass:0)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at com.android.internal.util.function.pooled.PooledLambdaImpl.doInvoke(PooledLambdaImpl.java:310)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at com.android.internal.util.function.pooled.PooledLambdaImpl.invoke(PooledLambdaImpl.java:204)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at com.android.internal.util.function.pooled.OmniFunction.run(OmniFunction.java:87)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at android.os.Looper.loop(Looper.java:338)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-01 19:40:10.467 E/SettingsProtoDataStore( 1433): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-01 19:40:10.585 E/MediaCodec( 4876): Media Quality Service not found.
+01-01 19:40:10.735 E/servicemanager(    0): VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: media_quality
+01-01 19:40:10.606 E/screenrecord( 4876): Failed to query component interface for required system resources: 6
+01-01 19:40:10.731 E/system_server(  670): No package ID 7f found for resource ID 0x7f080489.
+01-01 19:40:10.731 E/system_server(  670): No package ID 7f found for resource ID 0x7f15129d.
+01-01 19:40:10.731 E/system_server(  670): No package ID 7f found for resource ID 0x7f15129d.
+01-01 19:40:10.731 E/system_server(  670): No package ID 7f found for resource ID 0x7f15129c.
+01-01 19:40:10.750 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:40:10.773 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=238: unexpected standardMetadataType=21
+01-01 19:40:10.888 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=239: unexpected standardMetadataType=21
+01-01 19:40:11.002 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=240: unexpected standardMetadataType=21
+01-01 19:40:11.049 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 19:40:11.305 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=238: unexpected standardMetadataType=21
+01-01 19:40:11.389 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=239: unexpected standardMetadataType=21
+01-01 19:40:11.478 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=241: unexpected standardMetadataType=21
+01-01 19:40:11.647 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=242: unexpected standardMetadataType=21
+01-01 19:40:11.697 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=240: unexpected standardMetadataType=21
+01-01 19:40:11.714 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=243: unexpected standardMetadataType=21
+01-01 19:40:11.838 E/EsimPhSyncer( 1573): Timeout while syncing the esim transfer p/h flags [CONTEXT service_id=333 ]
+01-01 19:40:11.838 E/EsimPhSyncer( 1573): java.util.concurrent.TimeoutException: Timed out waiting for Task
+01-01 19:40:11.838 E/EsimPhSyncer( 1573): 	at eque.o(:com.google.android.gms@252635038@25.26.35 (260800-783060121):53)
+01-01 19:40:11.838 E/EsimPhSyncer( 1573): 	at bhtl.b(:com.google.android.gms@252635038@25.26.35 (260800-783060121):69)
+01-01 19:40:11.838 E/EsimPhSyncer( 1573): 	at bhtk.onAvailable(:com.google.android.gms@252635038@25.26.35 (260800-783060121):16)
+01-01 19:40:11.838 E/EsimPhSyncer( 1573): 	at android.net.ConnectivityManager$NetworkCallback.onAvailable(ConnectivityManager.java:4212)
+01-01 19:40:11.838 E/EsimPhSyncer( 1573): 	at android.net.ConnectivityManager$NetworkCallback.onAvailable(ConnectivityManager.java:4182)
+01-01 19:40:11.838 E/EsimPhSyncer( 1573): 	at android.net.ConnectivityManager$CallbackHandler.handleMessage(ConnectivityManager.java:4672)
+01-01 19:40:11.838 E/EsimPhSyncer( 1573): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-01 19:40:11.838 E/EsimPhSyncer( 1573): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 19:40:11.838 E/EsimPhSyncer( 1573): 	at android.os.Looper.loop(Looper.java:338)
+01-01 19:40:11.838 E/EsimPhSyncer( 1573): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+01-01 19:40:12.074 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=238: unexpected standardMetadataType=21
+01-01 19:40:12.233 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=239: unexpected standardMetadataType=21
+01-01 19:40:12.464 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=241: unexpected standardMetadataType=21
+01-01 19:40:12.515 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=242: unexpected standardMetadataType=21
+01-01 19:40:12.746 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=240: unexpected standardMetadataType=21
+01-01 19:40:12.755 E/PickerDbFacade( 1852): Could not get first date taken millis for media id: 16
+01-01 19:40:12.853 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=243: unexpected standardMetadataType=21
+01-01 19:40:12.871 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=244: unexpected standardMetadataType=21
+01-01 19:40:13.073 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=238: unexpected standardMetadataType=21
+01-01 19:40:13.189 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=245: unexpected standardMetadataType=21
+01-01 19:40:13.291 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=246: unexpected standardMetadataType=21
+01-01 19:40:13.375 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=247: unexpected standardMetadataType=21
+01-01 19:40:13.426 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=248: unexpected standardMetadataType=21
+01-01 19:40:13.520 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=249: unexpected standardMetadataType=21
+01-01 19:40:13.549 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=239: unexpected standardMetadataType=21
+01-01 19:40:13.645 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=250: unexpected standardMetadataType=21
+01-01 19:40:13.697 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=251: unexpected standardMetadataType=21
+01-01 19:40:13.799 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=252: unexpected standardMetadataType=21
+01-01 19:40:13.849 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=253: unexpected standardMetadataType=21
+01-01 19:40:14.114 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=241: unexpected standardMetadataType=21
+01-01 19:40:14.258 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=242: unexpected standardMetadataType=21
+01-01 19:40:14.285 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=240: unexpected standardMetadataType=21
+01-01 19:40:14.649 E/Bugle   ( 4220): MobileConfigurationRetriever: The mobileConfigurationDataId cannot be removed as it is not present in the configurationCache
+01-01 19:40:14.649 E/Bugle   ( 4220): MobileConfigurationRetriever: The mobileConfigurationDataId cannot be removed as it is not present in the configurationCache
+01-01 19:40:14.649 E/Bugle   ( 4220): MobileConfigurationRetriever: The mobileConfigurationDataId cannot be removed as it is not present in the configurationCache
+01-01 19:40:14.658 E/GoogleApiManager( 4220): Failed to get service from broker. 
+01-01 19:40:14.658 E/GoogleApiManager( 4220): java.lang.SecurityException: Unknown calling package name 'com.google.android.gms'.
+01-01 19:40:14.658 E/GoogleApiManager( 4220): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3340)
+01-01 19:40:14.658 E/GoogleApiManager( 4220): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-01 19:40:14.658 E/GoogleApiManager( 4220): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-01 19:40:14.658 E/GoogleApiManager( 4220): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-01 19:40:14.658 E/GoogleApiManager( 4220): 	at aywi.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):36)
+01-01 19:40:14.658 E/GoogleApiManager( 4220): 	at ayup.z(:com.google.android.gms@252635038@25.26.35 (260800-783060121):143)
+01-01 19:40:14.658 E/GoogleApiManager( 4220): 	at aybo.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):42)
+01-01 19:40:14.658 E/GoogleApiManager( 4220): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-01 19:40:14.658 E/GoogleApiManager( 4220): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-01 19:40:14.658 E/GoogleApiManager( 4220): 	at cirt.mw(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+01-01 19:40:14.658 E/GoogleApiManager( 4220): 	at cirt.dispatchMessage(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+01-01 19:40:14.658 E/GoogleApiManager( 4220): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 19:40:14.658 E/GoogleApiManager( 4220): 	at android.os.Looper.loop(Looper.java:338)
+01-01 19:40:14.658 E/GoogleApiManager( 4220): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+01-01 19:40:14.782 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=243: unexpected standardMetadataType=21
+01-01 19:40:15.257 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=244: unexpected standardMetadataType=21
+01-01 19:40:15.590 E/CastAuth( 1573): [CastAuthModuleInitIntent] Feature is not available, reason = CastAuth feature is disabled on this 1p device.. [CONTEXT service_id=360 ]
+01-01 19:40:15.665 E/IPCThreadState( 1573): Binder transaction failure. id: 241419, BR_*: 29201, error: -28 (No space left on device)
+01-01 19:40:15.665 E/JavaBinder( 1573): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 1056768)
+01-01 19:40:15.779 E/mapper.ranchu( 4876): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=238: unexpected standardMetadataType=21
+01-01 19:40:15.937 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:15.961 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:40:15.967 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:15.986 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:16.002 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:16.042 E/system_server(  670): No package ID 7f found for resource ID 0x7f080609.
+01-01 19:40:16.042 E/system_server(  670): No package ID 7f found for resource ID 0x7f140b96.
+01-01 19:40:16.042 E/system_server(  670): No package ID 7f found for resource ID 0x7f080607.
+01-01 19:40:16.042 E/system_server(  670): No package ID 7f found for resource ID 0x7f140b52.
+01-01 19:40:16.042 E/system_server(  670): No package ID 7f found for resource ID 0x7f08060b.
+01-01 19:40:16.042 E/system_server(  670): No package ID 7f found for resource ID 0x7f140cca.
+01-01 19:40:16.051 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:16.109 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:16.267 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:16.275 E/SmsApplication( 1286): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:40:16.289 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 19:40:16.289 E/system_server(  670): No package ID 7f found for resource ID 0x7f080742.
+01-01 19:40:16.289 E/system_server(  670): No package ID 7f found for resource ID 0x7f140c2c.
+01-01 19:40:16.296 E/system_server(  670): No package ID 7f found for resource ID 0x7f0807d0.
+01-01 19:40:16.296 E/system_server(  670): No package ID 7f found for resource ID 0x7f141f25.
+01-01 19:40:16.315 E/Binder  (  670): Outgoing transactions from this process must be FLAG_ONEWAY
+01-01 19:40:16.315 E/Binder  (  670): java.lang.Throwable
+01-01 19:40:16.315 E/Binder  (  670): 	at android.os.BinderProxy.transact(BinderProxy.java:549)
+01-01 19:40:16.315 E/Binder  (  670): 	at android.content.ContentProviderProxy.openTypedAssetFile(ContentProviderNative.java:812)
+01-01 19:40:16.315 E/Binder  (  670): 	at android.content.ContentResolver.openTypedAssetFileDescriptor(ContentResolver.java:2045)
+01-01 19:40:16.315 E/Binder  (  670): 	at android.content.ContentResolver.openAssetFileDescriptor(ContentResolver.java:1860)
+01-01 19:40:16.315 E/Binder  (  670): 	at android.content.ContentResolver.openInputStream(ContentResolver.java:1530)
+01-01 19:40:16.315 E/Binder  (  670): 	at com.android.providers.settings.SettingsProvider.openRingtone(SettingsProvider.java:880)
+01-01 19:40:16.315 E/Binder  (  670): 	at com.android.providers.settings.SettingsProvider.lambda$mutateSystemSetting$1(SettingsProvider.java:2083)
+01-01 19:40:16.315 E/Binder  (  670): 	at com.android.providers.settings.SettingsProvider.$r8$lambda$GoSUyNcBSpTkjjY_Ryr8POnmkTA(SettingsProvider.java:0)
+01-01 19:40:16.315 E/Binder  (  670): 	at com.android.providers.settings.SettingsProvider$$ExternalSyntheticLambda0.runOrThrow(R8$$SyntheticClass:0)
+01-01 19:40:16.315 E/Binder  (  670): 	at android.os.Binder.withCleanCallingIdentity(Binder.java:475)
+01-01 19:40:16.315 E/Binder  (  670): 	at com.android.providers.settings.SettingsProvider.mutateSystemSetting(SettingsProvider.java:2082)
+01-01 19:40:16.315 E/Binder  (  670): 	at com.android.providers.settings.SettingsProvider.insertSystemSetting(SettingsProvider.java:1955)
+01-01 19:40:16.315 E/Binder  (  670): 	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:488)
+01-01 19:40:16.315 E/Binder  (  670): 	at android.content.ContentProvider.call(ContentProvider.java:2709)
+01-01 19:40:16.315 E/Binder  (  670): 	at android.content.ContentProvider$Transport.call(ContentProvider.java:638)
+01-01 19:40:16.315 E/Binder  (  670): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:307)
+01-01 19:40:16.315 E/Binder  (  670): 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+01-01 19:40:16.315 E/Binder  (  670): 	at android.os.Binder.execTransact(Binder.java:1365)
+01-01 19:40:16.318 E/MDDSuperpacks( 1695): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 19:40:16.347 E/MDDSuperpacks( 1695): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 19:40:16.348 E/MDDSuperpacks( 1695): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 19:40:16.349 E/MDDSuperpacks( 1695): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 19:40:16.360 E/MDDSuperpacks( 1695): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 19:40:16.416 E/HandwritingSuperpacksUtil( 1695): HandwritingSuperpacksUtil.getPackMappingPackName():40 No pack mapping pack found in []
