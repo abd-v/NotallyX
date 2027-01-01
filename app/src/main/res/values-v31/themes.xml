@@ -10,6 +10,10 @@
         <item name="android:navigationBarColor">@color/bg</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowSplashScreenBackground">@color/bg</item>
+        <!-- 1.24.0: the icon alone, as before. Android puts the icon's dark layer behind it as a dark disc when that layer is
+             unlike the splash's colour, and on the paper it is; given the picture alone, it draws it as it did (and as the
+             app's own splash under it does: 288 dp across) -->
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
         <item name="android:windowLightNavigationBar">true</item>
     </style>
     <!-- The quick reader (ClipRead): an invisible window for a moment, with no animation -->
