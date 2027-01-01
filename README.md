@@ -569,6 +569,22 @@ live line from the cursor's drawn line), `Quick.kt` (`plan`, `picReady`, `NO_DRA
 `test/sections/heights.mjs`, a long-paragraph case in `test/quick/pic.mjs`; the controls, media, sections and speed tests
 follow the new look and bar.
 
+## The grey page back, clearer colours (1.23.1, PC unchanged)
+
+The user's words (2027-01-01): "Revert the colours back background and everything, make them more appealing if possible". The black of
+1.22.0 is undone; everything that isn't colour (swipes, cursor, opening, timelines, the colour icon) stays.
+
+- **Back as in 1.21.0:** the page and the opening screen `#1e1e1e`, the two side panels `#232323`, sheets and menus `#2b2b2b`, boxes and
+  the search `#2a2a2a`, lines `#363636`, the see-through bar and the soft shadows, the clipboard's cards, the player.
+- **Not as in 1.21.0:** the sections' colours (cleaner and further apart from each other: a third of the colour's strength at nearly one
+  brightness, where 15% of it over grey had made them greyish; `jsec.js`, in OKLab, WebView 120 and later, older ones keep the mix);
+  code stands on a light veil in a line and on a dark veil as a block, so in a section it takes the section's colour (was a grey patch);
+  the small grey words `#7c7c7c` (was `#666`, 2.9:1 on the page, now 4:1); no grey strip behind a group of pictures (since 1.22.0).
+  The timeline's card (new in 1.23.0) is a step lighter than the page.
+- **Where:** `tools/grey_patch.py` (run once on `index.html` after `black_patch.py`), the phone's styles in `jctl.js` (`--sheet`,
+  `--panel`, `--glass`), `jsec.js`, `jtl.js`; `MainActivity.kt` (`BAR`), `Quick.kt`, `AuService.kt`, `res/values/colors.xml`. The page,
+  the splash and the WebView's own background must be one colour, or the opening blinks.
+
 ## The keyboard over a whole page, the cursor where it belongs (1.22.1, PC unchanged)
 
 The user's words (2027-01-01): "There are cursor issues and the opening is still off"; and earlier (2026-12-30): "Simulate it

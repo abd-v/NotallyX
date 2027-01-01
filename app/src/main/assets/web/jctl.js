@@ -706,9 +706,10 @@ const JCTL = window.JCTL = (() => {
   /* ---------- the look ---------- */
   const CSS = `
 :root{--padh:260px}
-/* 1.22.0 (user, 2026-12-31: "Make everything dark black theme"): the page, the panels, the sheets and the bars are black (index.html's
-   own colours too, tools/black_patch.py); what lies over the page is set off by a thin line, not by grey */
-body.phone{--sheet:#000;--edge:#262626;--glass:color-mix(in srgb,#0c0c0c 58%,transparent)}
+/* 1.23.1 (user, 2027-01-01: "Revert the colours back background and everything, make them more appealing if possible"): the greys of
+   1.21.0 again (black in 1.22.0-1.23.0; index.html's own: tools/grey_patch.py): the page darkest, the panels a step lighter, what lies
+   over it one more */
+body.phone{--sheet:#2b2b2b;--panel:#232323;--glass:color-mix(in srgb,#303030 56%,transparent)}
 /* 1.22.1: the keyboard lies over the page (--kbh: how much of it, jKb): the body ends at the keyboard's top and holds what is fixed
    to the page's edges (contain), so the bar, the sheets and the menus stand on the keyboard; the writing goes on under it */
 body.phone{contain:layout;height:calc(100% - var(--kbh,0px));--vvh:calc((100vh - var(--kbh,0px))/100)}body.phone.jpad{height:100%}
@@ -717,7 +718,7 @@ body.phone:not(.jpad) #col,body.phone:not(.jpad) #notes .pane:not(.trp):not(.cli
 body.phone .jsheet::before{bottom:calc(-1*var(--kbh,0px))}body.phone .jsheet .jshb{box-shadow:0 var(--kbh,0px) 0 0 var(--sheet)}
 body.phone .modal,body.phone #jcmd{box-shadow:0 var(--kbh,0px) 0 0 #0008}body.phone #jtbm,body.phone #jmcapm,body.phone #scrim{box-shadow:0 var(--kbh,0px) 0 0 #0009}body.phone #jview{box-shadow:0 var(--kbh,0px) 0 0 #000}
 /* the bar: floating, see-through, the writing behind it */
-body.phone.k-journal #kb.kb3,body.phone.k-note #kb.kb3{display:flex;flex-direction:row;align-items:stretch;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));height:52px;padding:0;overflow:hidden;gap:0;border:0;border-radius:26px;background:var(--glass);-webkit-backdrop-filter:blur(9px) saturate(1.3);backdrop-filter:blur(9px) saturate(1.3);box-shadow:inset 0 0 0 1px #ffffff1f}
+body.phone.k-journal #kb.kb3,body.phone.k-note #kb.kb3{display:flex;flex-direction:row;align-items:stretch;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));height:52px;padding:0;overflow:hidden;gap:0;border:0;border-radius:26px;background:var(--glass);-webkit-backdrop-filter:blur(9px) saturate(1.3);backdrop-filter:blur(9px) saturate(1.3);box-shadow:inset 0 0 0 1px #ffffff12,0 2px 14px #0005}
 body.phone #kb.kb3 .kbrow{flex:1;min-width:0;display:flex;align-items:center;gap:2px;padding:0 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
 body.phone #kb.kb3 .kbrow::-webkit-scrollbar{display:none}
 body.phone #kb.kb3 button{flex:none;width:50px;min-width:0;height:46px;padding:0;margin:0;border-radius:23px;display:grid;place-items:center;color:var(--ink);background:transparent;-webkit-tap-highlight-color:transparent}
@@ -736,7 +737,7 @@ body.phone #kb.kb3.kbfew .kbrow button svg{width:24px;height:24px}
 /* a sheet: up from the bottom, over a dimmed page */
 .jsheet{position:fixed;inset:0;z-index:71;visibility:hidden;pointer-events:none;transition:visibility 0s .26s}   /* going down it takes no taps */
 .jsheet::before{content:'';position:absolute;inset:0;background:#000;opacity:0;transition:opacity .24s;pointer-events:none}
-.jsheet .jshb{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:none;padding:0 0 calc(12px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--sheet);border-top:1px solid var(--edge);transform:translateY(102%);transition:transform .26s cubic-bezier(.32,.72,0,1);user-select:none;-webkit-user-select:none}
+.jsheet .jshb{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:none;padding:0 0 calc(12px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--sheet);transform:translateY(102%);transition:transform .26s cubic-bezier(.32,.72,0,1);user-select:none;-webkit-user-select:none}
 .jsheet .jshb::-webkit-scrollbar{display:none}
 .jsheet.on{visibility:visible;pointer-events:auto;transition:none}.jsheet.on::before{opacity:.5}.jsheet.on .jshb{transform:none}
 .jsheet.drag .jshb{transition:none}.jsheet.drag::before{transition:none;opacity:calc(.5*var(--sa,1))}
@@ -771,14 +772,11 @@ body.phone #col,body.phone .pane{touch-action:pan-y;overscroll-behavior-y:none}
 body.phone .ed .jmgs{touch-action:pan-x pan-y}
 body.phone.jswipe #nav,body.phone.jswipe #side{will-change:transform}body.phone.jswipe #scrim{will-change:opacity}body.phone #side .smo:nth-child(-n+2){content-visibility:visible}
 #jedge{position:absolute;top:0;left:0;right:0;height:40px;z-index:3;display:none;touch-action:none}body.phone.jtop.k-journal:not(.jpad) #jedge,body.phone.jtop.k-note:not(.jpad) #jedge{display:block}
-body.phone #menu{border-top:1px solid var(--edge)}body.phone #qs .box{box-shadow:0 0 0 1px var(--edge)}body.phone #zm,body.phone #cvmenu{box-shadow:0 0 0 1px var(--edge)}
-body.phone #jgo{background:#000b;box-shadow:0 0 0 1px #ffffff24}
-body.phone #jsp .jspbox,body.phone #jmcapm .jmcb{background:#000;box-shadow:0 0 0 1px var(--edge)}body.phone #jsp .jspn{border-color:var(--edge)}body.phone #jsp .jspn input,body.phone #jmcapm input,body.phone #jmcapm textarea{background:#ffffff0f;border-color:transparent}
-body.phone .ed .jmbad,body.phone #jview .jvn{background:#0d0d0d}body.phone .ed .jmg,body.phone .ed .jmgi{background-color:transparent}   /* no grey behind a group's narrower picture */
-body.phone #qs .qf{display:none}body.phone #toast{border-radius:22px;padding-left:18px;box-shadow:0 0 0 1px var(--edge);width:max-content;max-width:calc(100vw - 32px)}body.phone #toast button{border-radius:14px}
-body.phone #jmrec{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));border:0;border-radius:26px;background:#000c;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);box-shadow:inset 0 0 0 1px #ffffff1f}
+body.phone .ed .jmg,body.phone .ed .jmgi{background-color:transparent}   /* no grey behind a group's narrower picture */
+body.phone #qs .qf{display:none}body.phone #toast{border-radius:22px;padding-left:18px;width:max-content;max-width:calc(100vw - 32px)}body.phone #toast button{border-radius:14px}
+body.phone #jmrec{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));border:0;border-radius:26px;background:#2b2b2bf2;box-shadow:inset 0 0 0 1px #ffffff12,0 2px 14px #0005}
 /* the panels at the sides and Settings, as calm as the page: no boxes in boxes, no lines */
-body.phone #nav,body.phone #side{border:0;background:#000;box-shadow:0 0 0 1px var(--edge),0 var(--kbh,0px) 0 0 #000}
+body.phone #nav,body.phone #side{border:0;background:var(--panel);box-shadow:0 var(--kbh,0px) 0 0 var(--panel)}
 body.phone #nav{border-radius:0 22px 22px 0}body.phone #side{border-radius:22px 0 0 22px;overflow:hidden}
 body.phone #nav .nh{border:0;height:56px;justify-content:space-between;padding:0 10px}body.phone #nav .nh button{width:46px;height:46px;border-radius:14px;color:var(--muted)}body.phone #nav .nh button svg{width:20px;height:20px}
 body.phone #nav .nf{border:0;padding:6px 10px calc(8px + env(safe-area-inset-bottom))}body.phone #nav .nf button{width:46px;height:44px;border-radius:14px;color:var(--muted)}body.phone #nav .nf button svg{width:20px;height:20px}
@@ -788,11 +786,11 @@ body.phone #side .sj .sq+.scols{border:0;padding-top:4px}body.phone #side .scols
 body.phone #side .cal{border:0}body.phone #side .shd{border:0;height:48px}body.phone #side .sf{border:0;padding:6px 10px calc(8px + env(safe-area-inset-bottom))}body.phone #side .sf button{min-width:42px;height:42px;border-radius:14px;display:grid;place-items:center}
 body.phone #side .sh:has(+.sbls:empty){display:none}
 body.phone #side .se{border-radius:12px}
-body.phone #set{align-items:flex-end}body.phone #set .box{width:100vw;max-height:calc(88*var(--vvh,1vh));padding:2px 20px calc(18px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--sheet);box-shadow:0 0 0 1px var(--edge),0 var(--kbh,0px) 0 0 var(--sheet);outline:0;animation:jmenu .24s cubic-bezier(.32,.72,0,1)}
+body.phone #set{align-items:flex-end}body.phone #set .box{width:100vw;max-height:calc(88*var(--vvh,1vh));padding:2px 20px calc(18px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--sheet);box-shadow:0 var(--kbh,0px) 0 0 var(--sheet);outline:0;animation:jmenu .24s cubic-bezier(.32,.72,0,1)}
 body.phone #set .sth{background:var(--sheet);padding:14px 0 6px}body.phone #set .sth button{width:44px;height:44px;margin-right:-10px}
 body.phone #set input.ft,body.phone #set select.ft{border:0;border-radius:12px;background:#ffffff0f;min-height:44px}body.phone #set button.b{min-width:46px;height:42px;border:0;border-radius:12px;background:#ffffff12;font-size:14px}
 body.phone #set .drop{border:0;border-radius:12px;background:#ffffff0a}body.phone #set .row{border:0}
-#jpull{position:fixed;left:50%;top:48px;z-index:29;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#000;color:var(--muted);box-shadow:0 0 0 1px var(--edge);opacity:0;transform:translate(-50%,-44px);pointer-events:none;transition:transform .18s,opacity .18s}
+#jpull{position:fixed;left:50%;top:48px;z-index:29;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg3);color:var(--muted);box-shadow:0 4px 16px #0009;opacity:0;transform:translate(-50%,-44px);pointer-events:none;transition:transform .18s,opacity .18s}
 #jpull.on{transition:none}
 #jpull .jpr{position:absolute;inset:0;width:44px;height:44px;transform:rotate(-90deg)}
 #jpull .jprb{fill:none;stroke:#ffffff14;stroke-width:3}
@@ -800,7 +798,7 @@ body.phone #set .drop{border:0;border-radius:12px;background:#ffffff0a}body.phon
 #jpull.full{color:var(--accent)}#jpull.full .ji{transform:scale(1.12)}#jpull.go{opacity:0;transform:translate(-50%,10px) scale(1.2)}
 #jcmd{position:fixed;inset:0;z-index:92;display:none;background:#0008}
 #jcmd.on{display:block}
-#jcmd .jcbox{position:absolute;left:8px;right:8px;top:8px;max-height:calc(100% - 16px);display:flex;flex-direction:column;border-radius:14px;background:#000;box-shadow:0 0 0 1px var(--edge);overflow:hidden}
+#jcmd .jcbox{position:absolute;left:8px;right:8px;top:8px;max-height:calc(100% - 16px);display:flex;flex-direction:column;border-radius:14px;background:var(--bg3);box-shadow:0 0 0 1px #474747,0 24px 60px #000d;overflow:hidden}
 #jcmd .jcin{flex:none;display:flex;align-items:center;gap:8px;padding:0 4px 0 14px;border-bottom:1px solid var(--line);color:var(--muted)}
 #jcmd input{flex:1;min-width:0;height:54px;border:0;background:transparent;color:var(--ink);font:16px var(--font);outline:0}
 #jcmd .jcx{flex:none;width:48px;height:48px;border:0;border-radius:10px;background:transparent;color:var(--muted);display:grid;place-items:center}
@@ -819,7 +817,7 @@ body.phone.jpad.k-journal #jpad,body.phone.jpad.k-note #jpad{display:grid}
 #jpad button.on{background:var(--accent);color:#141414}#jpad button.on span{color:#141414}
 #jtbm{position:fixed;inset:0;z-index:92;display:none;background:#0009;align-items:flex-end;justify-content:center}
 #jtbm.on{display:flex}
-#jtbm .box{width:100%;max-height:86%;display:flex;flex-direction:column;border-radius:16px 16px 0 0;background:#000;box-shadow:0 0 0 1px var(--edge);padding-bottom:env(safe-area-inset-bottom)}
+#jtbm .box{width:100%;max-height:86%;display:flex;flex-direction:column;border-radius:16px 16px 0 0;background:var(--bg3);box-shadow:0 -10px 40px #000a;padding-bottom:env(safe-area-inset-bottom)}
 #jtbm .hd{display:flex;align-items:center;gap:8px;padding:12px 12px 10px 18px;border-bottom:1px solid var(--line)}#jtbm .hd b{flex:1;font:600 16px var(--font);color:var(--ink)}
 #jtbm .b{height:40px;padding:0 14px;border:0;border-radius:10px;background:#ffffff12;color:var(--ink);font:600 14px var(--font)}#jtbm .b.ok{background:var(--accent);color:#141414}
 #jtbm .ls{overflow-y:auto;padding:4px 6px}

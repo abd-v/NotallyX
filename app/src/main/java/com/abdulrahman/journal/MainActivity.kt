@@ -79,7 +79,7 @@ class MainActivity : Activity() {
     private var kbGoal = 0.0 // what it is, or will be once the slide is over
     private var kbHeld = false // the keyboard went because Journal left the screen: the page is not told unless it stays away
     private var inFront = false
-    // 1.22.1: over the quick opening's picture, the app's icon on black (as Android's splash), until the keyboard starts to come
+    // 1.22.1: over the quick opening's picture, the app's icon on the page's grey (as Android's splash), until the keyboard starts to come
     private var veil: View? = null
     private var veiled = false
     private var veilPic = false // the picture is in
@@ -127,7 +127,7 @@ class MainActivity : Activity() {
         private const val SYNC_TREE = 5
         private const val PICK_MEDIA = 6
         private const val MIC = 7
-        private val BAR = Color.BLACK   // 1.22.0: black, as the page (user, 2026-12-31: "Make everything dark black theme")
+        private val BAR = Color.rgb(0x1E, 0x1E, 0x1E)   // the page's own colour, so nothing frames the writing (1.22.0-1.23.0: black; user, 2027-01-01: "Revert the colours back")
         private const val KB_WAIT = 650L // the longest the splash waits for the keyboard (1.14.0)
         private const val VEIL_MAX = 900L // ... and the icon over the quick opening's picture (1.22.1)
         // 1.18.0: the quick box is let go of in a pause in typing at least this long (a key the keyboard sends in the moment
@@ -330,7 +330,7 @@ class MainActivity : Activity() {
         web = JWeb(this)
         // a picture, GIF or video from the keyboard's picture insert (1.12.0): into the journal where the cursor is
         web.onContent = { uri, type, done -> bringMedia(listOf(uri to type), done) }
-        web.setBackgroundColor(Color.BLACK)
+        web.setBackgroundColor(BAR)
         perf("web")
         root.addView(web, 0, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
     }

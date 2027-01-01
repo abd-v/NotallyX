@@ -366,7 +366,7 @@ const JTL = window.JTL = (() => {
 .ed .jtl{padding:6px 0 0;user-select:none;-webkit-user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ed .jtlb{--bgb:#262626;margin:0 -20px;padding:12px 20px 8px;border-radius:14px;background:color-mix(in srgb,#9a9a9a 5%,#232323);box-shadow:inset 0 0 0 1px #ffffff10}
 body.phone .ed .jtl{padding:4px 0 10px}
-body.phone .ed .jtlb{--bgb:#0d0d0d;margin:0 -14px;padding:13px 14px 9px;border-radius:18px;background:#ffffff0d;box-shadow:none}
+body.phone .ed .jtlb{--bgb:#292929;margin:0 -14px;padding:13px 14px 9px;border-radius:18px;background:#ffffff0d;box-shadow:none}
 .jtlr+.jtlr{margin-top:12px}
 .jtlh{display:flex;align-items:baseline;gap:8px;font:600 12.5px/1.3 var(--font);color:var(--tc)}
 .jtlh span{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -393,6 +393,7 @@ body.phone .ed .jtlb{--bgb:#0d0d0d;margin:0 -14px;padding:13px 14px 9px;border-r
 #jtle button{border:0;background:transparent;color:var(--ink);font:500 15px var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #jtle .jtedel{display:grid;place-items:center;width:40px;height:40px;margin:-8px -10px -8px 0;color:var(--muted);border-radius:12px}
 #jtle .jtepv{padding:13px 14px 9px;margin:0 0 8px;border-radius:16px;background:#ffffff0b;--bgb:#1c1c1c}
+body.phone #jtle .jtepv{--bgb:#343434}
 #jtle .jtepv .jtlh{display:none}
 #jtle .jtepv .jtlt{margin-top:0}
 #jtle .jter{display:flex;align-items:center;gap:8px;min-height:56px}
