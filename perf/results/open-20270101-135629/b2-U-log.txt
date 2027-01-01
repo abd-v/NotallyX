@@ -1,0 +1,11 @@
+--------- beginning of main
+01-01 13:50:14.244 I/JournalPerf( 3013): create 521
+01-01 13:50:16.121 I/JournalPerf( 3013): web 2399
+01-01 13:50:18.410 I/JournalPerf( 3013): keyboard-asked 4687
+01-01 13:50:19.935 I/JournalPerf( 3013): load-asked 6212
+01-01 13:50:19.935 I/JournalPerf( 3013): load-done 6212
+01-01 13:50:21.257 I/JournalQuick( 3013): splash icon ImageView at 344,1102 576x576; own at 200,958 864x864
+01-01 13:50:21.677 I/JournalQuick( 3013): keyboard covers 312.0, 285 ms
+01-01 13:50:21.678 I/JournalPerf( 3013): keyboard-up 7955
+01-01 13:50:23.265 I/JournalPerf( 3013): ready 9543
+01-01 13:50:23.266 I/JournalPerf( 3013): shown 9543

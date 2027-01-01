@@ -1,0 +1,107 @@
+ls: files/quick: No such file or directory
+== b2 U
+--------- beginning of main
+01-01 13:50:21.257 I/JournalQuick( 3013): splash icon ImageView at 344,1102 576x576; own at 200,958 864x864
+01-01 13:50:21.677 I/JournalQuick( 3013): keyboard covers 312.0, 285 ms
+01-01 13:50:28.604 I/JournalQuick( 3013): pic 1798811428214 not now: busy=true ime=true alone=true box=false covered=false
+01-01 13:50:30.290 I/JournalQuick( 3013): pic 1798811424479 kept 1894 ms
+01-01 13:50:32.303 I/JournalQuick( 3013): pic 1798811431621 kept 681 ms
+total 504
+drwx------ 2 u0_a216 u0_a216   4096 2027-01-01 13:50 .
+drwxrwxrwx 4 u0_a216 u0_a216   4096 2027-01-01 13:50 ..
+-rw------- 1 u0_a216 u0_a216 494590 2027-01-01 13:50 pic.png
+== b2 Q
+== b2 B
+== b2 V
+== b2 B2
+== b2 W
+== b2 S
+== b2 A
+--------- beginning of main
+01-01 13:52:28.924 I/JournalQuick( 6094): pic 1798811548520 kept 403 ms
+total 560
+drwx------ 2 u0_a216 u0_a216   4096 2027-01-01 13:52 .
+drwxrwxrwx 4 u0_a216 u0_a216   4096 2027-01-01 13:50 ..
+-rw------- 1 u0_a216 u0_a216  45078 2027-01-01 13:52 bottom.png
+-rw------- 1 u0_a216 u0_a216 499348 2027-01-01 13:52 pic.png
+== b2 T
+--------- beginning of main
+01-01 13:52:43.649 I/JournalQuick( 7012): box: the page's picture
+01-01 13:52:44.137 I/JournalQuick( 7012): picture in: true
+01-01 13:52:44.929 I/JournalQuick( 7012): splash icon ImageView at 344,1102 576x576; own at 0,0 nullxnull
+01-01 13:52:45.688 I/JournalQuick( 7012): keyboard covers 312.0, 285 ms
+01-01 13:52:46.781 I/JournalQuick( 7012): take 1
+01-01 13:52:47.733 I/JournalQuick( 7012): ack 1/1 true at=2452
+01-01 13:52:48.055 I/JournalQuick( 7012): take 2
+01-01 13:52:51.491 I/JournalQuick( 7012): ack 2/2 true at=2452
+01-01 13:52:51.492 I/JournalQuick( 7012): begin acks=2 changed=false quiet=229172
+01-01 13:52:51.492 I/JournalQuick( 7012): ack 2/2 true at=2452
+01-01 13:52:51.493 I/JournalQuick( 7012): pic 1798811569500 not now: busy=false ime=true alone=false box=true covered=false
+01-01 13:52:51.875 I/JournalQuick( 7012): drawn page 383 ms
+01-01 13:52:53.690 I/JournalQuick( 7012): pic 1798811573023 kept 569 ms
+total 552
+drwx------ 2 u0_a216 u0_a216   4096 2027-01-01 13:52 .
+drwxrwxrwx 4 u0_a216 u0_a216   4096 2027-01-01 13:50 ..
+-rw------- 1 u0_a216 u0_a216  40786 2027-01-01 13:52 bottom.png
+-rw------- 1 u0_a216 u0_a216 499306 2027-01-01 13:52 pic.png
+== b2 F
+--------- beginning of main
+01-01 13:53:09.289 I/JournalQuick( 7428): splash icon ImageView at 344,1102 576x576; own at 200,958 864x864
+01-01 13:53:11.662 I/JournalQuick( 7428): keyboard covers 312.0, 285 ms
+01-01 13:53:15.743 I/JournalQuick( 7428): pic 1798811592387 kept 1575 ms
+01-01 13:53:21.021 I/JournalQuick( 7428): pic 1798811600580 kept 440 ms
+total 540
+drwx------ 2 u0_a216 u0_a216   4096 2027-01-01 13:53 .
+drwxrwxrwx 4 u0_a216 u0_a216   4096 2027-01-01 13:50 ..
+-rw------- 1 u0_a216 u0_a216  40786 2027-01-01 13:52 bottom.png
+-rw------- 1 u0_a216 u0_a216 486598 2027-01-01 13:53 pic.png
+== b2 E
+--------- beginning of main
+01-01 13:53:36.100 I/JournalQuick( 7865): box: the page's picture
+01-01 13:53:36.660 I/JournalQuick( 7865): picture in: true
+01-01 13:53:37.238 I/JournalQuick( 7865): splash icon ImageView at 344,1102 576x576; own at 0,0 nullxnull
+01-01 13:53:38.354 I/JournalQuick( 7865): keyboard covers 312.0, 285 ms
+01-01 13:53:39.191 I/JournalQuick( 7865): take 1
+01-01 13:53:40.417 I/JournalQuick( 7865): ack 1/1 true at=2487
+01-01 13:53:40.690 I/JournalQuick( 7865): take 2
+01-01 13:53:40.796 I/JournalQuick( 7865): ack 2/2 true at=2487
+01-01 13:53:40.796 I/JournalQuick( 7865): begin acks=2 changed=false quiet=278476
+01-01 13:53:40.796 I/JournalQuick( 7865): ack 2/2 true at=2487
+01-01 13:53:40.871 I/JournalQuick( 7865): drawn page 74 ms
+01-01 13:53:45.328 I/JournalQuick( 7865): pic 1798811622405 kept 1403 ms
+01-01 13:53:51.252 I/JournalQuick( 7865): keyboard covers 0.0, 285 ms
+01-01 13:53:55.137 I/JournalQuick( 7865): pic 1798811635136 not now: busy=false ime=false alone=true box=false covered=false
+total 540
+drwx------ 2 u0_a216 u0_a216   4096 2027-01-01 13:53 .
+drwxrwxrwx 4 u0_a216 u0_a216   4096 2027-01-01 13:50 ..
+-rw------- 1 u0_a216 u0_a216  40786 2027-01-01 13:53 bottom.png
+-rw------- 1 u0_a216 u0_a216 486332 2027-01-01 13:53 pic.png
+== b2 K
+== b2 R
+--------- beginning of main
+01-01 13:54:29.667 I/JournalQuick( 8678): box: the page's picture
+01-01 13:54:30.041 I/JournalQuick( 8678): picture in: true
+01-01 13:54:31.291 I/JournalQuick( 8678): keyboard covers 312.0, 285 ms
+01-01 13:54:32.483 I/JournalQuick( 8678): take 1
+01-01 13:54:32.649 I/JournalQuick( 8678): take 2
+01-01 13:54:34.093 I/JournalQuick( 8678): ack 1/2 true at=2487
+01-01 13:54:34.093 I/JournalQuick( 8678): ack 2/2 true at=2487
+01-01 13:54:34.093 I/JournalQuick( 8678): begin acks=2 changed=false quiet=331773
+01-01 13:54:34.093 I/JournalQuick( 8678): ack 2/2 true at=2487
+01-01 13:54:36.347 I/JournalQuick( 8678): drawn cap 2254 ms
+01-01 13:54:36.368 I/JournalQuick( 8678): pic 1798811675278 not now: busy=false ime=true alone=false box=false covered=false
+01-01 13:54:39.925 I/JournalQuick( 8678): pic 1798811679439 kept 486 ms
+total 540
+drwx------ 2 u0_a216 u0_a216   4096 2027-01-01 13:54 .
+drwxrwxrwx 4 u0_a216 u0_a216   4096 2027-01-01 13:50 ..
+-rw------- 1 u0_a216 u0_a216  40786 2027-01-01 13:54 bottom.png
+-rw------- 1 u0_a216 u0_a216 486598 2027-01-01 13:54 pic.png
+== b2 N
+--------- beginning of main
+01-01 13:54:53.630 I/JournalQuick( 9092): splash icon ImageView at 344,1102 576x576; own at 200,958 864x864
+01-01 13:54:55.894 I/JournalQuick( 9092): keyboard covers 312.0, 285 ms
+total 540
+drwx------ 2 u0_a216 u0_a216   4096 2027-01-01 13:54 .
+drwxrwxrwx 4 u0_a216 u0_a216   4096 2027-01-01 13:50 ..
+-rw------- 1 u0_a216 u0_a216  40786 2027-01-01 13:54 bottom.png
+-rw------- 1 u0_a216 u0_a216 486598 2027-01-01 13:54 pic.png
