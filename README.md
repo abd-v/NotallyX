@@ -569,6 +569,28 @@ live line from the cursor's drawn line), `Quick.kt` (`plan`, `picReady`, `NO_DRA
 `test/sections/heights.mjs`, a long-paragraph case in `test/quick/pic.mjs`; the controls, media, sections and speed tests
 follow the new look and bar.
 
+## Themes (1.25.0, PC unchanged)
+
+The user's words (2027-01-02): "How to put it in dark mode", then "Add other themes". Settings › Theme, first in Settings, shows four;
+a tap switches at once, and the pick is kept by the page (`localStorage` `journal.theme`) and by the app (`Themes.kt`, preferences `theme`).
+
+- **Paper** (the default): 1.24.0's look. **Sepia**: the paper's design in warm brown tones (`#f4ecd8`, ink `#3b2f20`, a burnt-orange accent
+  `#a8532a`; the sections' colours kept). **Dark**: 1.23.2's page exactly (the grey of 1.21.0 the user asked back for), checked pixel by
+  pixel against it. **Black**: the dark look with its surfaces black (`#000`, sheets `#0d0d0d`, lines `#262626`). Every theme has the
+  same type, Inter.
+- **One set of files:** `tools/themes_patch.py` (run once, on 1.23.2's page and modules, git 374a540, and 1.24.0's `jpaper.css`) writes
+  each colour `paper_patch.py` turned as `var(--ppN,<1.23.2's colour>)`: with no theme class every var falls back to the dark colour,
+  so Dark is 1.23.2 itself; `jthemes.css` (its top part written by the tool) gives the vars their values under `html.paper`,
+  `html.sepia` and `html.black`, and `jpaper.css`'s own colours became `var(--s-<colour>,<colour>)` so Sepia can turn them. Paper and
+  Sepia take `jpaper.css`'s design (class `paper`, Sepia `paper sepia`); Dark has no class, Black `black`. A new colour in the page's
+  styles shows in every theme as written: give it a value per theme in `jthemes.css` when it must differ.
+- **Before the page is drawn:** `index.html`'s first script asks the app (`JournalAndroid.theme()`), else the page's own pick, and sets
+  the class. The app makes its window in the theme's style (`Theme.Journal`, `.Sepia`, `.Dark`, `.Black`, set before the window), its
+  bars, its own splash and the quick opening's box in the theme's colour, the clock and buttons dark on a light theme, light on a dark
+  one; the page's picture for the quick opening is kept with its theme and shown only in it. On Android 13+ Android's splash takes the
+  theme too (`setSplashScreenTheme`, kept by Android from one opening to the next); Android 12 can't, so there its splash stays paper.
+- **Tests:** `test/theme/ui.mjs` in the PC source (the four themes, the app's pick first, the picker, every var given a value).
+
 ## The paper look (1.24.0, PC unchanged)
 
 The user's words (2027-01-01), with a picture of a printed product sheet: "Copy this minimilst clear appealing visual design, take your
