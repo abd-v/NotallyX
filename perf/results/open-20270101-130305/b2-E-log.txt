@@ -1,0 +1,25 @@
+--------- beginning of main
+01-01 13:00:13.796 I/JournalPerf( 7959): create 789
+01-01 13:00:14.098 I/JournalQuick( 7959): box: the page's picture
+01-01 13:00:14.099 I/JournalPerf( 7959): pic 1092
+01-01 13:00:14.621 I/JournalPerf( 7959): quick 1614
+01-01 13:00:14.625 I/JournalQuick( 7959): picture in: true
+01-01 13:00:14.956 I/JournalPerf( 7959): web 1949
+01-01 13:00:15.388 I/JournalQuick( 7959): splash icon ImageView at 344,1102 576x576; own at 0,0 nullxnull
+01-01 13:00:15.602 I/JournalPerf( 7959): shown 2595
+01-01 13:00:16.450 I/JournalPerf( 7959): keyboard-up 3443
+01-01 13:00:16.455 I/JournalQuick( 7959): keyboard covers 312.0, 285 ms
+01-01 13:00:16.752 I/JournalPerf( 7959): load-asked 3745
+01-01 13:00:16.752 I/JournalPerf( 7959): load-done 3745
+01-01 13:00:17.568 I/JournalQuick( 7959): take 1
+01-01 13:00:17.584 I/JournalQuick( 7959): ack 1/1 true at=2487
+01-01 13:00:17.797 I/JournalQuick( 7959): take 2
+01-01 13:00:17.805 I/JournalQuick( 7959): ack 2/2 true at=2487
+01-01 13:00:17.808 I/JournalPerf( 7959): ready 4801
+01-01 13:00:17.808 I/JournalQuick( 7959): begin acks=2 changed=false quiet=279445
+01-01 13:00:17.808 I/JournalQuick( 7959): ack 2/2 true at=2487
+01-01 13:00:19.733 I/JournalQuick( 7959): drawn cap 1924 ms
+01-01 13:00:19.733 I/JournalPerf( 7959): handover 6726
+01-01 13:00:19.833 I/JournalQuick( 7959): pic 1798808419148 not now: busy=false ime=true alone=false box=false covered=false
+01-01 13:00:19.834 I/JournalPerf( 7959): page 6827
+01-01 13:00:23.223 I/JournalQuick( 7959): pic 1798808422856 kept 367 ms
