@@ -38,6 +38,9 @@ jobs:
           python3 perf-branch/perf/make_journal.py journal touch
       - name: Node tools
         run: mkdir -p tools && cd tools && npm init -y > /dev/null && npm install -s ws@8 > /dev/null
+      - name: Which Android
+        id: dev
+        run: echo "api=$(cut -d' ' -f1 perf-branch/perf/device.txt)" >> "$GITHUB_OUTPUT"
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -46,7 +49,7 @@ jobs:
       - name: Touch on the emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ steps.dev.outputs.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
