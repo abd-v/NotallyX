@@ -7,6 +7,7 @@ import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
@@ -395,6 +396,16 @@ class MainActivity : Activity() {
 
     /** 1.25.0: Android 13+ draws the opening's splash in the theme picked (it keeps it from one opening to the next; set again after an update). */
     private fun splashTheme() {
+        // Android 12+: the app's night mode follows the theme, light or dark, which Android keeps too and draws what it shows before
+        // the app in (values-night-v31): the plain window when Journal comes back after Android ended it was the paper's colour
+        if (Build.VERSION.SDK_INT >= 31) try {
+            val night = if (Themes.of(this).light) android.app.UiModeManager.MODE_NIGHT_NO else android.app.UiModeManager.MODE_NIGHT_YES
+            val q = getSharedPreferences("theme", MODE_PRIVATE)
+            if (q.getInt("night", -1) != night) {
+                (getSystemService(Context.UI_MODE_SERVICE) as android.app.UiModeManager).setApplicationNightMode(night)
+                q.edit().putInt("night", night).apply()
+            }
+        } catch (e: Exception) { }
         if (Build.VERSION.SDK_INT < 33) return
         val want = Themes.name(this) + "@" + BuildConfigVersion.NAME
         val p = getSharedPreferences("theme", MODE_PRIVATE)
