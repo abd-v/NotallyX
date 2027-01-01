@@ -676,3 +676,32 @@ How it is kept: `assets/web/jctl.js` (the bar, `moreDrag`, `sheetDrag`, `topPlac
 run once after the PC source's `sections/colours.py`), `tell()` in index.html (a message the phone does not show). The bar's
 arranging has a new setting (`journal.toolbar3`), so the four are the start for everyone. Emulator checks: `perf/ctl21.mjs` on
 the `journal-perf` branch.
+
+## Timelines in a day, and a white colour (1.23.0, PC 1.13.0)
+
+The user's words (2027-01-01): "Add a timeline system for my sleep and wake cycle. Theres a timeline where I put when I woke up,
+where I should sleep and when I slept, and highlight for how long I be been sleeping, its an element for the day section,
+something like a color section integrated that way, it can be deleted and such", "Add other timelines for different things",
+"Add a white colour section that has black font".
+
+- **Timelines**: a block under the day's date, one row for each of the day's timelines, all on one axis. **Sleep**: when you
+  woke (a sun), when you meant to sleep (a dashed mark), when you slept (a moon); the night's sleep, from the day before's
+  "slept" to this day's "woke", is a bar with its length by the name ("Sleep 7h 20m"), and the night after shows once the next
+  day has its waking. A time earlier than the waking is after midnight. **Your own** (Study, Gym, any name, in a colour): times
+  from-to as bars, the day's total by the name; one that is still going is drawn to now.
+- **Adding one**: the row at the top of the Colour sheet (Sleep, your timelines, Study, Gym, +), or Timeline in the tools.
+  It goes into today (made if there is none), under the date, and opens. Sleep tapped just after midnight (before 5:00)
+  goes to the day before: the night you are in.
+- **A tap on a row** opens it in a sheet: Sleep's three times (a tap on a time: the phone's clock to pick it; **Now** for
+  woke and slept; × clears one), or the times from-to with **Start now** / **Stop now** and +; the bin deletes it (Undo brings
+  it back). Every change is one Undo.
+- **White**: the 19th colour, last in the sheet: a white block, its writing, marks and cursor black.
+- In Journal.md a timeline is a line under the date (`◷ Sleep · woke 07:30 · sleep by 23:00 · slept 00:45`,
+  `◷ {b} Study · 09:10-11:30 · 14:00-`), a white section `### {w} Name`; they sync as they are, and an older Journal shows them
+  as a line of text and a grey section.
+
+How it is kept: `assets/web/jtl.js` (the same file in the PC page; before `jsec.js`, which keeps the lines as parts of the day:
+the cursor goes round them, typing never changes them), `jsec.js` (the Colour sheet's row, white's look), `jctl.js` (Timeline in
+the tools), the page's hooks from the PC source's `timeline/patch.py` (run once on this index.html: the script, the white colour,
+the entries' outline and `leftPos` skipping the timelines). Tested in Chrome with made-up days (`test/timeline/ui.mjs` in the PC
+source), not yet on a real phone.
