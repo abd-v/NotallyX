@@ -1,0 +1,150 @@
+01-01 21:12:12.937 E/MediaCodec( 5948): Media Quality Service not found.
+--------- beginning of kernel
+01-01 21:12:13.067 E/servicemanager(    0): VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: media_quality
+01-01 21:12:12.939 E/screenrecord( 5948): Failed to query component interface for required system resources: 6
+01-01 21:12:13.006 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=283: unexpected standardMetadataType=21
+01-01 21:12:14.140 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=283: unexpected standardMetadataType=21
+01-01 21:12:14.183 E/rdv     ( 1961): onError
+01-01 21:12:14.183 E/rdv     ( 1961): afvv: errorCode: 65561, engine: 2
+01-01 21:12:14.183 E/rdv     ( 1961): 	at auki.a(PG:23)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at abhl.hv(PG:13)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at fyqd.e(PG:9)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at ahbi.d(PG:154)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at ahbi.iW(PG:26)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at abhm.c(PG:102)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at abhn.run(PG:1)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at aggv.run(PG:20)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at aght.run(PG:3)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at aght.run(PG:3)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at aggj.run(PG:42)
+01-01 21:12:14.183 E/rdv     ( 1961): Caused by: afvx: errorCode: 65586, engine: 2
+01-01 21:12:14.183 E/rdv     ( 1961): 	at abhl.hv(PG:6)
+01-01 21:12:14.183 E/rdv     ( 1961): 	... 14 more
+01-01 21:12:14.183 E/rdv     ( 1961): Caused by: afvt: errorCode: 401, engine: 2
+01-01 21:12:14.183 E/rdv     ( 1961): 	at rds.b(PG:30)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at abii.hJ(PG:11)
+01-01 21:12:14.183 E/rdv     ( 1961): 	at ahbi.d(PG:129)
+01-01 21:12:14.183 E/rdv     ( 1961): 	... 12 more
+01-01 21:12:14.192 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=284: unexpected standardMetadataType=21
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): Exception in upload method
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): afds: Error code: 262182
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at afje.d(PG:39)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at dndc.d(PG:10)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at dndz.b(PG:39)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at dncb.a(PG:18)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at dnbx.run(PG:11)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmpq.execute(PG:1)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.f(PG:1)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.m(PG:95)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.cancel(PG:52)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.n(PG:17)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmob.fJ(PG:3)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.m(PG:30)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.cancel(PG:52)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.n(PG:17)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmob.fJ(PG:3)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.m(PG:30)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.cancel(PG:52)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.n(PG:17)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmob.fJ(PG:3)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.m(PG:30)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.cancel(PG:52)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.n(PG:17)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmob.fJ(PG:3)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.m(PG:30)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.cancel(PG:52)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.n(PG:17)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnt.fJ(PG:3)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.m(PG:30)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.cancel(PG:52)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmqf.cancel(PG:5)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmnu.r(PG:78)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmry.e(PG:5)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmrb.run(PG:73)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at fmsa.run(PG:5)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at aggv.run(PG:55)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at aghw.c(PG:1)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at agha.run(PG:225)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at aggv.run(PG:20)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:12:14.215 E/cn_CronetUrlRequestContext( 1961): 	at aggj.run(PG:42)
+01-01 21:12:14.217 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=285: unexpected standardMetadataType=21
+01-01 21:12:14.256 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=287: unexpected standardMetadataType=21
+01-01 21:12:14.317 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=290: unexpected standardMetadataType=21
+01-01 21:12:14.517 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=294: unexpected standardMetadataType=21
+01-01 21:12:14.548 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=295: unexpected standardMetadataType=21
+01-01 21:12:14.575 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=296: unexpected standardMetadataType=21
+01-01 21:12:14.780 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=297: unexpected standardMetadataType=21
+01-01 21:12:14.858 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=283: unexpected standardMetadataType=21
+01-01 21:12:14.904 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=284: unexpected standardMetadataType=21
+01-01 21:12:15.017 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=285: unexpected standardMetadataType=21
+01-01 21:12:15.049 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=298: unexpected standardMetadataType=21
+01-01 21:12:15.128 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=287: unexpected standardMetadataType=21
+01-01 21:12:15.189 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=299: unexpected standardMetadataType=21
+01-01 21:12:15.220 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=300: unexpected standardMetadataType=21
+01-01 21:12:15.340 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=301: unexpected standardMetadataType=21
+01-01 21:12:15.368 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=290: unexpected standardMetadataType=21
+01-01 21:12:15.475 E/ImeBackDispatcher( 4752): Ime callback not found. Ignoring unregisterReceivedCallback. callbackId: 153889621
+01-01 21:12:15.492 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=302: unexpected standardMetadataType=21
+01-01 21:12:15.519 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=294: unexpected standardMetadataType=21
+01-01 21:12:15.541 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=303: unexpected standardMetadataType=21
+01-01 21:12:15.666 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=304: unexpected standardMetadataType=21
+01-01 21:12:15.779 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=308: unexpected standardMetadataType=21
+01-01 21:12:15.935 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=309: unexpected standardMetadataType=21
+01-01 21:12:16.067 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=295: unexpected standardMetadataType=21
+01-01 21:12:16.152 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=296: unexpected standardMetadataType=21
+01-01 21:12:16.283 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=297: unexpected standardMetadataType=21
+01-01 21:12:16.301 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=283: unexpected standardMetadataType=21
+01-01 21:12:16.479 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=284: unexpected standardMetadataType=21
+01-01 21:12:16.566 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=285: unexpected standardMetadataType=21
+01-01 21:12:16.746 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=298: unexpected standardMetadataType=21
+01-01 21:12:16.881 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=287: unexpected standardMetadataType=21
+01-01 21:12:16.990 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=299: unexpected standardMetadataType=21
+--------- beginning of system
+01-01 21:12:17.120 E/TaskPersister(  672): File error accessing recents directory (directory doesn't exist?).
+01-01 21:12:17.366 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=300: unexpected standardMetadataType=21
+01-01 21:12:17.868 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=301: unexpected standardMetadataType=21
+01-01 21:12:18.379 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=290: unexpected standardMetadataType=21
+01-01 21:12:18.865 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=302: unexpected standardMetadataType=21
+01-01 21:12:19.372 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=294: unexpected standardMetadataType=21
+01-01 21:12:19.901 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=303: unexpected standardMetadataType=21
+01-01 21:12:19.920 E/DialerRestVvmCarrierService( 2038): com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVvmCarrierService.getMsisdn:420 Retrieved phone number in an unexpected format: +15551234567 [CONTEXT disable_client_error_logging=true ]
+01-01 21:12:19.920 E/DialerRestVvmCarrierService( 2038): zxo: MEDIUM
+01-01 21:12:19.920 E/DialerRestVvmCarrierService( 2038): 	at a.cN(PG:15)
+01-01 21:12:19.920 E/DialerRestVvmCarrierService( 2038): 	at pxq.apply(PG:489)
+01-01 21:12:19.920 E/DialerRestVvmCarrierService( 2038): 	at zcp.apply(PG:13)
+01-01 21:12:19.920 E/DialerRestVvmCarrierService( 2038): 	at aaka.d(PG:3)
+01-01 21:12:19.920 E/DialerRestVvmCarrierService( 2038): 	at aakb.run(PG:38)
+01-01 21:12:19.920 E/DialerRestVvmCarrierService( 2038): 	at umz.run(PG:7)
+01-01 21:12:19.920 E/DialerRestVvmCarrierService( 2038): 	at aadu.run(PG:44)
+01-01 21:12:19.920 E/DialerRestVvmCarrierService( 2038): 	at tdt.run(PG:78)
+01-01 21:12:19.920 E/DialerRestVvmCarrierService( 2038): 	at cp.run(PG:143)
+01-01 21:12:19.920 E/DialerRestVvmCarrierService( 2038): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:12:19.920 E/DialerRestVvmCarrierService( 2038): 	at uoe.run(PG:61)
+01-01 21:12:20.357 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=304: unexpected standardMetadataType=21
+01-01 21:12:20.869 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=308: unexpected standardMetadataType=21
+01-01 21:12:21.089 E/DialerRestVvmCarrierService( 2038): com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVvmCarrierService.getMsisdn:420 Retrieved phone number in an unexpected format: +15551234567 [CONTEXT disable_client_error_logging=true ]
+01-01 21:12:21.089 E/DialerRestVvmCarrierService( 2038): zxo: MEDIUM
+01-01 21:12:21.089 E/DialerRestVvmCarrierService( 2038): 	at a.cN(PG:15)
+01-01 21:12:21.089 E/DialerRestVvmCarrierService( 2038): 	at pxq.apply(PG:489)
+01-01 21:12:21.089 E/DialerRestVvmCarrierService( 2038): 	at zcp.apply(PG:13)
+01-01 21:12:21.089 E/DialerRestVvmCarrierService( 2038): 	at aaka.d(PG:3)
+01-01 21:12:21.089 E/DialerRestVvmCarrierService( 2038): 	at aakb.run(PG:38)
+01-01 21:12:21.089 E/DialerRestVvmCarrierService( 2038): 	at umz.run(PG:7)
+01-01 21:12:21.089 E/DialerRestVvmCarrierService( 2038): 	at aadu.run(PG:44)
+01-01 21:12:21.089 E/DialerRestVvmCarrierService( 2038): 	at tdt.run(PG:78)
+01-01 21:12:21.089 E/DialerRestVvmCarrierService( 2038): 	at cp.run(PG:143)
+01-01 21:12:21.089 E/DialerRestVvmCarrierService( 2038): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:12:21.089 E/DialerRestVvmCarrierService( 2038): 	at uoe.run(PG:61)
+01-01 21:12:21.353 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=309: unexpected standardMetadataType=21
+01-01 21:12:21.866 E/mapper.ranchu( 5948): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=295: unexpected standardMetadataType=21

@@ -1,0 +1,150 @@
+01-01 21:11:59.568 E/SettingsToPropertiesMapper(  672): 	at android.net.LocalSocket.connect(LocalSocket.java:162)
+01-01 21:11:59.568 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:436)
+01-01 21:11:59.568 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:410)
+01-01 21:11:59.568 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.stageFlagsInNewStorage(SettingsToPropertiesMapper.java:725)
+01-01 21:11:59.568 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.$r8$lambda$xaooDt4T3agG1Hk5_pT9j0XnxEM(SettingsToPropertiesMapper.java:387)
+01-01 21:11:59.568 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper$$ExternalSyntheticLambda1.onPropertiesChanged(R8$$SyntheticClass:0)
+01-01 21:11:59.568 E/SettingsToPropertiesMapper(  672): 	at android.provider.DeviceConfig.lambda$handleChange$1(DeviceConfig.java:1796)
+01-01 21:11:59.568 E/SettingsToPropertiesMapper(  672): 	at android.provider.DeviceConfig$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-01 21:11:59.568 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 21:11:59.568 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-01 21:11:59.568 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+01-01 21:11:59.568 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:11:59.568 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:11:59.568 E/SettingsToPropertiesMapper(  672): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): failed to connect to aconfigd_system socket
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): java.io.IOException: No such file or directory
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): 	at android.net.LocalSocketImpl.connectLocal(Native Method)
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): 	at android.net.LocalSocketImpl.connect(LocalSocketImpl.java:259)
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): 	at android.net.LocalSocket.connect(LocalSocket.java:162)
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:436)
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:410)
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.stageFlagsInNewStorage(SettingsToPropertiesMapper.java:725)
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.$r8$lambda$xaooDt4T3agG1Hk5_pT9j0XnxEM(SettingsToPropertiesMapper.java:387)
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper$$ExternalSyntheticLambda1.onPropertiesChanged(R8$$SyntheticClass:0)
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): 	at android.provider.DeviceConfig.lambda$handleChange$1(DeviceConfig.java:1796)
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): 	at android.provider.DeviceConfig$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:11:59.570 E/SettingsToPropertiesMapper(  672): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): failed to connect to aconfigd_system socket
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): java.io.IOException: No such file or directory
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at android.net.LocalSocketImpl.connectLocal(Native Method)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at android.net.LocalSocketImpl.connect(LocalSocketImpl.java:259)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at android.net.LocalSocket.connect(LocalSocket.java:162)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:436)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:410)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.stageFlagsInNewStorage(SettingsToPropertiesMapper.java:725)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.$r8$lambda$xaooDt4T3agG1Hk5_pT9j0XnxEM(SettingsToPropertiesMapper.java:387)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper$$ExternalSyntheticLambda1.onPropertiesChanged(R8$$SyntheticClass:0)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at android.provider.DeviceConfig.lambda$handleChange$1(DeviceConfig.java:1796)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at android.provider.DeviceConfig$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): failed to connect to aconfigd_system socket
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): java.io.IOException: No such file or directory
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at android.net.LocalSocketImpl.connectLocal(Native Method)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at android.net.LocalSocketImpl.connect(LocalSocketImpl.java:259)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at android.net.LocalSocket.connect(LocalSocket.java:162)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:436)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:410)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.stageFlagsInNewStorage(SettingsToPropertiesMapper.java:725)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.$r8$lambda$xaooDt4T3agG1Hk5_pT9j0XnxEM(SettingsToPropertiesMapper.java:387)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper$$ExternalSyntheticLambda1.onPropertiesChanged(R8$$SyntheticClass:0)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at android.provider.DeviceConfig.lambda$handleChange$1(DeviceConfig.java:1796)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at android.provider.DeviceConfig$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:11:59.573 E/SettingsToPropertiesMapper(  672): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): failed to connect to aconfigd_system socket
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): java.io.IOException: No such file or directory
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): 	at android.net.LocalSocketImpl.connectLocal(Native Method)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): 	at android.net.LocalSocketImpl.connect(LocalSocketImpl.java:259)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): 	at android.net.LocalSocket.connect(LocalSocket.java:162)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:436)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:410)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.stageFlagsInNewStorage(SettingsToPropertiesMapper.java:725)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper.$r8$lambda$xaooDt4T3agG1Hk5_pT9j0XnxEM(SettingsToPropertiesMapper.java:387)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): 	at com.android.server.am.SettingsToPropertiesMapper$$ExternalSyntheticLambda1.onPropertiesChanged(R8$$SyntheticClass:0)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): 	at android.provider.DeviceConfig.lambda$handleChange$1(DeviceConfig.java:1796)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): 	at android.provider.DeviceConfig$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): invalid flag name: augmented_autofill_mode
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): invalid flag name: autofill_save_dialog_landscape_body_height_max_percent
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): invalid flag name: autofill_save_dialog_portrait_body_height_max_percent
+01-01 21:11:59.574 E/SettingsToPropertiesMapper(  672): invalid flag name: compat_mode_allowed_packages
+01-01 21:11:59.575 E/SettingsToPropertiesMapper(  672): invalid flag name: include_all_autofill_type_not_none_views_in_assist_structure
+01-01 21:11:59.575 E/SettingsToPropertiesMapper(  672): invalid flag name: include_all_views_in_assist_structure
+01-01 21:11:59.575 E/SettingsToPropertiesMapper(  672): invalid flag name: multiline_filter_enabled
+01-01 21:11:59.575 E/SettingsToPropertiesMapper(  672): invalid flag name: non_autofillable_ime_action_ids
+01-01 21:11:59.575 E/SettingsToPropertiesMapper(  672): invalid flag name: package_and_activity_allowlist_for_triggering_fill_request
+01-01 21:11:59.575 E/SettingsToPropertiesMapper(  672): invalid flag name: package_deny_list_for_unimportant_view
+01-01 21:11:59.576 E/SettingsToPropertiesMapper(  672): invalid flag name: should_enable_autofill_on_all_view_types
+01-01 21:11:59.576 E/SettingsToPropertiesMapper(  672): invalid flag name: smart_suggestion_supported_modes
+01-01 21:11:59.576 E/SettingsToPropertiesMapper(  672): invalid flag name: trigger_fill_request_on_filtered_important_views
+01-01 21:11:59.576 E/SettingsToPropertiesMapper(  672): invalid flag name: trigger_fill_request_on_unimportant_view
+01-01 21:11:59.796 E/PickerDbFacade( 1876): Could not get first date taken millis for media id: 16
+01-01 21:11:59.812 E/MDDSuperpacks( 1747): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 21:11:59.813 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=268: unexpected standardMetadataType=21
+01-01 21:11:59.816 E/MDDSuperpacks( 1747): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 21:11:59.827 E/MDDSuperpacks( 1747): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 21:12:00.090 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=268: unexpected standardMetadataType=21
+01-01 21:12:00.296 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=268: unexpected standardMetadataType=21
+01-01 21:12:00.422 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.423 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.423 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.423 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.423 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.423 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.423 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.423 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.423 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.423 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.423 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.423 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.430 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.430 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.430 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.430 E/feyh    ( 1595): FileGroupManager: Trying to add expired group enpromo-state-config.
+01-01 21:12:00.430 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.430 E/feyh    ( 1595): DataFileGroupValidator Group name missing in added group
+01-01 21:12:00.584 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=268: unexpected standardMetadataType=21
+01-01 21:12:00.642 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=269: unexpected standardMetadataType=21
+01-01 21:12:00.803 E/native  ( 1747): E0000 00:00:1798837920.803589    1747 key-correction-manager.cc:344] User feature cache is not ready for key correction!
+01-01 21:12:00.948 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=268: unexpected standardMetadataType=21
+01-01 21:12:00.974 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=269: unexpected standardMetadataType=21
+01-01 21:12:01.007 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=270: unexpected standardMetadataType=21
+01-01 21:12:01.233 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=268: unexpected standardMetadataType=21
+01-01 21:12:01.340 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=269: unexpected standardMetadataType=21
+01-01 21:12:01.380 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=270: unexpected standardMetadataType=21
+01-01 21:12:01.406 E/ctxmgr  ( 1424): [WorkManager] Ongoing task not found: HandleSystemStateOnReceive [CONTEXT service_id=47 ]
+01-01 21:12:01.413 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=268: unexpected standardMetadataType=21
+01-01 21:12:01.493 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=271: unexpected standardMetadataType=21
+01-01 21:12:01.504 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=269: unexpected standardMetadataType=21
+01-01 21:12:01.527 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=272: unexpected standardMetadataType=21
+01-01 21:12:01.573 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=273: unexpected standardMetadataType=21
+01-01 21:12:01.629 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=274: unexpected standardMetadataType=21
+01-01 21:12:01.789 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=270: unexpected standardMetadataType=21
+01-01 21:12:01.877 E/ctxmgr  ( 1424): [WorkManager] Ongoing task not found: HandleSystemStateOnReceive [CONTEXT service_id=47 ]
+01-01 21:12:02.257 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=268: unexpected standardMetadataType=21
+01-01 21:12:02.755 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=271: unexpected standardMetadataType=21
+01-01 21:12:02.833 E/SP.Service.AiAi( 1840): captions_i18n_v0_en-US is opened by other clients. It will stay open until all clients close it.
+01-01 21:12:03.240 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=269: unexpected standardMetadataType=21
+01-01 21:12:03.745 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=272: unexpected standardMetadataType=21
+01-01 21:12:03.835 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=273: unexpected standardMetadataType=21
+01-01 21:12:04.241 E/mapper.ranchu( 5800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=274: unexpected standardMetadataType=21

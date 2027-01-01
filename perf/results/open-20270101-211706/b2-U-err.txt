@@ -1,0 +1,150 @@
+01-01 21:11:08.480 E/SystemServiceRegistry( 1374): 	at android.content.Context.getSystemService(Context.java:4630)
+01-01 21:11:08.480 E/SystemServiceRegistry( 1374): 	at com.android.settings.network.tether.TetherSettings$2.getNonIndexableKeys(TetherSettings.java:673)
+01-01 21:11:08.480 E/SystemServiceRegistry( 1374): 	at com.android.settings.search.SettingsSearchIndexablesProvider.getNonIndexableKeysFromProvider(SettingsSearchIndexablesProvider.java:285)
+01-01 21:11:08.480 E/SystemServiceRegistry( 1374): 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryNonIndexableKeys(SettingsSearchIndexablesProvider.java:158)
+01-01 21:11:08.480 E/SystemServiceRegistry( 1374): 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:127)
+01-01 21:11:08.480 E/SystemServiceRegistry( 1374): 	at android.content.ContentProvider.query(ContentProvider.java:1625)
+01-01 21:11:08.480 E/SystemServiceRegistry( 1374): 	at android.content.ContentProvider.query(ContentProvider.java:1721)
+01-01 21:11:08.480 E/SystemServiceRegistry( 1374): 	at android.content.ContentProvider$Transport.query(ContentProvider.java:296)
+01-01 21:11:08.480 E/SystemServiceRegistry( 1374): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+01-01 21:11:08.480 E/SystemServiceRegistry( 1374): 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+01-01 21:11:08.480 E/SystemServiceRegistry( 1374): 	at android.os.Binder.execTransact(Binder.java:1365)
+01-01 21:11:08.740 E/SELinux (    0): avc:  denied  { find } for pid=1374 uid=1000 name=vendor.google.wireless_charger.IWirelessCharger/default scontext=u:r:system_app:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): Could not parse manufactured year from serial.
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): java.lang.NumberFormatException: For input string: "E"
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at java.lang.Integer.parseInt(Integer.java:781)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at java.lang.Integer.valueOf(Integer.java:1108)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.google.android.settings.hardwareinfo.HardwareInfoFeatureProviderGoogleImpl.getManufacturedYear(HardwareInfoFeatureProviderGoogleImpl.kt:24)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.deviceinfo.hardwareinfo.ManufacturedYearPreferenceController.<init>(ManufacturedYearPreferenceController.kt:26)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.core.BasePreferenceController.createInstance(BasePreferenceController.java:190)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.core.PreferenceControllerListHelper.getPreferenceControllersFromXml(PreferenceControllerListHelper.java:86)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:195)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.search.BaseSearchIndexProvider.getRawDataToIndex(BaseSearchIndexProvider.java:80)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.search.SettingsSearchIndexablesProvider.getSearchIndexableRawFromProvider(SettingsSearchIndexablesProvider.java:357)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryRawData(SettingsSearchIndexablesProvider.java:142)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:125)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.content.ContentProvider.query(ContentProvider.java:1625)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.content.ContentProvider.query(ContentProvider.java:1721)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.content.ContentProvider$Transport.query(ContentProvider.java:296)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+01-01 21:11:09.326 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.os.Binder.execTransact(Binder.java:1365)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): Could not parse manufactured year from serial.
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): java.lang.NumberFormatException: For input string: "E"
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at java.lang.Integer.parseInt(Integer.java:781)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at java.lang.Integer.valueOf(Integer.java:1108)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.google.android.settings.hardwareinfo.HardwareInfoFeatureProviderGoogleImpl.getManufacturedYear(HardwareInfoFeatureProviderGoogleImpl.kt:24)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.deviceinfo.hardwareinfo.ManufacturedYearPreferenceController.<init>(ManufacturedYearPreferenceController.kt:26)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.core.BasePreferenceController.createInstance(BasePreferenceController.java:190)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.core.PreferenceControllerListHelper.getPreferenceControllersFromXml(PreferenceControllerListHelper.java:86)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:195)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.search.BaseSearchIndexProvider.getDynamicRawDataToIndex(BaseSearchIndexProvider.java:102)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.search.SettingsSearchIndexablesProvider.getDynamicSearchIndexableRawData(SettingsSearchIndexablesProvider.java:379)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryDynamicRawData(SettingsSearchIndexablesProvider.java:181)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:133)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.content.ContentProvider.query(ContentProvider.java:1625)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.content.ContentProvider.query(ContentProvider.java:1721)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.content.ContentProvider$Transport.query(ContentProvider.java:296)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+01-01 21:11:09.618 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.os.Binder.execTransact(Binder.java:1365)
+01-01 21:11:09.679 E/ScreenResolutionController( 1374): No support
+01-01 21:11:09.719 E/mapper.ranchu( 3396): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=93: unexpected standardMetadataType=21
+01-01 21:11:09.841 E/ConvertToEsimPreference( 1374): Fail to check pSIM conversion supported carrier: Attempt to invoke virtual method 'boolean android.telephony.euicc.EuiccManager.isPsimConversionSupported(int)' on a null object reference
+01-01 21:11:09.841 E/ConvertToEsimPreference( 1374): Fail to check pSIM conversion supported carrier: Attempt to invoke virtual method 'boolean android.telephony.euicc.EuiccManager.isPsimConversionSupported(int)' on a null object reference
+01-01 21:11:09.884 E/mapper.ranchu( 3396): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=94: unexpected standardMetadataType=21
+01-01 21:11:10.228 E/mapper.ranchu( 3396): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=95: unexpected standardMetadataType=21
+01-01 21:11:10.433 E/mapper.ranchu( 3396): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=96: unexpected standardMetadataType=21
+01-01 21:11:10.466 E/mapper.ranchu( 3396): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=99: unexpected standardMetadataType=21
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): Could not parse manufactured year from serial.
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): java.lang.NumberFormatException: For input string: "E"
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at java.lang.Integer.parseInt(Integer.java:781)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at java.lang.Integer.valueOf(Integer.java:1108)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.google.android.settings.hardwareinfo.HardwareInfoFeatureProviderGoogleImpl.getManufacturedYear(HardwareInfoFeatureProviderGoogleImpl.kt:24)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.deviceinfo.hardwareinfo.ManufacturedYearPreferenceController.<init>(ManufacturedYearPreferenceController.kt:26)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.core.BasePreferenceController.createInstance(BasePreferenceController.java:190)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.core.PreferenceControllerListHelper.getPreferenceControllersFromXml(PreferenceControllerListHelper.java:86)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:195)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.search.BaseSearchIndexProvider.updateNonIndexableKeysFromControllers(BaseSearchIndexProvider.java:142)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.search.BaseSearchIndexProvider.getNonIndexableKeys(BaseSearchIndexProvider.java:136)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.search.SettingsSearchIndexablesProvider.getNonIndexableKeysFromProvider(SettingsSearchIndexablesProvider.java:285)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryNonIndexableKeys(SettingsSearchIndexablesProvider.java:158)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:127)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.content.ContentProvider.query(ContentProvider.java:1625)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.content.ContentProvider.query(ContentProvider.java:1721)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.content.ContentProvider$Transport.query(ContentProvider.java:296)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+01-01 21:11:10.662 E/HardwareInfoFeatureProviderImpl( 1374): 	at android.os.Binder.execTransact(Binder.java:1365)
+01-01 21:11:10.810 E/mapper.ranchu( 3396): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=87: unexpected standardMetadataType=21
+01-01 21:11:10.880 E/ScreenResolutionController( 1374): No support
+01-01 21:11:11.124 E/mapper.ranchu( 3396): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=89: unexpected standardMetadataType=21
+01-01 21:11:11.311 E/mapper.ranchu( 3396): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=90: unexpected standardMetadataType=21
+01-01 21:11:11.449 E/MDD     ( 1747): LogUtil.e():137 FileGroupManager downloadFileGroup __KLP_delight__en-US com.google.android.inputmethod.latin can't finish!
+01-01 21:11:11.449 E/DownloadManager( 1747): DownloadManager.startDownload():531 error downloading __KLP_delight__en-US
+01-01 21:11:11.449 E/DownloadManager( 1747): mxs: Failed to download file group __KLP_delight__en-US
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at ncc.E(PG:30)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at nas.a(PG:640)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at qdi.a(PG:57)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at qcs.e(PG:3)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at qcu.run(PG:38)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at qfj.run(PG:74)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at jab.run(PG:51)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at izq.run(PG:8)
+01-01 21:11:11.449 E/DownloadManager( 1747): Caused by: mxz: ANDROID_DOWNLOADER_UNKNOWN_IO_ERROR; Message: m1.mt: Exception in CronetUrlRequest: net::ERR_QUIC_PROTOCOL_ERROR, ErrorCode=10, InternalErrorCode=-356, Retryable=false, QuicDetailedErrorCode=0, Source=2; 
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at ori.a(PG:32)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at mzx.b(PG:147)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at nqx.n(PG:60)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at nqt.run(PG:567)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at cmb.run(PG:10)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at svo.run(PG:27)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	... 5 more
+01-01 21:11:11.449 E/DownloadManager( 1747): Caused by: nqw: m1.mt: Exception in CronetUrlRequest: net::ERR_QUIC_PROTOCOL_ERROR, ErrorCode=10, InternalErrorCode=-356, Retryable=false, QuicDetailedErrorCode=0, Source=2
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at nqt.run(PG:1172)
+01-01 21:11:11.449 E/DownloadManager( 1747): 	... 7 more
+01-01 21:11:11.449 E/DownloadManager( 1747): Caused by: m1.mt: Exception in CronetUrlRequest: net::ERR_QUIC_PROTOCOL_ERROR, ErrorCode=10, InternalErrorCode=-356, Retryable=false, QuicDetailedErrorCode=0, Source=2
+01-01 21:11:11.449 E/DownloadManager( 1747): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@252635038@25.26.35 (260800-0):5)
+01-01 21:11:11.449 E/MDD     ( 1747): LogUtil.e():151 DownloadListener: onFailure
+01-01 21:11:11.449 E/MDD     ( 1747): mxs: Failed to download file group __KLP_delight__en-US
+01-01 21:11:11.449 E/MDD     ( 1747): 	at ncc.E(PG:30)
+01-01 21:11:11.449 E/MDD     ( 1747): 	at nas.a(PG:640)
+01-01 21:11:11.449 E/MDD     ( 1747): 	at qdi.a(PG:57)
+01-01 21:11:11.449 E/MDD     ( 1747): 	at qcs.e(PG:3)
+01-01 21:11:11.449 E/MDD     ( 1747): 	at qcu.run(PG:38)
+01-01 21:11:11.449 E/MDD     ( 1747): 	at qfj.run(PG:74)
+01-01 21:11:11.449 E/MDD     ( 1747): 	at jab.run(PG:51)
+01-01 21:11:11.449 E/MDD     ( 1747): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:11:11.449 E/MDD     ( 1747): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:11:11.449 E/MDD     ( 1747): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:11:11.449 E/MDD     ( 1747): 	at izq.run(PG:8)
+01-01 21:11:11.449 E/MDD     ( 1747): Caused by: mxz: ANDROID_DOWNLOADER_UNKNOWN_IO_ERROR; Message: m1.mt: Exception in CronetUrlRequest: net::ERR_QUIC_PROTOCOL_ERROR, ErrorCode=10, InternalErrorCode=-356, Retryable=false, QuicDetailedErrorCode=0, Source=2; 
+01-01 21:11:11.449 E/MDD     ( 1747): 	at ori.a(PG:32)
+01-01 21:11:11.449 E/MDD     ( 1747): 	at mzx.b(PG:147)
+01-01 21:11:11.449 E/MDD     ( 1747): 	at nqx.n(PG:60)
+01-01 21:11:11.449 E/MDD     ( 1747): 	at nqt.run(PG:567)
+01-01 21:11:11.449 E/MDD     ( 1747): 	at cmb.run(PG:10)
+01-01 21:11:11.449 E/MDD     ( 1747): 	at svo.run(PG:27)
+01-01 21:11:11.449 E/MDD     ( 1747): 	... 5 more
+01-01 21:11:11.449 E/MDD     ( 1747): Caused by: nqw: m1.mt: Exception in CronetUrlRequest: net::ERR_QUIC_PROTOCOL_ERROR, ErrorCode=10, InternalErrorCode=-356, Retryable=false, QuicDetailedErrorCode=0, Source=2
+01-01 21:11:11.449 E/MDD     ( 1747): 	at nqt.run(PG:1172)
+01-01 21:11:11.449 E/MDD     ( 1747): 	... 7 more
+01-01 21:11:11.449 E/MDD     ( 1747): Caused by: m1.mt: Exception in CronetUrlRequest: net::ERR_QUIC_PROTOCOL_ERROR, ErrorCode=10, InternalErrorCode=-356, Retryable=false, QuicDetailedErrorCode=0, Source=2
+01-01 21:11:11.449 E/MDD     ( 1747): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@252635038@25.26.35 (260800-0):5)
+01-01 21:11:11.548 E/ashmem  ( 2695): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 21:11:11.612 E/mapper.ranchu( 3396): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=101: unexpected standardMetadataType=21
+01-01 21:11:11.871 E/ashmem  ( 3313): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 21:11:12.203 E/ty.switchaccess( 4198): Not starting debugger since process cannot load the jdwp agent.
+01-01 21:11:12.335 E/libprocessgroup(    0): Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_3891/cgroup.kill: No such file or directory
+01-01 21:11:12.339 E/libprocessgroup(    0): Failed to open /sys/fs/cgroup/system/uid_1000/pid_3891/cgroup.procs: No such file or directory
+01-01 21:11:12.221 E/.apps.safetyhub( 4214): Not starting debugger since process cannot load the jdwp agent.
+01-01 21:11:12.459 E/nect.controller( 4244): Not starting debugger since process cannot load the jdwp agent.
+01-01 21:11:12.474 E/marvin.talkback( 4232): Not starting debugger since process cannot load the jdwp agent.

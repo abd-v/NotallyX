@@ -1,0 +1,120 @@
+01-01 21:11:00.384 W/ActivityManager(  672): Slow operation: 161ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+01-01 21:11:00.506 W/ActivityManager(  672): Slow operation: 90ms so far, now at startProcess: done updating battery stats
+01-01 21:11:00.506 W/ActivityManager(  672): Slow operation: 94ms so far, now at startProcess: building log message
+01-01 21:11:00.506 I/ActivityManager(  672): Start proc 3742:com.android.shell/2000 for broadcast {com.android.shell/com.android.shell.HeapDumpReceiver}
+01-01 21:11:00.506 W/ActivityManager(  672): Slow operation: 95ms so far, now at startProcess: starting to update pids map
+01-01 21:11:00.506 I/ActivityManager(  672): ProcessObserver broadcast disabled
+01-01 21:11:00.506 W/ActivityManager(  672): Slow operation: 95ms so far, now at startProcess: done updating pids map
+01-01 21:11:00.654 I/ActivityManager(  672): Start proc 3784:com.google.android.webview:webview_apk/u0a166 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+01-01 21:11:00.654 I/ActivityManager(  672): ProcessObserver broadcast disabled
+01-01 21:11:00.850 W/chromium( 3650): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-01 21:11:00.850 W/chromium( 3650): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-01 21:11:00.850 W/chromium( 3650): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-01 21:11:00.857 W/ActivityManager(  672): Slow operation: 86ms so far, now at startProcess: returned from zygote!
+01-01 21:11:00.858 W/ActivityManager(  672): Slow operation: 86ms so far, now at startProcess: done updating battery stats
+01-01 21:11:00.858 W/ActivityManager(  672): Slow operation: 87ms so far, now at startProcess: building log message
+01-01 21:11:00.858 I/ActivityManager(  672): Start proc 3821:com.google.android.configupdater/u0a140 for broadcast {com.google.android.configupdater/com.google.android.configupdater.MainReceiver}
+01-01 21:11:00.858 W/ActivityManager(  672): Slow operation: 87ms so far, now at startProcess: starting to update pids map
+01-01 21:11:00.875 W/chromium( 3505): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-01 21:11:00.902 I/ActivityManager(  672): ProcessObserver broadcast disabled
+01-01 21:11:00.903 W/ActivityManager(  672): Slow operation: 131ms so far, now at startProcess: done updating pids map
+01-01 21:11:01.488 I/ActivityTaskManager(  672): Displayed com.abdulrahman.journal/.MainActivity for user 0: +4s108ms
+01-01 21:11:02.012 E/chromium( 3784): [0101/211102.012176:ERROR:aw_component_update_service.cc(285)] No directory found for component llkgjffcdpffmhiakmfcdcblohccpfmo
+01-01 21:11:02.136 W/ActivityManager(  672): Slow operation: 110ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+01-01 21:11:02.149 W/ActivityManager(  672): Slow operation: 122ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+01-01 21:11:02.305 W/ActivityManager(  672): Slow operation: 96ms so far, now at startProcess: returned from zygote!
+01-01 21:11:02.316 W/ActivityManager(  672): Slow operation: 108ms so far, now at startProcess: done updating battery stats
+01-01 21:11:02.316 W/ActivityManager(  672): Slow operation: 108ms so far, now at startProcess: building log message
+01-01 21:11:02.316 I/ActivityManager(  672): Start proc 3900:com.google.android.federatedcompute/u0a191 for broadcast {com.google.android.federatedcompute/com.android.federatedcompute.services.FederatedComputeBroadcastReceiver}
+01-01 21:11:02.316 W/ActivityManager(  672): Slow operation: 108ms so far, now at startProcess: starting to update pids map
+01-01 21:11:02.317 I/ActivityManager(  672): ProcessObserver broadcast disabled
+01-01 21:11:02.317 W/ActivityManager(  672): Slow operation: 108ms so far, now at startProcess: done updating pids map
+01-01 21:11:03.307 W/ActivityManager(  672): Slow operation: 85ms so far, now at startProcess: returned from zygote!
+01-01 21:11:03.330 W/ActivityManager(  672): Slow operation: 107ms so far, now at startProcess: done updating battery stats
+01-01 21:11:03.330 W/ActivityManager(  672): Slow operation: 107ms so far, now at startProcess: building log message
+01-01 21:11:03.330 I/ActivityManager(  672): Start proc 3935:com.google.android.healthconnect.controller/u0a194 for broadcast {com.google.android.healthconnect.controller/com.android.healthconnect.controller.safetycenter.SafetySourceBroadcastReceiver}
+01-01 21:11:03.331 W/ActivityManager(  672): Slow operation: 108ms so far, now at startProcess: starting to update pids map
+01-01 21:11:03.331 I/ActivityManager(  672): ProcessObserver broadcast disabled
+01-01 21:11:03.331 W/ActivityManager(  672): Slow operation: 108ms so far, now at startProcess: done updating pids map
+01-01 21:11:04.214 W/ActivityManager(  672): Slow operation: 76ms so far, now at startProcess: done creating new process record
+01-01 21:11:04.215 W/ActivityManager(  672): Slow operation: 91ms so far, now at startProcess: stepping in to startProcess
+01-01 21:11:04.215 W/ActivityManager(  672): Slow operation: 92ms so far, now at startProcess: done starting proc!
+01-01 21:11:04.230 E/ActivityManager(  672): Unable to freeze binder for 3935: -11
+01-01 21:11:04.271 W/ActivityManager(  672): Slow operation: 57ms so far, now at startProcess: returned from zygote!
+01-01 21:11:04.284 I/ActivityManager(  672): Killing 3935:com.google.android.healthconnect.controller/u0a194 (adj 0): change com.google.android.healthconnect.controller
+01-01 21:11:04.302 W/ActivityManager(  672): finishReceiver: no app for android.os.BinderProxy@8ed0ac6
+01-01 21:11:04.302 W/ActivityManager(  672): Slow operation: 88ms so far, now at startProcess: done updating battery stats
+01-01 21:11:04.302 W/ActivityManager(  672): Slow operation: 88ms so far, now at startProcess: building log message
+01-01 21:11:04.302 I/ActivityManager(  672): Start proc 3964:com.google.android.nfc/1027 for broadcast {com.google.android.nfc/com.android.nfc.NfcBootCompletedReceiver}
+01-01 21:11:04.303 W/ActivityManager(  672): Slow operation: 88ms so far, now at startProcess: starting to update pids map
+01-01 21:11:04.303 I/ActivityManager(  672): ProcessObserver broadcast disabled
+01-01 21:11:04.303 W/ActivityManager(  672): Slow operation: 88ms so far, now at startProcess: done updating pids map
+01-01 21:11:04.651 I/ActivityManager(  672): Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10141; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { xflg=0x4 cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<f7b6af8 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; allowWiu:58; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+01-01 21:11:04.836 W/ActivityManager(  672): Slow operation: 63ms so far, now at startProcess: returned from zygote!
+01-01 21:11:04.836 W/ActivityManager(  672): Slow operation: 63ms so far, now at startProcess: done updating battery stats
+01-01 21:11:04.836 W/ActivityManager(  672): Slow operation: 63ms so far, now at startProcess: building log message
+01-01 21:11:04.836 I/ActivityManager(  672): Start proc 3985:com.google.android.ondevicepersonalization.services/u0a190 for broadcast {com.google.android.ondevicepersonalization.services/com.android.ondevicepersonalization.services.OnDevicePersonalizationBroadcastReceiver}
+01-01 21:11:04.836 W/ActivityManager(  672): Slow operation: 63ms so far, now at startProcess: starting to update pids map
+01-01 21:11:04.836 I/ActivityManager(  672): ProcessObserver broadcast disabled
+01-01 21:11:04.836 W/ActivityManager(  672): Slow operation: 63ms so far, now at startProcess: done updating pids map
+01-01 21:11:04.872 I/ActivityManager(  672): Killing 3964:com.google.android.nfc/1027 (adj 0): change com.google.android.nfc
+01-01 21:11:05.026 W/ActivityManager(  672): finishReceiver: no app for android.os.BinderProxy@a0f4064
+01-01 21:11:05.528 W/ActivityManager(  672): Slow operation: 74ms so far, now at startProcess: returned from zygote!
+01-01 21:11:05.534 W/ActivityManager(  672): Slow operation: 81ms so far, now at startProcess: done updating battery stats
+01-01 21:11:05.534 W/ActivityManager(  672): Slow operation: 81ms so far, now at startProcess: building log message
+01-01 21:11:05.534 I/ActivityManager(  672): Start proc 4006:com.google.android.projection.gearhead:car/u0a133 for broadcast {com.google.android.projection.gearhead/com.google.android.apps.auto.carservice.gmscorecompatstub.StubComponentInitReceiver}
+01-01 21:11:05.534 W/ActivityManager(  672): Slow operation: 81ms so far, now at startProcess: starting to update pids map
+01-01 21:11:05.534 I/ActivityManager(  672): ProcessObserver broadcast disabled
+01-01 21:11:05.535 W/ActivityManager(  672): Slow operation: 81ms so far, now at startProcess: done updating pids map
+01-01 21:11:06.039 I/ActivityTaskManager(  672): Fully drawn com.abdulrahman.journal/.MainActivity: +8s793ms
+01-01 21:11:06.269 I/ActivityManager(  672): Start proc 4052:com.google.android.settings.intelligence/u0a136 for broadcast {com.google.android.settings.intelligence/com.google.android.settings.intelligence.libs.instrumentation.snapshot.SnapshotBroadcastReceiver}
+01-01 21:11:06.269 I/ActivityManager(  672): ProcessObserver broadcast disabled
+01-01 21:11:07.052 E/ActivityManager(  672): Unable to freeze binder for 4052: -11
+01-01 21:11:07.059 I/ActivityManager(  672): Killing 4052:com.google.android.settings.intelligence/u0a136 (adj 0): change com.google.android.settings.intelligence
+01-01 21:11:07.087 W/ActivityManager(  672): finishReceiver: no app for android.os.BinderProxy@4d403d6
+01-01 21:11:07.123 W/ActivityManager(  672): ProcessRecord{666fb2c 0:com.google.android.settings.intelligence/u0a136} is attached to a previous process 4052
+01-01 21:11:07.156 I/ActivityManager(  672): Killing 0:com.google.android.settings.intelligence/u0a136 (adj -10000): change com.google.android.settings.intelligence
+01-01 21:11:07.171 W/ActivityManager(  672): ProcessRecord{666fb2c 0:com.google.android.settings.intelligence/u0a136} is attached to a previous process 4052
+01-01 21:11:07.274 W/ActivityManager(  672): Slow operation: 94ms so far, now at startProcess: asking zygote to start proc
+01-01 21:11:07.301 W/ActivityManager(  672): Slow operation: 122ms so far, now at startProcess: returned from zygote!
+01-01 21:11:07.304 W/ActivityManager(  672): Slow operation: 124ms so far, now at startProcess: done updating battery stats
+01-01 21:11:07.304 W/ActivityManager(  672): Slow operation: 124ms so far, now at startProcess: building log message
+01-01 21:11:07.304 I/ActivityManager(  672): Start proc 4091:com.google.android.settings.intelligence/u0a136 for broadcast {com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.contextualcards.impl.JobBootBroadcastReceiver}
+01-01 21:11:07.305 W/ActivityManager(  672): Slow operation: 125ms so far, now at startProcess: starting to update pids map
+01-01 21:11:07.305 I/ActivityManager(  672): ProcessObserver broadcast disabled
+01-01 21:11:07.305 W/ActivityManager(  672): Slow operation: 126ms so far, now at startProcess: done updating pids map
+01-01 21:11:07.956 I/ActivityManager(  672): Finished processing BOOT_COMPLETED for u0
+01-01 21:11:11.706 I/ActivityManager(  672): Start proc 4198:com.google.android.accessibility.switchaccess/u0a167 for content provider {com.google.android.accessibility.switchaccess/com.google.android.accessibility.switchaccess.systemsettings.search.SwitchAccessSearchIndexablesProvider}
+01-01 21:11:11.706 I/ActivityManager(  672): ProcessObserver broadcast disabled
+01-01 21:11:11.777 I/ActivityManager(  672): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-01 21:11:11.819 W/ActivityManager(  672): Slow operation: 91ms so far, now at startProcess: done updating battery stats
+01-01 21:11:11.820 W/ActivityManager(  672): Slow operation: 91ms so far, now at startProcess: building log message
+01-01 21:11:11.820 I/ActivityManager(  672): Start proc 4200:com.google.android.apps.messaging/u0a146 for content provider {com.google.android.apps.messaging/com.google.android.apps.messaging.settings.search.MessagesSearchIndexablesProvider}
+01-01 21:11:11.820 W/ActivityManager(  672): Slow operation: 91ms so far, now at startProcess: starting to update pids map
+01-01 21:11:11.820 I/ActivityManager(  672): ProcessObserver broadcast disabled
+01-01 21:11:11.820 W/ActivityManager(  672): Slow operation: 92ms so far, now at startProcess: done updating pids map
+01-01 21:11:11.876 I/ActivityManager(  672): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-01 21:11:12.151 W/ActivityManager(  672): Slow operation: 305ms so far, now at startProcess: done updating battery stats
+01-01 21:11:12.159 W/ActivityManager(  672): Slow operation: 313ms so far, now at startProcess: building log message
+01-01 21:11:12.159 I/ActivityManager(  672): Start proc 4214:com.google.android.apps.safetyhub/u0a137 for content provider {com.google.android.apps.safetyhub/com.google.android.apps.safetyhub.platformsettings.search.EmergencySearchIndexablesProvider}
+01-01 21:11:12.160 W/ActivityManager(  672): Slow operation: 314ms so far, now at startProcess: starting to update pids map
+01-01 21:11:12.175 I/ActivityManager(  672): ProcessObserver broadcast disabled
+01-01 21:11:12.183 W/ActivityManager(  672): Slow operation: 336ms so far, now at startProcess: done updating pids map
+01-01 21:11:12.210 I/ActivityManager(  672): Broadcast completed: result=0
+01-01 21:11:12.216 W/ActivityManager(  672): Slow operation: 343ms so far, now at startProcess: asking zygote to start proc
+01-01 21:11:12.242 W/ActivityManager(  672): Slow operation: 369ms so far, now at startProcess: returned from zygote!
+01-01 21:11:12.242 W/ActivityManager(  672): Slow operation: 370ms so far, now at startProcess: done updating battery stats
+01-01 21:11:12.242 W/ActivityManager(  672): Slow operation: 370ms so far, now at startProcess: building log message
+01-01 21:11:12.242 I/ActivityManager(  672): Start proc 4232:com.google.android.marvin.talkback/u0a170 for content provider {com.google.android.marvin.talkback/com.google.android.accessibility.talkback.preference.search.TalkBackSearchIndexablesProvider}
+01-01 21:11:12.242 W/ActivityManager(  672): Slow operation: 370ms so far, now at startProcess: starting to update pids map
+01-01 21:11:12.242 I/ActivityManager(  672): ProcessObserver broadcast disabled
+01-01 21:11:12.242 W/ActivityManager(  672): Slow operation: 370ms so far, now at startProcess: done updating pids map
+01-01 21:11:12.242 W/ActivityManager(  672): Slow operation: 360ms so far, now at startProcess: asking zygote to start proc
+01-01 21:11:12.265 W/ActivityManager(  672): Slow operation: 382ms so far, now at startProcess: returned from zygote!
+01-01 21:11:12.270 W/ActivityManager(  672): Slow operation: 388ms so far, now at startProcess: done updating battery stats
+01-01 21:11:12.274 W/ActivityManager(  672): Slow operation: 391ms so far, now at startProcess: building log message
+01-01 21:11:12.274 I/ActivityManager(  672): Start proc 4244:com.google.android.healthconnect.controller/u0a194 for content provider {com.google.android.healthconnect.controller/com.android.healthconnect.controller.searchindexables.HealthConnectSearchIndexablesProvider}
+01-01 21:11:12.274 W/ActivityManager(  672): Slow operation: 392ms so far, now at startProcess: starting to update pids map
+01-01 21:11:12.274 I/ActivityManager(  672): ProcessObserver broadcast disabled
+01-01 21:11:12.293 W/ActivityManager(  672): Slow operation: 411ms so far, now at startProcess: done updating pids map
+01-01 21:11:12.886 W/ActivityManager(  672): Slow operation: 51ms so far, now at attachApplicationLocked: after updateOomAdjLocked
