@@ -569,6 +569,33 @@ live line from the cursor's drawn line), `Quick.kt` (`plan`, `picReady`, `NO_DRA
 `test/sections/heights.mjs`, a long-paragraph case in `test/quick/pic.mjs`; the controls, media, sections and speed tests
 follow the new look and bar.
 
+## The keyboard over a whole page, the cursor where it belongs (1.22.1, PC unchanged)
+
+The user's words (2027-01-01): "There are cursor issues and the opening is still off"; and earlier (2026-12-30): "Simulate it
+yourself and ensure its fixed, 5 times ive told you".
+
+**Why the simulated phone had passed.** It was Android 14 with WebView 113; a phone of today has 126 or later, where CodeMirror
+takes its keys through EditContext, which was never run here. And the films were measured in the top half of the screen only.
+`perf/device.txt` (branch `journal-perf`) is now Android 16, 1264×2780, WebView 133, Gboard with taps on its own keys; `cur.mjs`
+tests the cursor (the page's, the editor's and the drawn one compared after each step), `void.py` looks at the whole frame.
+
+- **The cursor.** With EditContext, a selected word typed over or deleted threw the cursor to the start of the paragraph, and the
+  next letters landed in two places. It is off on the phone (`EditorView.EDIT_CONTEXT=false` in `index.html`; others met the same:
+  openchamber PR 3549). Without it the editor reads what the WebView did to the page, which goes wrong beside a block drawn in
+  place of its lines, so `jmedia.js` (`phoneKeys`) takes Backspace, Enter and letters there before the WebView does: under and on a
+  picture's line, under a formula, over a selection of several lines. A tap at a picture's edge puts the cursor under the picture;
+  Backspace on a picture's own line marks the picture, and again deletes it (it took a letter of the link, which became text).
+- **The keyboard lies over the page** (Android 11 and later; 10 and older as before). The WebView used to be made shorter at the
+  start of each slide: half a page over a black half until the keyboard was there, everything laid out again, pictures (sized by the
+  screen's height) smaller each time, up to four scrolls to the cursor. Now it keeps its height and the app says how much is
+  covered (`jKb(px, ms, curve, when)`, `kbNow()`): the bar rides with the keyboard by the phone's own curve, and the page moves
+  once, only if the cursor's line would be covered. In the page ask `JCTL.seenH()`, `kbLow()`, `kbUp()`, never `innerHeight`; in
+  styles `--kbh` and `--vvh`.
+- **The opening.** The page's picture was shown as soon as it was read, the keyboard came later. Now the icon stays until the
+  keyboard starts (at most 0.9 s, `VEIL_MAX`) and fades into a full page while the keyboard slides in. Coming back to Journal, the
+  bar stays where it is while the keyboard returns (at most 1.5 s, `kbBack()`).
+- **Tests:** `test/ctl/kb.mjs`, `test/ctl/keys.mjs` in the PC source; on the emulator `perf/cur.sh`, `open.sh`, `touch.sh`.
+
 ## Swipes that work as fingers move, everything black, the colour icon back (1.22.0, PC unchanged)
 
 The user's words (2026-12-31): "Things like the obsidian swipping isnt 5yere. Change the colour icon back, dont change things
