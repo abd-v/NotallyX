@@ -1,0 +1,11 @@
+--------- beginning of main
+01-01 19:26:09.724 I/JournalPerf( 6987): create 546
+01-01 19:26:10.136 I/JournalQuick( 6987): box: the page's picture
+01-01 19:26:10.136 I/JournalPerf( 6987): pic 959
+01-01 19:26:10.643 I/JournalPerf( 6987): quick 1465
+01-01 19:26:10.701 I/JournalQuick( 6987): picture in: true
+01-01 19:26:10.967 I/JournalPerf( 6987): web 1790
+01-01 19:26:11.027 I/JournalQuick( 6987): splash icon ImageView at 392,1150 480x480; own at 0,0 nullxnull
+01-01 19:26:11.507 I/JournalPerf( 6987): keyboard-up 2329
+01-01 19:26:11.509 I/JournalQuick( 6987): keyboard covers 312.0, 285 ms
+01-01 19:26:11.529 I/JournalPerf( 6987): shown 2352

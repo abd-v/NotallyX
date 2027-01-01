@@ -1,0 +1,12 @@
+--------- beginning of main
+01-01 19:23:46.340 I/JournalPerf( 3248): create 810
+01-01 19:23:48.821 I/JournalPerf( 3248): web 3291
+01-01 19:23:50.487 I/JournalQuick( 3248): splash icon ImageView at 392,1150 480x480; own at 200,958 864x864
+01-01 19:23:50.495 I/JournalPerf( 3248): keyboard-asked 4965
+01-01 19:23:51.428 I/JournalPerf( 3248): load-asked 5898
+01-01 19:23:51.429 I/JournalPerf( 3248): load-done 5899
+01-01 19:23:54.443 I/JournalPerf( 3248): ready 8913
+01-01 19:23:54.443 I/JournalPerf( 3248): shown 8913
+01-01 19:23:54.449 I/JournalQuick( 3248): pic 1798831433845 not now: busy=false ime=false alone=true box=false covered=false
+01-01 19:23:54.452 I/JournalQuick( 3248): keyboard covers 312.0, 285 ms
+01-01 19:23:59.206 I/JournalPerf( 3248): page 13676

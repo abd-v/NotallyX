@@ -1,0 +1,24 @@
+--------- beginning of main
+01-01 19:28:21.614 I/JournalQuick( 9334): splash icon ImageView at 392,1150 480x480; own at 200,958 864x864
+01-01 19:28:21.953 I/JournalQuick( 9334): keyboard covers 312.0, 285 ms
+ls: files/quick: No such file or directory
+== p P
+--------- beginning of main
+01-01 19:29:09.687 I/JournalQuick(10007): splash icon ImageView at 392,1150 480x480; own at 200,958 864x864
+01-01 19:29:11.899 I/JournalQuick(10007): keyboard covers 312.0, 285 ms
+01-01 19:29:15.412 I/JournalQuick(10007): pic 1798831753323 kept 1117 ms
+01-01 19:29:27.060 I/JournalQuick(10007): pic 1798831766813 kept 247 ms
+total 528
+drwx------ 2 u0_a217 u0_a217   4096 2027-01-01 19:29 .
+drwxrwxrwx 4 u0_a217 u0_a217   4096 2027-01-01 19:28 ..
+-rw------- 1 u0_a217 u0_a217 517781 2027-01-01 19:29 pic.png
+== p P2
+--------- beginning of main
+01-01 19:29:42.284 I/JournalQuick(10401): box: the page's picture
+01-01 19:29:42.735 I/JournalQuick(10401): picture in: true
+01-01 19:29:43.224 I/JournalQuick(10401): splash icon ImageView at 392,1150 480x480; own at 0,0 nullxnull
+01-01 19:29:43.683 I/JournalQuick(10401): keyboard covers 312.0, 285 ms
+total 528
+drwx------ 2 u0_a217 u0_a217   4096 2027-01-01 19:29 .
+drwxrwxrwx 4 u0_a217 u0_a217   4096 2027-01-01 19:28 ..
+-rw------- 1 u0_a217 u0_a217 517781 2027-01-01 19:29 pic.png
