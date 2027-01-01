@@ -459,7 +459,10 @@ class MainActivity : Activity() {
                 override fun onStart(a: android.view.WindowInsetsAnimation, b: android.view.WindowInsetsAnimation.Bounds): android.view.WindowInsetsAnimation.Bounds {
                     if (a.typeMask and WindowInsets.Type.ime() != 0) {
                         kbTell(a.durationMillis, a.interpolator)
-                        if (kbGoal > 0) keyboardComes()
+                        // 1.25.0: a frame later, not here: Android is handing this start to each view in turn, and the cover taken
+                        // out of the window here made it crash (NullPointerException in ViewGroup.dispatchWindowInsetsAnimationStart,
+                        // caught in emulator films; Journal then closed a second after opening, now and then, since 1.22.1)
+                        if (kbGoal > 0) root.post { if (kbGoal > 0) keyboardComes() }
                     }
                     return b
                 }
