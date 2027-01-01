@@ -61,7 +61,7 @@ class Player : Activity() {
         private const val HIDE_MS = 3000L
         private const val TICK_MS = 200L // as Media3's time bar (DEFAULT_TIME_BAR_MIN_UPDATE_INTERVAL_MS)
         private const val SKIP_MS = 10_000
-        private val ACCENT = Color.rgb(0xA8, 0x82, 0xFF)
+        private val ACCENT = Color.rgb(0x6F, 0x88, 0xF0)   // 1.24.0: the paper look's cobalt, lighter to hold on the black
     }
 
     private var mp: MediaPlayer? = null

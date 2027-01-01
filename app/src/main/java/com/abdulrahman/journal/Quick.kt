@@ -85,10 +85,10 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
     private val prefs = act.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     private val look = snap.optJSONObject("look") ?: JSONObject()
     private val dp = act.resources.displayMetrics.density
-    private val ink = col(look.optString("ink"), Color.rgb(0xda, 0xda, 0xda))
-    private val faint = col(look.optString("faint"), Color.rgb(0x66, 0x66, 0x66))
-    private val muted = col(look.optString("muted"), Color.rgb(0xa3, 0xa3, 0xa3))
-    private val accent = col(look.optString("accent"), Color.rgb(0xa8, 0x82, 0xff))
+    private val ink = col(look.optString("ink"), Color.rgb(0x21, 0x20, 0x1c))   // (1.24.0: the paper's, when the page gave none)
+    private val faint = col(look.optString("faint"), Color.rgb(0x8f, 0x8e, 0x89))
+    private val muted = col(look.optString("muted"), Color.rgb(0x5f, 0x5e, 0x59))
+    private val accent = col(look.optString("accent"), Color.rgb(0x31, 0x50, 0xc9))
     private val mine = ArrayList<Any>() // the spans this box put on its text (the keyboard's own are left alone)
 
     // 1.18.1: the page's bars and where it draws across the width (CSS px, the same as this box's dp; jquick.js look()), so
@@ -115,9 +115,9 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
     val bottomBar: ImageView
 
     init {
-        val bg = col(look.optString("bg"), Color.rgb(0x1e, 0x1e, 0x1e))
-        val bar = col(look.optString("bar"), Color.rgb(0x26, 0x26, 0x26))
-        val line = col(look.optString("line"), Color.rgb(0x33, 0x33, 0x33))
+        val bg = col(look.optString("bg"), Color.rgb(0xfa, 0xf9, 0xf5))
+        val bar = col(look.optString("bar"), Color.rgb(0xf3, 0xf2, 0xed))
+        val line = col(look.optString("line"), Color.rgb(0xe4, 0xe2, 0xdc))
         val fs = look.optDouble("fs", 16.0).toFloat()
         val W = ViewGroup.LayoutParams.MATCH_PARENT
         val WR = ViewGroup.LayoutParams.WRAP_CONTENT
@@ -150,8 +150,8 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
             setPadding(0, px(16f), 0, px(18f))
             background = GradientDrawable().apply {
                 cornerRadius = 16 * dp
-                setColor(mix(accent, 0.05f, Color.rgb(0x20, 0x20, 0x20)))
-                setStroke(px(1f), if (today) mix(accent, 0.4f, bg) else mix(accent, 0.14f, Color.rgb(0x2a, 0x2a, 0x2a)))
+                setColor(mix(accent, 0.05f, bg))
+                setStroke(px(1f), if (today) mix(accent, 0.4f, bg) else mix(accent, 0.14f, bg))
             }
         }
         column.addView(box, LinearLayout.LayoutParams(W, WR).apply { setMargins(px(bx[0]), px(17f), px(bx[1]), 0) })
@@ -185,7 +185,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
                 orientation = LinearLayout.VERTICAL
                 setPadding(px(st[0] - sx[0]), 0, px(st[1] - sx[1]), px(12f))
                 background = android.graphics.drawable.LayerDrawable(arrayOf(
-                    GradientDrawable().apply { cornerRadius = 12 * dp; setColor(mix(sc, 0.09f, Color.rgb(0x1f, 0x1f, 0x1f))); setStroke(px(1f), mix(sc, 0.3f, bg)) },
+                    GradientDrawable().apply { cornerRadius = 12 * dp; setColor(mix(sc, 0.12f, bg)); setStroke(px(1f), mix(sc, 0.3f, bg)) },
                     GradientDrawable().apply { cornerRadius = 12 * dp; setColor(mix(sc, 0.75f, bg)) },
                 )).apply { setLayerInset(1, 0, 0, 0, 0); setLayerWidth(1, px(3f)); setLayerGravity(1, Gravity.START or Gravity.FILL_VERTICAL) }
             }
@@ -347,7 +347,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
 
     /** The line typed in, on the colour the picture has there. */
     private fun backColour() {
-        var c = col(look.optString("bg"), Color.rgb(0x1e, 0x1e, 0x1e))
+        var c = col(look.optString("bg"), Color.rgb(0xfa, 0xf9, 0xf5))
         val bm = pic
         if (bm != null && !bm.isRecycled) try {
             val x = Math.round(edit.translationX - 3 * dp).coerceIn(0, bm.width - 1)

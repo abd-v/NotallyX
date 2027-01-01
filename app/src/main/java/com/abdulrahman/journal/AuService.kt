@@ -563,7 +563,7 @@ object Au {
             val n = 384
             val b = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888)
             val c = Canvas(b)
-            c.drawColor(Color.rgb(0x1c, 0x1c, 0x1c))
+            c.drawColor(Color.rgb(0xfa, 0xf9, 0xf5))   // 1.24.0: the paper
             c.drawBitmap(fg, null, Rect(0, 0, n, n), null)
             art = b
             b
@@ -606,7 +606,7 @@ object Au {
             .setOngoing(playing)
             .setShowWhen(false)
             .setOnlyAlertOnce(true)
-            .setColor(Color.rgb(0xa8, 0x82, 0xff))
+            .setColor(Color.rgb(0x31, 0x50, 0xc9))
             .addAction(act(R.drawable.au_back, "Back 5 seconds", A_BACK, 1))
             .addAction(if (playing) act(R.drawable.au_pause, "Pause", A_PAUSE, 2) else act(R.drawable.au_play, "Play", A_PLAY, 3))
             .addAction(act(R.drawable.au_fwd, "Forward 5 seconds", A_FWD, 4))

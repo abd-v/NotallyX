@@ -988,8 +988,8 @@ const JSEC = window.JSEC = (() => {
 .jsboxes{position:absolute;left:0;top:0;width:0;height:0;z-index:-1;pointer-events:none}
 /* 1.20.0: a day is its date with its blocks under it: the writing in no section one block, each colour section a block in
    its colour; all of one width, apart by a small gap */
-.jsboxes .jsbox{position:absolute;border-radius:14px;background:color-mix(in srgb,var(--sc) 12%,#1f1f1f);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 34%,transparent)}
-.jsboxes .jsbox.jn{background:color-mix(in srgb,var(--sc) 5%,#232323);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 16%,#ffffff05)}
+.jsboxes .jsbox{position:absolute;border-radius:14px;background:color-mix(in srgb,var(--sc) 12%,#faf9f5);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 34%,transparent)}
+.jsboxes .jsbox.jn{background:color-mix(in srgb,var(--sc) 5%,#f3f2ed);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 16%,rgba(33,32,28,0.02))}
 .ed .cm-line.jnb.jnbs{padding-top:20px!important}
 .ed .cm-line.jnb.jnbe,.ed .cm-line.jnbe.jend,.ed .cm-line.jsbe.jend{padding-bottom:12px!important}
 .ed .cm-line.jh .jdate{border-bottom:0;padding-bottom:0}
@@ -1000,46 +1000,46 @@ const JSEC = window.JSEC = (() => {
 .ed .jsec-h{display:inline-flex;align-items:center;gap:7px;margin-right:7px;vertical-align:-1px;user-select:none}
 .ed .jsec-h .jsdot{width:9px;height:9px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 3px color-mix(in srgb,var(--sc) 22%,transparent);cursor:pointer}
 .ed .jsec-h .jsf{display:grid;place-items:center;width:18px;height:18px;margin-left:-25px;border-radius:4px;color:var(--faint);cursor:pointer;opacity:0;transition:opacity .12s,transform .12s}
-.ed .cm-line.jsh:hover .jsf,.ed .jsec-h .jsf.on{opacity:1}.ed .jsec-h .jsf.on{transform:rotate(-90deg)}.ed .jsec-h .jsf:hover{background:#ffffff14;color:var(--ink)}
+.ed .cm-line.jsh:hover .jsf,.ed .jsec-h .jsf.on{opacity:1}.ed .jsec-h .jsf.on{transform:rotate(-90deg)}.ed .jsec-h .jsf:hover{background:rgba(33,32,28,0.055);color:var(--ink)}
 .ed .jsec-h .jsnm{color:var(--sc)}
 .ed .cm-line.jsb.jsbe{padding-bottom:12px!important}
 .ed .jschips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 0 4px;user-select:none;-webkit-user-select:none}
 .ed .jschips .jscl{flex:none;font:600 10px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-right:2px}.ed .jschips .jscl:empty{display:none}
-.ed .jschips button{display:inline-flex;align-items:center;gap:6px;max-width:100%;border:0;border-radius:2em;padding:4px 11px 4px 8px;background:color-mix(in srgb,var(--sc,#888) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc,#888) 28%,transparent);color:var(--muted);font:500 12.5px/1.3 var(--font);cursor:pointer}
+.ed .jschips button{display:inline-flex;align-items:center;gap:6px;max-width:100%;border:0;border-radius:2em;padding:4px 11px 4px 8px;background:color-mix(in srgb,var(--sc,#aaa9a4) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc,#aaa9a4) 28%,transparent);color:var(--muted);font:500 12.5px/1.3 var(--font);cursor:pointer}
 .ed .jschips button i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--sc)}
 .ed .jschips button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ed .jschips button.has{color:var(--ink);background:color-mix(in srgb,var(--sc) 20%,transparent)}
-.ed .jschips button:hover,.ed .jschips button:active{color:var(--ink);background:color-mix(in srgb,var(--sc,#888) 26%,transparent)}
-.ed .jschips .jscn,.ed .jschips .jsct{--sc:var(--accent);background:transparent;box-shadow:inset 0 0 0 1px #ffffff1c;color:var(--faint)}
+.ed .jschips button:hover,.ed .jschips button:active{color:var(--ink);background:color-mix(in srgb,var(--sc,#aaa9a4) 26%,transparent)}
+.ed .jschips .jscn,.ed .jschips .jsct{--sc:var(--accent);background:transparent;box-shadow:inset 0 0 0 1px rgba(33,32,28,0.11);color:var(--faint)}
 body:not(.phone) .ed .jschips{opacity:.55;transition:opacity .15s}body:not(.phone) .ed .jschips:hover{opacity:1}
 /* the space around it is padding, not margin: CodeMirror measures a block's height without its margins, so a margin left its
    heights short and every line below it a little off (where a tap lands, the day boxes) */
 .ed .jtidy{display:block;padding:4px 0 6px;cursor:pointer;user-select:none}
-.ed .jtidyi{display:flex;align-items:baseline;gap:10px;padding:7px 12px;border-radius:8px;background:color-mix(in srgb,var(--sc,var(--accent)) 9%,#ffffff06);color:var(--muted);font:12.5px var(--font)}
-.ed .jtidy small{color:var(--faint);font-size:11.5px}.ed .jtidy:active .jtidyi,.ed .jtidy:hover .jtidyi{background:color-mix(in srgb,var(--sc,var(--accent)) 16%,#ffffff0a);color:var(--ink)}
+.ed .jtidyi{display:flex;align-items:baseline;gap:10px;padding:7px 12px;border-radius:8px;background:color-mix(in srgb,var(--sc,var(--accent)) 9%,rgba(33,32,28,0.016));color:var(--muted);font:12.5px var(--font)}
+.ed .jtidy small{color:var(--faint);font-size:11.5px}.ed .jtidy:active .jtidyi,.ed .jtidy:hover .jtidyi{background:color-mix(in srgb,var(--sc,var(--accent)) 16%,rgba(33,32,28,0.027));color:var(--ink)}
 .ed .jsoth{display:block;padding:4px 0 6px;font:11.5px var(--mono);color:var(--faint);cursor:pointer;user-select:none;opacity:.8}
 .cm-line.jland{animation:jland 1s ease-out;border-radius:4px}
 @keyframes jland{0%{background:color-mix(in srgb,var(--accent) 24%,transparent)}100%{background:transparent}}
 #side .ssec{display:flex;flex-wrap:wrap;gap:5px;padding:2px 12px 8px}
 #side .ssec .ssech{flex:0 0 100%;font:600 10px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding:4px 2px 3px}
-#side .ssec button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:2em;padding:3px 9px 3px 7px;background:color-mix(in srgb,var(--sc,#888) 13%,transparent);color:var(--ink);font:12px var(--font);cursor:pointer;opacity:.9;max-width:100%}
+#side .ssec button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:2em;padding:3px 9px 3px 7px;background:color-mix(in srgb,var(--sc,#aaa9a4) 13%,transparent);color:var(--ink);font:12px var(--font);cursor:pointer;opacity:.9;max-width:100%}
 #side .ssec button i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--sc)}
 #side .ssec button small{color:var(--faint);font-size:10.5px}
-#side .ssec button:hover{opacity:1;background:color-mix(in srgb,var(--sc,#888) 22%,transparent)}
+#side .ssec button:hover{opacity:1;background:color-mix(in srgb,var(--sc,#aaa9a4) 22%,transparent)}
 #side .ssec button.on{opacity:1;box-shadow:0 0 0 1.5px var(--sc);background:color-mix(in srgb,var(--sc) 24%,transparent)}
-#side .ssec .ssnew{background:transparent;color:var(--faint);padding:3px 8px}#side .ssec .ssnew:hover{color:var(--ink);background:#ffffff10}
-#side .sses{display:flex;flex-direction:column;margin:0 0 3px 30px;border-left:1px solid #ffffff12}
+#side .ssec .ssnew{background:transparent;color:var(--faint);padding:3px 8px}#side .ssec .ssnew:hover{color:var(--ink);background:rgba(33,32,28,0.044)}
+#side .sses{display:flex;flex-direction:column;margin:0 0 3px 30px;border-left:1px solid rgba(33,32,28,0.071)}
 #side .sse{display:flex;align-items:baseline;gap:6px;width:100%;padding:2px 8px;border:0;border-radius:5px;background:transparent;color:var(--muted);font:12px var(--font);text-align:left;cursor:pointer;min-width:0}
 #side .sse i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--sc);align-self:center}
 #side .sse .ssn{flex:none;color:var(--sc);font-weight:600;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #side .sse .sst{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--faint)}
-#side .sse:hover{background:#ffffff0c;color:var(--ink)}#side .sse.cur{background:#ffffff12}
+#side .sse:hover{background:rgba(33,32,28,0.033);color:var(--ink)}#side .sse.cur{background:rgba(33,32,28,0.049)}
 #side .sh .jsfl{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:1px 7px;border-radius:2em;background:color-mix(in srgb,var(--sc) 18%,transparent);color:var(--ink);font:11px var(--font);letter-spacing:0;text-transform:none}
 #side .sh .jsfl i{width:6px;height:6px;border-radius:50%;background:var(--sc)}
 #side .cal .cd.jsf{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 60%,transparent)}#side .cal .cd.jsdim{opacity:.45}
 #menu .jsmdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:0}
 #jsp{position:fixed;inset:0;z-index:70;display:none}#jsp.on{display:block}
-#jsp .jspbox{position:absolute;width:340px;max-height:min(440px,80vh);display:flex;flex-direction:column;background:#262626;border:1px solid #3a3a3a;border-radius:10px;box-shadow:0 12px 40px #000c;overflow:hidden}
+#jsp .jspbox{position:absolute;width:340px;max-height:min(440px,80vh);display:flex;flex-direction:column;background:#f3f2ed;border:1px solid #e3e2dd;border-radius:10px;box-shadow:0 12px 40px rgba(40,34,22,0.24);overflow:hidden}
 #jsp .jsph{display:flex;align-items:baseline;gap:8px;padding:10px 14px 6px;font:600 12.5px var(--font);color:var(--ink)}#jsp .jsph span{margin-left:auto;font-weight:400;font-size:11.5px;color:var(--faint)}
 #jsp .jspl{flex:1;min-height:0;overflow-y:auto;padding:2px 6px}
 #jsp .jspl button{display:flex;align-items:center;gap:9px;width:100%;padding:6px 8px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:13px var(--font);text-align:left;cursor:pointer}
@@ -1047,19 +1047,19 @@ body:not(.phone) .ed .jschips{opacity:.55;transition:opacity .15s}body:not(.phon
 #jsp .jspl button i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--sc)}
 #jsp .jspl button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #jsp .jspl button small{flex:none;color:var(--faint);font-size:11px}
-#jsp .jspl button.on,#jsp .jspl button:hover{background:color-mix(in srgb,var(--sc) 16%,#ffffff08)}
+#jsp .jspl button.on,#jsp .jspl button:hover{background:color-mix(in srgb,var(--sc) 16%,rgba(33,32,28,0.022))}
 #jsp .jspe{padding:6px 8px 8px;color:var(--muted);font:12.5px/1.45 var(--font)}
-#jsp .jspn{display:flex;flex-direction:column;gap:8px;padding:8px 12px 6px;border-top:1px solid #333}
-#jsp .jspn input{width:100%;padding:6px 9px;border:1px solid #3a3a3a;border-radius:6px;background:var(--bg);color:var(--ink);font:13px var(--font);outline:0}#jsp .jspn input:focus{border-color:var(--accent)}
+#jsp .jspn{display:flex;flex-direction:column;gap:8px;padding:8px 12px 6px;border-top:1px solid #e6e6e0}
+#jsp .jspn input{width:100%;padding:6px 9px;border:1px solid #e3e2dd;border-radius:6px;background:var(--bg);color:var(--ink);font:13px var(--font);outline:0}#jsp .jspn input:focus{border-color:var(--accent)}
 #jsp .jspc{display:flex;gap:7px;flex-wrap:wrap}#jsp .jspc:empty{display:none}
 #jsp .jspc button{width:20px;height:20px;padding:0;border:0;border-radius:50%;background:var(--sc);cursor:pointer;opacity:.75}
-#jsp .jspc button.on{opacity:1;box-shadow:0 0 0 2px #262626,0 0 0 4px var(--sc)}
+#jsp .jspc button.on{opacity:1;box-shadow:0 0 0 2px #f3f2ed,0 0 0 4px var(--sc)}
 #jsp .jspf{padding:4px 14px 10px;color:var(--faint);font:11px var(--font)}#jsp .jspf:empty{display:none}
-#jsp .jspf kbd{font:10.5px var(--mono);padding:0 3px;border-radius:3px;background:#ffffff10;color:var(--muted)}
+#jsp .jspf kbd{font:10.5px var(--mono);padding:0 3px;border-radius:3px;background:rgba(33,32,28,0.044);color:var(--muted)}
 /* white (PC 1.13.0, phone 1.23.0): a white block, the writing in it black (its marks, links and cursor dark too) */
-.jsboxes .jsbox.jw{background:#f4f4f4;box-shadow:inset 0 0 0 1px #ffffff}
+.jsboxes .jsbox.jw{background:#f4f4f4;box-shadow:inset 0 0 0 1px #22211c}
 body.phone .jsboxes .jsbox.jw{background:#ffffff}
-.ed .cm-line.jsw{color:#161616;caret-color:#111;--ink:#161616;--muted:#4a4a4a;--faint:#858585;--accent:#5a35d4;--accent-s:#5a35d41f;--sel:#7a5cff52;--hl:#ffd54a;--sc:#1d1d1f!important}
+.ed .cm-line.jsw{color:#eeede8;caret-color:#f1f0eb;--ink:#161616;--muted:#4a4a4a;--faint:#858585;--accent:#5a35d4;--accent-s:#5a35d41f;--sel:#7a5cff52;--hl:#ffd54a;--sc:#1d1d1f!important}
 .ed .cm-line.jsw .jsec-h{--sc:#1d1d1f!important}
 /* the phone (1.21.0): only the colour behind the writing; no line round it, no name, no dot; the text on the empty page */
 body.phone .jsboxes .jsbox{border-radius:18px;box-shadow:none;background:color-mix(in srgb,var(--sc) 15%,var(--bg))}
@@ -1072,29 +1072,29 @@ body.phone #ed .cm-line.jnbe.jend,body.phone #ed .cm-line.jsbe.jend{padding-bott
 body.phone #ed .cm-line.jghost{padding-top:0!important;padding-bottom:12px!important}
 body.phone .ed .jtidy{padding:2px 0 10px}
 body.phone .ed .jtidy .jtidyi{align-items:center;gap:12px;padding:6px 0;background:none;color:var(--faint);font:500 12px var(--font)}
-body.phone .ed .jtidy .jtidyi b{flex:1;height:1px;background:color-mix(in srgb,var(--sc,#888) 26%,transparent)}
+body.phone .ed .jtidy .jtidyi b{flex:1;height:1px;background:color-mix(in srgb,var(--sc,#aaa9a4) 26%,transparent)}
 body.phone .ed .jsoth{padding:2px 0 8px;text-align:center;font:16px/1 var(--font);letter-spacing:.15em}
-body.phone #jsp{background:#0007}
-body.phone #jsp .jspbox{left:0;right:0;bottom:0;width:auto;max-height:calc(70*var(--vvh,1vh));border:0;border-radius:24px 24px 0 0;background:var(--sheet,#2b2b2b);box-shadow:none;padding:4px 0 calc(10px + env(safe-area-inset-bottom))}
+body.phone #jsp{background:rgba(28,26,20,0.196)}
+body.phone #jsp .jspbox{left:0;right:0;bottom:0;width:auto;max-height:calc(70*var(--vvh,1vh));border:0;border-radius:24px 24px 0 0;background:var(--sheet,#ffffff);box-shadow:none;padding:4px 0 calc(10px + env(safe-area-inset-bottom))}
 body.phone #jsp .jsph{padding:16px 20px 6px;font-size:16px}body.phone #jsp .jsph span{display:none}
 body.phone #jsp .jspl{display:none}
-body.phone #jsp .jspn{gap:16px;padding:8px 18px 12px;border-top:0}body.phone #jsp .jspn input{height:50px;padding:0 16px;border:0;border-radius:14px;background:#ffffff10;font-size:16px}
+body.phone #jsp .jspn{gap:16px;padding:8px 18px 12px;border-top:0}body.phone #jsp .jspn input{height:50px;padding:0 16px;border:0;border-radius:14px;background:rgba(33,32,28,0.044);font-size:16px}
 body.phone #jsp .jspc{display:grid;grid-template-columns:repeat(6,1fr);gap:14px 0;justify-items:center}body.phone #jsp .jspc button{width:36px;height:36px;opacity:1}
-body.phone #jsp .jspc button.on{box-shadow:0 0 0 3px var(--sheet,#2b2b2b),0 0 0 5px var(--sc)}
+body.phone #jsp .jspc button.on{box-shadow:0 0 0 3px var(--sheet,#ffffff),0 0 0 5px var(--sc)}
 /* the sheet of colours */
 #jcol .jcnm{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 18px 14px}#jcol .jcnm::-webkit-scrollbar{display:none}#jcol .jcnm:empty{display:none}
-#jcol .jcnm button{flex:none;display:flex;align-items:center;gap:9px;height:42px;padding:0 16px 0 13px;border:0;border-radius:21px;background:color-mix(in srgb,var(--sc) 16%,#ffffff08);color:var(--ink);font:500 15px var(--font)}
+#jcol .jcnm button{flex:none;display:flex;align-items:center;gap:9px;height:42px;padding:0 16px 0 13px;border:0;border-radius:21px;background:color-mix(in srgb,var(--sc) 16%,rgba(33,32,28,0.022));color:var(--ink);font:500 15px var(--font)}
 #jcol .jcnm button i{width:11px;height:11px;border-radius:50%;background:var(--sc)}#jcol .jcnm button.on{box-shadow:inset 0 0 0 1.5px var(--sc)}
 #jcol .jcgr{display:grid;grid-template-columns:repeat(6,1fr);padding:0 10px 8px}
 #jcol .jcgr button{height:58px;padding:0;border:0;background:transparent;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
 #jcol .jcgr button i{width:40px;height:40px;border-radius:50%;background:var(--sc);transition:transform .12s}#jcol .jcgr button:active i{transform:scale(.88)}
-#jcol .jcgr button.on i{box-shadow:0 0 0 3px var(--sheet,#2b2b2b),0 0 0 5.5px var(--sc)}
-#jcol .jcgr .jcno i{background:linear-gradient(135deg,transparent calc(50% - 1px),#fb464c calc(50% - 1px),#fb464c calc(50% + 1px),transparent calc(50% + 1px)),#ffffff12}#jcol .jcgr .jcno.on i{box-shadow:0 0 0 3px var(--sheet,#2b2b2b),0 0 0 5.5px #888}
-#jcol .jcin{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);height:52px;margin:2px 12px 0;padding:0 14px;border:0;border-radius:16px;background:#ffffff0a;color:var(--ink);font:500 16px var(--font);text-align:left}#jcol .jcin[hidden]{display:none}
-#jcol .jcin i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--sc)}#jcol .jcin span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#jcol .jcin svg{color:var(--muted)}#jcol .jcin:active{background:#ffffff16}
+#jcol .jcgr button.on i{box-shadow:0 0 0 3px var(--sheet,#ffffff),0 0 0 5.5px var(--sc)}
+#jcol .jcgr .jcno i{background:linear-gradient(135deg,transparent calc(50% - 1px),#fb464c calc(50% - 1px),#fb464c calc(50% + 1px),transparent calc(50% + 1px)),rgba(33,32,28,0.049)}#jcol .jcgr .jcno.on i{box-shadow:0 0 0 3px var(--sheet,#ffffff),0 0 0 5.5px #aaa9a4}
+#jcol .jcin{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);height:52px;margin:2px 12px 0;padding:0 14px;border:0;border-radius:16px;background:rgba(33,32,28,0.027);color:var(--ink);font:500 16px var(--font);text-align:left}#jcol .jcin[hidden]{display:none}
+#jcol .jcin i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--sc)}#jcol .jcin span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#jcol .jcin svg{color:var(--muted)}#jcol .jcin:active{background:rgba(33,32,28,0.06)}
 body.phone #side .ssec{padding:4px 12px 10px;gap:7px}body.phone #side .ssec button{padding:6px 12px 6px 9px;font-size:13.5px}
 body.phone #side .sse{padding:7px 8px;font-size:13.5px}
-#jgo{position:fixed;left:50%;bottom:76px;z-index:31;display:none;place-items:center;width:42px;height:42px;margin-left:-21px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,#3a3a3a 72%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 0 0 1px #ffffff14,0 4px 16px #0007}
+#jgo{position:fixed;left:50%;bottom:76px;z-index:31;display:none;place-items:center;width:42px;height:42px;margin-left:-21px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,#ebe9e3 72%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 0 0 1px rgba(33,32,28,0.078),0 4px 16px rgba(40,34,22,0.14)}
 #jgo.on{display:grid}#jgo.up svg{transform:rotate(180deg)}#jgo:active{filter:brightness(1.2)}
 `;
 

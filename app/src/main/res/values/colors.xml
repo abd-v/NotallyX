@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Journal's own (Obsidian's dark): the page, its bars, its accent -->
-    <color name="bg">#FF1E1E1E</color>
-    <color name="bg2">#FF262626</color>
-    <color name="accent">#FFA882FF</color>
+    <!-- Journal's own (1.24.0, the paper look): the page, its bars, its accent. The page (index.html :root), the app's own splash
+         (MainActivity BAR) and Android's splash must be this one colour, or the opening blinks -->
+    <color name="bg">#FFFAF9F5</color>
+    <color name="bg2">#FFF3F2ED</color>
+    <color name="accent">#FF3150C9</color>
     <color name="ic_launcher_background">#FF1C1C1C</color>
 </resources>

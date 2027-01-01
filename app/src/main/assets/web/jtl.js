@@ -364,19 +364,19 @@ const JTL = window.JTL = (() => {
 
   const CSS = `
 .ed .jtl{padding:6px 0 0;user-select:none;-webkit-user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ed .jtlb{--bgb:#262626;margin:0 -20px;padding:12px 20px 8px;border-radius:14px;background:color-mix(in srgb,#9a9a9a 5%,#232323);box-shadow:inset 0 0 0 1px #ffffff10}
+.ed .jtlb{--bgb:#f3f2ed;margin:0 -20px;padding:12px 20px 8px;border-radius:14px;background:color-mix(in srgb,#999893 5%,#f3f2ed);box-shadow:inset 0 0 0 1px rgba(33,32,28,0.063)}
 body.phone .ed .jtl{padding:4px 0 10px}
 body.phone .ed .jtlb{--bgb:var(--bg3);margin:0 -14px;padding:13px 14px 9px;border-radius:18px;background:var(--bg3);box-shadow:none}
 .jtlr+.jtlr{margin-top:12px}
 .jtlh{display:flex;align-items:baseline;gap:8px;font:600 12.5px/1.3 var(--font);color:var(--tc)}
 .jtlh span{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
 .jtlt{position:relative;height:16px;margin-top:7px}
-.jtlt::before{content:'';position:absolute;left:0;right:0;top:7.5px;height:1px;background:#ffffff17}
+.jtlt::before{content:'';position:absolute;left:0;right:0;top:7.5px;height:1px;background:rgba(33,32,28,0.063)}
 .jtlbar{position:absolute;top:3px;height:10px;border-radius:5px;background:color-mix(in srgb,var(--tc) 80%,transparent)}
 .jtlbar.jtlzz{background:color-mix(in srgb,var(--tc) 70%,transparent)}
 .jtlbar.jtlrun{background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 80%,transparent) 60%,color-mix(in srgb,var(--tc) 35%,transparent));border-radius:5px 2px 2px 5px}
-.jtlaw{position:absolute;top:7px;height:2px;border-radius:1px;background:#ffffff40}
-.jtlby{position:absolute;top:-1px;width:0;height:18px;border-left:1.5px dashed #ffffffa0;margin-left:-.75px}
+.jtlaw{position:absolute;top:7px;height:2px;border-radius:1px;background:rgba(33,32,28,0.176)}
+.jtlby{position:absolute;top:-1px;width:0;height:18px;border-left:1.5px dashed rgba(33,32,28,0.627);margin-left:-.75px}
 .jtlpt{position:absolute;top:3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--tc);box-shadow:0 0 0 2.5px var(--bgb)}
 .jtlwk{background:#f7c75e}
 .jtll{position:relative;height:16px;margin-top:4px;font:11.5px/16px var(--font);color:var(--muted);font-variant-numeric:tabular-nums}
@@ -392,14 +392,14 @@ body.phone .ed .jtlb{--bgb:var(--bg3);margin:0 -14px;padding:13px 14px 9px;borde
 #jtle .jteh small{margin-left:auto;color:var(--faint);font:13px var(--font);white-space:nowrap}
 #jtle button{border:0;background:transparent;color:var(--ink);font:500 15px var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #jtle .jtedel{display:grid;place-items:center;width:40px;height:40px;margin:-8px -10px -8px 0;color:var(--muted);border-radius:12px}
-#jtle .jtepv{padding:13px 14px 9px;margin:0 0 8px;border-radius:16px;background:#ffffff0b;--bgb:#1c1c1c}
-body.phone #jtle .jtepv{--bgb:#343434}
+#jtle .jtepv{padding:13px 14px 9px;margin:0 0 8px;border-radius:16px;background:rgba(33,32,28,0.03);--bgb:#f3f2ed}
+body.phone #jtle .jtepv{--bgb:#f3f2ed}
 #jtle .jtepv .jtlh{display:none}
 #jtle .jtepv .jtlt{margin-top:0}
 #jtle .jter{display:flex;align-items:center;gap:8px;min-height:56px}
 #jtle .jtei{flex:none;display:grid;place-items:center;width:24px;color:var(--muted)}
 #jtle .jtel{flex:1;min-width:0;font:16px var(--font);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#jtle input[type=time]{flex:none;width:120px;height:46px;padding:0 10px;border:0;border-radius:12px;background:#ffffff12;color:var(--ink);font:500 17px var(--font);font-variant-numeric:tabular-nums;color-scheme:dark;outline:0}
+#jtle input[type=time]{flex:none;width:120px;height:46px;padding:0 10px;border:0;border-radius:12px;background:rgba(33,32,28,0.049);color:var(--ink);font:500 17px var(--font);font-variant-numeric:tabular-nums;color-scheme:light;outline:0}
 #jtle input[type=time]:invalid{color:var(--faint)}
 body.phone #jtle input[type=time]::-webkit-calendar-picker-indicator{display:none}
 #jtle input[type=time]:focus{box-shadow:inset 0 0 0 1.5px var(--tc)}
@@ -412,15 +412,15 @@ body.phone #jtle input[type=time]::-webkit-calendar-picker-indicator{display:non
 #jtle .jtes .jtex{margin-left:auto}
 #jtle .jtef{display:flex;gap:10px;padding:10px 0 4px}
 #jtle .jtego{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--tc) 26%,transparent);font-size:16px}
-#jtle .jteadd{flex:none;display:grid;place-items:center;width:60px;height:52px;border-radius:16px;background:#ffffff10}
-#jtle .jtenm{width:100%;height:50px;padding:0 16px;border:0;border-radius:14px;background:#ffffff10;color:var(--ink);font:16px var(--font);outline:0}
+#jtle .jteadd{flex:none;display:grid;place-items:center;width:60px;height:52px;border-radius:16px;background:rgba(33,32,28,0.044)}
+#jtle .jtenm{width:100%;height:50px;padding:0 16px;border:0;border-radius:14px;background:rgba(33,32,28,0.044);color:var(--ink);font:16px var(--font);outline:0}
 #jtle .jtecs{display:grid;grid-template-columns:repeat(7,1fr);gap:10px 0;justify-items:center;padding:16px 0 6px}
 #jtle .jtecs button{width:38px;height:38px;padding:0;display:grid;place-items:center}
 #jtle .jtecs button i{width:30px;height:30px;border-radius:50%;background:var(--tc)}
-#jtle .jtecs button.on i{box-shadow:0 0 0 3px var(--sheet,#262626),0 0 0 5px var(--tc)}
+#jtle .jtecs button.on i{box-shadow:0 0 0 3px var(--sheet,#f3f2ed),0 0 0 5px var(--tc)}
 .jtlpop{position:fixed;inset:0;z-index:70;display:none}.jtlpop.on{display:block}
 #jtle.jtlpop .jshg{display:none}
-.jtlpop .jshb{position:absolute;width:404px;max-height:82vh;overflow-y:auto;padding:14px 0 8px;background:#262626;border:1px solid #3a3a3a;border-radius:12px;box-shadow:0 12px 40px #000c}
+.jtlpop .jshb{position:absolute;width:404px;max-height:82vh;overflow-y:auto;padding:14px 0 8px;background:#f3f2ed;border:1px solid #e3e2dd;border-radius:12px;box-shadow:0 12px 40px rgba(40,34,22,0.24)}
 #jtle.jtlpop .jtein{padding:0 14px 2px}
 #jtle.jtlpop .jteh b{font-size:15px}
 #jtle.jtlpop .jter{min-height:44px}
@@ -434,7 +434,7 @@ body.phone #jtle input[type=time]::-webkit-calendar-picker-indicator{display:non
 /* the phone's sheet of colours: the kinds of timeline at its top */
 #jcol .jtlc{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 18px 12px}#jcol .jtlc::-webkit-scrollbar{display:none}#jcol .jtlc:empty{display:none}
 #jcol .jtlc .jtlci{flex:none;display:grid;place-items:center;width:22px;color:var(--faint)}
-#jcol .jtlc button{flex:none;display:flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 13px;border:0;border-radius:21px;background:#ffffff0d;color:var(--ink);font:500 15px var(--font)}
+#jcol .jtlc button{flex:none;display:flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 13px;border:0;border-radius:21px;background:rgba(33,32,28,0.036);color:var(--ink);font:500 15px var(--font)}
 #jcol .jtlc button i{width:14px;height:5px;border-radius:3px;background:var(--tc)}
 #jcol .jtlc button svg{color:var(--tc)}
 #jcol .jtlc button.on{box-shadow:inset 0 0 0 1.5px var(--tc)}

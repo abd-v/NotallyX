@@ -127,7 +127,7 @@ class MainActivity : Activity() {
         private const val SYNC_TREE = 5
         private const val PICK_MEDIA = 6
         private const val MIC = 7
-        private val BAR = Color.rgb(0x1E, 0x1E, 0x1E)   // the page's own colour, so nothing frames the writing (1.22.0-1.23.0: black; user, 2027-01-01: "Revert the colours back")
+        private val BAR = Color.rgb(0xFA, 0xF9, 0xF5)   // the page's own colour, so nothing frames the writing (1.24.0: the paper; user, 2027-01-01, with a picture of a printed sheet: "Copy this minimilst clear appealing visual design")
         private const val KB_WAIT = 650L // the longest the splash waits for the keyboard (1.14.0)
         private const val VEIL_MAX = 900L // ... and the icon over the quick opening's picture (1.22.1)
         // 1.18.0: the quick box is let go of in a pause in typing at least this long (a key the keyboard sends in the moment
@@ -381,10 +381,9 @@ class MainActivity : Activity() {
                 window.statusBarColor = Color.TRANSPARENT
                 window.navigationBarColor = Color.TRANSPARENT
             }
-            window.insetsController?.setSystemBarsAppearance(
-                0,
-                WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
-            )
+            // 1.24.0: the paper is light, so the clock, the battery and the phone's own buttons are drawn dark over it
+            val light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+            window.insetsController?.setSystemBarsAppearance(light, light)
             root.setOnApplyWindowInsetsListener { v, insets ->
                 val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
                 val ime = insets.getInsets(WindowInsets.Type.ime())
@@ -424,6 +423,9 @@ class MainActivity : Activity() {
         } else {
             window.statusBarColor = BAR
             window.navigationBarColor = BAR
+            @Suppress("DEPRECATION")
+            window.decorView.systemUiVisibility = window.decorView.systemUiVisibility or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or
+                (if (Build.VERSION.SDK_INT >= 26) View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0)
             root.fitsSystemWindows = true // with adjustResize: the keyboard pushes the page up
             // 1.14.0: the page made shorter by the keyboard: once its slide is over, the cover goes
             root.addOnLayoutChangeListener { v, _, t, _, b, _, ot, _, ob ->
@@ -569,7 +571,7 @@ class MainActivity : Activity() {
             }
         } else if (c is FrameLayout) {
             val p = android.widget.ProgressBar(this)
-            p.indeterminateTintList = android.content.res.ColorStateList.valueOf(Color.rgb(0xA8, 0x82, 0xFF))
+            p.indeterminateTintList = android.content.res.ColorStateList.valueOf(Color.rgb(0x31, 0x50, 0xC9))
             p.alpha = 0f
             val d = (36 * resources.displayMetrics.density).toInt()
             c.addView(p, FrameLayout.LayoutParams(d, d, android.view.Gravity.CENTER))
