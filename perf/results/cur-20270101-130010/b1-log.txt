@@ -1,0 +1,227 @@
+01-01 12:56:10.782 I/JournalPerf( 3978): create 333
+01-01 12:56:10.968 D/nativeloader( 3978): Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-11 (caller=/data/app/~~MMcQmF-e2LkAjiH9xtyxZA==/com.google.android.webview-ZeVbDkjD7ATiwI2-4Z0-DA==/WebViewGoogle.apk): ok
+01-01 12:56:10.998 E/chromium( 3978): [0101/125610.990080:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+01-01 12:56:10.999 I/chromium( 3978): [INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-01 12:56:11.197 W/chromium( 3978): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-01 12:56:11.222 I/ActivityManager(  669): Start proc 4069:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.abdulrahman.journal/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 12:56:11.531 I/cr_WebViewApkApp( 4069): version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 12:56:11.541 I/JournalQuick( 3978): box: the page's picture
+01-01 12:56:11.545 I/JournalPerf( 3978): pic 1096
+01-01 12:56:12.276 I/JournalPerf( 3978): quick 1827
+01-01 12:56:12.298 I/JournalQuick( 3978): picture in: true
+01-01 12:56:12.411 I/ImeTracker( 3978): com.abdulrahman.journal:c7887d57: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false
+01-01 12:56:12.479 I/ImeTracker( 3978): com.abdulrahman.journal:d16a7243: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:56:12.481 I/ImeTracker( 3978): com.abdulrahman.journal:d16a7243: onFailed at PHASE_CLIENT_VIEW_SERVED
+01-01 12:56:12.483 I/ImeTracker(  669): com.abdulrahman.journal:c7887d57: onFailed at PHASE_SERVER_UPDATE_CLIENT_VISIBILITY
+01-01 12:56:12.502 I/ImeTracker(  669): com.abdulrahman.journal:9d530031: onRequestShow at ORIGIN_SERVER reason SHOW_STATE_ALWAYS_VISIBLE fromUser false
+01-01 12:56:12.629 I/ImeTracker(  669): system_server:1ae9b8c0: onRequestShow at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+01-01 12:56:13.015 I/JournalPerf( 3978): web 2566
+01-01 12:56:13.282 I/ImeTracker( 3978): com.abdulrahman.journal:9d530031: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+01-01 12:56:13.284 W/chromium( 3978): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-01 12:56:13.324 W/chromium( 4069): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-01 12:56:13.324 W/chromium( 4069): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-01 12:56:13.324 W/chromium( 4069): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-01 12:56:13.689 I/JournalPerf( 3978): shown 3240
+01-01 12:56:13.701 I/JournalQuick( 3978): splash icon ImageView at 344,1102 576x576; own at 0,0 nullxnull
+01-01 12:56:14.447 I/JournalPerf( 3978): keyboard-up 3998
+01-01 12:56:14.492 I/JournalQuick( 3978): keyboard covers 312.0, 285 ms
+01-01 12:56:14.915 I/ImeTracker( 3978): system_server:1ae9b8c0: onShown
+01-01 12:56:16.190 I/JournalPerf( 3978): load-asked 5741
+01-01 12:56:16.190 I/JournalPerf( 3978): load-done 5741
+01-01 12:56:16.963 I/JournalQuick( 3978): take 1
+01-01 12:56:17.627 I/JournalQuick( 3978): ack 1/1 true at=2413
+01-01 12:56:17.627 I/JournalPerf( 3978): page 7178
+01-01 12:56:17.857 I/JournalQuick( 3978): take 2
+01-01 12:56:17.875 I/JournalQuick( 3978): ack 2/2 true at=2413
+01-01 12:56:17.896 I/JournalPerf( 3978): ready 7448
+01-01 12:56:17.896 I/JournalQuick( 3978): begin acks=2 changed=false quiet=79667
+01-01 12:56:17.896 I/JournalQuick( 3978): ack 2/2 true at=2413
+01-01 12:56:17.977 I/JournalQuick( 3978): drawn page 80 ms
+01-01 12:56:17.977 I/JournalPerf( 3978): handover 7528
+01-01 12:56:17.982 I/ImeTracker( 3978): com.abdulrahman.journal:11d42482: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false
+01-01 12:56:17.982 I/ImeTracker( 3978): com.abdulrahman.journal:11d42482: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:56:17.983 I/ImeTracker( 3978): com.abdulrahman.journal:743288ca: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:56:17.987 I/ImeTracker( 3978): com.abdulrahman.journal:743288ca: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:56:17.990 I/ImeTracker(  669): com.abdulrahman.journal:6c6ebda1: onRequestShow at ORIGIN_SERVER reason ATTACH_NEW_INPUT fromUser false
+01-01 12:56:20.102 I/ImeTracker( 3978): com.abdulrahman.journal:5c339ea9: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:56:20.104 I/ImeTracker( 3978): com.abdulrahman.journal:5c339ea9: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:56:21.838 I/JournalQuick( 3978): pic 1798808179452 kept 1734 ms
+01-01 12:56:22.772 W/BugleUsageStatistics( 3866): UptimeTracker: Unable to retrieve SIM operator information for metrics!
+01-01 12:56:22.772 W/BugleUsageStatistics( 3866): UptimeTracker: Unable to retrieve SIM operator information for metrics!
+01-01 12:56:24.826 I/ImeTracker( 3978): com.abdulrahman.journal:2e245f68: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:56:24.826 I/ImeTracker( 3978): com.abdulrahman.journal:2e245f68: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:56:26.743 I/JournalQuick( 3978): pic 1798808186115 kept 627 ms
+01-01 12:56:28.000 I/ImeTracker(  669): com.abdulrahman.journal:6c6ebda1: setFinished at PHASE_CLIENT_NOTIFY_IME_VISIBILITY_CHANGED with STATUS_TIMEOUT
+01-01 12:56:28.960 I/cn_CronetUrlRequestContext( 3866): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@59f2453
+01-01 12:56:30.637 I/cn_CronetUrlRequestContext( 3866): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@3baf2ae
+01-01 12:56:31.867 I/JournalQuick( 3978): pic 1798808191147 kept 719 ms
+01-01 12:56:34.501 I/ImeTracker( 3978): com.abdulrahman.journal:f78d66e3: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:56:34.501 I/ImeTracker( 3978): com.abdulrahman.journal:f78d66e3: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:56:35.864 I/JournalQuick( 3978): pic 1798808194455 kept 1378 ms
+01-01 12:56:40.121 I/ImeTracker( 3978): com.abdulrahman.journal:17ebe6fb: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:56:40.128 I/ImeTracker( 3978): com.abdulrahman.journal:17ebe6fb: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:56:43.720 I/JournalQuick( 3978): pic 1798808203114 kept 602 ms
+01-01 12:56:51.329 I/JournalQuick( 3978): keyboard covers 0.0, 0 ms
+01-01 12:56:52.218 I/ImeTracker( 3978): com.abdulrahman.journal:971ef881: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:56:52.219 I/ImeTracker( 3978): com.abdulrahman.journal:971ef881: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+01-01 12:56:53.127 I/ImeTracker(  669): system_server:4d954b2f: onRequestShow at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+01-01 12:56:53.872 I/ImeTracker(  669): com.abdulrahman.journal:6c6ebda1: setFinished on previously finished token at PHASE_WM_ABORT_SHOW_IME_POST_LAYOUT with STATUS_CANCEL
+01-01 12:56:53.872 I/ImeTracker(  669): com.abdulrahman.journal:6c6ebda1: onCancelled at PHASE_WM_ABORT_SHOW_IME_POST_LAYOUT
+01-01 12:56:54.996 D/nativeloader( 5529): Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-12 (caller=/data/app/~~MMcQmF-e2LkAjiH9xtyxZA==/com.google.android.webview-ZeVbDkjD7ATiwI2-4Z0-DA==/WebViewGoogle.apk): ok
+01-01 12:56:55.075 I/chromium( 5529): [0101/125655.075065:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-01 12:56:55.075 I/chromium( 5529): [0101/125655.075413:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-01 12:56:55.185 I/ImeTracker( 3978): com.abdulrahman.journal:bee1755a: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:56:55.186 I/ImeTracker( 3978): com.abdulrahman.journal:bee1755a: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+01-01 12:56:55.318 I/ActivityManager(  669): Start proc 5647:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 12:56:55.392 I/cr_WebViewApkApp( 5647): version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 12:56:55.572 I/cn_CronetUrlRequestContext( 1591): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@d99c4bd
+01-01 12:56:56.030 I/JournalQuick( 3978): keyboard covers 312.0, 285 ms
+01-01 12:56:56.469 I/ImeTracker( 3978): system_server:4d954b2f: onShown
+01-01 12:56:56.526 W/chromium( 5647): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-01 12:56:56.526 W/chromium( 5647): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-01 12:56:56.526 W/chromium( 5647): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-01 12:56:57.312 W/chromium( 5529): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-01 12:56:58.411 W/chromium( 5529): [0101/125658.411225:WARNING:components/cronet/url_request_context_config.cc:769] Unrecognized Cronet experimental option "enable_telemetry" with params "true
+01-01 12:56:58.411 W/chromium( 5529): 
+01-01 12:56:59.875 I/JournalQuick( 3978): pic 1798808219095 kept 777 ms
+01-01 12:57:02.975 I/ImeTracker( 3978): com.abdulrahman.journal:45378115: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:57:02.976 I/ImeTracker( 3978): com.abdulrahman.journal:45378115: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:57:04.770 I/JournalQuick( 3978): pic 1798808222719 kept 1913 ms
+01-01 12:57:06.709 I/JournalQuick( 3978): pic 1798808226183 kept 522 ms
+01-01 12:57:11.483 I/JournalQuick( 3978): pic 1798808231170 kept 312 ms
+01-01 12:57:11.780 I/ImeTracker( 3978): com.abdulrahman.journal:1310981b: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:57:11.780 I/ImeTracker( 3978): com.abdulrahman.journal:1310981b: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:57:18.325 W/chromium( 6270): [0101/125718.325515:WARNING:url_request_context_config.cc(715)] Unrecognized Cronet experimental option "enable_telemetry" with params "true
+01-01 12:57:18.325 W/chromium( 6270): 
+01-01 12:57:24.757 D/ActivityManager(  669): freezing 5647 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 12:57:35.228 I/ImeTracker(  669): system_server:6899be8c: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:57:37.353 I/ImeTracker( 3978): com.abdulrahman.journal:3c008fef: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:57:37.353 I/ImeTracker( 3978): com.abdulrahman.journal:3c008fef: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:57:38.725 I/JournalQuick( 3978): pic 1798808256584 kept 1962 ms
+01-01 12:57:41.820 I/JournalQuick( 3978): pic 1798808260853 kept 966 ms
+01-01 12:57:42.041 I/ImeTracker(  669): system_server:b1250b8a: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:57:43.497 I/ImeTracker( 3978): com.abdulrahman.journal:dade390d: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:57:43.498 I/ImeTracker( 3978): com.abdulrahman.journal:dade390d: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:57:44.164 I/ImeTracker( 3978): com.abdulrahman.journal:b9c1008a: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:57:44.165 I/ImeTracker( 3978): com.abdulrahman.journal:b9c1008a: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:57:45.233 I/ImeTracker(  669): system_server:6899be8c: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:57:46.779 I/ImeTracker(  669): system_server:41d691f7: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:57:48.642 I/ImeTracker( 3978): com.abdulrahman.journal:ceca89f4: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:57:48.642 I/ImeTracker( 3978): com.abdulrahman.journal:ceca89f4: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:57:49.355 I/JournalQuick( 3978): pic 1798808268121 kept 1225 ms
+01-01 12:57:52.051 I/ImeTracker(  669): system_server:b1250b8a: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:57:53.217 I/ImeTracker(  669): system_server:3b18051a: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:57:55.050 I/ImeTracker( 3978): com.abdulrahman.journal:61d05be: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:57:55.050 I/ImeTracker( 3978): com.abdulrahman.journal:61d05be: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:57:56.332 I/JournalQuick( 3978): pic 1798808274568 kept 1644 ms
+01-01 12:57:56.782 I/ImeTracker(  669): system_server:41d691f7: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:57:57.263 I/ImeTracker( 3978): com.abdulrahman.journal:29e1747b: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:57:57.263 I/ImeTracker( 3978): com.abdulrahman.journal:29e1747b: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:57:58.791 I/ImeTracker(  669): system_server:14caf3c7: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:57:59.663 I/ImeTracker(  669): system_server:d0aa4b72: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:58:02.155 I/ImeTracker( 3978): com.abdulrahman.journal:f130eefe: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:58:02.156 I/ImeTracker( 3978): com.abdulrahman.journal:f130eefe: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:58:03.221 I/ImeTracker(  669): system_server:3b18051a: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:58:08.456 I/ImeTracker(  669): system_server:cd0a747d: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:58:08.793 I/ImeTracker(  669): system_server:14caf3c7: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:58:09.664 I/ImeTracker(  669): system_server:d0aa4b72: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:58:10.870 I/ImeTracker( 3978): com.abdulrahman.journal:ef251e1d: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:58:10.870 I/ImeTracker( 3978): com.abdulrahman.journal:ef251e1d: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:58:14.606 I/ImeTracker(  669): system_server:d777c996: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:58:15.548 I/ImeTracker( 3978): com.abdulrahman.journal:fc032953: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:58:15.549 I/ImeTracker( 3978): com.abdulrahman.journal:fc032953: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:58:18.464 I/ImeTracker(  669): system_server:cd0a747d: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:58:22.849 I/ImeTracker(  669): system_server:29005010: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:58:24.609 I/ImeTracker(  669): system_server:d777c996: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:58:25.109 I/ImeTracker( 3978): com.abdulrahman.journal:bda04f42: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:58:25.110 I/ImeTracker( 3978): com.abdulrahman.journal:bda04f42: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:58:30.119 I/ImeTracker(  669): system_server:b4d3a0ab: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:58:31.681 I/ImeTracker( 3978): com.abdulrahman.journal:7ac402b2: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:58:31.681 I/ImeTracker( 3978): com.abdulrahman.journal:7ac402b2: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:58:32.855 I/ImeTracker(  669): system_server:29005010: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:58:37.491 I/ImeTracker(  669): system_server:63de5a36: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:58:38.864 I/ImeTracker( 3978): com.abdulrahman.journal:dbf7644a: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false
+01-01 12:58:38.864 I/ImeTracker( 3978): com.abdulrahman.journal:dbf7644a: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:58:38.864 I/ImeTracker( 3978): com.abdulrahman.journal:d759d953: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:58:38.865 I/ImeTracker( 3978): com.abdulrahman.journal:d759d953: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:58:38.866 I/ImeTracker( 3978): com.abdulrahman.journal:ebd46460: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:58:38.866 I/ImeTracker( 3978): com.abdulrahman.journal:ebd46460: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:58:39.721 I/ImeTracker( 3978): com.abdulrahman.journal:13db1b68: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:58:39.723 I/ImeTracker( 3978): com.abdulrahman.journal:13db1b68: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:58:40.124 I/ImeTracker(  669): system_server:b4d3a0ab: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:58:46.702 I/ImeTracker(  669): system_server:67000848: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:58:47.253 I/ImeTracker( 3978): com.abdulrahman.journal:c9345444: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 12:58:47.364 I/JournalQuick( 3978): keyboard covers 0.0, 285 ms
+01-01 12:58:47.491 I/ImeTracker(  669): system_server:63de5a36: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:58:47.773 I/ImeTracker(  669): system_server:f6219348: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+01-01 12:58:47.837 I/ImeTracker( 5395): system_server:f6219348: onHidden
+01-01 12:58:47.845 I/ImeTracker(  669): system_server:d1d2f0f9: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:58:48.354 I/ImeTracker(  669): system_server:d4ecfc3b: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+01-01 12:58:48.358 I/ImeTracker(  669): system_server:d4ecfc3b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:58:48.557 I/ImeTracker( 3978): system_server:d1d2f0f9: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+01-01 12:58:49.759 I/ImeTracker( 3978): com.abdulrahman.journal:7282d0ca: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:58:49.849 I/ImeTracker( 3978): com.abdulrahman.journal:1123c0af: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false
+01-01 12:58:49.850 I/ImeTracker( 3978): com.abdulrahman.journal:1123c0af: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+01-01 12:58:49.850 I/ImeTracker( 3978): com.abdulrahman.journal:8876ea92: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:58:49.850 I/ImeTracker( 3978): com.abdulrahman.journal:8876ea92: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+01-01 12:58:50.071 I/ImeTracker( 3978): com.abdulrahman.journal:4ba39669: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:58:50.072 I/ImeTracker( 3978): com.abdulrahman.journal:4ba39669: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+01-01 12:58:50.297 I/JournalQuick( 3978): keyboard covers 312.0, 285 ms
+01-01 12:58:50.832 I/ImeTracker( 3978): com.abdulrahman.journal:7282d0ca: onShown
+01-01 12:58:51.972 I/ImeTracker( 3978): com.abdulrahman.journal:90037a5e: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:58:51.980 I/ImeTracker( 3978): com.abdulrahman.journal:90037a5e: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:58:54.497 I/ImeTracker(  669): system_server:2944d4dd: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:58:55.967 I/ImeTracker( 3978): com.abdulrahman.journal:da633b94: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:58:55.974 I/ImeTracker( 3978): com.abdulrahman.journal:da633b94: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:58:56.717 I/ImeTracker(  669): system_server:67000848: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:58:57.253 I/ImeTracker(  669): com.abdulrahman.journal:c9345444: setFinished at PHASE_CLIENT_ANIMATION_CANCEL with STATUS_TIMEOUT
+01-01 12:58:58.473 I/ImeTracker(  669): system_server:bf991822: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:58:59.878 I/ImeTracker( 3978): com.abdulrahman.journal:49ade101: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:58:59.878 I/ImeTracker( 3978): com.abdulrahman.journal:49ade101: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:59:02.443 I/ImeTracker(  669): system_server:ad779ea8: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:59:03.758 I/ImeTracker( 3978): com.abdulrahman.journal:1a65dced: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:59:03.759 I/ImeTracker( 3978): com.abdulrahman.journal:1a65dced: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 12:59:04.497 I/ImeTracker(  669): system_server:2944d4dd: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:59:08.475 I/ImeTracker(  669): system_server:bf991822: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:59:12.263 I/ImeTracker(  669): system_server:1d056938: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:59:12.299 I/ImeTracker( 3978): com.abdulrahman.journal:409383e8: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+01-01 12:59:12.312 I/JournalQuick( 3978): keyboard covers 0.0, 285 ms
+01-01 12:59:12.444 I/ImeTracker(  669): system_server:ad779ea8: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:59:12.678 I/ImeTracker(  669): system_server:c8a73e36: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+01-01 12:59:12.733 I/ImeTracker( 5395): system_server:c8a73e36: onHidden
+01-01 12:59:12.798 I/ImeTracker(  669): system_server:8438beb1: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:59:12.954 I/ImeTracker( 3978): system_server:8438beb1: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+01-01 12:59:13.247 I/ImeTracker(  669): system_server:32aa5238: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+01-01 12:59:13.247 I/ImeTracker(  669): system_server:32aa5238: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:59:15.392 I/ImeTracker( 3978): com.abdulrahman.journal:34fb33b0: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-01 12:59:15.703 I/JournalQuick( 3978): keyboard covers 312.0, 285 ms
+01-01 12:59:16.373 I/ImeTracker( 3978): com.abdulrahman.journal:34fb33b0: onShown
+01-01 12:59:18.983 I/ImeTracker(  669): system_server:94c38c37: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:59:22.292 I/ImeTracker(  669): system_server:1d056938: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:59:22.299 I/ImeTracker(  669): com.abdulrahman.journal:409383e8: setFinished at PHASE_CLIENT_ANIMATION_CANCEL with STATUS_TIMEOUT
+01-01 12:59:28.986 I/ImeTracker(  669): system_server:94c38c37: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:59:29.582 I/JournalQuick( 3978): pic 1798808369312 kept 269 ms
+01-01 12:59:29.945 I/ImeTracker(  669): system_server:59dfa500: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:59:32.509 I/JournalQuick( 3978): pic 1798808371862 kept 647 ms
+01-01 12:59:33.455 I/ImeTracker( 3978): com.abdulrahman.journal:e82ead8e: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 12:59:33.477 I/JournalQuick( 3978): keyboard covers 0.0, 285 ms
+01-01 12:59:33.858 I/ImeTracker(  669): system_server:3e6a478a: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+01-01 12:59:34.027 I/ImeTracker(  669): system_server:7d680e79: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-01 12:59:34.276 I/ImeTracker( 3978): system_server:7d680e79: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+01-01 12:59:34.454 I/ImeTracker( 5395): system_server:3e6a478a: onHidden
+01-01 12:59:34.992 I/ImeTracker(  669): system_server:82316d4d: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+01-01 12:59:34.993 I/ImeTracker(  669): system_server:82316d4d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:59:38.226 I/JournalQuick( 3978): pic 1798808378191 not now: busy=false ime=false alone=true box=false covered=false
+01-01 12:59:39.950 I/ImeTracker(  669): system_server:59dfa500: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-01 12:59:43.457 I/ImeTracker(  669): com.abdulrahman.journal:e82ead8e: setFinished at PHASE_CLIENT_ANIMATION_CANCEL with STATUS_TIMEOUT
+01-01 12:59:43.636 I/JournalQuick( 3978): pic 1798808383631 not now: busy=false ime=false alone=true box=false covered=false
+01-01 12:59:47.672 I/ImeTracker(  669): com.google.android.apps.nexuslauncher:d32573b: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 12:59:47.686 I/ImeTracker(  669): system_server:7a963990: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+01-01 12:59:47.686 I/ImeTracker(  669): system_server:7a963990: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:59:47.860 I/ImeTracker( 1421): com.google.android.apps.nexuslauncher:d32573b: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-01 12:59:49.796 I/ImeTracker(  669): com.abdulrahman.journal:8a7a7310: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 12:59:49.870 I/ImeTracker(  669): system_server:475d6f7: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+01-01 12:59:49.871 I/ImeTracker(  669): system_server:475d6f7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:59:50.190 I/ImeTracker( 3978): com.abdulrahman.journal:8a7a7310: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-01 12:59:54.637 I/JournalQuick( 3978): pic 1798808394634 not now: busy=false ime=false alone=true box=false covered=false
+01-01 12:59:57.645 I/JournalQuick( 3978): pic 1798808397644 not now: busy=false ime=false alone=true box=false covered=false
