@@ -1,0 +1,150 @@
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at mpg.a(PG:11)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at acgy.h(PG:7)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at qmv.run(PG:9)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at xho.execute(PG:1)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at qmx.onPropertiesChanged(PG:47)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at android.provider.DeviceConfig.lambda$handleChange$1(DeviceConfig.java:1796)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at android.provider.DeviceConfig$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at xjo.a(PG:3)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at xir.run(PG:19)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at xjp.run(PG:5)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at hxw.run(PG:221)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): Caused by: java.lang.reflect.InvocationTargetException
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at yll.c(PG:48)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	... 24 more
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): Caused by: java.lang.IllegalStateException: No underlying SoundTriggerModule available
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	at android.media.soundtrigger.SoundTriggerManager.deleteModel(SoundTriggerManager.java:265)
+01-01 19:55:02.122 E/AmbientMusicServiceMana( 1821): 	... 26 more
+01-01 19:55:02.182 E/mapper.ranchu( 5459): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=354: unexpected standardMetadataType=21
+01-01 19:55:02.468 E/SP.Service.AiAi( 1821): captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+01-01 19:55:02.468 E/SP.Service.AiAi( 1821): captions_i18n_v0_en-US is opened by other clients. It will stay open until all clients close it.
+01-01 19:55:02.468 E/SP.Service.AiAi( 1821): captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+01-01 19:55:02.468 E/SP.Service.AiAi( 1821): captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+01-01 19:55:02.468 E/SP.Service.AiAi( 1821): captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+01-01 19:55:02.468 E/SP.Service.AiAi( 1821): captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+01-01 19:55:02.468 E/SP.Service.AiAi( 1821): captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+01-01 19:55:02.468 E/SP.Service.AiAi( 1821): captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+01-01 19:55:02.469 E/SP.Service.AiAi( 1821): captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+01-01 19:55:02.470 E/SP.Service.AiAi( 1821): captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+01-01 19:55:02.470 E/SP.Service.AiAi( 1821): captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+01-01 19:55:02.470 E/SP.Service.AiAi( 1821): captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+01-01 19:55:02.471 E/SP.Service.AiAi( 1821): captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+01-01 19:55:02.471 E/SP.Service.AiAi( 1821): captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+01-01 19:55:02.471 E/SP.Service.AiAi( 1821): captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+01-01 19:55:02.471 E/SP.Service.AiAi( 1821): captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+01-01 19:55:02.547 E/mapper.ranchu( 5459): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=357: unexpected standardMetadataType=21
+01-01 19:55:02.618 E/mapper.ranchu( 5459): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=346: unexpected standardMetadataType=21
+01-01 19:55:03.050 E/SmsApplication( 1277): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:55:03.054 E/tflite  ( 2412): third_party/tensorflow/lite/core/subgraph.cc:1062 tensor.data.raw != nullptr was not true.
+01-01 19:55:03.160 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:55:03.268 E/SmsApplication( 1277): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:55:03.329 E/RecyclerView( 1386): Cannot scroll to position a LayoutManager set. Call setLayoutManager with a non-null argument.
+01-01 19:55:03.331 E/RecyclerView( 1386): Cannot scroll to position a LayoutManager set. Call setLayoutManager with a non-null argument.
+01-01 19:55:03.397 E/SmsApplication( 1277): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:55:03.426 E/SmsApplication( 1277): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:55:03.430 E/SmsApplication( 1277): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:55:03.435 E/SmsApplication( 1277): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:55:03.459 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): Exception in upload method
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): afds: Error code: 262182
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at afje.d(PG:39)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at dndc.d(PG:10)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at dndz.b(PG:39)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at dncb.a(PG:18)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at dnbx.run(PG:11)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmpq.execute(PG:1)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.f(PG:1)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.m(PG:95)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.cancel(PG:52)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.n(PG:17)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmob.fJ(PG:3)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.m(PG:30)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.cancel(PG:52)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.n(PG:17)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmob.fJ(PG:3)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.m(PG:30)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.cancel(PG:52)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.n(PG:17)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmob.fJ(PG:3)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.m(PG:30)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.cancel(PG:52)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.n(PG:17)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmob.fJ(PG:3)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.m(PG:30)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.cancel(PG:52)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.n(PG:17)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnt.fJ(PG:3)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.m(PG:30)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.cancel(PG:52)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmqf.cancel(PG:5)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.cancel(PG:85)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at akxq.run(PG:18)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmpq.execute(PG:1)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.f(PG:1)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.m(PG:95)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.cancel(PG:52)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.n(PG:17)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmob.fJ(PG:3)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.m(PG:30)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.cancel(PG:52)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at ageq.fJ(PG:13)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.m(PG:30)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.cancel(PG:52)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.n(PG:17)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnt.fJ(PG:3)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.m(PG:30)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fmnu.cancel(PG:52)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at abhm.a(PG:9)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at abhp.a(PG:7)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at aukg.e(PG:7)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at aukg.c(PG:35)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at auki.a(PG:37)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at abhl.hv(PG:13)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at fyqd.e(PG:9)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at ahbi.d(PG:154)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at ahbi.iW(PG:26)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at abhm.c(PG:102)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at abhn.run(PG:1)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at aggv.run(PG:20)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at aght.run(PG:3)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at aght.run(PG:3)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:55:03.654 E/cn_CronetUrlRequestContext( 1900): 	at aggj.run(PG:42)
+01-01 19:55:03.670 E/rdv     ( 1900): onError
+01-01 19:55:03.670 E/rdv     ( 1900): afvv: errorCode: 65561, engine: 2
+01-01 19:55:03.670 E/rdv     ( 1900): 	at auki.a(PG:23)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at abhl.hv(PG:13)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at fyqd.e(PG:9)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at ahbi.d(PG:154)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at ahbi.iW(PG:26)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at abhm.c(PG:102)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at abhn.run(PG:1)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at aggv.run(PG:20)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at aght.run(PG:3)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at aght.run(PG:3)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at aggj.run(PG:42)
+01-01 19:55:03.670 E/rdv     ( 1900): Caused by: afvx: errorCode: 65586, engine: 2
+01-01 19:55:03.670 E/rdv     ( 1900): 	at abhl.hv(PG:6)
+01-01 19:55:03.670 E/rdv     ( 1900): 	... 14 more
+01-01 19:55:03.670 E/rdv     ( 1900): Caused by: afvt: errorCode: 401, engine: 2
+01-01 19:55:03.670 E/rdv     ( 1900): 	at rds.b(PG:30)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at abii.hJ(PG:11)
+01-01 19:55:03.670 E/rdv     ( 1900): 	at ahbi.d(PG:129)
+01-01 19:55:03.670 E/rdv     ( 1900): 	... 12 more

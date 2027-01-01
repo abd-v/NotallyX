@@ -1,0 +1,34 @@
+--------- beginning of main
+01-01 19:58:35.086 I/JournalQuick( 9096): splash icon ImageView at 344,1102 576x576; own at 200,958 864x864
+01-01 19:58:35.501 I/JournalQuick( 9096): keyboard covers 312.0, 285 ms
+ls: files/quick: No such file or directory
+== p P
+--------- beginning of main
+01-01 19:59:23.710 I/JournalQuick( 9810): splash icon ImageView at 344,1102 576x576; own at 200,958 864x864
+01-01 19:59:26.563 I/JournalQuick( 9810): keyboard covers 312.0, 285 ms
+01-01 19:59:31.432 I/JournalQuick( 9810): pic 1798833568614 kept 1034 ms
+01-01 19:59:40.500 I/JournalQuick( 9810): pic 1798833580163 kept 337 ms
+total 528
+drwx------ 2 u0_a217 u0_a217   4096 2027-01-01 19:59 .
+drwxrwxrwx 4 u0_a217 u0_a217   4096 2027-01-01 19:59 ..
+-rw------- 1 u0_a217 u0_a217 517781 2027-01-01 19:59 pic.png
+== p P2
+--------- beginning of main
+01-01 19:59:55.994 I/JournalQuick(10213): box: the page's picture
+01-01 19:59:56.083 I/JournalQuick(10213): picture in: true
+01-01 19:59:57.561 I/JournalQuick(10213): splash icon ImageView at 344,1102 576x576; own at 0,0 nullxnull
+01-01 19:59:58.192 I/JournalQuick(10213): keyboard covers 312.0, 285 ms
+01-01 19:59:59.659 I/JournalQuick(10213): take 1
+01-01 19:59:59.671 I/JournalQuick(10213): ack 1/1 true at=2452
+01-01 19:59:59.718 I/JournalQuick(10213): take 2
+01-01 19:59:59.727 I/JournalQuick(10213): ack 2/2 true at=2452
+01-01 19:59:59.727 I/JournalQuick(10213): begin acks=2 changed=false quiet=441440
+01-01 19:59:59.727 I/JournalQuick(10213): ack 2/2 true at=2452
+01-01 20:00:02.972 I/JournalQuick(10213): drawn cap 3244 ms
+01-01 20:00:03.011 I/JournalQuick(10213): pic 1798833601043 not now: busy=false ime=true alone=false box=false covered=false
+01-01 20:00:06.671 I/JournalQuick(10213): pic 1798833606203 kept 467 ms
+total 560
+drwx------ 2 u0_a217 u0_a217   4096 2027-01-01 20:00 .
+drwxrwxrwx 4 u0_a217 u0_a217   4096 2027-01-01 19:59 ..
+-rw------- 1 u0_a217 u0_a217  26783 2027-01-01 20:00 bottom.png
+-rw------- 1 u0_a217 u0_a217 517582 2027-01-01 20:00 pic.png

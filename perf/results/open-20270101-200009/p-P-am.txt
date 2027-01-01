@@ -1,0 +1,23 @@
+--------- beginning of system
+01-01 19:59:20.930 W/ActivityTaskManager(  669): callingPackage for (uid=2000, pid=9806) has no WPC
+01-01 19:59:20.939 I/ActivityTaskManager(  669): START u0 {flg=0x10000000 xflg=0x5 cmp=com.abdulrahman.journal/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 19:59:20.986 I/ActivityManager(  669): Start proc 9810:com.abdulrahman.journal/u0a217 for next-top-activity {com.abdulrahman.journal/com.abdulrahman.journal.MainActivity}
+01-01 19:59:20.987 I/ActivityManager(  669): ProcessObserver broadcast disabled
+01-01 19:59:21.403 W/ActivityTaskManager(  669): takeTaskSnapshot: taskId=7 not found or not visible
+--------- beginning of main
+01-01 19:59:22.298 W/chromium( 9810): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-01 19:59:22.311 I/ActivityManager(  669): Start proc 9862:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i11 for  {com.abdulrahman.journal/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 19:59:22.311 I/ActivityManager(  669): ProcessObserver broadcast disabled
+01-01 19:59:22.354 E/chromium( 9810): [ERROR:simple_backend_impl.cc(758)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/com.abdulrahman.journal/cache/WebView/Default/HTTP Cache/Code Cache/js
+01-01 19:59:22.355 E/chromium( 9810): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.abdulrahman.journal/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+01-01 19:59:22.355 E/chromium( 9810): [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+01-01 19:59:22.355 E/chromium( 9810): [ERROR:disk_cache.cc(216)] Unable to create cache
+01-01 19:59:22.567 W/chromium( 9862): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-01 19:59:22.570 W/chromium( 9862): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-01 19:59:22.571 W/chromium( 9862): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-01 19:59:22.839 W/chromium( 9810): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-01 19:59:23.241 I/ActivityTaskManager(  669): Displayed com.abdulrahman.journal/.MainActivity for user 0: +2s281ms
+01-01 19:59:27.262 I/ActivityTaskManager(  669): Fully drawn com.abdulrahman.journal/.MainActivity: +6s332ms
+01-01 19:59:33.754 I/ActivityManager(  669): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-01 19:59:33.755 I/ActivityManager(  669): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-01 19:59:33.759 I/ActivityManager(  669): Broadcast completed: result=0

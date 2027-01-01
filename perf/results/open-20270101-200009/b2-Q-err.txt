@@ -1,0 +1,150 @@
+01-01 19:54:31.198 E/FirstPartyBroadcaster( 1559): 	at ggek.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):73)
+01-01 19:54:31.198 E/FirstPartyBroadcaster( 1559): 	at azpj.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):50)
+01-01 19:54:31.198 E/FirstPartyBroadcaster( 1559): 	at azpj.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):70)
+01-01 19:54:31.198 E/FirstPartyBroadcaster( 1559): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:54:31.198 E/FirstPartyBroadcaster( 1559): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:54:31.198 E/FirstPartyBroadcaster( 1559): 	at azva.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-01 19:54:31.198 E/FirstPartyBroadcaster( 1559): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:54:31.198 E/FirstPartyBroadcaster( 1559): Caused by: android.content.pm.PackageManager$NameNotFoundException
+01-01 19:54:31.198 E/FirstPartyBroadcaster( 1559): 	at axui.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):92)
+01-01 19:54:31.198 E/FirstPartyBroadcaster( 1559): 	at axuv.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):79)
+01-01 19:54:31.198 E/FirstPartyBroadcaster( 1559): 	at axuv.l(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-01 19:54:31.198 E/FirstPartyBroadcaster( 1559): 	at axuv.k(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-01 19:54:31.198 E/FirstPartyBroadcaster( 1559): 	at axuv.d(:com.google.android.gms@252635038@25.26.35 (260800-783060121):10)
+01-01 19:54:31.198 E/FirstPartyBroadcaster( 1559): 	... 35 more
+01-01 19:54:31.667 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:54:31.687 E/system_server(  669): No package ID 7f found for resource ID 0x7f080489.
+01-01 19:54:31.687 E/system_server(  669): No package ID 7f found for resource ID 0x7f15129d.
+01-01 19:54:31.687 E/system_server(  669): No package ID 7f found for resource ID 0x7f15129d.
+01-01 19:54:31.687 E/system_server(  669): No package ID 7f found for resource ID 0x7f15129c.
+01-01 19:54:31.687 E/SmsApplication( 1277): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:54:31.803 E/SatelliteController( 1277): registerForSatelliteCommunicationAccessStateChanged: SatelliteManager is null
+01-01 19:54:31.830 E/SmsApplication( 1277): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:54:31.983 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 19:54:32.168 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=170: unexpected standardMetadataType=21
+01-01 19:54:32.654 E/MDDSuperpacks( 1686): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 19:54:32.734 E/MDDSuperpacks( 1686): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 19:54:32.735 E/MDDSuperpacks( 1686): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 19:54:32.766 E/MDDSuperpacks( 1686): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 19:54:32.806 E/MDDSuperpacks( 1686): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 19:54:33.022 E/MDDSuperpacks( 1686): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 19:54:33.217 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=177: unexpected standardMetadataType=21
+01-01 19:54:33.251 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=178: unexpected standardMetadataType=21
+01-01 19:54:33.312 E/GoogleApiManager( 4142): Failed to get service from broker. 
+01-01 19:54:33.312 E/GoogleApiManager( 4142): java.lang.SecurityException: Unknown calling package name 'com.google.android.gms'.
+01-01 19:54:33.312 E/GoogleApiManager( 4142): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3340)
+01-01 19:54:33.312 E/GoogleApiManager( 4142): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-01 19:54:33.312 E/GoogleApiManager( 4142): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-01 19:54:33.312 E/GoogleApiManager( 4142): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-01 19:54:33.312 E/GoogleApiManager( 4142): 	at aywi.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):36)
+01-01 19:54:33.312 E/GoogleApiManager( 4142): 	at ayup.z(:com.google.android.gms@252635038@25.26.35 (260800-783060121):143)
+01-01 19:54:33.312 E/GoogleApiManager( 4142): 	at aybo.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):42)
+01-01 19:54:33.312 E/GoogleApiManager( 4142): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-01 19:54:33.312 E/GoogleApiManager( 4142): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-01 19:54:33.312 E/GoogleApiManager( 4142): 	at cirt.mw(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+01-01 19:54:33.312 E/GoogleApiManager( 4142): 	at cirt.dispatchMessage(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+01-01 19:54:33.312 E/GoogleApiManager( 4142): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 19:54:33.312 E/GoogleApiManager( 4142): 	at android.os.Looper.loop(Looper.java:338)
+01-01 19:54:33.312 E/GoogleApiManager( 4142): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+01-01 19:54:33.429 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=179: unexpected standardMetadataType=21
+01-01 19:54:33.489 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=180: unexpected standardMetadataType=21
+01-01 19:54:33.500 E/fbby    ( 1900): (REDACTED) Failed to register for %s
+01-01 19:54:33.500 E/fbby    ( 1900): fmrw: Timed out: fmqq@b21f2a5[status=PENDING, info=[delegate=[fmnr@600c67a[status=PENDING, info=[inputFuture=[dmni@729de2b[status=PENDING, info=[cynm@ec6e288]]], exceptionType=[class cwlg], fallback=[dzre@e41421]]]]]]
+01-01 19:54:33.500 E/fbby    ( 1900): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-01 19:54:33.500 E/fbby    ( 1900): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+01-01 19:54:33.500 E/fbby    ( 1900): 	at tk_trace.Registering packages with phenotype(Unknown Source:0)
+01-01 19:54:33.500 E/fbby    ( 1900): 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+01-01 19:54:33.500 E/fbby    ( 1900): 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+01-01 19:54:33.500 E/fbby    ( 1900): 	at tk_trace.Startup Listeners(Unknown Source:0)
+01-01 19:54:33.500 E/fbby    ( 1900): 	at tk_trace.Application.onCreate(Unknown Source:0)
+01-01 19:54:33.500 E/fbby    ( 1900): 	at tk_trace.Application creation(Unknown Source:0)
+01-01 19:54:33.500 E/fbby    ( 1900): 	Suppressed: fcrk: 
+01-01 19:54:33.500 E/fbby    ( 1900): 		at tk_trace.Trace Application creation tried to log too many spans. 98 spans dropped(Unknown Source:0)
+01-01 19:54:33.545 E/MDDSuperpacks( 1686): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 19:54:33.845 E/SmsApplication( 1277): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:54:33.911 E/SmsApplication( 1277): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:54:34.094 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:54:34.326 E/HandwritingSuperpacksUtil( 1686): HandwritingSuperpacksUtil.getPackMappingPackName():40 No pack mapping pack found in []
+01-01 19:54:34.330 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 19:54:34.592 E/fbby    ( 1900): (REDACTED) Failed to register for %s
+01-01 19:54:34.592 E/fbby    ( 1900): fmrw: Timed out: fmqq@ce95aff[status=PENDING, info=[delegate=[fmnr@94fa0cc[status=PENDING, info=[inputFuture=[dmni@3adcf15[status=PENDING, info=[cynm@557c22a]]], exceptionType=[class cwlg], fallback=[dzre@a02a81b]]]]]]
+01-01 19:54:34.592 E/fbby    ( 1900): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-01 19:54:34.592 E/fbby    ( 1900): 	at tk_trace.Fetching experiments for account(Unknown Source:0)
+01-01 19:54:34.592 E/fbby    ( 1900): 	at tk_trace.Registering packages with phenotype(Unknown Source:0)
+01-01 19:54:34.592 E/fbby    ( 1900): 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+01-01 19:54:34.592 E/fbby    ( 1900): 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+01-01 19:54:34.592 E/fbby    ( 1900): 	at tk_trace.Startup Listeners(Unknown Source:0)
+01-01 19:54:34.592 E/fbby    ( 1900): 	at tk_trace.Application.onCreate(Unknown Source:0)
+01-01 19:54:34.592 E/fbby    ( 1900): 	at tk_trace.Application creation(Unknown Source:0)
+01-01 19:54:34.592 E/fbby    ( 1900): 	Suppressed: fcrk: 
+01-01 19:54:34.592 E/fbby    ( 1900): 		at tk_trace.Trace Application creation tried to log too many spans. 98 spans dropped(Unknown Source:0)
+01-01 19:54:34.965 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:54:35.074 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 19:54:35.723 E/libprocessgroup(    0): Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_4204/cgroup.kill: No such file or directory
+01-01 19:54:35.729 E/libprocessgroup(    0): Failed to open /sys/fs/cgroup/system/uid_1000/pid_4204/cgroup.procs: No such file or directory
+01-01 19:54:35.615 E/SmsApplication( 1277): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:54:35.710 E/RemoteFillService(  669): Error calling on fill request
+01-01 19:54:35.710 E/RemoteFillService(  669): java.util.concurrent.TimeoutException
+01-01 19:54:35.710 E/RemoteFillService(  669): 	at com.android.internal.infra.AndroidFuture.triggerTimeout(AndroidFuture.java:289)
+01-01 19:54:35.710 E/RemoteFillService(  669): 	at com.android.internal.infra.AndroidFuture$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+01-01 19:54:35.710 E/RemoteFillService(  669): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-01 19:54:35.710 E/RemoteFillService(  669): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-01 19:54:35.710 E/RemoteFillService(  669): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 19:54:35.710 E/RemoteFillService(  669): 	at android.os.Looper.loop(Looper.java:338)
+01-01 19:54:35.710 E/RemoteFillService(  669): 	at com.android.server.SystemServer.run(SystemServer.java:1036)
+01-01 19:54:35.710 E/RemoteFillService(  669): 	at com.android.server.SystemServer.main(SystemServer.java:689)
+01-01 19:54:35.710 E/RemoteFillService(  669): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 19:54:35.710 E/RemoteFillService(  669): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-01 19:54:35.710 E/RemoteFillService(  669): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:910)
+01-01 19:54:35.733 E/SmsApplication( 1277): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:54:35.858 E/MDDSuperpacks( 1686): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 19:54:36.006 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:54:36.379 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=171: unexpected standardMetadataType=21
+01-01 19:54:36.386 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 19:54:36.446 E/mapper.ranchu( 4234): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=181: unexpected standardMetadataType=21
+01-01 19:54:36.718 E/SmsApplication( 1277): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:54:36.758 E/SmsApplication( 1277): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 19:54:36.907 E/MDDSuperpacks( 1686): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 19:54:36.956 E/MDDSuperpacks( 1686): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 19:54:36.960 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 19:54:37.018 E/CarrierServices( 4706): Failed to unregister RecurringMetricsUploadReceiver. [CONTEXT log_prefix="RcsEngineProxyImpl:[b7f6e58a-2cb0]" thread_id=2 ]
+01-01 19:54:37.018 E/CarrierServices( 4706): java.lang.IllegalArgumentException: Receiver not registered: dlbl@1492a12
+01-01 19:54:37.018 E/CarrierServices( 4706): 	at android.app.LoadedApk.forgetReceiverDispatcher(LoadedApk.java:1693)
+01-01 19:54:37.018 E/CarrierServices( 4706): 	at android.app.ContextImpl.unregisterReceiver(ContextImpl.java:1957)
+01-01 19:54:37.018 E/CarrierServices( 4706): 	at android.content.ContextWrapper.unregisterReceiver(ContextWrapper.java:843)
+01-01 19:54:37.018 E/CarrierServices( 4706): 	at com.google.android.ims.rcs.engine.impl.RcsEngineProxyImpl.unregisterReceivers(PG:8)
+01-01 19:54:37.018 E/CarrierServices( 4706): 	at com.google.android.ims.rcs.engine.impl.RcsEngineProxyImpl.destroyRcsEngine(PG:11)
+01-01 19:54:37.018 E/CarrierServices( 4706): 	at com.google.android.ims.service.JibeService.onDestroy(PG:38)
+01-01 19:54:37.018 E/CarrierServices( 4706): 	at android.app.ActivityThread.handleStopService(ActivityThread.java:5483)
+01-01 19:54:37.018 E/CarrierServices( 4706): 	at android.app.ActivityThread.-$$Nest$mhandleStopService(Unknown Source:0)
+01-01 19:54:37.018 E/CarrierServices( 4706): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2661)
+01-01 19:54:37.018 E/CarrierServices( 4706): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-01 19:54:37.018 E/CarrierServices( 4706): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 19:54:37.018 E/CarrierServices( 4706): 	at android.os.Looper.loop(Looper.java:338)
+01-01 19:54:37.018 E/CarrierServices( 4706): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-01 19:54:37.018 E/CarrierServices( 4706): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 19:54:37.018 E/CarrierServices( 4706): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-01 19:54:37.018 E/CarrierServices( 4706): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-01 19:54:37.021 E/CarrierServices( 4706): TelephonyChangeReceiver is not registered. [CONTEXT thread_id=2 ]
+01-01 19:54:37.081 E/CarrierServices( 4706): Failed to unregister intent receiver. [CONTEXT log_prefix="(Sim)" thread_id=2 ]
+01-01 19:54:37.081 E/CarrierServices( 4706): java.lang.IllegalArgumentException: Receiver not registered: dlcd@ffcc322
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at android.app.LoadedApk.forgetReceiverDispatcher(LoadedApk.java:1693)
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at android.app.ContextImpl.unregisterReceiver(ContextImpl.java:1957)
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at android.content.ContextWrapper.unregisterReceiver(ContextWrapper.java:843)
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at dlcd.q(PG:5)
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at dlbt.j(PG:4)
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at com.google.android.ims.service.JibeService.c(PG:18)
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at com.google.android.ims.service.JibeService.onDestroy(PG:142)
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at android.app.ActivityThread.handleStopService(ActivityThread.java:5483)
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at android.app.ActivityThread.-$$Nest$mhandleStopService(Unknown Source:0)
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2661)
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at android.os.Looper.loop(Looper.java:338)
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-01 19:54:37.081 E/CarrierServices( 4706): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-01 19:54:37.149 E/ashmem  ( 4706): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 19:54:37.172 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 19:54:37.217 E/SmsApplication( 4142): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (no permission to fix)

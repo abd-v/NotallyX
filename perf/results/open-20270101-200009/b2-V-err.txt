@@ -1,0 +1,150 @@
+01-01 19:54:51.532 E/GoogleSettingsUtils( 1559): 	... 13 more
+01-01 19:54:51.730 E/mapper.ranchu( 5161): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=299: unexpected standardMetadataType=21
+01-01 19:54:51.904 E/mapper.ranchu( 5161): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=318: unexpected standardMetadataType=21
+01-01 19:54:52.005 E/mapper.ranchu( 5161): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=325: unexpected standardMetadataType=21
+01-01 19:54:52.076 E/mapper.ranchu( 5161): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=310: unexpected standardMetadataType=21
+01-01 19:54:52.085 E/MDD     ( 1686): LogUtil.e():151 DownloadListener: onFailure
+01-01 19:54:52.085 E/MDD     ( 1686): mxz: Nothing to download for file group: __KLP_manifest_delight__en-US
+01-01 19:54:52.085 E/MDD     ( 1686): 	at ori.a(PG:32)
+01-01 19:54:52.085 E/MDD     ( 1686): 	at mzi.a(PG:47)
+01-01 19:54:52.085 E/MDD     ( 1686): 	at qdi.a(PG:57)
+01-01 19:54:52.085 E/MDD     ( 1686): 	at qcs.e(PG:3)
+01-01 19:54:52.085 E/MDD     ( 1686): 	at qcu.run(PG:38)
+01-01 19:54:52.085 E/MDD     ( 1686): 	at qfj.run(PG:74)
+01-01 19:54:52.085 E/MDD     ( 1686): 	at jab.run(PG:51)
+01-01 19:54:52.085 E/MDD     ( 1686): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:54:52.085 E/MDD     ( 1686): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:54:52.085 E/MDD     ( 1686): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:54:52.085 E/MDD     ( 1686): 	at izq.run(PG:8)
+01-01 19:54:52.086 E/DownloadManager( 1686): DownloadManager.startDownload():531 error downloading __KLP_manifest_delight__en-US
+01-01 19:54:52.086 E/DownloadManager( 1686): mxz: Nothing to download for file group: __KLP_manifest_delight__en-US
+01-01 19:54:52.086 E/DownloadManager( 1686): 	at ori.a(PG:32)
+01-01 19:54:52.086 E/DownloadManager( 1686): 	at mzi.a(PG:47)
+01-01 19:54:52.086 E/DownloadManager( 1686): 	at qdi.a(PG:57)
+01-01 19:54:52.086 E/DownloadManager( 1686): 	at qcs.e(PG:3)
+01-01 19:54:52.086 E/DownloadManager( 1686): 	at qcu.run(PG:38)
+01-01 19:54:52.086 E/DownloadManager( 1686): 	at qfj.run(PG:74)
+01-01 19:54:52.086 E/DownloadManager( 1686): 	at jab.run(PG:51)
+01-01 19:54:52.086 E/DownloadManager( 1686): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:54:52.086 E/DownloadManager( 1686): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:54:52.086 E/DownloadManager( 1686): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:54:52.086 E/DownloadManager( 1686): 	at izq.run(PG:8)
+01-01 19:54:52.126 E/ZappPhoneskyConn( 1559): Unable to bind to Phonesky
+01-01 19:54:52.143 E/ZappPhoneskyConn( 1559): Unable to bind to Phonesky
+01-01 19:54:52.143 E/DynamicModuleDownloader( 1559): Zapp module request failed: null
+01-01 19:54:52.375 E/mapper.ranchu( 5161): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=327: unexpected standardMetadataType=21
+01-01 19:54:52.388 E/mapper.ranchu( 5161): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=313: unexpected standardMetadataType=21
+01-01 19:54:52.632 E/mapper.ranchu( 5161): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=305: unexpected standardMetadataType=21
+01-01 19:54:52.745 E/MDD     ( 1686): LogUtil.e():151 DownloadListener: onFailure
+01-01 19:54:52.745 E/MDD     ( 1686): mxz: Nothing to download for file group: __KLP_manifest_delight__en-US
+01-01 19:54:52.745 E/MDD     ( 1686): 	at ori.a(PG:32)
+01-01 19:54:52.745 E/MDD     ( 1686): 	at mzi.a(PG:47)
+01-01 19:54:52.745 E/MDD     ( 1686): 	at qdi.a(PG:57)
+01-01 19:54:52.745 E/MDD     ( 1686): 	at qcs.e(PG:3)
+01-01 19:54:52.745 E/MDD     ( 1686): 	at qcu.run(PG:38)
+01-01 19:54:52.745 E/MDD     ( 1686): 	at qfj.run(PG:74)
+01-01 19:54:52.745 E/MDD     ( 1686): 	at jab.run(PG:51)
+01-01 19:54:52.745 E/MDD     ( 1686): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:54:52.745 E/MDD     ( 1686): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:54:52.745 E/MDD     ( 1686): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:54:52.745 E/MDD     ( 1686): 	at izq.run(PG:8)
+01-01 19:54:52.745 E/DownloadManager( 1686): DownloadManager.startDownload():531 error downloading __KLP_manifest_delight__en-US
+01-01 19:54:52.745 E/DownloadManager( 1686): mxz: Nothing to download for file group: __KLP_manifest_delight__en-US
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at ori.a(PG:32)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at mzi.a(PG:47)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at qdi.a(PG:57)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at qcs.e(PG:3)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at qcu.run(PG:38)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at qfj.run(PG:74)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at jab.run(PG:51)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at izq.run(PG:8)
+01-01 19:54:52.745 E/DownloadManager( 1686): DownloadManager.startDownload():535 filegroup __KLP_manifest_delight__en-US failed 3 times, removed from task list
+01-01 19:54:52.745 E/DownloadManager( 1686): DownloadManager$4.onFailure():576 error downloading __KLP_manifest_delight__en-US
+01-01 19:54:52.745 E/DownloadManager( 1686): mxz: Nothing to download for file group: __KLP_manifest_delight__en-US
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at ori.a(PG:32)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at mzi.a(PG:47)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at qdi.a(PG:57)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at qcs.e(PG:3)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at qcu.run(PG:38)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at qfj.run(PG:74)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at jab.run(PG:51)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:54:52.745 E/DownloadManager( 1686): 	at izq.run(PG:8)
+01-01 19:54:52.746 E/DownloadManager( 1686): DownloadManager$4.onFailure():576 error downloading __KLP_manifest_delight__en-US
+01-01 19:54:52.746 E/DownloadManager( 1686): mxz: Nothing to download for file group: __KLP_manifest_delight__en-US
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at ori.a(PG:32)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at mzi.a(PG:47)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at qdi.a(PG:57)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at qcs.e(PG:3)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at qcu.run(PG:38)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at qfj.run(PG:74)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at jab.run(PG:51)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at izq.run(PG:8)
+01-01 19:54:52.746 E/DelightKLPDownloader( 1686): DelightKLPDownloader$2.onFailure():228 Error downloading klp for en_US
+01-01 19:54:52.746 E/DelightKLPDownloader( 1686): mxz: Nothing to download for file group: __KLP_manifest_delight__en-US
+01-01 19:54:52.746 E/DelightKLPDownloader( 1686): 	at ori.a(PG:32)
+01-01 19:54:52.746 E/DelightKLPDownloader( 1686): 	at mzi.a(PG:47)
+01-01 19:54:52.746 E/DelightKLPDownloader( 1686): 	at qdi.a(PG:57)
+01-01 19:54:52.746 E/DelightKLPDownloader( 1686): 	at qcs.e(PG:3)
+01-01 19:54:52.746 E/DelightKLPDownloader( 1686): 	at qcu.run(PG:38)
+01-01 19:54:52.746 E/DelightKLPDownloader( 1686): 	at qfj.run(PG:74)
+01-01 19:54:52.746 E/DelightKLPDownloader( 1686): 	at jab.run(PG:51)
+01-01 19:54:52.746 E/DelightKLPDownloader( 1686): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:54:52.746 E/DelightKLPDownloader( 1686): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:54:52.746 E/DelightKLPDownloader( 1686): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:54:52.746 E/DelightKLPDownloader( 1686): 	at izq.run(PG:8)
+01-01 19:54:52.746 E/DownloadManager( 1686): DownloadManager$4.onFailure():576 error downloading __KLP_manifest_delight__en-US
+01-01 19:54:52.746 E/DownloadManager( 1686): mxz: Nothing to download for file group: __KLP_manifest_delight__en-US
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at ori.a(PG:32)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at mzi.a(PG:47)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at qdi.a(PG:57)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at qcs.e(PG:3)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at qcu.run(PG:38)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at qfj.run(PG:74)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at jab.run(PG:51)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:54:52.746 E/DownloadManager( 1686): 	at izq.run(PG:8)
+01-01 19:54:52.904 E/DialerRestVvmCarrierService( 2520): com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVvmCarrierService.getMsisdn:420 Retrieved phone number in an unexpected format: +15551234567 [CONTEXT disable_client_error_logging=true ]
+01-01 19:54:52.904 E/DialerRestVvmCarrierService( 2520): zxo: MEDIUM
+01-01 19:54:52.904 E/DialerRestVvmCarrierService( 2520): 	at a.cN(PG:15)
+01-01 19:54:52.904 E/DialerRestVvmCarrierService( 2520): 	at pxq.apply(PG:489)
+01-01 19:54:52.904 E/DialerRestVvmCarrierService( 2520): 	at zcp.apply(PG:13)
+01-01 19:54:52.904 E/DialerRestVvmCarrierService( 2520): 	at aaka.d(PG:3)
+01-01 19:54:52.904 E/DialerRestVvmCarrierService( 2520): 	at aakb.run(PG:38)
+01-01 19:54:52.904 E/DialerRestVvmCarrierService( 2520): 	at umz.run(PG:7)
+01-01 19:54:52.904 E/DialerRestVvmCarrierService( 2520): 	at aadu.run(PG:44)
+01-01 19:54:52.904 E/DialerRestVvmCarrierService( 2520): 	at tdt.run(PG:78)
+01-01 19:54:52.904 E/DialerRestVvmCarrierService( 2520): 	at cp.run(PG:143)
+01-01 19:54:52.904 E/DialerRestVvmCarrierService( 2520): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:54:52.904 E/DialerRestVvmCarrierService( 2520): 	at uoe.run(PG:61)
+01-01 19:54:53.092 E/mapper.ranchu( 5161): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=314: unexpected standardMetadataType=21
+01-01 19:54:53.197 E/DowngradeHelper( 1559): isModuleDowngradeRequired false
+01-01 19:54:53.310 E/HandwritingSuperpacksUtil( 1686): HandwritingSuperpacksUtil.getPackMappingPackName():40 No pack mapping pack found in []
+01-01 19:54:53.606 E/mapper.ranchu( 5161): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=316: unexpected standardMetadataType=21
+01-01 19:54:53.811 E/MDD     ( 1686): LogUtil.e():151 DownloadListener: onFailure
+01-01 19:54:53.811 E/MDD     ( 1686): java.util.concurrent.CancellationException: Task was cancelled.
+01-01 19:54:53.811 E/MDD     ( 1686): 	at qcq.r(PG:33)
+01-01 19:54:53.811 E/MDD     ( 1686): 	at qcq.get(PG:3)
+01-01 19:54:53.811 E/MDD     ( 1686): 	at qeg.get(PG:1)
+01-01 19:54:53.811 E/MDD     ( 1686): 	at a.k(PG:2)
+01-01 19:54:53.811 E/MDD     ( 1686): 	at pqu.E(PG:10)
+01-01 19:54:53.811 E/MDD     ( 1686): 	at qek.run(PG:88)
+01-01 19:54:53.811 E/MDD     ( 1686): 	at qfj.run(PG:74)
+01-01 19:54:53.811 E/MDD     ( 1686): 	at jab.run(PG:51)
+01-01 19:54:53.811 E/MDD     ( 1686): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 19:54:53.811 E/MDD     ( 1686): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 19:54:53.811 E/MDD     ( 1686): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 19:54:53.811 E/MDD     ( 1686): 	at izq.run(PG:8)
+01-01 19:54:54.017 E/acjl    ( 1900): Attempt to overwrite completionTime
+01-01 19:54:54.188 E/acjl    ( 1900): Attempt to overwrite workProxyEndState
+01-01 19:54:54.190 E/acjl    ( 1900): Attempt to overwrite delegationTime
