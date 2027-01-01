@@ -127,7 +127,7 @@ class MainActivity : Activity() {
         private const val SYNC_TREE = 5
         private const val PICK_MEDIA = 6
         private const val MIC = 7
-        private val BAR = Color.rgb(0xFA, 0xF9, 0xF5)   // the page's own colour, so nothing frames the writing (1.24.0: the paper; user, 2027-01-01, with a picture of a printed sheet: "Copy this minimilst clear appealing visual design")
+        private var BAR = Color.rgb(0xFA, 0xF9, 0xF5)   // the page's own colour, so nothing frames the writing (1.24.0: the paper; user, 2027-01-01, with a picture of a printed sheet: "Copy this minimilst clear appealing visual design"; 1.25.0: the theme's, [Themes])
         private const val KB_WAIT = 650L // the longest the splash waits for the keyboard (1.14.0)
         private const val VEIL_MAX = 900L // ... and the icon over the quick opening's picture (1.22.1)
         // 1.18.0: the quick box is let go of in a pause in typing at least this long (a key the keyboard sends in the moment
@@ -227,7 +227,12 @@ class MainActivity : Activity() {
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
+        // 1.25.0 (user, 2027-01-02: "How to put it in dark mode", "Add other themes"): the window made in the theme picked in Settings
+        val th = Themes.of(this)
+        setTheme(th.style)
+        BAR = th.bg
         super.onCreate(savedInstanceState)
+        splashTheme()
         cold = !started; started = true
         t0 = if (cold) android.os.Process.getStartUptimeMillis() else android.os.SystemClock.uptimeMillis()
         perf("create")
@@ -373,6 +378,42 @@ class MainActivity : Activity() {
         return if (r.height == 0) 0 else r.rootView.height - ins.stableInsetTop - ins.stableInsetBottom
     }
 
+    /** The clock, the battery and the phone's own buttons: drawn dark over a light theme (1.24.0: the paper), light over a dark one. */
+    private fun barsLook() {
+        val light = Themes.of(this).light
+        if (Build.VERSION.SDK_INT >= 30) {
+            val both = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+            window.insetsController?.setSystemBarsAppearance(if (light) both else 0, both)
+        } else {
+            window.statusBarColor = BAR
+            window.navigationBarColor = BAR
+            val flags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or (if (Build.VERSION.SDK_INT >= 26) View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0)
+            @Suppress("DEPRECATION")
+            window.decorView.systemUiVisibility = if (light) window.decorView.systemUiVisibility or flags else window.decorView.systemUiVisibility and flags.inv()
+        }
+    }
+
+    /** 1.25.0: Android 13+ draws the opening's splash in the theme picked (it keeps it from one opening to the next; set again after an update). */
+    private fun splashTheme() {
+        if (Build.VERSION.SDK_INT < 33) return
+        val want = Themes.name(this) + "@" + BuildConfigVersion.NAME
+        val p = getSharedPreferences("theme", MODE_PRIVATE)
+        if (p.getString("splash", null) == want) return
+        try { splashScreen.setSplashScreenTheme(Themes.of(this).style); p.edit().putString("splash", want).apply() } catch (e: Exception) { }
+    }
+
+    /** 1.25.0: a theme picked in Settings: the window, the bars and the WebView take its colour at once (the page has taken it already). */
+    private fun themeTo(n: String) {
+        if (!Themes.keep(this, n)) return
+        BAR = Themes.of(this).bg
+        window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(BAR))
+        fitRoot?.setBackgroundColor(BAR)
+        quickRoot?.setBackgroundColor(BAR)
+        if (::web.isInitialized) web.setBackgroundColor(BAR)
+        barsLook()
+        splashTheme()
+    }
+
     private fun fitBars(root: View) {
         fitRoot = root
         if (Build.VERSION.SDK_INT >= 30) {
@@ -381,9 +422,7 @@ class MainActivity : Activity() {
                 window.statusBarColor = Color.TRANSPARENT
                 window.navigationBarColor = Color.TRANSPARENT
             }
-            // 1.24.0: the paper is light, so the clock, the battery and the phone's own buttons are drawn dark over it
-            val light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-            window.insetsController?.setSystemBarsAppearance(light, light)
+            barsLook()
             root.setOnApplyWindowInsetsListener { v, insets ->
                 val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
                 val ime = insets.getInsets(WindowInsets.Type.ime())
@@ -421,11 +460,7 @@ class MainActivity : Activity() {
                 }
             })
         } else {
-            window.statusBarColor = BAR
-            window.navigationBarColor = BAR
-            @Suppress("DEPRECATION")
-            window.decorView.systemUiVisibility = window.decorView.systemUiVisibility or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or
-                (if (Build.VERSION.SDK_INT >= 26) View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0)
+            barsLook()
             root.fitsSystemWindows = true // with adjustResize: the keyboard pushes the page up
             // 1.14.0: the page made shorter by the keyboard: once its slide is over, the cover goes
             root.addOnLayoutChangeListener { v, _, t, _, b, _, ot, _, ob ->
@@ -571,7 +606,7 @@ class MainActivity : Activity() {
             }
         } else if (c is FrameLayout) {
             val p = android.widget.ProgressBar(this)
-            p.indeterminateTintList = android.content.res.ColorStateList.valueOf(Color.rgb(0x31, 0x50, 0xC9))
+            p.indeterminateTintList = android.content.res.ColorStateList.valueOf(Themes.of(this).accent)
             p.alpha = 0f
             val d = (36 * resources.displayMetrics.density).toInt()
             c.addView(p, FrameLayout.LayoutParams(d, d, android.view.Gravity.CENTER))
@@ -1298,6 +1333,10 @@ class MainActivity : Activity() {
             perf("load-done")
             return s
         }
+
+        /** 1.25.0: the theme picked (the page asks before it is drawn), and a new pick (Settings › Theme). Plain words, not JSON. */
+        @JavascriptInterface fun theme(): String = Themes.name(this@MainActivity)
+        @JavascriptInterface fun setTheme(n: String) { runOnUiThread { themeTo(n) } }
 
         @JavascriptInterface fun save(text: String): String {
             if (SAVE_NEXT.getAndSet(text) == null) SAVER.execute { saveLatest() }

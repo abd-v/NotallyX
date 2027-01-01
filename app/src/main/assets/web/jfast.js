@@ -37,10 +37,10 @@
   }
   const sd = window.setDraw; if (typeof sd === 'function' && !sd.jfast) { const w = function () { const r = sd.apply(this, arguments); try { add() } catch (x) { } return r }; w.jfast = true; for (const k of Object.keys(sd)) w[k] = sd[k]; window.setDraw = w }
   const css = document.createElement('style'); css.textContent = `
-#set .jfastset .jfo{padding:8px 0;border-top:1px solid var(--line)}
-#set .jfastset .jfh{font-size:14px;color:var(--ink)}
-#set .jfastset .jfs{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:12.5px;color:var(--muted)}
-#set .jfastset .jfs b,#set .jfastset .jfh b{color:var(--ink);font-weight:600}
-#set .jfastset .jff{padding:8px 0 4px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}`;
+#set .jfastset .jfo{padding:8px 0;border-top:1px solid var(--pp109,var(--line,#333))}
+#set .jfastset .jfh{font-size:14px;color:var(--pp107,var(--text,#ddd))}
+#set .jfastset .jfs{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:12.5px;color:var(--pp108,var(--muted,#999))}
+#set .jfastset .jfs b,#set .jfastset .jfh b{color:var(--pp107,var(--text,#ddd));font-weight:600}
+#set .jfastset .jff{padding:8px 0 4px;font-size:12.5px;color:var(--pp108,var(--muted,#999));border-top:1px solid var(--pp109,var(--line,#333))}`;
   document.head.append(css);
 })();

@@ -85,10 +85,11 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
     private val prefs = act.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     private val look = snap.optJSONObject("look") ?: JSONObject()
     private val dp = act.resources.displayMetrics.density
-    private val ink = col(look.optString("ink"), Color.rgb(0x21, 0x20, 0x1c))   // (1.24.0: the paper's, when the page gave none)
-    private val faint = col(look.optString("faint"), Color.rgb(0x8f, 0x8e, 0x89))
-    private val muted = col(look.optString("muted"), Color.rgb(0x5f, 0x5e, 0x59))
-    private val accent = col(look.optString("accent"), Color.rgb(0x31, 0x50, 0xc9))
+    private val th = Themes.of(act)   // 1.25.0: the theme's colours, when the page gave none
+    private val ink = col(look.optString("ink"), th.ink)
+    private val faint = col(look.optString("faint"), th.faint)
+    private val muted = col(look.optString("muted"), th.muted)
+    private val accent = col(look.optString("accent"), th.accent)
     private val mine = ArrayList<Any>() // the spans this box put on its text (the keyboard's own are left alone)
 
     // 1.18.1: the page's bars and where it draws across the width (CSS px, the same as this box's dp; jquick.js look()), so
@@ -115,9 +116,9 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
     val bottomBar: ImageView
 
     init {
-        val bg = col(look.optString("bg"), Color.rgb(0xfa, 0xf9, 0xf5))
-        val bar = col(look.optString("bar"), Color.rgb(0xf3, 0xf2, 0xed))
-        val line = col(look.optString("line"), Color.rgb(0xe4, 0xe2, 0xdc))
+        val bg = col(look.optString("bg"), th.bg)
+        val bar = col(look.optString("bar"), th.bar)
+        val line = col(look.optString("line"), th.line)
         val fs = look.optDouble("fs", 16.0).toFloat()
         val W = ViewGroup.LayoutParams.MATCH_PARENT
         val WR = ViewGroup.LayoutParams.WRAP_CONTENT
@@ -347,7 +348,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
 
     /** The line typed in, on the colour the picture has there. */
     private fun backColour() {
-        var c = col(look.optString("bg"), Color.rgb(0xfa, 0xf9, 0xf5))
+        var c = col(look.optString("bg"), th.bg)
         val bm = pic
         if (bm != null && !bm.isRecycled) try {
             val x = Math.round(edit.translationX - 3 * dp).coerceIn(0, bm.width - 1)
@@ -528,7 +529,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
             val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             p.edit().remove("pic").commit()
             if (tmp.renameTo(File(d, "pic.png"))) {
-                p.edit().putString("pic", JSONObject().put("id", id).put("sw", screenW).put("pw", bm.width).put("ph", bm.height).put("app", BuildConfigVersion.NAME).toString()).commit()
+                p.edit().putString("pic", JSONObject().put("id", id).put("sw", screenW).put("pw", bm.width).put("ph", bm.height).put("app", BuildConfigVersion.NAME).put("theme", Themes.name(ctx)).toString()).commit()
                 true
             } else { tmp.delete(); false }
         } catch (e: Throwable) { false } finally { bm.recycle() }
@@ -540,7 +541,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
                 val m = JSONObject(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("pic", null) ?: return false)
                 val sw = ctx.resources.displayMetrics.widthPixels
                 m.optLong("id", -1L) == p.optLong("id", -2L) && m.optInt("sw") == sw && m.optInt("pw") == sw && m.optString("app") == BuildConfigVersion.NAME &&
-                    File(File(ctx.filesDir, "quick"), "pic.png").isFile
+                    m.optString("theme", "paper") == Themes.name(ctx) && File(File(ctx.filesDir, "quick"), "pic.png").isFile
             } catch (e: Throwable) { false }
         }
 
@@ -550,7 +551,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
             return try {
                 val m = JSONObject(act.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("pic", null) ?: return null)
                 val sw = act.resources.displayMetrics.widthPixels
-                if (m.optLong("id", -1L) != p.optLong("id", -2L) || m.optInt("sw") != sw || m.optInt("pw") != sw || m.optString("app") != BuildConfigVersion.NAME) return null
+                if (m.optLong("id", -1L) != p.optLong("id", -2L) || m.optInt("sw") != sw || m.optInt("pw") != sw || m.optString("app") != BuildConfigVersion.NAME || m.optString("theme", "paper") != Themes.name(act)) return null
                 val f = File(File(act.filesDir, "quick"), "pic.png")
                 if (f.isFile && m.optInt("ph") > 0) intArrayOf(m.optInt("pw"), m.optInt("ph")) else null
             } catch (e: Throwable) { null }

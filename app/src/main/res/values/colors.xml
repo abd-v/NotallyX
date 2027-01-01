@@ -5,5 +5,11 @@
     <color name="bg">#FFFAF9F5</color>
     <color name="bg2">#FFF3F2ED</color>
     <color name="accent">#FF3150C9</color>
+    <!-- 1.25.0: the other themes (Settings › Theme; Themes.kt), each the page's own colour as jthemes.css has it -->
+    <color name="bg_sepia">#FFF4ECD8</color>
+    <color name="accent_sepia">#FFA8532A</color>
+    <color name="bg_dark">#FF1E1E1E</color>
+    <color name="accent_dark">#FFA882FF</color>
+    <color name="bg_black">#FF000000</color>
     <color name="ic_launcher_background">#FF1C1C1C</color>
 </resources>

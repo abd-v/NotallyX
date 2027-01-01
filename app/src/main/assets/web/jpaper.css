@@ -11,20 +11,20 @@
 @font-face{font-family:"Inter";font-style:italic;font-weight:400 700;font-display:block;src:url(fonts/inter-400i.woff2) format("woff2");unicode-range:U+0,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1DE-1DF,U+1FA-1FB,U+22A-22D,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+327,U+1E08-1E09,U+1E2E-1E2F,U+1E4C-1E4F,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2002,U+2009,U+200B,U+2010-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+202F,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF}
 
 /* ---------- the paper: its colours (the page's :root has the same), the rule, the type ---------- */
-html.paper{color-scheme:light;--rule:#d9d7d0;--shadow:0 0 0 1px rgba(33,32,28,.06),0 1px 2px rgba(40,34,22,.05),0 10px 28px -14px rgba(40,34,22,.3)}
+html.paper{color-scheme:light;--rule:var(--s-d9d7d0,#d9d7d0);--shadow:0 0 0 1px var(--s-rgba-33-32-28-06,rgba(33,32,28,.06)),0 1px 2px var(--s-rgba-40-34-22-05,rgba(40,34,22,.05)),0 10px 28px -14px var(--s-rgba-40-34-22-3,rgba(40,34,22,.3))}
 html.paper body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}
 html.paper .ed .cm-scroller{letter-spacing:-.008em}
 html.paper .ed .cm-content{caret-color:var(--accent)}
 html.paper .md .we-h1,html.paper .md .we-h2,html.paper .md .we-h3{font-weight:600;letter-spacing:-.022em}
 html.paper .md .we-h4,html.paper .md .we-h5,html.paper .md .we-h6{font-weight:600;letter-spacing:-.012em}
 html.paper .md .we-b{font-weight:650}
-html.paper .md .we-code{background:#eeece6;color:#3a3934}
-html.paper .md .we-pre{background:#eeece6;color:#3a3934}
-html.paper .md .we-tag{background:rgba(49,80,201,.08);color:var(--accent)}
+html.paper .md .we-code{background:var(--s-eeece6,#eeece6);color:var(--s-3a3934,#3a3934)}
+html.paper .md .we-pre{background:var(--s-eeece6,#eeece6);color:var(--s-3a3934,#3a3934)}
+html.paper .md .we-tag{background:var(--s-rgba-49-80-201-08,rgba(49,80,201,.08));color:var(--accent)}
 html.paper .md .we-a{text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent)}
 html.paper .md .we-bq{border-left:1.5px solid var(--accent)}
 html.paper .md .we-hl{background:rgba(255,214,10,.45)}
-html.paper .md .we-task{border:1.25px solid #a9a7a1;border-radius:3px}
+html.paper .md .we-task{border:1.25px solid var(--s-a9a7a1,#a9a7a1);border-radius:3px}
 html.paper .md .we-task:checked{background:var(--ink);border-color:var(--ink)}
 html.paper .md .we-done{color:var(--faint)}
 html.paper .md .we-hrw{border-top:1px solid var(--rule)}
@@ -52,10 +52,10 @@ html.paper .ed .jdate .jdw{font-weight:500;font-size:12px}
 
 /* ---------- colour sections: paper tinted in the section's colour; white: a sheet laid on the page ---------- */
 html.paper body.phone .jsboxes .jsbox{border-radius:10px;background:color-mix(in srgb,var(--sc) 12%,var(--bg))}
-html.paper body.phone .jsboxes .jsbox.jw,html.paper .jsboxes .jsbox.jw{background:#fff;box-shadow:var(--shadow)}
+html.paper body.phone .jsboxes .jsbox.jw,html.paper .jsboxes .jsbox.jw{background:var(--s-fff,#fff);box-shadow:var(--shadow)}
 html.paper .jsboxes .jsbox{border-radius:10px;background:color-mix(in srgb,var(--sc) 10%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 22%,transparent)}
 html.paper .jsboxes .jsbox.jn{background:color-mix(in srgb,var(--sc) 4%,var(--bg));box-shadow:inset 0 0 0 1px var(--line)}
-html.paper .ed .cm-line.jsw{--accent:#3150c9;--accent-s:rgba(49,80,201,.1);--sel:rgba(49,80,201,.2);caret-color:#3150c9}
+html.paper .ed .cm-line.jsw{--accent:var(--s-3150c9,#3150c9);--accent-s:var(--s-rgba-49-80-201-1,rgba(49,80,201,.1));--sel:var(--s-rgba-49-80-201-2,rgba(49,80,201,.2));caret-color:var(--s-3150c9,#3150c9)}
 
 /* ---------- timelines: drawn like the sheet's measurements, hairlines with ends, the spans solid ---------- */
 html.paper body.phone .ed .jtlb{--bgb:var(--bg);margin:0 -14px;padding:12px 14px 8px;border-radius:10px;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
@@ -72,22 +72,22 @@ html.paper .jtlby{border-left:1px dashed var(--faint);margin-left:-.5px}
 html.paper .jtlpt{width:9px;height:9px;margin-left:-4.5px;top:3.5px;box-shadow:0 0 0 2.5px var(--bgb)}
 html.paper .jtlwk{background:#e0a21b}
 html.paper .jtll{font:12px/16px var(--font);color:var(--faint)}
-html.paper #jtle .jtepv{background:transparent;box-shadow:inset 0 0 0 1px var(--line);border-radius:10px;--bgb:var(--sheet,#fff)}
+html.paper #jtle .jtepv{background:transparent;box-shadow:inset 0 0 0 1px var(--line);border-radius:10px;--bgb:var(--sheet,var(--s-fff,#fff))}
 html.paper #jtle .jtenow{background:color-mix(in srgb,var(--tc) 14%,transparent);color:var(--ink)}
-html.paper #jtle .jtego{background:var(--ink);color:#fff}
-html.paper #jtle input[type=time]{background:#f3f2ed}
+html.paper #jtle .jtego{background:var(--ink);color:var(--s-fff,#fff)}
+html.paper #jtle input[type=time]{background:var(--s-f3f2ed,#f3f2ed)}
 
 /* ---------- the bar: a white strip lying on the paper, the writing seen through it ---------- */
-html.paper body.phone{--glass:color-mix(in srgb,#ffffff 64%,transparent)}
+html.paper body.phone{--glass:color-mix(in srgb,var(--s-ffffff,#ffffff) 64%,transparent)}
 /* the colour icon: its three dots as the user asked for them back (2026-12-31: "Change the colour icon back"), in their own colours */
 html.paper .kbsd i[style*="--c-g"],html.paper body.phone #kb.kb3 .kbsd i[style*="--c-g"]{background:#44cf6e}
 html.paper .kbsd i[style*="--c-b"],html.paper body.phone #kb.kb3 .kbsd i[style*="--c-b"]{background:#5aa9ff}
 html.paper .kbsd i[style*="--c-o"],html.paper body.phone #kb.kb3 .kbsd i[style*="--c-o"]{background:#e9973f}
 html.paper body.phone.k-journal #kb.kb3,html.paper body.phone.k-note #kb.kb3{border-radius:20px;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:var(--shadow)}
 html.paper body.phone #kb.kb3 button{border-radius:14px}
-html.paper body.phone #kb.kb3 button:active,html.paper body.phone #kb.kb3 button.on,html.paper body.phone #kb.kb3 button.hit{background:rgba(33,32,28,.06)}
+html.paper body.phone #kb.kb3 button:active,html.paper body.phone #kb.kb3 button.on,html.paper body.phone #kb.kb3 button.hit{background:var(--s-rgba-33-32-28-06,rgba(33,32,28,.06))}
 html.paper body.phone svg.ji{stroke-width:1.75}
-html.paper body.phone #jmrec{border-radius:20px;background:rgba(255,255,255,.96);box-shadow:var(--shadow)}
+html.paper body.phone #jmrec{border-radius:20px;background:var(--s-rgba-255-255-255-96,rgba(255,255,255,.96));box-shadow:var(--shadow)}
 
 /* ---------- the top bar: words on the paper ---------- */
 html.paper body.phone .tab.on{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
@@ -96,52 +96,52 @@ html.paper body.phone #tabs .tb{color:var(--ink)}
 
 /* ---------- what lies over the page: white sheets, a light shade under them ---------- */
 html.paper .jsheet.on::before{opacity:.2}html.paper .jsheet.drag::before{opacity:calc(.2*var(--sa,1))}
-html.paper .jsheet .jshb{border-radius:18px 18px 0 0;box-shadow:0 -1px 0 rgba(33,32,28,.05),0 -12px 40px -18px rgba(40,34,22,.35)}
-html.paper .jshg{width:32px;height:3px;background:rgba(33,32,28,.16)}
-html.paper #jmore .jmt button{background:#f3f2ed}
+html.paper .jsheet .jshb{border-radius:18px 18px 0 0;box-shadow:0 -1px 0 var(--s-rgba-33-32-28-05,rgba(33,32,28,.05)),0 -12px 40px -18px var(--s-rgba-40-34-22-35,rgba(40,34,22,.35))}
+html.paper .jshg{width:32px;height:3px;background:var(--s-rgba-33-32-28-16,rgba(33,32,28,.16))}
+html.paper #jmore .jmt button{background:var(--s-f3f2ed,#f3f2ed)}
 html.paper #jmore .jmn{color:var(--muted);font-weight:400}
 html.paper #jmore .jml{border-top:1px solid var(--line)}
 html.paper #jmore .jml button{font-weight:400}
-html.paper body.phone #nav,html.paper body.phone #side{box-shadow:0 0 0 1px rgba(33,32,28,.05),0 0 48px rgba(40,34,22,.22),0 var(--kbh,0px) 0 0 var(--panel)}
+html.paper body.phone #nav,html.paper body.phone #side{box-shadow:0 0 0 1px var(--s-rgba-33-32-28-05,rgba(33,32,28,.05)),0 0 48px var(--s-rgba-40-34-22-22,rgba(40,34,22,.22)),0 var(--kbh,0px) 0 0 var(--panel)}
 html.paper body.phone #nav{border-radius:0 18px 18px 0}html.paper body.phone #side{border-radius:18px 0 0 18px}
-html.paper body.phone #side .sj .sq{background:#f3f2ed}
+html.paper body.phone #side .sj .sq{background:var(--s-f3f2ed,#f3f2ed)}
 html.paper #side .sh,html.paper #side .shd{font:400 12.5px/1 var(--font);color:var(--faint)}
 html.paper #side .sm{font-weight:500;color:var(--muted)}
-html.paper #side .se.cur,html.paper .nr.act{background:#f3f2ed}
-html.paper body.phone #set .box{border-radius:18px 18px 0 0;box-shadow:0 -12px 40px -18px rgba(40,34,22,.35),0 var(--kbh,0px) 0 0 var(--sheet)}
-html.paper body.phone #set input.ft,html.paper body.phone #set select.ft{background:#f3f2ed}
-html.paper body.phone #set button.b{background:#f3f2ed}
-html.paper body.phone #menu{border-radius:18px 18px 0 0;box-shadow:0 var(--kbh,0px) 0 0 var(--sheet,#fff),0 0 0 100vmax rgba(28,26,20,.2)}
-html.paper #jcmd{background:rgba(28,26,20,.2)}
+html.paper #side .se.cur,html.paper .nr.act{background:var(--s-f3f2ed,#f3f2ed)}
+html.paper body.phone #set .box{border-radius:18px 18px 0 0;box-shadow:0 -12px 40px -18px var(--s-rgba-40-34-22-35,rgba(40,34,22,.35)),0 var(--kbh,0px) 0 0 var(--sheet)}
+html.paper body.phone #set input.ft,html.paper body.phone #set select.ft{background:var(--s-f3f2ed,#f3f2ed)}
+html.paper body.phone #set button.b{background:var(--s-f3f2ed,#f3f2ed)}
+html.paper body.phone #menu{border-radius:18px 18px 0 0;box-shadow:0 var(--kbh,0px) 0 0 var(--sheet,var(--s-fff,#fff)),0 0 0 100vmax var(--s-rgba-28-26-20-2,rgba(28,26,20,.2))}
+html.paper #jcmd{background:var(--s-rgba-28-26-20-2,rgba(28,26,20,.2))}
 html.paper #jcmd .jcbox{border-radius:14px;box-shadow:var(--shadow)}
-html.paper #toast{background:var(--ink);color:#faf9f5;box-shadow:0 10px 28px -12px rgba(40,34,22,.45)}html.paper #toast button{color:#c9d3ff}
-html.paper #jpull{background:#fff;box-shadow:var(--shadow)}
-html.paper #jgo{background:color-mix(in srgb,#ffffff 80%,transparent);box-shadow:var(--shadow)}
-html.paper #jpad{background:#f3f2ed}html.paper #jpad button{background:#fff;box-shadow:0 0 0 1px rgba(33,32,28,.05)}html.paper #jpad button.ar{background:#fff}
+html.paper #toast{background:var(--ink);color:var(--s-faf9f5,#faf9f5);box-shadow:0 10px 28px -12px var(--s-rgba-40-34-22-45,rgba(40,34,22,.45))}html.paper #toast button{color:var(--s-c9d3ff,#c9d3ff)}
+html.paper #jpull{background:var(--s-fff,#fff);box-shadow:var(--shadow)}
+html.paper #jgo{background:color-mix(in srgb,var(--s-ffffff,#ffffff) 80%,transparent);box-shadow:var(--shadow)}
+html.paper #jpad{background:var(--s-f3f2ed,#f3f2ed)}html.paper #jpad button{background:var(--s-fff,#fff);box-shadow:0 0 0 1px var(--s-rgba-33-32-28-05,rgba(33,32,28,.05))}html.paper #jpad button.ar{background:var(--s-fff,#fff)}
 
 /* ---------- pictures: the viewer on the paper too, its count a small grey label ("1 / 2") ---------- */
 html.paper #jview{background:var(--bg);color:var(--ink)}
 html.paper body.phone #jview{box-shadow:0 var(--kbh,0px) 0 0 var(--bg)}
 html.paper #jview .jvt{background:linear-gradient(color-mix(in srgb,var(--bg) 88%,transparent),transparent)}
 html.paper #jview .jvc{font:400 15px var(--font);font-variant-numeric:tabular-nums;color:var(--muted)}
-html.paper #jview .jvb{color:var(--ink)}html.paper #jview .jvb:active{background:rgba(33,32,28,.06)}
-html.paper #jview .jvg{background:rgba(255,255,255,.8);color:var(--ink);box-shadow:var(--shadow)}
+html.paper #jview .jvb{color:var(--ink)}html.paper #jview .jvb:active{background:var(--s-rgba-33-32-28-06,rgba(33,32,28,.06))}
+html.paper #jview .jvg{background:var(--s-rgba-255-255-255-8,rgba(255,255,255,.8));color:var(--ink);box-shadow:var(--shadow)}
 html.paper #jview .jvcap{background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 92%,transparent) 40%);color:var(--ink)}html.paper #jview .jvcap span{color:var(--muted)}
-html.paper #jview .jvp{background:rgba(255,255,255,.85);color:var(--ink);box-shadow:var(--shadow)}
-html.paper .ed .jmgd i{background:rgba(33,32,28,.2);box-shadow:none}html.paper .ed .jmgd i.on{background:var(--ink)}
-html.paper .ed .jmgi{background:#efede7}
+html.paper #jview .jvp{background:var(--s-rgba-255-255-255-85,rgba(255,255,255,.85));color:var(--ink);box-shadow:var(--shadow)}
+html.paper .ed .jmgd i{background:var(--s-rgba-33-32-28-2,rgba(33,32,28,.2));box-shadow:none}html.paper .ed .jmgd i.on{background:var(--ink)}
+html.paper .ed .jmgi{background:var(--s-efede7,#efede7)}
 
 /* ---------- white (the 19th colour) on the paper: its section's writing in ink, its dots and chips with a hairline round them ---------- */
-html.paper .ed .cm-line.jsw{color:var(--ink);caret-color:var(--accent);--ink:#21201c;--muted:#5f5e59;--faint:#8f8e89}
-html.paper [style*="var(--c-w)"]>i:not(.on),html.paper i[style*="var(--c-w)"]:not(.on),html.paper [style*="var(--c-w)"] .jsdot{box-shadow:inset 0 0 0 1.25px rgba(33,32,28,.3)}
-html.paper #jcol .jcgr button.on[style*="var(--c-w)"] i{box-shadow:inset 0 0 0 1.25px rgba(33,32,28,.3),0 0 0 3px var(--sheet,#fff),0 0 0 5.5px #b9b7b0}
+html.paper .ed .cm-line.jsw{color:var(--ink);caret-color:var(--accent);--ink:var(--s-21201c,#21201c);--muted:var(--s-5f5e59,#5f5e59);--faint:var(--s-8f8e89,#8f8e89)}
+html.paper [style*="var(--c-w)"]>i:not(.on),html.paper i[style*="var(--c-w)"]:not(.on),html.paper [style*="var(--c-w)"] .jsdot{box-shadow:inset 0 0 0 1.25px var(--s-rgba-33-32-28-3,rgba(33,32,28,.3))}
+html.paper #jcol .jcgr button.on[style*="var(--c-w)"] i{box-shadow:inset 0 0 0 1.25px var(--s-rgba-33-32-28-3,rgba(33,32,28,.3)),0 0 0 3px var(--sheet,var(--s-fff,#fff)),0 0 0 5.5px var(--s-b9b7b0,#b9b7b0)}
 html.paper #side .ssec button[style*="var(--c-w)"],html.paper #jcol .jcnm button[style*="var(--c-w)"],html.paper .ed .jschips button[style*="var(--c-w)"]{box-shadow:inset 0 0 0 1px var(--line)}
 html.paper #side .sse[style*="var(--c-w)"] .ssn,html.paper [style*="var(--c-w)"] .jsnm,html.paper #side .sh .jsfl[style*="var(--c-w)"]{color:var(--ink)}
 html.paper #jtle .jtenow.jtenone{background:transparent}
 
 /* ---------- the Clipboard page and a transcript's page: titles like the days', each copy a white card on the paper ---------- */
 html.paper .clip .cbt,html.paper .trp .trt{font-weight:500;letter-spacing:-.025em}
-html.paper .clip .cbi{border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line)}
-html.paper .clip .cbi:active{background:#f3f2ed}
-html.paper .clip .cbbtn,html.paper #cbr .cbbtn{color:#fff}
-html.paper .clip .cbq,html.paper .clip .cbset{background:#f3f2ed;box-shadow:none}
+html.paper .clip .cbi{border-radius:10px;background:var(--s-fff,#fff);box-shadow:0 0 0 1px var(--line)}
+html.paper .clip .cbi:active{background:var(--s-f3f2ed,#f3f2ed)}
+html.paper .clip .cbbtn,html.paper #cbr .cbbtn{color:var(--s-fff,#fff)}
+html.paper .clip .cbq,html.paper .clip .cbset{background:var(--s-f3f2ed,#f3f2ed);box-shadow:none}

@@ -4,7 +4,7 @@
 # own design (type, days, sections, timelines, the bar, panels, sheets) is jpaper.css.
 #   python3 tools/paper_patch.py app/src/main/assets/web            (once, on 1.23.2's page; --dry lists every change)
 import sys, re, pathlib, colorsys
-D = pathlib.Path(sys.argv[1]); DRY = '--dry' in sys.argv
+D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.'); DRY = '--dry' in sys.argv
 PAPER, SURF, RAISED, CTRL, RECESS = '#faf9f5', '#f3f2ed', '#ffffff', '#ebe9e3', '#f0eee8'
 INK = (33, 32, 28)
 def parse(c):
@@ -128,15 +128,17 @@ def mod(name, var='CSS'):
         m = re.search(r'const ' + var + r' = `(.*?)\n\s*`;', s, re.S)
         return s[:m.start(1)] + css(m.group(1), name) + s[m.end(1):]
     return fn
-patch('index.html', page)
-for n in ('jctl.js', 'jsec.js', 'jtl.js'): patch(n, mod(n))
-patch('jmedia.js', mod('jmedia.js', 'CSSX'))
+if __name__ == '__main__':   # (1.25.0: tools/themes_patch.py imports the mapping above)
+    patch('index.html', page)
+    for n in ('jctl.js', 'jsec.js', 'jtl.js'): patch(n, mod(n))
+    patch('jmedia.js', mod('jmedia.js', 'CSSX'))
 def fast(s):   # Settings › Opening times asked for --text, which the page never had: light grey words on the paper
     for old, new in (('var(--text,#ddd)', 'var(--ink)'), ('var(--muted,#999)', 'var(--muted)'), ('var(--line,#333)', 'var(--line)')):
         if old not in s: sys.exit('paper_patch: jfast.js has no ' + old)
         s = s.replace(old, new)
     return s
-patch('jfast.js', fast)
-patch('jtl.js', lambda s: s.replace('color-scheme:dark', 'color-scheme:light'))
-for w, p, o, n, r in log: print('%-11s %-22s %-10s %-12s -> %s' % (w, p[:22], r, o, n))
-print('paper_patch: %d colours%s' % (len(log), ' (dry run)' if DRY else ''))
+if __name__ == '__main__':
+    patch('jfast.js', fast)
+    patch('jtl.js', lambda s: s.replace('color-scheme:dark', 'color-scheme:light'))
+    for w, p, o, n, r in log: print('%-11s %-22s %-10s %-12s -> %s' % (w, p[:22], r, o, n))
+    print('paper_patch: %d colours%s' % (len(log), ' (dry run)' if DRY else ''))
