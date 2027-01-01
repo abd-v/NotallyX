@@ -377,7 +377,7 @@ const JMED = window.JMED = (() => {
     el.querySelector('.jmcx').addEventListener('click', () => capClose());
     el.querySelector('.jmcok').addEventListener('click', () => capSave());
     el.querySelector('.jmci').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); el.querySelector('.jmcd').focus() } else if (e.key === 'Escape') { e.preventDefault(); capClose() } });
-    const ta = el.querySelector('.jmcd'), grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, innerHeight * .34) + 'px' };
+    const ta = el.querySelector('.jmcd'), grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, (window.JCTL && JCTL.seenH ? JCTL.seenH() : innerHeight) * .34) + 'px' };
     ta.addEventListener('input', grow);
     ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); capSave() } else if (e.key === 'Escape') { e.preventDefault(); capClose() } });
     document.body.append(el); CAP.el = el; CAP.grow = grow; return el;
@@ -792,7 +792,7 @@ body:not(.phone) .ed .jmip:hover .jmmo{opacity:.85}
 .ed .jmcap span{display:block;margin-top:2px;font:14px/1.45 var(--font);color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
 .ed .jmsel,.ed .jmp.jmsel .jmpi{outline:2.5px solid var(--accent);outline-offset:2px}.ed .jmp.jmsel{outline:0}
 .ed .jmg.jmsel{outline:0}.ed .jmg.jmsel::after{content:'';position:absolute;inset:0;border:2.5px solid var(--accent);border-radius:12px;pointer-events:none;z-index:4}
-#jmcapm{position:fixed;inset:0;z-index:88;display:none;background:#0009;align-items:flex-start;justify-content:center;padding-top:16vh}
+#jmcapm{position:fixed;inset:0;z-index:88;display:none;background:#0009;align-items:flex-start;justify-content:center;padding-top:calc(16*var(--vvh,1vh))}
 #jmcapm.on{display:flex}
 #jmcapm .jmcb{width:min(460px,calc(100vw - 24px));display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:var(--bg3,#2a2a2a);box-shadow:0 0 0 1px #444,0 16px 40px #000b}
 #jmcapm .jmch{display:flex;align-items:center;gap:10px}#jmcapm .jmch b{font:600 15px var(--font);color:var(--ink)}
