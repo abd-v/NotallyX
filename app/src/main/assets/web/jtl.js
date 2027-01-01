@@ -366,7 +366,7 @@ const JTL = window.JTL = (() => {
 .ed .jtl{padding:6px 0 0;user-select:none;-webkit-user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ed .jtlb{--bgb:#262626;margin:0 -20px;padding:12px 20px 8px;border-radius:14px;background:color-mix(in srgb,#9a9a9a 5%,#232323);box-shadow:inset 0 0 0 1px #ffffff10}
 body.phone .ed .jtl{padding:4px 0 10px}
-body.phone .ed .jtlb{--bgb:#292929;margin:0 -14px;padding:13px 14px 9px;border-radius:18px;background:#ffffff0d;box-shadow:none}
+body.phone .ed .jtlb{--bgb:var(--bg3);margin:0 -14px;padding:13px 14px 9px;border-radius:18px;background:var(--bg3);box-shadow:none}
 .jtlr+.jtlr{margin-top:12px}
 .jtlh{display:flex;align-items:baseline;gap:8px;font:600 12.5px/1.3 var(--font);color:var(--tc)}
 .jtlh span{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}

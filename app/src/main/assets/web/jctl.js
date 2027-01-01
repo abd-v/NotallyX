@@ -706,9 +706,8 @@ const JCTL = window.JCTL = (() => {
   /* ---------- the look ---------- */
   const CSS = `
 :root{--padh:260px}
-/* 1.23.1 (user, 2027-01-01: "Revert the colours back background and everything, make them more appealing if possible"): the greys of
-   1.21.0 again (black in 1.22.0-1.23.0; index.html's own: tools/grey_patch.py): the page darkest, the panels a step lighter, what lies
-   over it one more */
+/* 1.23.2 (user, 2027-01-01: "I said revert it back to the original colour scheme, the new one looks weird"): every colour as in 1.21.0,
+   the last one before the black of 1.22.0-1.23.0 (1.23.1's refined ones gone too; index.html's own: tools/grey_patch.py) */
 body.phone{--sheet:#2b2b2b;--panel:#232323;--glass:color-mix(in srgb,#303030 56%,transparent)}
 /* 1.22.1: the keyboard lies over the page (--kbh: how much of it, jKb): the body ends at the keyboard's top and holds what is fixed
    to the page's edges (contain), so the bar, the sheets and the menus stand on the keyboard; the writing goes on under it */
@@ -772,11 +771,10 @@ body.phone #col,body.phone .pane{touch-action:pan-y;overscroll-behavior-y:none}
 body.phone .ed .jmgs{touch-action:pan-x pan-y}
 body.phone.jswipe #nav,body.phone.jswipe #side{will-change:transform}body.phone.jswipe #scrim{will-change:opacity}body.phone #side .smo:nth-child(-n+2){content-visibility:visible}
 #jedge{position:absolute;top:0;left:0;right:0;height:40px;z-index:3;display:none;touch-action:none}body.phone.jtop.k-journal:not(.jpad) #jedge,body.phone.jtop.k-note:not(.jpad) #jedge{display:block}
-body.phone .ed .jmg,body.phone .ed .jmgi{background-color:transparent}   /* no grey behind a group's narrower picture */
 body.phone #qs .qf{display:none}body.phone #toast{border-radius:22px;padding-left:18px;width:max-content;max-width:calc(100vw - 32px)}body.phone #toast button{border-radius:14px}
 body.phone #jmrec{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));border:0;border-radius:26px;background:#2b2b2bf2;box-shadow:inset 0 0 0 1px #ffffff12,0 2px 14px #0005}
 /* the panels at the sides and Settings, as calm as the page: no boxes in boxes, no lines */
-body.phone #nav,body.phone #side{border:0;background:var(--panel);box-shadow:0 var(--kbh,0px) 0 0 var(--panel)}
+body.phone #nav,body.phone #side{border:0;background:var(--panel);box-shadow:0 0 44px #000d,0 var(--kbh,0px) 0 0 var(--panel)}
 body.phone #nav{border-radius:0 22px 22px 0}body.phone #side{border-radius:22px 0 0 22px;overflow:hidden}
 body.phone #nav .nh{border:0;height:56px;justify-content:space-between;padding:0 10px}body.phone #nav .nh button{width:46px;height:46px;border-radius:14px;color:var(--muted)}body.phone #nav .nh button svg{width:20px;height:20px}
 body.phone #nav .nf{border:0;padding:6px 10px calc(8px + env(safe-area-inset-bottom))}body.phone #nav .nf button{width:46px;height:44px;border-radius:14px;color:var(--muted)}body.phone #nav .nf button svg{width:20px;height:20px}
