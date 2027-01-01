@@ -417,8 +417,12 @@ const JMED = window.JMED = (() => {
   }
   function bsKey(view) {
     const sel = view.state.selection; if (sel.ranges.length > 1 || !sel.main.empty) return false;
-    const D = view.state.doc, L = D.lineAt(sel.main.head); if (sel.main.head !== L.from || L.number === 1) return false;
-    const P = D.line(L.number - 1); if (!EMB.test(P.text)) return false;
+    const D = view.state.doc, L = D.lineAt(sel.main.head), head = sel.main.head, file = EMB.test(L.text);
+    // 1.22.1 (the phone): on the file's own line (a tap at a picture's edge) it is the same as under it; it used to take the
+    // link's last letter, which turned the picture into text
+    const own = PHONE && file && head > L.from; if (!own && (head !== L.from || L.number === 1)) return false;
+    const P = own ? L : D.line(L.number - 1);
+    if (!EMB.test(P.text)) { if (PHONE && file && P.text.trim() && !/^#{1,6} /.test(P.text)) { view.dispatch({ selection: { anchor: P.to }, scrollIntoView: true, userEvent: 'select' }); return true } return false }
     const g = groupAt(D, P.from); if (!g) return false;
     const i = g.items.findIndex(x => x.from === P.from), it = g.items[i]; if (!it) return false;
     const what = it.k === 'vid' ? 'video' : it.k === 'aud' ? 'voice note' : 'picture', now = Date.now(), b = S.bs;
@@ -426,7 +430,7 @@ const JMED = window.JMED = (() => {
       if (now - b.last < 350) { b.last = now; return true }          // held down: it waits for a fresh press
       bsClear();
       if (it.k === 'aud' && V.src === it.src) vStop();
-      view.dispatch({ changes: { from: P.from, to: L.from }, userEvent: 'delete' });
+      view.dispatch({ changes: !own ? { from: P.from, to: L.from } : L.to < D.length ? { from: L.from, to: L.to + 1 } : { from: Math.max(0, L.from - 1), to: L.to }, userEvent: 'delete' });
       toast(`${what[0].toUpperCase() + what.slice(1)} deleted`, { t: 'Undo', fn: () => undo(view) });
       return true;
     }
@@ -442,9 +446,54 @@ const JMED = window.JMED = (() => {
     if (from === L.from) { view.dispatch({ changes: { from: L.from, insert: text + '\n' }, selection: { anchor: L.from + text.length }, userEvent: 'input.type' }); return true }
     view.dispatch({ changes: { from: L.to, insert: '\n' + text }, selection: { anchor: L.to + 1 + text.length }, scrollIntoView: true, userEvent: 'input.type' }); return true;
   }
+  // 1.22.1, the phone: the same keys before the WebView edits the page itself. A phone's keyboard mostly sends no key the editor
+  // knows but has the WebView change the page, which the editor then reads; beside a picture it takes away more than one letter
+  // (Backspace on the empty line under a group took the whole group)
+  const plain = (e, view) => PHONE && e.cancelable && !view.composing && view.state.selection.ranges.length === 1;
+  // ... and under anything else drawn in place of its lines (a formula): the editor's own Backspace
+  const many = (view, m) => !m.empty && view.state.doc.lineAt(m.from).number !== view.state.doc.lineAt(m.to).number; // (a selection over several lines, pictures in it perhaps)
+  function bsUnder(view) {
+    const m = view.state.selection.main, D = view.state.doc, L = D.lineAt(m.head);
+    if (!many(view, m)) {
+      if (!m.empty || m.head !== L.from || L.number === 1) return false;
+      let n = null; try { n = view.domAtPos(L.from - 1).node } catch (x) { return false }
+      const el = n && (n.nodeType === 1 ? n : n.parentElement); if (!el || (el.closest('.cm-line') && !el.closest('[contenteditable=false]'))) return false;
+    }
+    return keyTo(view, 'Backspace', 8);
+  }
+  function keyTo(view, key, n) { const k = new KeyboardEvent('keydown', { key, code: key, keyCode: n, which: n, cancelable: true, bubbles: true }); k.synthetic = true; view.contentDOM.dispatchEvent(k); return k.defaultPrevented }
+  const enterOver = view => many(view, view.state.selection.main) && keyTo(view, 'Enter', 13);
+  const phoneKeys = {
+    keydown(e, view) {
+      if ((e.key !== 'Backspace' && e.key !== 'Enter') || e.isComposing || e.ctrlKey || e.altKey || e.metaKey || e.synthetic || !plain(e, view)) return false;
+      return e.key === 'Enter' ? enterOver(view) : bsKey(view) || bsUnder(view);
+    },
+    // a word the keyboard builds up (Samsung's, others): the line of its own is made before its first letter
+    compositionstart(e, view) {
+      const m = view.state.selection.main, D = view.state.doc, L = D.lineAt(m.head); if (!PHONE || !m.empty || !EMB.test(L.text)) return false;
+      view.dispatch(m.head === L.from ? { changes: { from: L.from, insert: '\n' }, selection: { anchor: L.from } } : { changes: { from: L.to, insert: '\n' }, selection: { anchor: L.to + 1 } }); return false;
+    },
+    beforeinput(e, view) {
+      if (!plain(e, view)) return false;
+      if (e.inputType === 'deleteContentBackward') return bsKey(view) || bsUnder(view);
+      if (e.inputType === 'insertParagraph' || e.inputType === 'insertLineBreak') return enterOver(view);
+      const m = view.state.selection.main; if (e.inputType !== 'insertText' || !e.data) return false;
+      if (many(view, m) && !/[\r\n]/.test(e.data)) { view.dispatch(view.state.replaceSelection(e.data), { scrollIntoView: true, userEvent: 'input.type' }); return true }
+      return typeGuard(view, m.from, m.to, e.data);
+    },
+  };
+  // ... and a tap at a picture's edge puts the cursor under it, where it shows
+  const tapUnder = CM.EditorState.transactionFilter.of(tr => {
+    if (!PHONE || !tr.selection || tr.docChanged || !tr.isUserEvent('select.pointer')) return tr;
+    const m = tr.newSelection.main; if (!m.empty || tr.newSelection.ranges.length > 1) return tr;
+    const D = tr.newDoc; let L = D.lineAt(m.head); if (!EMB.test(L.text)) return tr;
+    while (L.number < D.lines && EMB.test(L.text)) L = D.line(L.number + 1);
+    return EMB.test(L.text) || /^#{1,6} /.test(L.text) ? tr : [tr, { selection: { anchor: L.from }, sequential: true }];
+  });
   // what the editors take in (the page adds it to every writing editor)
   function ext() {
     return [
+      CM.Prec.highest(CM.EditorView.domEventHandlers(phoneKeys)), tapUnder,
       CM.Prec.highest(CM.keymap.of([{ key: 'Backspace', run: bsKey }])),
       CM.EditorView.inputHandler.of(typeGuard),
       CM.EditorView.updateListener.of(u => { if (S.bs && S.bs.view === u.view && (u.selectionSet || u.docChanged || u.focusChanged)) bsClear() }),

@@ -129,7 +129,7 @@ class MainActivity : Activity() {
         private const val MIC = 7
         private val BAR = Color.BLACK   // 1.22.0: black, as the page (user, 2026-12-31: "Make everything dark black theme")
         private const val KB_WAIT = 650L // the longest the splash waits for the keyboard (1.14.0)
-        private const val VEIL_MAX = 450L // ... and the icon over the quick opening's picture (1.22.1)
+        private const val VEIL_MAX = 900L // ... and the icon over the quick opening's picture (1.22.1)
         // 1.18.0: the quick box is let go of in a pause in typing at least this long (a key the keyboard sends in the moment
         // the page takes the keyboard can be dropped by Android, so it is done where a key is least likely), at most this late
         private const val QUICK_PAUSE = 450L
@@ -259,7 +259,7 @@ class MainActivity : Activity() {
             q.edit.requestFocus()
             // 1.22.1 (user, 2027-01-01: "the opening is still off"): the picture was shown as soon as it was there, and the
             // keyboard came a good moment later: until then half a page stood over an empty black half, the bar in the middle of
-            // the screen. Now the icon stays until the keyboard starts to come up (at most 0.45 s), and fades into the page,
+            // the screen. Now the icon stays until the keyboard starts to come up (at most 0.9 s), and fades into the page,
             // which fills the whole screen, while the keyboard slides over it. The picture is read meanwhile, so the first frame,
             // and with it the keyboard, need not wait for it
             if (q.withPic) {
@@ -468,7 +468,7 @@ class MainActivity : Activity() {
 
     /** Journal is in front again: if the keyboard has not come back in a moment, the page's bar goes down. */
     private fun kbBack() {
-        if (kbHeld) window.decorView.postDelayed({ if (kbHeld && inFront && hasWindowFocus()) { kbHeld = false; kbTell(220, null) } }, 600)
+        if (kbHeld) window.decorView.postDelayed({ if (kbHeld && inFront && hasWindowFocus()) { kbHeld = false; kbTell(220, null) } }, 1500)
     }
 
     /** The keyboard starts to come up: what covers the opening goes as it slides in. */
