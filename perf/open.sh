@@ -24,12 +24,18 @@ cold() { qlog; adb shell am force-stop $PKG; adb shell input keyevent 3; sleep 3
 home() { adb shell input keyevent 3; sleep 3; }
 film() { # film <name> <seconds> <command to open>
   echo "== $L $1" >> $OUT/$L-quicklog.txt
-  adb shell "screenrecord --time-limit $2 --size 540x1200 --bit-rate 8000000 /sdcard/f.mp4" & local REC=$!; sleep 1.2
+  [ "$3" = "$START" ] && [ -n "$ICON" ] && drawer
+  adb shell "screenrecord --time-limit $2 --size 568x1250 --bit-rate 10000000 /sdcard/f.mp4" & local REC=$!; sleep 1.2
   eval "$3"; sleep $(( $2 - 1 ))
   wait $REC; adb pull /sdcard/f.mp4 $OUT/$L-$1.mp4 > /dev/null 2>&1
   adb logcat -d -v time -s JournalPerf:I JournalQuick:I > $OUT/$L-$1-log.txt
 }
-START="adb shell am start -n $PKG/.MainActivity > /dev/null"
+# opened as a finger does: the app drawer up before the film, then a tap on Journal's icon in it ("am start" has another
+# animation); where the icon is, is read off the screen once. Not found: am start
+W=${SIZE%x*}; H=${SIZE#*x}; ICON=""
+drawer() { adb shell input keyevent 3; sleep 1; adb shell input swipe $((W/2)) $((H*80/100)) $((W/2)) $((H*20/100)) 220; sleep 2; }
+findicon() { drawer; adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; ICON=$(adb shell cat /sdcard/u.xml | tr '>' '\n' | grep -i 'text="Journal"' | head -1 | sed -n 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/p' | awk '{print int(($1+$3)/2), int(($2+$4)/2)}'); echo "icon at: $ICON" | tee -a $OUT/device.txt; }
+START='if [ -n "$ICON" ]; then adb shell input tap $ICON; else adb shell am start -n $PKG/.MainActivity > /dev/null; fi'
 seed() { adb shell "run-as $PKG sh -c 'mkdir -p files/Journal/attachments && cp /data/local/tmp/journal/Journal.md files/Journal/ && cp /data/local/tmp/journal/attachments/* files/Journal/attachments/'"; }
 typed() { adb shell input text "made%sup%swords"; }
 for a in b*.apk; do
@@ -37,10 +43,12 @@ for a in b*.apk; do
   [ "$a" = b1.apk ] && [ -f b2.apk ] && continue    # the older build is only there to be updated over (P)
   adb uninstall $PKG > /dev/null 2>&1; adb install -g $a || { echo "install failed: $L"; continue; }
   seed
-  cold; film U 14 "$START"; shot U-end
+  findicon; cold; film U 14 "$START"; shot U-end
   sleep 6; home                                     # (the page's picture is taken in a pause, the keyboard up)
   cold; film Q 13 "$START"; shot Q-end
-  sleep 4; home; adb logcat -c
+  # the keyboard down and up again with Journal open: Back, then a tap on a line low on the page
+  sleep 3; film B 5 "adb shell input keyevent 4"; film V 6 "adb shell input tap $((W/3)) $((H*74/100))"; shot V-end; film B2 5 "adb shell input keyevent 4"
+  adb shell input tap $((W/3)) $((H*30/100)); sleep 5; home; adb logcat -c
   film W 9 "$START"; shot W-end                     # back from the background after a few seconds
   sleep 3; home
   adb shell am kill $PKG; sleep 2; adb logcat -c; film S 13 "$START"; shot S-end   # Android ended it in the background, opened from the icon
