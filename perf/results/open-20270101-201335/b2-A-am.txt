@@ -1,0 +1,24 @@
+--------- beginning of system
+01-01 20:09:19.360 I/ActivityManager(  669): Process com.google.android.googlequicksearchbox:googleapp (pid 4902) has died: cch+5 CEM 
+01-01 20:09:19.372 I/ActivityManager(  669): Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 4982) has died: fg  SVC 
+01-01 20:09:20.709 W/ActivityTaskManager(  669): callingPackage for (uid=2000, pid=6500) has no WPC
+01-01 20:09:20.718 I/ActivityTaskManager(  669): START u0 {flg=0x10000000 xflg=0x5 cmp=com.abdulrahman.journal/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+01-01 20:09:26.389 W/ActivityManager(  669): pid 1929 com.google.android.googlequicksearchbox:interactor sent binder code 2 with flags 1 to frozen apps and got error -32
+01-01 20:09:26.390 I/ActivityManager(  669): Process com.google.android.googlequicksearchbox:search (pid 1994) has died: cch+5 CEM 
+01-01 20:09:26.400 W/ActivityManager(  669): pid 669 system sent binder code 1 with flags 1 to frozen apps and got error -32
+01-01 20:09:28.354 E/ActivityManager(  669): Unable to freeze binder for 4114: -11
+01-01 20:09:28.355 I/ActivityManager(  669): Killing 4114:com.google.android.settings.intelligence/u0a137 (adj 250): change com.google.android.settings.intelligence
+01-01 20:09:28.363 W/ActivityManager(  669): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService in 1000ms for connection
+01-01 20:09:28.366 W/ActivityManager(  669): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.appsearchindexing.impl.AppSearchIndexUpdateJobService in 10997ms for connection
+01-01 20:09:28.382 W/ActivityManager(  669): pid 669 system sent binder code 1 with flags 1 to frozen apps and got error -32
+01-01 20:09:28.442 I/ActivityManager(  669): Start proc 6641:com.google.android.settings.intelligence/u0a137 for service {com.google.android.settings.intelligence/androidx.work.impl.background.systemjob.SystemJobService}
+01-01 20:09:28.442 I/ActivityManager(  669): ProcessObserver broadcast disabled
+01-01 20:09:28.646 W/ActivityManager(  669): pid 6641 com.google.android.settings.intelligence sent binder code 6 with flags 2 to frozen apps and got error -74
+01-01 20:09:29.592 I/ActivityManager(  669): Start proc 6738:com.google.android.googlequicksearchbox:search/u0a147 for content provider {com.google.android.googlequicksearchbox/com.google.android.apps.search.assistant.surfaces.settings.search.AssistantSettingsProvider}
+01-01 20:09:29.592 I/ActivityManager(  669): ProcessObserver broadcast disabled
+01-01 20:09:29.652 W/ActivityManager(  669): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.apps.stargate/.endpointservice.GrpcEndpointService } U=0: not found
+01-01 20:09:29.655 W/ActivityManager(  669): Unbind failed: could not find connection for android.os.BinderProxy@fee6a2f
+--------- beginning of main
+01-01 20:09:29.679 I/ActivityManager(  669): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-01 20:09:29.742 I/ActivityManager(  669): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-01 20:09:29.755 I/ActivityManager(  669): Broadcast completed: result=0

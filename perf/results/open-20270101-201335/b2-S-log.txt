@@ -1,0 +1,11 @@
+--------- beginning of main
+01-01 20:08:59.001 I/JournalPerf( 6141): create 781
+01-01 20:08:59.803 I/JournalPerf( 6141): web 1582
+01-01 20:09:02.303 I/JournalPerf( 6141): keyboard-asked 4083
+01-01 20:09:02.578 I/JournalPerf( 6141): load-asked 4357
+01-01 20:09:04.519 I/JournalPerf( 6141): load-done 6299
+01-01 20:09:05.347 I/JournalQuick( 6141): keyboard covers 312.0, 285 ms
+01-01 20:09:05.349 I/JournalPerf( 6141): keyboard-up 7129
+01-01 20:09:09.045 I/JournalPerf( 6141): ready 10825
+01-01 20:09:09.046 I/JournalPerf( 6141): shown 10825
+01-01 20:09:09.047 I/JournalPerf( 6141): page 10827

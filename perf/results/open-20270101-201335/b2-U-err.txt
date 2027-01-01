@@ -1,0 +1,150 @@
+01-01 20:07:24.439 E/ConfigUpdater( 3767): ignoring update request
+01-01 20:07:24.472 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=93: unexpected standardMetadataType=21
+01-01 20:07:24.497 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=73: unexpected standardMetadataType=21
+01-01 20:07:24.506 E/ConfigUpdater( 3767): ignoring update request
+01-01 20:07:24.534 E/ConfigUpdater( 3767): ignoring update request
+01-01 20:07:24.553 E/ConfigUpdater( 3767): ignoring update request
+01-01 20:07:24.572 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=74: unexpected standardMetadataType=21
+01-01 20:07:24.573 E/ConfigUpdater( 3767): ignoring update request
+01-01 20:07:24.583 E/ConfigUpdater( 3767): ignoring update request
+01-01 20:07:24.599 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=94: unexpected standardMetadataType=21
+01-01 20:07:24.646 E/ConfigUpdater( 3767): ignoring update request
+01-01 20:07:24.712 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=71: unexpected standardMetadataType=21
+01-01 20:07:24.753 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=83: unexpected standardMetadataType=21
+01-01 20:07:24.799 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=97: unexpected standardMetadataType=21
+01-01 20:07:24.858 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=84: unexpected standardMetadataType=21
+01-01 20:07:24.991 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=99: unexpected standardMetadataType=21
+01-01 20:07:25.164 E/nect.controller( 3841): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:07:25.589 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=86: unexpected standardMetadataType=21
+01-01 20:07:25.904 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=85: unexpected standardMetadataType=21
+01-01 20:07:26.058 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=90: unexpected standardMetadataType=21
+01-01 20:07:26.519 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=101: unexpected standardMetadataType=21
+01-01 20:07:26.618 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=100: unexpected standardMetadataType=21
+01-01 20:07:26.708 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=102: unexpected standardMetadataType=21
+01-01 20:07:26.863 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=103: unexpected standardMetadataType=21
+01-01 20:07:26.904 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:07:26.961 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:07:26.966 E/gle.android.nfc( 3905): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:07:27.010 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:07:27.043 E/WVCdm   (  534): [oemcrypto_adapter_dynamic.cpp(1352):ValidateOrInstallL1KeyboxOrCert] L1 not initialized. Falling back to L3
+01-01 20:07:27.077 E/WVCdm   (  534): [oemcrypto_adapter_dynamic.cpp(1352):ValidateOrInstallL1KeyboxOrCert] L1 not initialized. Falling back to L3
+01-01 20:07:27.158 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=91: unexpected standardMetadataType=21
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): Cannot write token, exception in Context lookup [CONTEXT service_id=130 ]
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): java.io.FileNotFoundException: /data/user/0/com.google.android.gsf/files/security_token: open failed: EACCES (Permission denied)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:259)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at android.app.ContextImpl.openFileOutput(ContextImpl.java:794)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at atym.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1738)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at atzw.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):834)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at com.google.android.gms.checkin.CheckinIntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):30)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at aumo.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at vzd.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):64)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at vzc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):132)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): Caused by: android.system.ErrnoException: open failed: EACCES (Permission denied)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at libcore.io.Linux.open(Native Method)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8953)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+01-01 20:07:27.222 E/GoogleSettingsUtils( 1603): 	... 13 more
+01-01 20:07:27.246 E/SharedPreferencesImpl( 1603): Couldn't create directory for SharedPreferences file /data/user/0/com.google.android.gsf/shared_prefs/CheckinService.xml
+01-01 20:07:27.284 E/MDD     ( 1813): LogUtil.e():151 DownloadListener: onFailure
+01-01 20:07:27.284 E/MDD     ( 1813): java.util.concurrent.CancellationException: Task was cancelled.
+01-01 20:07:27.284 E/MDD     ( 1813): 	at qcq.r(PG:33)
+01-01 20:07:27.284 E/MDD     ( 1813): 	at qcq.get(PG:3)
+01-01 20:07:27.284 E/MDD     ( 1813): 	at qeg.get(PG:1)
+01-01 20:07:27.284 E/MDD     ( 1813): 	at a.k(PG:2)
+01-01 20:07:27.284 E/MDD     ( 1813): 	at pqu.E(PG:10)
+01-01 20:07:27.284 E/MDD     ( 1813): 	at qek.run(PG:88)
+01-01 20:07:27.284 E/MDD     ( 1813): 	at qfj.run(PG:74)
+01-01 20:07:27.284 E/MDD     ( 1813): 	at jab.run(PG:51)
+01-01 20:07:27.284 E/MDD     ( 1813): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 20:07:27.284 E/MDD     ( 1813): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 20:07:27.284 E/MDD     ( 1813): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:07:27.284 E/MDD     ( 1813): 	at izq.run(PG:8)
+01-01 20:07:27.365 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=93: unexpected standardMetadataType=21
+01-01 20:07:27.366 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:07:27.495 E/MDD     ( 1813): LogUtil.e():151 DownloadListener: onFailure
+01-01 20:07:27.495 E/MDD     ( 1813): java.util.concurrent.CancellationException: Task was cancelled.
+01-01 20:07:27.495 E/MDD     ( 1813): 	at qcq.r(PG:33)
+01-01 20:07:27.495 E/MDD     ( 1813): 	at qcq.get(PG:3)
+01-01 20:07:27.495 E/MDD     ( 1813): 	at qeg.get(PG:1)
+01-01 20:07:27.495 E/MDD     ( 1813): 	at a.k(PG:2)
+01-01 20:07:27.495 E/MDD     ( 1813): 	at pqu.E(PG:10)
+01-01 20:07:27.495 E/MDD     ( 1813): 	at qek.run(PG:88)
+01-01 20:07:27.495 E/MDD     ( 1813): 	at qfj.run(PG:74)
+01-01 20:07:27.495 E/MDD     ( 1813): 	at jab.run(PG:51)
+01-01 20:07:27.495 E/MDD     ( 1813): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 20:07:27.495 E/MDD     ( 1813): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 20:07:27.495 E/MDD     ( 1813): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:07:27.495 E/MDD     ( 1813): 	at izq.run(PG:8)
+01-01 20:07:27.624 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=92: unexpected standardMetadataType=21
+01-01 20:07:27.739 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=74: unexpected standardMetadataType=21
+01-01 20:07:27.964 E/libprocessgroup(    0): Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_3317/cgroup.kill: No such file or directory
+01-01 20:07:27.972 E/libprocessgroup(    0): Failed to open /sys/fs/cgroup/system/uid_1000/pid_3317/cgroup.procs: No such file or directory
+01-01 20:07:28.044 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=73: unexpected standardMetadataType=21
+01-01 20:07:28.044 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:07:28.074 E/SurfaceSyncGroup( 1813): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[InputMethod]#0) as ready
+01-01 20:07:28.074 E/SurfaceSyncGroup( 1813): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[InputMethod]#1) as ready
+01-01 20:07:28.214 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=71: unexpected standardMetadataType=21
+01-01 20:07:28.216 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:07:28.239 E/system_server(  669): No package ID 7f found for resource ID 0x7f080e45.
+01-01 20:07:28.239 E/system_server(  669): No package ID 7f found for resource ID 0x7f152534.
+01-01 20:07:28.239 E/system_server(  669): No package ID 7f found for resource ID 0x7f080e53.
+01-01 20:07:28.239 E/system_server(  669): No package ID 7f found for resource ID 0x7f152535.
+01-01 20:07:28.257 E/zation.services( 3967): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:07:28.296 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=94: unexpected standardMetadataType=21
+01-01 20:07:28.414 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=83: unexpected standardMetadataType=21
+01-01 20:07:28.791 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=84: unexpected standardMetadataType=21
+01-01 20:07:28.975 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=99: unexpected standardMetadataType=21
+01-01 20:07:29.026 E/ajwr    ( 1994): Couldn't get logged in Google account.
+01-01 20:07:29.128 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=97: unexpected standardMetadataType=21
+01-01 20:07:29.159 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=86: unexpected standardMetadataType=21
+01-01 20:07:29.368 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=85: unexpected standardMetadataType=21
+01-01 20:07:29.435 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=90: unexpected standardMetadataType=21
+01-01 20:07:29.584 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:07:29.755 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:07:30.208 E/MDD     ( 1813): LogUtil.e():151 DownloadListener: onFailure
+01-01 20:07:30.208 E/MDD     ( 1813): java.util.concurrent.CancellationException: Task was cancelled.
+01-01 20:07:30.208 E/MDD     ( 1813): 	at qcq.r(PG:33)
+01-01 20:07:30.208 E/MDD     ( 1813): 	at qcq.get(PG:3)
+01-01 20:07:30.208 E/MDD     ( 1813): 	at qeg.get(PG:1)
+01-01 20:07:30.208 E/MDD     ( 1813): 	at a.k(PG:2)
+01-01 20:07:30.208 E/MDD     ( 1813): 	at pqu.E(PG:10)
+01-01 20:07:30.208 E/MDD     ( 1813): 	at qek.run(PG:88)
+01-01 20:07:30.208 E/MDD     ( 1813): 	at qfj.run(PG:74)
+01-01 20:07:30.208 E/MDD     ( 1813): 	at jab.run(PG:51)
+01-01 20:07:30.208 E/MDD     ( 1813): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 20:07:30.208 E/MDD     ( 1813): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 20:07:30.208 E/MDD     ( 1813): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:07:30.208 E/MDD     ( 1813): 	at izq.run(PG:8)
+01-01 20:07:30.301 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:07:30.348 E/FrameTracker( 1103): force finish cuj, time out: J<DEFAULT_TASK_TO_TASK_ANIMATION>
+01-01 20:07:30.455 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:07:30.610 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=100: unexpected standardMetadataType=21
+01-01 20:07:30.743 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:07:30.911 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:07:31.520 E/mapper.ranchu( 3273): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=101: unexpected standardMetadataType=21
+01-01 20:07:31.691 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:07:31.982 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:07:32.193 E/DialerRestVvmCarrierService( 1886): com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVvmCarrierService.getMsisdn:420 Retrieved phone number in an unexpected format: +15551234567 [CONTEXT disable_client_error_logging=true ]
+01-01 20:07:32.193 E/DialerRestVvmCarrierService( 1886): zxo: MEDIUM
+01-01 20:07:32.193 E/DialerRestVvmCarrierService( 1886): 	at a.cN(PG:15)
+01-01 20:07:32.193 E/DialerRestVvmCarrierService( 1886): 	at pxq.apply(PG:489)
+01-01 20:07:32.193 E/DialerRestVvmCarrierService( 1886): 	at zcp.apply(PG:13)
+01-01 20:07:32.193 E/DialerRestVvmCarrierService( 1886): 	at aaka.d(PG:3)
+01-01 20:07:32.193 E/DialerRestVvmCarrierService( 1886): 	at aakb.run(PG:38)
+01-01 20:07:32.193 E/DialerRestVvmCarrierService( 1886): 	at umz.run(PG:7)
+01-01 20:07:32.193 E/DialerRestVvmCarrierService( 1886): 	at aadu.run(PG:44)
+01-01 20:07:32.193 E/DialerRestVvmCarrierService( 1886): 	at tdt.run(PG:78)
+01-01 20:07:32.193 E/DialerRestVvmCarrierService( 1886): 	at cp.run(PG:143)
+01-01 20:07:32.193 E/DialerRestVvmCarrierService( 1886): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:07:32.193 E/DialerRestVvmCarrierService( 1886): 	at uoe.run(PG:61)
+01-01 20:07:32.209 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:07:32.240 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)

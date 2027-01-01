@@ -1,0 +1,150 @@
+01-01 20:08:16.828 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=286: unexpected standardMetadataType=21
+01-01 20:08:16.879 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=287: unexpected standardMetadataType=21
+01-01 20:08:16.908 E/PhenotypeFlagCommitter( 2080): Retrieving snapshot for com.google.android.partnersetup#com.google.android.partnersetup failed
+01-01 20:08:16.908 E/PhenotypeFlagCommitter( 2080): java.util.concurrent.TimeoutException: Timed out waiting for Task
+01-01 20:08:16.908 E/PhenotypeFlagCommitter( 2080): 	at my.g(PG:111)
+01-01 20:08:16.908 E/PhenotypeFlagCommitter( 2080): 	at hb.f(PG:9)
+01-01 20:08:16.908 E/PhenotypeFlagCommitter( 2080): 	at hb.e(PG:28)
+01-01 20:08:16.908 E/PhenotypeFlagCommitter( 2080): 	at vi.run(PG:52)
+01-01 20:08:16.908 E/PhenotypeFlagCommitter( 2080): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 20:08:16.908 E/PhenotypeFlagCommitter( 2080): 	at arm.a(PG:3)
+01-01 20:08:16.908 E/PhenotypeFlagCommitter( 2080): 	at aqr.run(PG:19)
+01-01 20:08:16.908 E/PhenotypeFlagCommitter( 2080): 	at arn.run(PG:5)
+01-01 20:08:16.908 E/PhenotypeFlagCommitter( 2080): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 20:08:16.908 E/PhenotypeFlagCommitter( 2080): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 20:08:16.908 E/PhenotypeFlagCommitter( 2080): 	at ei.run(PG:403)
+01-01 20:08:16.908 E/PhenotypeFlagCommitter( 2080): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:08:16.908 E/PhenotypeFlagCommitter( 2080): 	at mp.run(PG:61)
+01-01 20:08:16.934 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=288: unexpected standardMetadataType=21
+01-01 20:08:16.940 E/MDDSuperpacks( 1813): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 20:08:17.178 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=275: unexpected standardMetadataType=21
+01-01 20:08:17.267 E/rdv     ( 1994): onError
+01-01 20:08:17.267 E/rdv     ( 1994): afvv: errorCode: 65561, engine: 2
+01-01 20:08:17.267 E/rdv     ( 1994): 	at auki.a(PG:23)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at abhl.hv(PG:13)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at fyqd.e(PG:9)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at ahbi.d(PG:154)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at ahbi.iW(PG:26)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at abhm.c(PG:102)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at abhn.run(PG:1)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at aggv.run(PG:20)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at aght.run(PG:3)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at aght.run(PG:3)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at aggj.run(PG:42)
+01-01 20:08:17.267 E/rdv     ( 1994): Caused by: afvx: errorCode: 65586, engine: 2
+01-01 20:08:17.267 E/rdv     ( 1994): 	at abhl.hv(PG:6)
+01-01 20:08:17.267 E/rdv     ( 1994): 	... 14 more
+01-01 20:08:17.267 E/rdv     ( 1994): Caused by: afvt: errorCode: 401, engine: 2
+01-01 20:08:17.267 E/rdv     ( 1994): 	at rds.b(PG:30)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at abii.hJ(PG:11)
+01-01 20:08:17.267 E/rdv     ( 1994): 	at ahbi.d(PG:129)
+01-01 20:08:17.267 E/rdv     ( 1994): 	... 12 more
+01-01 20:08:17.306 E/SP.Service.AiAi( 1926): captions_i18n_v0_en-US is opened by other clients. It will stay open until all clients close it.
+01-01 20:08:17.316 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=276: unexpected standardMetadataType=21
+01-01 20:08:17.436 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=278: unexpected standardMetadataType=21
+01-01 20:08:17.462 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=289: unexpected standardMetadataType=21
+01-01 20:08:17.612 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=290: unexpected standardMetadataType=21
+01-01 20:08:17.878 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=264: unexpected standardMetadataType=21
+01-01 20:08:17.938 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=283: unexpected standardMetadataType=21
+01-01 20:08:17.977 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=291: unexpected standardMetadataType=21
+01-01 20:08:18.201 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:08:18.238 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=284: unexpected standardMetadataType=21
+01-01 20:08:18.300 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:08:18.368 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=292: unexpected standardMetadataType=21
+01-01 20:08:18.411 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=273: unexpected standardMetadataType=21
+01-01 20:08:18.534 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=293: unexpected standardMetadataType=21
+01-01 20:08:18.635 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=285: unexpected standardMetadataType=21
+01-01 20:08:18.660 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=286: unexpected standardMetadataType=21
+01-01 20:08:18.743 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:08:18.776 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:08:18.817 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=287: unexpected standardMetadataType=21
+01-01 20:08:19.049 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=294: unexpected standardMetadataType=21
+01-01 20:08:19.434 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=288: unexpected standardMetadataType=21
+01-01 20:08:19.521 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=295: unexpected standardMetadataType=21
+01-01 20:08:19.732 E/ConfigUpdater( 3767): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-01 20:08:19.740 E/ConfigUpdater( 3767): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-01 20:08:19.753 E/ConfigUpdater( 3767): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-01 20:08:19.953 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=275: unexpected standardMetadataType=21
+01-01 20:08:20.348 E/CastAuth( 1603): [CastAuthModuleInitIntent] Feature is not available, reason = CastAuth feature is disabled on this 1p device.. [CONTEXT service_id=360 ]
+01-01 20:08:20.436 E/Parcel  ( 1603): Reading a NULL string not supported here.
+01-01 20:08:20.477 E/mapper.ranchu( 5282): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=276: unexpected standardMetadataType=21
+01-01 20:08:20.528 E/IPCThreadState( 1603): Binder transaction failure. id: 256686, BR_*: 29201, error: -28 (No space left on device)
+01-01 20:08:20.529 E/JavaBinder( 1603): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 1056768)
+01-01 20:08:20.715 E/Binder  (  669): Outgoing transactions from this process must be FLAG_ONEWAY
+01-01 20:08:20.715 E/Binder  (  669): java.lang.Throwable
+01-01 20:08:20.715 E/Binder  (  669): 	at android.os.BinderProxy.transact(BinderProxy.java:549)
+01-01 20:08:20.715 E/Binder  (  669): 	at android.content.ContentProviderProxy.openTypedAssetFile(ContentProviderNative.java:812)
+01-01 20:08:20.715 E/Binder  (  669): 	at android.content.ContentResolver.openTypedAssetFileDescriptor(ContentResolver.java:2045)
+01-01 20:08:20.715 E/Binder  (  669): 	at android.content.ContentResolver.openAssetFileDescriptor(ContentResolver.java:1860)
+01-01 20:08:20.715 E/Binder  (  669): 	at android.content.ContentResolver.openInputStream(ContentResolver.java:1530)
+01-01 20:08:20.715 E/Binder  (  669): 	at com.android.providers.settings.SettingsProvider.openRingtone(SettingsProvider.java:880)
+01-01 20:08:20.715 E/Binder  (  669): 	at com.android.providers.settings.SettingsProvider.lambda$mutateSystemSetting$1(SettingsProvider.java:2083)
+01-01 20:08:20.715 E/Binder  (  669): 	at com.android.providers.settings.SettingsProvider.$r8$lambda$GoSUyNcBSpTkjjY_Ryr8POnmkTA(SettingsProvider.java:0)
+01-01 20:08:20.715 E/Binder  (  669): 	at com.android.providers.settings.SettingsProvider$$ExternalSyntheticLambda0.runOrThrow(R8$$SyntheticClass:0)
+01-01 20:08:20.715 E/Binder  (  669): 	at android.os.Binder.withCleanCallingIdentity(Binder.java:475)
+01-01 20:08:20.715 E/Binder  (  669): 	at com.android.providers.settings.SettingsProvider.mutateSystemSetting(SettingsProvider.java:2082)
+01-01 20:08:20.715 E/Binder  (  669): 	at com.android.providers.settings.SettingsProvider.insertSystemSetting(SettingsProvider.java:1955)
+01-01 20:08:20.715 E/Binder  (  669): 	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:488)
+01-01 20:08:20.715 E/Binder  (  669): 	at android.content.ContentProvider.call(ContentProvider.java:2709)
+01-01 20:08:20.715 E/Binder  (  669): 	at android.content.ContentProvider$Transport.call(ContentProvider.java:638)
+01-01 20:08:20.715 E/Binder  (  669): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:307)
+01-01 20:08:20.715 E/Binder  (  669): 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+01-01 20:08:20.715 E/Binder  (  669): 	at android.os.Binder.execTransact(Binder.java:1365)
+01-01 20:08:20.807 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:08:20.816 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:08:20.833 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:08:20.904 E/SatelliteController( 1259): registerForSatelliteCommunicationAccessStateChanged: SatelliteManager is null
+01-01 20:08:20.910 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:08:20.924 E/system_server(  669): No package ID 7f found for resource ID 0x7f080489.
+01-01 20:08:20.924 E/system_server(  669): No package ID 7f found for resource ID 0x7f15129d.
+01-01 20:08:20.924 E/system_server(  669): No package ID 7f found for resource ID 0x7f15129d.
+01-01 20:08:20.924 E/system_server(  669): No package ID 7f found for resource ID 0x7f15129c.
+01-01 20:08:20.956 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:08:20.996 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:08:21.020 E/StorageManager( 1907): Failed to set extended attributes for /storage/emulated/0/Android to set project id.: Operation not permitted
+01-01 20:08:21.089 E/tkr     ( 1929): Calling getConfiguration() before NgaConfigurationManager is initialized.
+01-01 20:08:21.089 E/tkr     ( 1929): fkpr: MEDIUM
+01-01 20:08:21.089 E/tkr     ( 1929): 	at tkr.c(PG:29)
+01-01 20:08:21.089 E/tkr     ( 1929): 	at uuh.hb(PG:3)
+01-01 20:08:21.089 E/tkr     ( 1929): 	at uue.a(PG:4)
+01-01 20:08:21.089 E/tkr     ( 1929): 	at uue.R(PG:1)
+01-01 20:08:21.089 E/tkr     ( 1929): 	at uuk.V(PG:11)
+01-01 20:08:21.089 E/tkr     ( 1929): 	at vur.H(PG:9)
+01-01 20:08:21.089 E/tkr     ( 1929): 	at wkx.a(PG:17)
+01-01 20:08:21.089 E/tkr     ( 1929): 	at yng.hl(PG:5)
+01-01 20:08:21.089 E/tkr     ( 1929): 	at yni.a(PG:27)
+01-01 20:08:21.089 E/tkr     ( 1929): 	at dnqq.call(PG:34)
+01-01 20:08:21.089 E/tkr     ( 1929): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-01 20:08:21.089 E/tkr     ( 1929): 	at fmrq.run(PG:68)
+01-01 20:08:21.089 E/tkr     ( 1929): 	at djui.run(PG:5)
+01-01 20:08:21.089 E/tkr     ( 1929): 	at fler.run(PG:44)
+01-01 20:08:21.089 E/tkr     ( 1929): 	at djtz.run(PG:42)
+01-01 20:08:21.089 E/tkr     ( 1929): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:08:21.089 E/tkr     ( 1929): 	at djvl.run(PG:62)
+01-01 20:08:21.105 E/StorageManager( 1907): Failed to set extended attributes for /storage/emulated/0/Android/media to set project id.: Operation not permitted
+01-01 20:08:21.304 E/agtu    ( 1929): Error locating SCO method
+01-01 20:08:21.304 E/agtu    ( 1929): java.lang.NoSuchMethodException: android.bluetooth.BluetoothHeadset.startScoUsingVirtualVoiceCall [class android.bluetooth.BluetoothDevice]
+01-01 20:08:21.304 E/agtu    ( 1929): 	at java.lang.Class.getMethod(Class.java:2940)
+01-01 20:08:21.304 E/agtu    ( 1929): 	at java.lang.Class.getMethod(Class.java:2440)
+01-01 20:08:21.304 E/agtu    ( 1929): 	at agtq.<clinit>(PG:13)
+01-01 20:08:21.304 E/agtu    ( 1929): 	at agtn.onServiceConnected(PG:1)
+01-01 20:08:21.304 E/agtu    ( 1929): 	at android.bluetooth.BluetoothAdapter$ProfileConnection.lambda$connect$0(BluetoothAdapter.java:916)
+01-01 20:08:21.304 E/agtu    ( 1929): 	at android.bluetooth.BluetoothAdapter$ProfileConnection.$r8$lambda$hMSj6DHUqt7YX73SazN4nT4TGpw(Unknown Source:0)
+01-01 20:08:21.304 E/agtu    ( 1929): 	at android.bluetooth.BluetoothAdapter$ProfileConnection$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-01 20:08:21.304 E/agtu    ( 1929): 	at android.bluetooth.BluetoothUtils.lambda$executeFromBinder$0(BluetoothUtils.java:343)
+01-01 20:08:21.304 E/agtu    ( 1929): 	at android.bluetooth.BluetoothUtils$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+01-01 20:08:21.304 E/agtu    ( 1929): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-01 20:08:21.304 E/agtu    ( 1929): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-01 20:08:21.304 E/agtu    ( 1929): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 20:08:21.304 E/agtu    ( 1929): 	at android.os.Looper.loop(Looper.java:338)
+01-01 20:08:21.304 E/agtu    ( 1929): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-01 20:08:21.304 E/agtu    ( 1929): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 20:08:21.304 E/agtu    ( 1929): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-01 20:08:21.304 E/agtu    ( 1929): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-01 20:08:21.359 E/.gms.persistent( 1417): hiddenapi: Accessing hidden method Landroid/net/ConnectivityManager;->isNetworkSupported(I)Z (runtime_flags=0, domain=platform, api=max-target-p) from Laztk; (domain=app) using reflection: denied
+01-01 20:08:21.408 E/ZappPhoneskyConn( 1603): Unable to bind to Phonesky

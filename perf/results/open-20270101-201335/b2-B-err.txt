@@ -1,0 +1,150 @@
+01-01 20:08:09.986 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:08:10.054 E/adservices( 4902): Failed to bind to measurement service: com.android.adservices.shared.common.exception.ServiceUnavailableException: Service is not available.
+01-01 20:08:10.132 E/Bugle   ( 4221): MobileConfigurationRetriever: The mobileConfigurationDataId cannot be removed as it is not present in the configurationCache
+01-01 20:08:10.132 E/Bugle   ( 4221): MobileConfigurationRetriever: The mobileConfigurationDataId cannot be removed as it is not present in the configurationCache
+01-01 20:08:10.132 E/Bugle   ( 4221): MobileConfigurationRetriever: The mobileConfigurationDataId cannot be removed as it is not present in the configurationCache
+01-01 20:08:10.132 E/Bugle   ( 4221): MobileConfigurationRetriever: The mobileConfigurationDataId cannot be removed as it is not present in the configurationCache
+01-01 20:08:10.308 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=239: unexpected standardMetadataType=21
+01-01 20:08:10.351 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=241: unexpected standardMetadataType=21
+01-01 20:08:10.570 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=240: unexpected standardMetadataType=21
+01-01 20:08:10.654 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=239: unexpected standardMetadataType=21
+01-01 20:08:10.773 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:08:10.863 E/PickerDbFacade( 1907): Could not get first date taken millis for media id: 16
+01-01 20:08:11.043 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=241: unexpected standardMetadataType=21
+01-01 20:08:11.089 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:08:11.095 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=240: unexpected standardMetadataType=21
+01-01 20:08:11.177 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=246: unexpected standardMetadataType=21
+01-01 20:08:11.307 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=247: unexpected standardMetadataType=21
+01-01 20:08:11.579 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:08:11.687 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:08:11.764 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=239: unexpected standardMetadataType=21
+01-01 20:08:11.853 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=241: unexpected standardMetadataType=21
+01-01 20:08:11.937 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=240: unexpected standardMetadataType=21
+01-01 20:08:11.995 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=250: unexpected standardMetadataType=21
+01-01 20:08:12.045 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=251: unexpected standardMetadataType=21
+01-01 20:08:12.163 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:08:12.190 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=252: unexpected standardMetadataType=21
+01-01 20:08:12.260 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=253: unexpected standardMetadataType=21
+01-01 20:08:12.327 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=246: unexpected standardMetadataType=21
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): Could not parse manufactured year from serial.
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): java.lang.NumberFormatException: For input string: "E"
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at java.lang.Integer.parseInt(Integer.java:781)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at java.lang.Integer.valueOf(Integer.java:1108)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at com.google.android.settings.hardwareinfo.HardwareInfoFeatureProviderGoogleImpl.getManufacturedYear(HardwareInfoFeatureProviderGoogleImpl.kt:24)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at com.android.settings.deviceinfo.hardwareinfo.ManufacturedYearPreferenceController.<init>(ManufacturedYearPreferenceController.kt:26)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at com.android.settings.core.BasePreferenceController.createInstance(BasePreferenceController.java:146)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at com.android.settings.slices.SliceBuilderUtils.getPreferenceController(SliceBuilderUtils.java:369)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at com.android.settings.slices.SliceDataConverter.getSliceDataFromXML(SliceDataConverter.java:192)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at com.android.settings.slices.SliceDataConverter.getSliceDataFromProvider(SliceDataConverter.java:147)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at com.android.settings.slices.SliceDataConverter.getSliceData(SliceDataConverter.java:117)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at com.android.settings.slices.SlicesIndexer.getSliceData(SlicesIndexer.java:94)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at com.android.settings.slices.SlicesIndexer.indexSliceData(SlicesIndexer.java:75)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at com.android.settings.slices.SlicesFeatureProviderImpl.indexSliceData(SlicesFeatureProviderImpl.java:63)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at com.android.settings.slices.SlicesDatabaseAccessor.getSliceUris(SlicesDatabaseAccessor.java:97)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at com.android.settings.slices.SettingsSliceProvider.onGetSliceDescendants(SettingsSliceProvider.java:359)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at androidx.slice.compat.SliceProviderWrapperContainer$SliceProviderWrapper.onGetSliceDescendants(SliceProviderWrapperContainer.java:166)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at android.app.slice.SliceProvider.handleGetDescendants(SliceProvider.java:421)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at android.app.slice.SliceProvider.call(SliceProvider.java:402)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at androidx.slice.compat.SliceProviderWrapperContainer$SliceProviderWrapper.call(SliceProviderWrapperContainer.java:123)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at android.content.ContentProvider.call(ContentProvider.java:2709)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at android.content.ContentProvider$Transport.call(ContentProvider.java:638)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:307)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+01-01 20:08:12.365 E/HardwareInfoFeatureProviderImpl( 1334): 	at android.os.Binder.execTransact(Binder.java:1365)
+01-01 20:08:12.681 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=247: unexpected standardMetadataType=21
+01-01 20:08:12.721 E/ScreenResolutionController( 1334): No support
+01-01 20:08:12.758 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:08:13.207 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:08:13.208 E/mapper.ranchu( 5014): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=239: unexpected standardMetadataType=21
+01-01 20:08:13.484 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:08:13.507 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:08:13.627 E/SmsApplication( 1259): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:08:13.716 E/RoleControllerServiceImpl(  669): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:08:13.958 E/MendelPackageState( 4221): Failed to fetch after encountering old config
+01-01 20:08:13.958 E/MendelPackageState( 4221): esfb: Timed out (timeout delayed by 267 ms after scheduled time): esdm@7ec1d11[status=PENDING, info=[delegate=[esah@c89be76[status=PENDING, info=[inputFuture=[duxi@3f23c77[status=PENDING, info=[didd@79a30e4]]], exceptionType=[class dgdi], fallback=[edmp@be4794d]]]]]]
+01-01 20:08:13.958 E/MendelPackageState( 4221): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-01 20:08:13.958 E/MendelPackageState( 4221): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+01-01 20:08:13.958 E/MendelPackageState( 4221): 	at tk_trace.DefaultTracingConfig(Unknown Source:0)
+01-01 20:08:13.958 E/MendelPackageState( 4221): 	at tk_trace.Startup Listeners(Unknown Source:0)
+01-01 20:08:13.958 E/MendelPackageState( 4221): 	at tk_trace.Application.onCreate(Unknown Source:0)
+01-01 20:08:13.958 E/MendelPackageState( 4221): 	at tk_trace.Application creation(Unknown Source:0)
+01-01 20:08:13.958 E/MendelPackageState( 4221): 	at tk_trace.BuglePhoneApplicationBaseattatchBaseContext(Unknown Source:0)
+01-01 20:08:13.958 E/MendelPackageState( 4221): 	Suppressed: eltf: 
+01-01 20:08:13.958 E/MendelPackageState( 4221): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): Got more than one input Future failure. Logging failures after the first
+01-01 20:08:13.958 E/esav    ( 4221): esfb: Timed out: esdm@738f912[status=PENDING, info=[delegate=[esah@511b8e3[status=PENDING, info=[inputFuture=[duxi@17312e0[status=PENDING, info=[didd@6ff7999]]], exceptionType=[class dgdi], fallback=[edmp@729945e]]]]]]
+01-01 20:08:13.958 E/esav    ( 4221): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): 	at tk_trace.Startup Listeners(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): 	at tk_trace.Application.onCreate(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): 	at tk_trace.Application creation(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): 	at tk_trace.BuglePhoneApplicationBaseattatchBaseContext(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): 	Suppressed: eltf: 
+01-01 20:08:13.958 E/esav    ( 4221): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): Got more than one input Future failure. Logging failures after the first
+01-01 20:08:13.958 E/esav    ( 4221): esfb: Timed out (timeout delayed by 129 ms after scheduled time): esdm@6a67d0c[status=PENDING, info=[delegate=[esah@2451655[status=PENDING, info=[inputFuture=[duxi@ef6986a[status=PENDING, info=[didd@d6b615b]]], exceptionType=[class dgdi], fallback=[edmp@5c45df8]]]]]]
+01-01 20:08:13.958 E/esav    ( 4221): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): 	at tk_trace.Startup Listeners(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): 	at tk_trace.Application.onCreate(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): 	at tk_trace.Application creation(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): 	at tk_trace.BuglePhoneApplicationBaseattatchBaseContext(Unknown Source:0)
+01-01 20:08:13.958 E/esav    ( 4221): 	Suppressed: eltf: 
+01-01 20:08:13.958 E/esav    ( 4221): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+01-01 20:08:13.962 E/AndroidFutures( 4221): Failed to obtain initial snapshot
+01-01 20:08:13.962 E/AndroidFutures( 4221): esfb: Timed out: esdm@3073f61[status=PENDING, info=[delegate=[esah@56bba86[status=PENDING, info=[inputFuture=[duxi@b576f47[status=PENDING, info=[didd@c3374]]], exceptionType=[class dgdi], fallback=[edmp@c97709d]]]]]]
+01-01 20:08:13.962 E/AndroidFutures( 4221): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-01 20:08:13.962 E/AndroidFutures( 4221): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+01-01 20:08:13.962 E/AndroidFutures( 4221): 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+01-01 20:08:13.962 E/AndroidFutures( 4221): 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+01-01 20:08:13.962 E/AndroidFutures( 4221): 	at tk_trace.Startup Listeners(Unknown Source:0)
+01-01 20:08:13.962 E/AndroidFutures( 4221): 	at tk_trace.Application.onCreate(Unknown Source:0)
+01-01 20:08:13.962 E/AndroidFutures( 4221): 	at tk_trace.Application creation(Unknown Source:0)
+01-01 20:08:13.962 E/AndroidFutures( 4221): 	at tk_trace.BuglePhoneApplicationBaseattatchBaseContext(Unknown Source:0)
+01-01 20:08:13.962 E/AndroidFutures( 4221): 	Suppressed: eltf: 
+01-01 20:08:13.962 E/AndroidFutures( 4221): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+01-01 20:08:13.964 E/MendelPackageState( 4221): Failed to fetch after encountering old config
+01-01 20:08:13.964 E/MendelPackageState( 4221): esfb: Timed out (timeout delayed by 14 ms after scheduled time): esdm@92e7bd4[status=PENDING, info=[delegate=[esah@c7d817d[status=PENDING, info=[inputFuture=[duxi@2926872[status=PENDING, info=[didd@e5564c3]]], exceptionType=[class dgdi], fallback=[edmp@e18140]]]]]]
+01-01 20:08:13.964 E/MendelPackageState( 4221): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-01 20:08:13.964 E/MendelPackageState( 4221): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+01-01 20:08:13.964 E/MendelPackageState( 4221): 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+01-01 20:08:13.964 E/MendelPackageState( 4221): 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+01-01 20:08:13.964 E/MendelPackageState( 4221): 	at tk_trace.Startup Listeners(Unknown Source:0)
+01-01 20:08:13.964 E/MendelPackageState( 4221): 	at tk_trace.Application.onCreate(Unknown Source:0)
+01-01 20:08:13.964 E/MendelPackageState( 4221): 	at tk_trace.Application creation(Unknown Source:0)
+01-01 20:08:13.964 E/MendelPackageState( 4221): 	at tk_trace.BuglePhoneApplicationBaseattatchBaseContext(Unknown Source:0)
+01-01 20:08:13.964 E/MendelPackageState( 4221): 	Suppressed: eltf: 
+01-01 20:08:13.964 E/MendelPackageState( 4221): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+01-01 20:08:13.965 E/AndroidFutures( 4221): Failed to register for tiktok.directboot#com.google.android.apps.messaging
+01-01 20:08:13.965 E/AndroidFutures( 4221): esfb: Timed out (timeout delayed by 19 ms after scheduled time): esdm@2f7ba70[status=PENDING, info=[delegate=[esah@e8b1e9[status=PENDING, info=[inputFuture=[duxi@c7eee6e[status=PENDING, info=[didd@5c5390f]]], exceptionType=[class dgdi], fallback=[edmp@cf60d9c]]]]]]
+01-01 20:08:13.965 E/AndroidFutures( 4221): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-01 20:08:13.965 E/AndroidFutures( 4221): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+01-01 20:08:13.965 E/AndroidFutures( 4221): 	at tk_trace.Registering packages with phenotype(Unknown Source:0)
+01-01 20:08:13.965 E/AndroidFutures( 4221): 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+01-01 20:08:13.965 E/AndroidFutures( 4221): 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+01-01 20:08:13.965 E/AndroidFutures( 4221): 	at tk_trace.Startup Listeners(Unknown Source:0)
+01-01 20:08:13.965 E/AndroidFutures( 4221): 	at tk_trace.Application.onCreate(Unknown Source:0)
+01-01 20:08:13.965 E/AndroidFutures( 4221): 	at tk_trace.Application creation(Unknown Source:0)
+01-01 20:08:13.965 E/AndroidFutures( 4221): 	at tk_trace.BuglePhoneApplicationBaseattatchBaseContext(Unknown Source:0)
+01-01 20:08:13.965 E/AndroidFutures( 4221): 	Suppressed: eltf: 
+01-01 20:08:13.965 E/AndroidFutures( 4221): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+01-01 20:08:13.966 E/AndroidFutures( 4221): Failed to register for tiktok.device#com.google.android.apps.messaging
+01-01 20:08:13.966 E/AndroidFutures( 4221): esfb: Timed out: esdm@9e0fdb1[status=PENDING, info=[delegate=[esah@9fe2296[status=PENDING, info=[inputFuture=[duxi@5c29e17[status=PENDING, info=[didd@cd28204]]], exceptionType=[class dgdi], fallback=[edmp@c56c3ed]]]]]]
+01-01 20:08:13.966 E/AndroidFutures( 4221): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-01 20:08:13.966 E/AndroidFutures( 4221): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+01-01 20:08:13.966 E/AndroidFutures( 4221): 	at tk_trace.Registering packages with phenotype(Unknown Source:0)
+01-01 20:08:13.966 E/AndroidFutures( 4221): 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+01-01 20:08:13.966 E/AndroidFutures( 4221): 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+01-01 20:08:13.966 E/AndroidFutures( 4221): 	at tk_trace.Startup Listeners(Unknown Source:0)
+01-01 20:08:13.966 E/AndroidFutures( 4221): 	at tk_trace.Application.onCreate(Unknown Source:0)
+01-01 20:08:13.966 E/AndroidFutures( 4221): 	at tk_trace.Application creation(Unknown Source:0)
+01-01 20:08:13.966 E/AndroidFutures( 4221): 	at tk_trace.BuglePhoneApplicationBaseattatchBaseContext(Unknown Source:0)
+01-01 20:08:13.966 E/AndroidFutures( 4221): 	Suppressed: eltf: 
+01-01 20:08:13.966 E/AndroidFutures( 4221): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
