@@ -590,6 +590,9 @@ time and redo everything." Only the look changed; every feature, gesture and fix
   status and navigation bars' icons drawn dark), `Quick.kt`, `Player.kt` (a lighter cobalt on its black), `AuService.kt`,
   `res/values/colors.xml`, the themes (Material Light, so the phone's own dialogs, such as the time picker, are light). The page, the
   splash and the WebView's background are one colour, or the opening blinks.
+- **The opening's icon:** Android draws the app icon's dark layer as a dark disc behind it when that layer is unlike the splash's colour;
+  on the paper it is, so the splash names the icon's picture alone (`windowSplashScreenAnimatedIcon`, `res/values-v31/themes.xml`) and
+  it looks as it did: the note, 288 dp across, as the app's own splash under it draws it. The launcher icon is unchanged.
 - **Shared files:** `jsec.js`, `jmedia.js` and `jtl.js` here now carry the paper's colours; the PC's copies (its source zip) keep the
   dark ones. Copying them to the PC would turn half of the PC's page to paper.
 
