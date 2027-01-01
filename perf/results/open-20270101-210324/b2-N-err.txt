@@ -1,0 +1,150 @@
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): failed to connect to aconfigd_system socket
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): java.io.IOException: No such file or directory
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at android.net.LocalSocketImpl.connectLocal(Native Method)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at android.net.LocalSocketImpl.connect(LocalSocketImpl.java:259)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at android.net.LocalSocket.connect(LocalSocket.java:162)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:436)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:410)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.stageFlagsInNewStorage(SettingsToPropertiesMapper.java:725)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.$r8$lambda$xaooDt4T3agG1Hk5_pT9j0XnxEM(SettingsToPropertiesMapper.java:387)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper$$ExternalSyntheticLambda1.onPropertiesChanged(R8$$SyntheticClass:0)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at android.provider.DeviceConfig.lambda$handleChange$1(DeviceConfig.java:1796)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at android.provider.DeviceConfig$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): invalid flag name: connection_failure_count_min
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): invalid flag name: connection_failure_disconnection_count_min
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): invalid flag name: connection_failure_disconnection_high_thr_percent
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): invalid flag name: connection_failure_high_thr_percent
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): invalid flag name: disconnection_nonlocal_count_min
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): invalid flag name: disconnection_nonlocal_high_thr_percent
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): invalid flag name: dry_run_scorer_pkg_name
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): invalid flag name: health_monitor_fw_alert_valid_time_ms
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): invalid flag name: health_monitor_min_num_connection_attempt
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): invalid flag name: health_monitor_min_rssi_thr_dbm
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): invalid flag name: health_monitor_ratio_thr_numerator
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): invalid flag name: health_monitor_rssi_poll_valid_time_ms
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): invalid flag name: health_monitor_short_connection_duration_thr_ms
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): invalid flag name: high_perf_lock_deprecated
+01-01 21:01:52.028 E/SettingsToPropertiesMapper(  668): invalid flag name: include_passpoint_ssids_in_pno_scans
+01-01 21:01:52.029 E/SettingsToPropertiesMapper(  668): invalid flag name: interface_failure_bugreport_enabled
+01-01 21:01:52.029 E/SettingsToPropertiesMapper(  668): invalid flag name: nonstationary_scan_rssi_valid_time_ms
+01-01 21:01:52.029 E/SettingsToPropertiesMapper(  668): invalid flag name: oob_pseudonym_enabled
+01-01 21:01:52.029 E/SettingsToPropertiesMapper(  668): invalid flag name: p2p_failure_bugreport_enabled
+01-01 21:01:52.029 E/SettingsToPropertiesMapper(  668): invalid flag name: report_bug_report_threshold_extra_ratio
+01-01 21:01:52.035 E/SettingsToPropertiesMapper(  668): invalid flag name: short_connection_nonlocal_count_min
+01-01 21:01:52.036 E/SettingsToPropertiesMapper(  668): invalid flag name: short_connection_nonlocal_high_thr_percent
+01-01 21:01:52.042 E/SettingsToPropertiesMapper(  668): invalid flag name: software_pno_enabled
+01-01 21:01:52.042 E/SettingsToPropertiesMapper(  668): invalid flag name: stationary_scan_rssi_valid_time_ms
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): InputConnectionWrapper.waitForInputConnectionFutureInternal():1688 Failed to get the input connection call's result.
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): java.util.concurrent.TimeoutException: Waited 500 milliseconds (plus 318985 nanoseconds delay) for qfs@1cd13a4[status=PENDING, info=[task=[running=[RUNNING ON ICWrapper-1], kcg@525850d]]]
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at qcq.get(PG:52)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at kcs.e(PG:10)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at kcs.t(PG:85)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at kdb.a(PG:87)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at kde.j(PG:9)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at kde.x(PG:4)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at kcs.o(PG:27)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at kgn.aj(PG:3)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at dbj.w(PG:284)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at kgn.onStartInputView(PG:275)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3527)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.restartInput(InputMethodService.java:891)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:906)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at android.os.Looper.loop(Looper.java:338)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-01 21:01:52.058 E/InputConnectionWrapper( 1771): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-01 21:01:52.483 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=608: unexpected standardMetadataType=21
+01-01 21:01:52.608 E/TaskPersister(  668): File error accessing recents directory (directory doesn't exist?).
+01-01 21:01:52.741 E/DeviceConfig(  668): Parsing int failed for location_mode
+01-01 21:01:53.235 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=621: unexpected standardMetadataType=21
+01-01 21:01:53.290 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=609: unexpected standardMetadataType=21
+01-01 21:01:53.324 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=610: unexpected standardMetadataType=21
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): InputConnectionWrapper.waitForInputConnectionFutureInternal():1688 Failed to get the input connection call's result.
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): java.util.concurrent.TimeoutException: Waited 500 milliseconds (plus 155260 nanoseconds delay) for qfs@87edc8a[status=PENDING, info=[task=[running=[RUNNING ON ICWrapper-1], kcg@1f222fb]]]
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at qcq.get(PG:52)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at kcs.e(PG:10)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at kcs.t(PG:85)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at kdb.a(PG:87)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at kde.j(PG:9)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at kde.x(PG:4)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at kcs.o(PG:27)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at kgn.aj(PG:3)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at dbj.w(PG:284)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at kgn.onStartInputView(PG:275)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3527)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.restartInput(InputMethodService.java:891)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:906)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at android.os.Looper.loop(Looper.java:338)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-01 21:01:53.841 E/InputConnectionWrapper( 1771): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-01 21:01:55.248 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=602: unexpected standardMetadataType=21
+01-01 21:01:55.375 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=603: unexpected standardMetadataType=21
+01-01 21:01:55.462 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=605: unexpected standardMetadataType=21
+01-01 21:01:55.479 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=606: unexpected standardMetadataType=21
+01-01 21:01:55.510 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=614: unexpected standardMetadataType=21
+01-01 21:01:55.564 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=604: unexpected standardMetadataType=21
+01-01 21:01:55.635 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=615: unexpected standardMetadataType=21
+01-01 21:01:55.667 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=601: unexpected standardMetadataType=21
+01-01 21:01:55.883 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=616: unexpected standardMetadataType=21
+01-01 21:01:56.013 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=617: unexpected standardMetadataType=21
+01-01 21:01:56.063 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=607: unexpected standardMetadataType=21
+01-01 21:01:56.211 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=618: unexpected standardMetadataType=21
+01-01 21:01:56.354 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=619: unexpected standardMetadataType=21
+01-01 21:01:56.433 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=620: unexpected standardMetadataType=21
+01-01 21:01:56.820 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=608: unexpected standardMetadataType=21
+01-01 21:01:57.319 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=621: unexpected standardMetadataType=21
+01-01 21:01:57.815 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=609: unexpected standardMetadataType=21
+01-01 21:01:58.326 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=610: unexpected standardMetadataType=21
+01-01 21:01:58.827 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=602: unexpected standardMetadataType=21
+01-01 21:01:59.189 E/GnssPsdsDownloader(  668): No Long-Term PSDS servers were specified in the GnssConfiguration
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): Cannot acquire BluetoothActivityEnergyInfo
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): java.util.concurrent.ExecutionException: java.lang.RuntimeException: error: 11
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:372)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2072)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at com.android.server.power.stats.BluetoothPowerStatsCollector.collectBluetoothActivityInfo(BluetoothPowerStatsCollector.java:192)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at com.android.server.power.stats.BluetoothPowerStatsCollector.collectStats(BluetoothPowerStatsCollector.java:155)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at com.android.server.power.stats.PowerStatsCollector.collectAndDeliverStats(PowerStatsCollector.java:176)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at com.android.server.power.stats.PowerStatsCollector$$ExternalSyntheticLambda0.run(R8$$SyntheticClass:0)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at android.os.Looper.loop(Looper.java:338)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): Caused by: java.lang.RuntimeException: error: 11
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at com.android.server.power.stats.BluetoothPowerStatsCollector$1.onBluetoothActivityEnergyInfoError(BluetoothPowerStatsCollector.java:181)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at android.bluetooth.BluetoothAdapter$OnBluetoothActivityEnergyInfoProxy.lambda$onBluetoothActivityEnergyInfoAvailable$0(BluetoothAdapter.java:1037)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at android.bluetooth.BluetoothAdapter$OnBluetoothActivityEnergyInfoProxy$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at android.bluetooth.BluetoothUtils.lambda$executeFromBinder$0(BluetoothUtils.java:343)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at android.bluetooth.BluetoothUtils$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at com.android.server.SystemServerInitThreadPool$$ExternalSyntheticLambda0.execute(R8$$SyntheticClass:0)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at android.bluetooth.BluetoothUtils.executeFromBinder(BluetoothUtils.java:343)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at android.bluetooth.BluetoothAdapter$OnBluetoothActivityEnergyInfoProxy.onBluetoothActivityEnergyInfoAvailable(BluetoothAdapter.java:1035)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at android.bluetooth.IBluetoothActivityEnergyInfoListener$Stub.onTransact(IBluetoothActivityEnergyInfoListener.java:98)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at android.os.Binder.execTransactInternal(Binder.java:1426)
+01-01 21:01:59.253 E/BluetoothPowerStatsCollector(  668): 	at android.os.Binder.execTransact(Binder.java:1365)
+01-01 21:01:59.330 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=603: unexpected standardMetadataType=21
+01-01 21:01:59.828 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=605: unexpected standardMetadataType=21
+01-01 21:02:00.057 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=606: unexpected standardMetadataType=21
+01-01 21:02:00.325 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=614: unexpected standardMetadataType=21
+01-01 21:02:00.821 E/mapper.ranchu( 9708): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=604: unexpected standardMetadataType=21

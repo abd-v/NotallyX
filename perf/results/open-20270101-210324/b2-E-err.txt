@@ -1,0 +1,150 @@
+01-01 21:00:39.238 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=514: unexpected standardMetadataType=21
+01-01 21:00:39.285 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=518: unexpected standardMetadataType=21
+01-01 21:00:39.681 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=525: unexpected standardMetadataType=21
+01-01 21:00:40.362 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=526: unexpected standardMetadataType=21
+01-01 21:00:41.105 E/PhenotypeModule( 1771): PhenotypeModule.handlePhenotypeConfigurationUpdates():440 Get empty configurations.
+01-01 21:00:41.106 E/PhenotypeModule( 1771): PhenotypeModule.commitConfigurationInternal():519 Failed to update configurations.
+01-01 21:00:41.106 E/PhenotypeModule( 1771): java.lang.IllegalStateException: Get empty configurations.
+01-01 21:00:41.106 E/PhenotypeModule( 1771): 	at lkv.a(PG:401)
+01-01 21:00:41.106 E/PhenotypeModule( 1771): 	at hjg.run(PG:114)
+01-01 21:00:41.106 E/PhenotypeModule( 1771): 	at jab.run(PG:51)
+01-01 21:00:41.106 E/PhenotypeModule( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:00:41.106 E/PhenotypeModule( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:00:41.106 E/PhenotypeModule( 1771): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:00:41.106 E/PhenotypeModule( 1771): 	at izq.run(PG:8)
+01-01 21:00:41.107 E/PhenotypeModule( 1771): PhenotypeModule.fetchAndUpdate():268 
+01-01 21:00:41.107 E/PhenotypeModule( 1771): java.lang.IllegalStateException: Get empty configurations.
+01-01 21:00:41.107 E/PhenotypeModule( 1771): 	at lkv.a(PG:401)
+01-01 21:00:41.107 E/PhenotypeModule( 1771): 	at hjg.run(PG:114)
+01-01 21:00:41.107 E/PhenotypeModule( 1771): 	at jab.run(PG:51)
+01-01 21:00:41.107 E/PhenotypeModule( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:00:41.107 E/PhenotypeModule( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:00:41.107 E/PhenotypeModule( 1771): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:00:41.107 E/PhenotypeModule( 1771): 	at izq.run(PG:8)
+01-01 21:00:41.219 E/BugleRcs( 4246): RcsEngineLifecycleManagerV2: RcsServiceConnectionException was raised while waiting to connect to RcsEngineLifecycleServiceV2
+01-01 21:00:41.219 E/BugleRcs( 4246): cumf: RcsServiceConnectionException:com.google.android.rcs.client.lifecycle.RcsEngineLifecycleServiceV2:UNKNOWN
+01-01 21:00:41.219 E/BugleRcs( 4246): 	at culm.a(PG:54)
+01-01 21:00:41.219 E/BugleRcs( 4246): 	at kho.a(PG:19)
+01-01 21:00:41.219 E/BugleRcs( 4246): 	at culn.a(PG:14)
+01-01 21:00:41.219 E/BugleRcs( 4246): 	at elsk.a(PG:13)
+01-01 21:00:41.219 E/BugleRcs( 4246): 	at esfd.a(PG:3)
+01-01 21:00:41.219 E/BugleRcs( 4246): 	at eseb.run(PG:19)
+01-01 21:00:41.219 E/BugleRcs( 4246): 	at esff.run(PG:5)
+01-01 21:00:41.219 E/BugleRcs( 4246): 	at dubu.run(PG:7)
+01-01 21:00:41.219 E/BugleRcs( 4246): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:00:41.219 E/BugleRcs( 4246): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:00:41.219 E/BugleRcs( 4246): 	at dubb.run(PG:6)
+01-01 21:00:41.219 E/BugleRcs( 4246): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:00:41.219 E/BugleRcs( 4246): 	at ducv.run(PG:61)
+01-01 21:00:41.221 E/BugleRcs( 4246): RcsEngineLifecycleManagerV2: RcsServiceConnectionException was raised while waiting to connect to RcsEngineLifecycleServiceV2
+01-01 21:00:41.221 E/BugleRcs( 4246): cumf: RcsServiceConnectionException:com.google.android.rcs.client.lifecycle.RcsEngineLifecycleServiceV2:UNKNOWN
+01-01 21:00:41.221 E/BugleRcs( 4246): 	at culm.a(PG:54)
+01-01 21:00:41.221 E/BugleRcs( 4246): 	at kho.a(PG:19)
+01-01 21:00:41.221 E/BugleRcs( 4246): 	at culn.a(PG:14)
+01-01 21:00:41.221 E/BugleRcs( 4246): 	at elsk.a(PG:13)
+01-01 21:00:41.221 E/BugleRcs( 4246): 	at esfd.a(PG:3)
+01-01 21:00:41.221 E/BugleRcs( 4246): 	at eseb.run(PG:19)
+01-01 21:00:41.221 E/BugleRcs( 4246): 	at esff.run(PG:5)
+01-01 21:00:41.221 E/BugleRcs( 4246): 	at dubu.run(PG:7)
+01-01 21:00:41.221 E/BugleRcs( 4246): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:00:41.221 E/BugleRcs( 4246): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:00:41.221 E/BugleRcs( 4246): 	at dubb.run(PG:6)
+01-01 21:00:41.221 E/BugleRcs( 4246): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:00:41.221 E/BugleRcs( 4246): 	at ducv.run(PG:61)
+01-01 21:00:41.250 E/BugleRcs( 4246): RcsEngineLifecycleManagerV2: RcsServiceConnectionException was raised while waiting to connect to RcsEngineLifecycleServiceV2
+01-01 21:00:41.250 E/BugleRcs( 4246): cumf: RcsServiceConnectionException:com.google.android.rcs.client.lifecycle.RcsEngineLifecycleServiceV2:UNKNOWN
+01-01 21:00:41.250 E/BugleRcs( 4246): 	at culm.a(PG:54)
+01-01 21:00:41.250 E/BugleRcs( 4246): 	at kho.a(PG:19)
+01-01 21:00:41.250 E/BugleRcs( 4246): 	at culn.a(PG:14)
+01-01 21:00:41.250 E/BugleRcs( 4246): 	at elsk.a(PG:13)
+01-01 21:00:41.250 E/BugleRcs( 4246): 	at esfd.a(PG:3)
+01-01 21:00:41.250 E/BugleRcs( 4246): 	at eseb.run(PG:19)
+01-01 21:00:41.250 E/BugleRcs( 4246): 	at esff.run(PG:5)
+01-01 21:00:41.250 E/BugleRcs( 4246): 	at dubu.run(PG:7)
+01-01 21:00:41.250 E/BugleRcs( 4246): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:00:41.250 E/BugleRcs( 4246): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:00:41.250 E/BugleRcs( 4246): 	at dubb.run(PG:6)
+01-01 21:00:41.250 E/BugleRcs( 4246): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:00:41.250 E/BugleRcs( 4246): 	at ducv.run(PG:61)
+01-01 21:00:41.252 E/BugleRcs( 4246): RcsEngineLifecycleManagerV2: RcsServiceConnectionException was raised while waiting to connect to RcsEngineLifecycleServiceV2
+01-01 21:00:41.252 E/BugleRcs( 4246): cumf: RcsServiceConnectionException:com.google.android.rcs.client.lifecycle.RcsEngineLifecycleServiceV2:UNKNOWN
+01-01 21:00:41.252 E/BugleRcs( 4246): 	at culm.a(PG:54)
+01-01 21:00:41.252 E/BugleRcs( 4246): 	at kho.a(PG:19)
+01-01 21:00:41.252 E/BugleRcs( 4246): 	at culn.a(PG:14)
+01-01 21:00:41.252 E/BugleRcs( 4246): 	at elsk.a(PG:13)
+01-01 21:00:41.252 E/BugleRcs( 4246): 	at esfd.a(PG:3)
+01-01 21:00:41.252 E/BugleRcs( 4246): 	at eseb.run(PG:19)
+01-01 21:00:41.252 E/BugleRcs( 4246): 	at esff.run(PG:5)
+01-01 21:00:41.252 E/BugleRcs( 4246): 	at dubu.run(PG:7)
+01-01 21:00:41.252 E/BugleRcs( 4246): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:00:41.252 E/BugleRcs( 4246): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:00:41.252 E/BugleRcs( 4246): 	at dubb.run(PG:6)
+01-01 21:00:41.252 E/BugleRcs( 4246): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:00:41.252 E/BugleRcs( 4246): 	at ducv.run(PG:61)
+01-01 21:00:41.263 E/BugleRcs( 4246): RcsEngineLifecycleManagerV2: RcsServiceConnectionException was raised while waiting to connect to RcsEngineLifecycleServiceV2
+01-01 21:00:41.263 E/BugleRcs( 4246): cumf: RcsServiceConnectionException:com.google.android.rcs.client.lifecycle.RcsEngineLifecycleServiceV2:UNKNOWN
+01-01 21:00:41.263 E/BugleRcs( 4246): 	at culm.a(PG:54)
+01-01 21:00:41.263 E/BugleRcs( 4246): 	at kho.a(PG:19)
+01-01 21:00:41.263 E/BugleRcs( 4246): 	at culn.a(PG:14)
+01-01 21:00:41.263 E/BugleRcs( 4246): 	at elsk.a(PG:13)
+01-01 21:00:41.263 E/BugleRcs( 4246): 	at esfd.a(PG:3)
+01-01 21:00:41.263 E/BugleRcs( 4246): 	at eseb.run(PG:19)
+01-01 21:00:41.263 E/BugleRcs( 4246): 	at esff.run(PG:5)
+01-01 21:00:41.263 E/BugleRcs( 4246): 	at dubu.run(PG:7)
+01-01 21:00:41.263 E/BugleRcs( 4246): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:00:41.263 E/BugleRcs( 4246): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:00:41.263 E/BugleRcs( 4246): 	at dubb.run(PG:6)
+01-01 21:00:41.263 E/BugleRcs( 4246): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:00:41.263 E/BugleRcs( 4246): 	at ducv.run(PG:61)
+01-01 21:00:41.264 E/BugleRcs( 4246): RcsEngineLifecycleManagerV2: RcsServiceConnectionException was raised while waiting to connect to RcsEngineLifecycleServiceV2
+01-01 21:00:41.264 E/BugleRcs( 4246): cumf: RcsServiceConnectionException:com.google.android.rcs.client.lifecycle.RcsEngineLifecycleServiceV2:UNKNOWN
+01-01 21:00:41.264 E/BugleRcs( 4246): 	at culm.a(PG:54)
+01-01 21:00:41.264 E/BugleRcs( 4246): 	at kho.a(PG:19)
+01-01 21:00:41.264 E/BugleRcs( 4246): 	at culn.a(PG:14)
+01-01 21:00:41.264 E/BugleRcs( 4246): 	at elsk.a(PG:13)
+01-01 21:00:41.264 E/BugleRcs( 4246): 	at esfd.a(PG:3)
+01-01 21:00:41.264 E/BugleRcs( 4246): 	at eseb.run(PG:19)
+01-01 21:00:41.264 E/BugleRcs( 4246): 	at esff.run(PG:5)
+01-01 21:00:41.264 E/BugleRcs( 4246): 	at dubu.run(PG:7)
+01-01 21:00:41.264 E/BugleRcs( 4246): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:00:41.264 E/BugleRcs( 4246): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:00:41.264 E/BugleRcs( 4246): 	at dubb.run(PG:6)
+01-01 21:00:41.264 E/BugleRcs( 4246): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:00:41.264 E/BugleRcs( 4246): 	at ducv.run(PG:61)
+01-01 21:00:41.382 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=519: unexpected standardMetadataType=21
+01-01 21:00:41.490 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=527: unexpected standardMetadataType=21
+01-01 21:00:41.629 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=529: unexpected standardMetadataType=21
+01-01 21:00:41.841 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=528: unexpected standardMetadataType=21
+01-01 21:00:42.001 E/gle.android.gms( 1599): hiddenapi: Accessing hidden method Landroid/telephony/TelephonyManager;->isImsRegistered()Z (runtime_flags=0, domain=platform, api=max-target-p) from Lcisw; (domain=app) using reflection: denied
+01-01 21:00:42.047 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=530: unexpected standardMetadataType=21
+01-01 21:00:42.226 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=532: unexpected standardMetadataType=21
+01-01 21:00:42.245 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=531: unexpected standardMetadataType=21
+01-01 21:00:42.464 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=520: unexpected standardMetadataType=21
+01-01 21:00:42.491 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=515: unexpected standardMetadataType=21
+01-01 21:00:42.653 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=516: unexpected standardMetadataType=21
+01-01 21:00:42.703 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=521: unexpected standardMetadataType=21
+01-01 21:00:42.849 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=517: unexpected standardMetadataType=21
+01-01 21:00:42.950 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=512: unexpected standardMetadataType=21
+01-01 21:00:43.096 E/constellation( 1599): [rpc_manager] Sync: failed with status: hubg{code=RESOURCE_EXHAUSTED, description=Resource has been exhausted (e.g. check quota)., cause=null}
+01-01 21:00:43.096 E/constellation( 1599): Exception: 
+01-01 21:00:43.096 E/constellation( 1599): hubh: RESOURCE_EXHAUSTED: Resource has been exhausted (e.g. check quota).
+01-01 21:00:43.096 E/constellation( 1599): 	at aziz.s(:com.google.android.gms@252635038@25.26.35 (260800-783060121):31)
+01-01 21:00:43.096 E/constellation( 1599): 	at aziz.f(:com.google.android.gms@252635038@25.26.35 (260800-783060121):90)
+01-01 21:00:43.096 E/constellation( 1599): 	at babv.b(:com.google.android.gms@252635038@25.26.35 (260800-783060121):44)
+01-01 21:00:43.096 E/constellation( 1599): 	at babr.E(:com.google.android.gms@252635038@25.26.35 (260800-783060121):20)
+01-01 21:00:43.096 E/constellation( 1599): 	at babr.i(:com.google.android.gms@252635038@25.26.35 (260800-783060121):95)
+01-01 21:00:43.096 E/constellation( 1599): 	at baak.m(:com.google.android.gms@252635038@25.26.35 (260800-783060121):22)
+01-01 21:00:43.096 E/constellation( 1599): 	at com.google.android.gms.constellation.EventManager.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2420)
+01-01 21:00:43.096 E/constellation( 1599): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-01 21:00:43.096 E/constellation( 1599): 	at aumo.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-01 21:00:43.096 E/constellation( 1599): 	at vzd.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):64)
+01-01 21:00:43.096 E/constellation( 1599): 	at vzc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):132)
+01-01 21:00:43.096 E/constellation( 1599): 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-01 21:00:43.096 E/constellation( 1599): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:00:43.096 E/constellation( 1599): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:00:43.096 E/constellation( 1599): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:00:43.392 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=513: unexpected standardMetadataType=21
+01-01 21:00:43.910 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=514: unexpected standardMetadataType=21
+01-01 21:00:44.408 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=518: unexpected standardMetadataType=21
+01-01 21:00:44.896 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=525: unexpected standardMetadataType=21
+01-01 21:00:45.409 E/mapper.ranchu( 8390): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=526: unexpected standardMetadataType=21

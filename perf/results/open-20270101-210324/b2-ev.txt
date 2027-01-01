@@ -1,0 +1,3 @@
+1798835952392
+error: Error: Command failed: adb shell pidof com.abdulrahman.journal
+{"a":1,"b":2474}

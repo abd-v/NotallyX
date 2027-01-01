@@ -1,0 +1,68 @@
+--------- beginning of system
+01-01 20:59:41.000 W/ActivityTaskManager(  668): callingPackage for (uid=2000, pid=7263) has no WPC
+01-01 20:59:41.007 I/ActivityTaskManager(  668): START u0 {flg=0x10000000 xflg=0x5 cmp=com.abdulrahman.journal/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 20:59:41.099 W/ActivityManager(  668): Slow operation: 90ms so far, now at startProcess: done updating battery stats
+01-01 20:59:41.099 W/ActivityManager(  668): Slow operation: 91ms so far, now at startProcess: building log message
+01-01 20:59:41.099 I/ActivityManager(  668): Start proc 7272:com.abdulrahman.journal/u0a216 for next-top-activity {com.abdulrahman.journal/com.abdulrahman.journal.MainActivity}
+01-01 20:59:41.099 W/ActivityManager(  668): Slow operation: 91ms so far, now at startProcess: starting to update pids map
+01-01 20:59:41.099 I/ActivityManager(  668): ProcessObserver broadcast disabled
+01-01 20:59:41.099 W/ActivityManager(  668): Slow operation: 91ms so far, now at startProcess: done updating pids map
+--------- beginning of main
+01-01 20:59:41.781 E/chromium( 7272): [0101/205941.781656:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+01-01 20:59:41.782 I/chromium( 7272): [INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-01 20:59:41.809 W/chromium( 7272): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-01 20:59:41.816 I/ActivityManager(  668): Start proc 7333:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.abdulrahman.journal/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 20:59:41.816 I/ActivityManager(  668): ProcessObserver broadcast disabled
+01-01 20:59:41.832 E/chromium( 7272): [ERROR:simple_version_upgrade.cc(151)] Failed to write a new fake index.
+01-01 20:59:41.832 E/chromium( 7272): [ERROR:simple_version_upgrade.cc(151)] Failed to write a new fake index.
+01-01 20:59:42.343 I/ActivityTaskManager(  668): Displayed com.abdulrahman.journal/.MainActivity for user 0: +1s342ms
+01-01 20:59:42.579 W/chromium( 7333): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-01 20:59:42.579 W/chromium( 7333): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-01 20:59:42.579 W/chromium( 7333): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-01 20:59:42.600 W/chromium( 7272): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-01 20:59:43.111 W/ActivityTaskManager(  668):   Force finishing activity com.abdulrahman.journal/.MainActivity
+01-01 20:59:43.160 I/ActivityManager(  668): Process com.abdulrahman.journal (pid 7272) has died: fg  TOP 
+01-01 20:59:43.168 W/ActivityManager(  668): pid 1771 com.google.android.inputmethod.latin sent binder code 1 with flags 1 to frozen apps and got error -32
+01-01 20:59:43.359 W/ActivityManager(  668): pid 668 system sent binder code 12 with flags 1 to frozen apps and got error -32
+01-01 20:59:43.365 W/ActivityManager(  668): Exception when unbinding service com.abdulrahman.journal/org.chromium.content.app.SandboxedProcessService0:0
+01-01 20:59:43.365 W/ActivityManager(  668): android.os.DeadObjectException
+01-01 20:59:43.365 W/ActivityManager(  668): 	at android.os.BinderProxy.transactNative(Native Method)
+01-01 20:59:43.365 W/ActivityManager(  668): 	at android.os.BinderProxy.transact(BinderProxy.java:592)
+01-01 20:59:43.365 W/ActivityManager(  668): 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1751)
+01-01 20:59:43.365 W/ActivityManager(  668): 	at android.app.IApplicationThread$Delegator.scheduleUnbindService(IApplicationThread.java:271)
+01-01 20:59:43.365 W/ActivityManager(  668): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:6673)
+01-01 20:59:43.365 W/ActivityManager(  668): 	at com.android.server.am.ActiveServices.killServicesLocked(ActiveServices.java:7234)
+01-01 20:59:43.365 W/ActivityManager(  668): 	at com.android.server.am.ActivityManagerService.cleanUpApplicationRecordLocked(ActivityManagerService.java:13544)
+01-01 20:59:43.365 W/ActivityManager(  668): 	at com.android.server.am.ActivityManagerService.handleAppDiedLocked(ActivityManagerService.java:3349)
+01-01 20:59:43.365 W/ActivityManager(  668): 	at com.android.server.am.ActivityManagerService.appDiedLocked(ActivityManagerService.java:3470)
+01-01 20:59:43.365 W/ActivityManager(  668): 	at com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied(ActivityManagerService.java:1526)
+01-01 20:59:43.365 W/ActivityManager(  668): 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:340)
+01-01 20:59:43.365 W/ActivityManager(  668): 	at android.os.BinderProxy.sendDeathNotice(BinderProxy.java:780)
+01-01 20:59:43.378 W/ActivityManager(  668): pid 668 system sent binder code 31 with flags 1 to frozen apps and got error -32
+01-01 20:59:43.384 W/ActivityManager(  668): pid 668 system sent binder code 41 with flags 1 to frozen apps and got error -32
+01-01 20:59:43.384 I/ActivityManager(  668): Killing 7333:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a216i4 (adj 900): isolated not needed
+01-01 20:59:43.414 W/ActivityManager(  668): setHasOverlayUi called on unknown pid: 7272
+01-01 20:59:43.464 W/ActivityTaskManager(  668): Unable to send transaction to client proc com.abdulrahman.journal: no app thread
+01-01 20:59:43.652 W/ActivityTaskManager(  668): Activity top resumed state loss timeout for ActivityRecord{20053432 u0 com.abdulrahman.journal/.MainActivity t10 f} isExiting}
+01-01 20:59:43.871 W/ActivityTaskManager(  668): Unable to send transaction to client proc com.abdulrahman.journal: no app thread
+01-01 20:59:44.610 W/ActivityManager(  668): pid 668 system sent binder code 7 with flags 1 to frozen apps and got error -32
+01-01 20:59:44.610 W/WindowManager(  668): Exception thrown during dispatchAppVisibility Window{28fefbb u0 com.abdulrahman.journal/com.abdulrahman.journal.MainActivity EXITING}
+01-01 20:59:44.610 W/WindowManager(  668): android.os.DeadObjectException
+01-01 20:59:44.610 W/WindowManager(  668): 	at android.os.BinderProxy.transactNative(Native Method)
+01-01 20:59:44.610 W/WindowManager(  668): 	at android.os.BinderProxy.transact(BinderProxy.java:592)
+01-01 20:59:44.610 W/WindowManager(  668): 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:557)
+01-01 20:59:44.610 W/WindowManager(  668): 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3151)
+01-01 20:59:44.610 W/WindowManager(  668): 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1311)
+01-01 20:59:44.610 W/WindowManager(  668): 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:389)
+01-01 20:59:44.610 W/WindowManager(  668): 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6650)
+01-01 20:59:44.610 W/WindowManager(  668): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5561)
+01-01 20:59:44.610 W/WindowManager(  668): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1391)
+01-01 20:59:44.610 W/WindowManager(  668): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:1029)
+01-01 20:59:44.610 W/WindowManager(  668): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:496)
+01-01 20:59:44.610 W/WindowManager(  668): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:261)
+01-01 20:59:44.610 W/WindowManager(  668): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:223)
+01-01 20:59:44.610 W/WindowManager(  668): 	at android.os.Binder.execTransactInternal(Binder.java:1426)
+01-01 20:59:44.610 W/WindowManager(  668): 	at android.os.Binder.execTransact(Binder.java:1365)
+01-01 20:59:52.970 I/ActivityManager(  668): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-01 20:59:52.970 I/ActivityManager(  668): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-01 20:59:52.974 I/ActivityManager(  668): Broadcast completed: result=0

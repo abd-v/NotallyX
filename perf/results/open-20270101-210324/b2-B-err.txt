@@ -1,0 +1,150 @@
+01-01 20:58:04.997 E/ocessService0:0( 5480): Not starting debugger since process cannot load the jdwp agent.
+01-01 20:58:05.075 E/RoleControllerServiceImpl(  668): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:58:05.088 E/RoleControllerServiceImpl(  668): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:58:05.095 E/SmsApplication( 1265): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:58:05.104 E/SmsApplication( 1265): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:58:05.114 E/ashmem  ( 5444): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 20:58:05.181 E/adservices( 4670): Measurement API is disabled
+01-01 20:58:05.181 E/adservices( 4670): Measurement API is disabled
+01-01 20:58:05.187 E/adservices( 5444): Failed to bind to measurement service: com.android.adservices.shared.common.exception.ServiceUnavailableException: Service is not available.
+01-01 20:58:05.232 E/MESA    ( 5444): Failed to open rendernode: No such file or directory
+01-01 20:58:06.948 E/servicemanager(    0): VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: media_quality
+01-01 20:58:06.826 E/MediaCodec( 5544): Media Quality Service not found.
+01-01 20:58:06.869 E/screenrecord( 5544): Failed to query component interface for required system resources: 6
+01-01 20:58:06.890 E/RoleControllerServiceImpl(  668): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 20:58:06.896 E/SmsApplication( 1265): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:58:06.920 E/SmsApplication( 1265): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 20:58:06.964 E/RoleControllerServiceImpl(  668): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 20:58:07.000 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=302: unexpected standardMetadataType=21
+01-01 20:58:07.039 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=303: unexpected standardMetadataType=21
+01-01 20:58:07.425 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=302: unexpected standardMetadataType=21
+01-01 20:58:07.929 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=303: unexpected standardMetadataType=21
+01-01 20:58:08.264 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=302: unexpected standardMetadataType=21
+01-01 20:58:08.357 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=303: unexpected standardMetadataType=21
+01-01 20:58:08.427 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=302: unexpected standardMetadataType=21
+01-01 20:58:08.501 E/native  ( 1771): E0000 00:00:1798837088.501206    1771 key-correction-manager.cc:344] User feature cache is not ready for key correction!
+01-01 20:58:08.516 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=304: unexpected standardMetadataType=21
+01-01 20:58:08.707 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=305: unexpected standardMetadataType=21
+01-01 20:58:08.753 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=303: unexpected standardMetadataType=21
+01-01 20:58:08.899 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=302: unexpected standardMetadataType=21
+01-01 20:58:09.028 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=304: unexpected standardMetadataType=21
+01-01 20:58:09.049 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=305: unexpected standardMetadataType=21
+01-01 20:58:09.081 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=303: unexpected standardMetadataType=21
+01-01 20:58:09.150 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=306: unexpected standardMetadataType=21
+01-01 20:58:09.242 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=307: unexpected standardMetadataType=21
+01-01 20:58:09.258 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=308: unexpected standardMetadataType=21
+01-01 20:58:09.279 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=309: unexpected standardMetadataType=21
+01-01 20:58:09.295 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=302: unexpected standardMetadataType=21
+01-01 20:58:09.458 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=304: unexpected standardMetadataType=21
+01-01 20:58:09.927 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=305: unexpected standardMetadataType=21
+01-01 20:58:10.244 E/MDDSuperpacks( 1771): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 20:58:10.245 E/MDDSuperpacks( 1771): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 20:58:10.246 E/MDDSuperpacks( 1771): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-01 20:58:10.404 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=303: unexpected standardMetadataType=21
+01-01 20:58:10.889 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=306: unexpected standardMetadataType=21
+01-01 20:58:10.931 E/SP.Service.AiAi( 1802): captions_i18n_v0_en-US is opened by other clients. It will stay open until all clients close it.
+01-01 20:58:11.386 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=307: unexpected standardMetadataType=21
+01-01 20:58:11.600 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.600 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.600 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.600 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.600 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.600 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.600 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.600 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.600 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.600 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.600 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.600 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.601 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.601 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.601 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.602 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.602 E/esak    ( 4246): RuntimeException while executing runnable esdg{elss@607ca9e} with executor MoreExecutors.directExecutor()
+01-01 20:58:11.602 E/esak    ( 4246): java.lang.NullPointerException: Attempt to read from field 'java.lang.String dxdo.c' on a null object reference in method 'void dynm.b(java.lang.Object)'
+01-01 20:58:11.602 E/esak    ( 4246): 	at dynm.b(PG:11)
+01-01 20:58:11.602 E/esak    ( 4246): 	at elss.b(PG:13)
+01-01 20:58:11.602 E/esak    ( 4246): 	at esdg.run(PG:29)
+01-01 20:58:11.602 E/esak    ( 4246): 	at escj.execute(PG:1)
+01-01 20:58:11.602 E/esak    ( 4246): 	at esak.f(PG:1)
+01-01 20:58:11.602 E/esak    ( 4246): 	at esak.b(PG:42)
+01-01 20:58:11.602 E/esak    ( 4246): 	at esdn.r(PG:9)
+01-01 20:58:11.602 E/esak    ( 4246): 	at elut.l(PG:5)
+01-01 20:58:11.602 E/esak    ( 4246): 	at dyno.a(PG:136)
+01-01 20:58:11.602 E/esak    ( 4246): 	at cgyi.a(PG:29)
+01-01 20:58:11.602 E/esak    ( 4246): 	at dxlh.r(PG:24)
+01-01 20:58:11.602 E/esak    ( 4246): 	at dxiq.a(PG:5)
+01-01 20:58:11.602 E/esak    ( 4246): 	at elsl.a(PG:13)
+01-01 20:58:11.602 E/esak    ( 4246): 	at esaq.d(PG:3)
+01-01 20:58:11.602 E/esak    ( 4246): 	at esas.run(PG:38)
+01-01 20:58:11.602 E/esak    ( 4246): 	at eseu.run(PG:68)
+01-01 20:58:11.602 E/esak    ( 4246): 	at dubu.run(PG:7)
+01-01 20:58:11.602 E/esak    ( 4246): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 20:58:11.602 E/esak    ( 4246): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 20:58:11.602 E/esak    ( 4246): 	at dubb.run(PG:6)
+01-01 20:58:11.602 E/esak    ( 4246): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:58:11.602 E/esak    ( 4246): 	at ducv.run(PG:61)
+01-01 20:58:11.603 E/esak    ( 4246): RuntimeException while executing runnable esdg{elss@ed3d4c} with executor MoreExecutors.directExecutor()
+01-01 20:58:11.603 E/esak    ( 4246): java.lang.NullPointerException: Attempt to read from field 'java.lang.String dxdo.c' on a null object reference in method 'void dynm.b(java.lang.Object)'
+01-01 20:58:11.603 E/esak    ( 4246): 	at dynm.b(PG:11)
+01-01 20:58:11.603 E/esak    ( 4246): 	at elss.b(PG:13)
+01-01 20:58:11.603 E/esak    ( 4246): 	at esdg.run(PG:29)
+01-01 20:58:11.603 E/esak    ( 4246): 	at escj.execute(PG:1)
+01-01 20:58:11.603 E/esak    ( 4246): 	at esak.f(PG:1)
+01-01 20:58:11.603 E/esak    ( 4246): 	at esak.b(PG:42)
+01-01 20:58:11.603 E/esak    ( 4246): 	at esdn.r(PG:9)
+01-01 20:58:11.603 E/esak    ( 4246): 	at elut.l(PG:5)
+01-01 20:58:11.603 E/esak    ( 4246): 	at dyno.a(PG:136)
+01-01 20:58:11.603 E/esak    ( 4246): 	at cgyi.a(PG:29)
+01-01 20:58:11.603 E/esak    ( 4246): 	at dxlh.r(PG:24)
+01-01 20:58:11.603 E/esak    ( 4246): 	at dxiq.a(PG:5)
+01-01 20:58:11.603 E/esak    ( 4246): 	at elsl.a(PG:13)
+01-01 20:58:11.603 E/esak    ( 4246): 	at esaq.d(PG:3)
+01-01 20:58:11.603 E/esak    ( 4246): 	at esas.run(PG:38)
+01-01 20:58:11.603 E/esak    ( 4246): 	at eseu.run(PG:68)
+01-01 20:58:11.603 E/esak    ( 4246): 	at dubu.run(PG:7)
+01-01 20:58:11.603 E/esak    ( 4246): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 20:58:11.603 E/esak    ( 4246): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 20:58:11.603 E/esak    ( 4246): 	at dubb.run(PG:6)
+01-01 20:58:11.603 E/esak    ( 4246): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:58:11.603 E/esak    ( 4246): 	at ducv.run(PG:61)
+01-01 20:58:11.603 E/esak    ( 4246): RuntimeException while executing runnable esdg{elss@e21f2aa} with executor MoreExecutors.directExecutor()
+01-01 20:58:11.603 E/esak    ( 4246): java.lang.NullPointerException: Attempt to read from field 'java.lang.String dxdo.c' on a null object reference in method 'void dynm.b(java.lang.Object)'
+01-01 20:58:11.603 E/esak    ( 4246): 	at dynm.b(PG:11)
+01-01 20:58:11.603 E/esak    ( 4246): 	at elss.b(PG:13)
+01-01 20:58:11.603 E/esak    ( 4246): 	at esdg.run(PG:29)
+01-01 20:58:11.603 E/esak    ( 4246): 	at escj.execute(PG:1)
+01-01 20:58:11.603 E/esak    ( 4246): 	at esak.f(PG:1)
+01-01 20:58:11.603 E/esak    ( 4246): 	at esak.b(PG:42)
+01-01 20:58:11.603 E/esak    ( 4246): 	at esdn.r(PG:9)
+01-01 20:58:11.603 E/esak    ( 4246): 	at elut.l(PG:5)
+01-01 20:58:11.603 E/esak    ( 4246): 	at dyno.a(PG:136)
+01-01 20:58:11.603 E/esak    ( 4246): 	at cgyi.a(PG:29)
+01-01 20:58:11.603 E/esak    ( 4246): 	at dxlh.r(PG:24)
+01-01 20:58:11.603 E/esak    ( 4246): 	at dxiq.a(PG:5)
+01-01 20:58:11.603 E/esak    ( 4246): 	at elsl.a(PG:13)
+01-01 20:58:11.603 E/esak    ( 4246): 	at esaq.d(PG:3)
+01-01 20:58:11.603 E/esak    ( 4246): 	at esas.run(PG:38)
+01-01 20:58:11.603 E/esak    ( 4246): 	at eseu.run(PG:68)
+01-01 20:58:11.603 E/esak    ( 4246): 	at dubu.run(PG:7)
+01-01 20:58:11.603 E/esak    ( 4246): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 20:58:11.603 E/esak    ( 4246): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 20:58:11.603 E/esak    ( 4246): 	at dubb.run(PG:6)
+01-01 20:58:11.603 E/esak    ( 4246): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:58:11.603 E/esak    ( 4246): 	at ducv.run(PG:61)
+01-01 20:58:11.603 E/PhFileGroupPop( 4246): Failed to add file group 
+01-01 20:58:11.604 E/LogUtil ( 4246): FileGroupManager: Trying to add expired group webref-model-local-index.
+01-01 20:58:11.604 E/PhFileGroupPop( 4246): Failed to add file group
+01-01 20:58:11.604 E/PhFileGroupPop( 4246): dxrc
+01-01 20:58:11.604 E/PhFileGroupPop( 4246): 	at dyaj.a(PG:1006)
+01-01 20:58:11.604 E/PhFileGroupPop( 4246): 	at elsl.a(PG:13)
+01-01 20:58:11.604 E/PhFileGroupPop( 4246): 	at esaq.d(PG:3)
+01-01 20:58:11.604 E/PhFileGroupPop( 4246): 	at esas.run(PG:38)
+01-01 20:58:11.604 E/PhFileGroupPop( 4246): 	at eseu.run(PG:68)
+01-01 20:58:11.604 E/PhFileGroupPop( 4246): 	at dubu.run(PG:7)
+01-01 20:58:11.604 E/PhFileGroupPop( 4246): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 20:58:11.604 E/PhFileGroupPop( 4246): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 20:58:11.604 E/PhFileGroupPop( 4246): 	at dubb.run(PG:6)
+01-01 20:58:11.604 E/PhFileGroupPop( 4246): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 20:58:11.604 E/PhFileGroupPop( 4246): 	at ducv.run(PG:61)
+01-01 20:58:11.881 E/mapper.ranchu( 5544): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=308: unexpected standardMetadataType=21
