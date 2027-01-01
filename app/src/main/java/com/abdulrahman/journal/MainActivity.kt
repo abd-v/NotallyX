@@ -74,6 +74,17 @@ class MainActivity : Activity() {
     private var kbBehind = 0L // when the keyboard was asked for behind the cover (0: it was not)
     private var kbUp = false // ... and it has come up, its slide over
     private var imeSliding = false
+    // 1.22.1: the keyboard lies over the page, which is told how much of it is covered ([kbTo])
+    @Volatile private var kbSaid = 0.0 // what the page has been told (CSS px), or is told when it starts (Bridge.kbNow)
+    private var kbGoal = 0.0 // what it is, or will be once the slide is over
+    private var kbHeld = false // the keyboard went because Journal left the screen: the page is not told unless it stays away
+    private var inFront = false
+    // 1.22.1: over the quick opening's picture, the app's icon on black (as Android's splash), until the keyboard starts to come
+    private var veil: View? = null
+    private var veiled = false
+    private var veilPic = false // the picture is in
+    private var veilKb = false // the keyboard is on its way up
+    private var veilFrom = 0L // the first frame's time
     private var pulse: android.animation.Animator? = null
     private var plain = false // 1.15.0: started from the icon (not a transcript, a share or the audio's notification)
     // 1.18.0: the quick opening: a native box with where you go on writing, typed into at once while the page starts ([Quick])
@@ -118,6 +129,7 @@ class MainActivity : Activity() {
         private const val MIC = 7
         private val BAR = Color.BLACK   // 1.22.0: black, as the page (user, 2026-12-31: "Make everything dark black theme")
         private const val KB_WAIT = 650L // the longest the splash waits for the keyboard (1.14.0)
+        private const val VEIL_MAX = 900L // ... and the icon over the quick opening's picture (1.22.1)
         // 1.18.0: the quick box is let go of in a pause in typing at least this long (a key the keyboard sends in the moment
         // the page takes the keyboard can be dropped by Android, so it is done where a key is least likely), at most this late
         private const val QUICK_PAUSE = 450L
@@ -245,12 +257,23 @@ class MainActivity : Activity() {
             setContentView(root)
             fitBars(root)
             q.edit.requestFocus()
+            // 1.22.1 (user, 2027-01-01: "the opening is still off"): the picture was shown as soon as it was there, and the
+            // keyboard came a good moment later: until then half a page stood over an empty black half, the bar in the middle of
+            // the screen. Now the icon stays until the keyboard starts to come up (at most 0.9 s), and fades into the page,
+            // which fills the whole screen, while the keyboard slides over it. The picture is read meanwhile, so the first frame,
+            // and with it the keyboard, need not wait for it
+            if (q.withPic) {
+                veiled = true
+                veil = splashUnder(Build.VERSION.SDK_INT >= 31 && savedInstanceState == null) // (brought back after Android had ended it, Android shows no icon: none here either)
+                q.onPic = { ok -> qlog("picture in: $ok"); veilPic = ok; veilTry() }
+                if (Build.VERSION.SDK_INT >= 31) splashScreen.setOnExitAnimationListener { v -> splashSeen(v); if (veiled && v.iconView != null) cover = v else fadeAway(v) }
+            }
             // the WebView is made (≈0.15 s of this thread on a phone) once the box is drawn and the window has the focus, so
             // neither the box's showing nor the keyboard's coming up waits for it ([quickWeb]); at most 0.4 s after the box
             android.view.Choreographer.getInstance().postFrameCallback {
                 if (Build.VERSION.SDK_INT >= 29) {
-                    root.viewTreeObserver.registerFrameCommitCallback { perf("quick"); quickDrawn = true; quickWeb(false) }
-                } else root.post { perf("quick"); quickDrawn = true; quickWeb(false) }
+                    root.viewTreeObserver.registerFrameCommitCallback { perf("quick"); quickDrawn = true; quickWeb(false); runOnUiThread { veilFrom = android.os.SystemClock.uptimeMillis(); veilTry() } }
+                } else root.post { perf("quick"); quickDrawn = true; quickWeb(false); veilFrom = android.os.SystemClock.uptimeMillis(); veilTry() }
                 root.postDelayed({ quickWeb(true) }, 400)
             }
             // the page never said it was ready (it should in about a second): it is shown as it is, what was typed kept
@@ -263,7 +286,7 @@ class MainActivity : Activity() {
             // transition to the app"): the splash (or on older phones a plain cover of the same colour) stays while the page starts,
             // puts the journal where you go on writing and draws it; the page then says ready() and the cover fades into it
             if (Build.VERSION.SDK_INT >= 31) {
-                if (plain) under = splashUnder()
+                if (plain) under = splashUnder(true)
                 splashScreen.setOnExitAnimationListener { v ->
                     splashSeen(v)
                     // Android's splash without its icon (the case above): it fades to the app's own, which has it
@@ -369,21 +392,33 @@ class MainActivity : Activity() {
                 // 1.18.1: how much the keyboard takes, so the next quick box puts its cursor where the page will before it is up
                 if (insets.isVisible(WindowInsets.Type.ime())) Quick.keepIme(this, ime.bottom - bars.bottom)
                 fitBarsH = bars.top + bars.bottom
-                v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
-                // the keyboard up with no slide to wait for (animations off): the page has a moment to fit, then the cover goes
-                if (covered && kbBehind != 0L && !imeSliding && insets.isVisible(WindowInsets.Type.ime())) v.postDelayed({ keyboardUp() }, 120)
+                // 1.22.1: the page keeps its height and the keyboard lies over it. It used to be made shorter at the start of each
+                // slide: half a page over a black half until the keyboard was there, and everything in it laid out again
+                v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+                val up = insets.isVisible(WindowInsets.Type.ime()) && ime.bottom > bars.bottom
+                kbTo(if (up) ime.bottom - bars.bottom else 0)
+                // the keyboard up with no slide to wait for (animations off)
+                if (up && !imeSliding) v.postDelayed({ if (kbGoal > 0) keyboardComes() }, 60)
                 WindowInsets.CONSUMED
             }
-            // 1.14.0: the keyboard's slide followed, so the cover goes when it has finished (the page made shorter at its start)
+            // the keyboard's slide: the page's bar goes with it, in the same time and by the same curve (1.22.1); the opening's cover
+            // goes as it starts (1.14.0 waited for its end, the page being made shorter under the cover)
             root.setWindowInsetsAnimationCallback(object : android.view.WindowInsetsAnimation.Callback(DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
                 override fun onPrepare(a: android.view.WindowInsetsAnimation) {
                     if (a.typeMask and WindowInsets.Type.ime() != 0) imeSliding = true
+                }
+                override fun onStart(a: android.view.WindowInsetsAnimation, b: android.view.WindowInsetsAnimation.Bounds): android.view.WindowInsetsAnimation.Bounds {
+                    if (a.typeMask and WindowInsets.Type.ime() != 0) {
+                        kbTell(a.durationMillis, a.interpolator)
+                        if (kbGoal > 0) keyboardComes()
+                    }
+                    return b
                 }
                 override fun onProgress(insets: WindowInsets, running: MutableList<android.view.WindowInsetsAnimation>) = insets
                 override fun onEnd(a: android.view.WindowInsetsAnimation) {
                     if (a.typeMask and WindowInsets.Type.ime() == 0) return
                     imeSliding = false
-                    if (covered && kbBehind != 0L) root.postDelayed({ keyboardUp() }, 34)
+                    kbTell(0, null) // (a slide cut short)
                 }
             })
         } else {
@@ -409,6 +444,52 @@ class MainActivity : Activity() {
         if (kbBehind == 0L || kbUp) { reveal(); return }
         val left = kbBehind + KB_WAIT - android.os.SystemClock.uptimeMillis()
         if (left <= 0) reveal() else web.postDelayed({ revealSoon() }, left)
+    }
+
+    /** 1.22.1: the keyboard covers [px] of the page's bottom from now on (0: none), or will once its slide is over. */
+    private fun kbTo(px: Int) {
+        kbGoal = Math.round(px / resources.displayMetrics.density * 100.0) / 100.0
+        quick?.room(px)
+        // gone because Journal is being left (or something is over it): it mostly comes back with it, so the page stays as it
+        // is, and is told only if it does not ([kbBack]); the bar used to drop and jump up again each time
+        if (kbGoal == 0.0 && kbSaid > 0 && !(inFront && hasWindowFocus())) { kbHeld = true; return }
+        kbHeld = false
+        if (!imeSliding) kbTell(0, null)
+    }
+
+    private fun kbTell(ms: Long, curve: android.view.animation.Interpolator?) {
+        if (kbHeld || kbSaid == kbGoal) return
+        kbSaid = kbGoal
+        qlog("keyboard covers $kbGoal, $ms ms")
+        if (!webOn) return
+        val ease = if (curve == null) "" else (0..12).joinToString(",", "linear(", ")") { (Math.round(curve.getInterpolation(it / 12f) * 1000) / 1000.0).toString() }
+        web.evaluateJavascript("window.jKb&&jKb($kbGoal,${if (ms > 0) ms else 180},'$ease',${System.currentTimeMillis()})", null)
+    }
+
+    /** Journal is in front again: if the keyboard has not come back in a moment, the page's bar goes down. */
+    private fun kbBack() {
+        if (kbHeld) window.decorView.postDelayed({ if (kbHeld && inFront && hasWindowFocus()) { kbHeld = false; kbTell(220, null) } }, 1500)
+    }
+
+    /** The keyboard starts to come up: what covers the opening goes as it slides in. */
+    private fun keyboardComes() {
+        if (veiled && !veilKb) { veilKb = true; veilTry() }
+        if (covered && kbBehind != 0L) keyboardUp()
+    }
+
+    private fun veilTry() {
+        if (!veiled || !veilPic || veilFrom == 0L) return
+        val left = veilFrom + VEIL_MAX - android.os.SystemClock.uptimeMillis()
+        if (veilKb || left <= 0) unveil() else window.decorView.postDelayed({ veilTry() }, left)
+    }
+
+    private fun unveil() {
+        if (!veiled) return
+        veiled = false
+        perf("shown")
+        val u = veil; veil = null
+        val c = cover; cover = null
+        if (c != null) { (u?.parent as? ViewGroup)?.removeView(u); fadeAway(c) } else if (u != null) fadeAway(u)
     }
 
     private fun keyboardUp() {
@@ -453,11 +534,11 @@ class MainActivity : Activity() {
      * it (its picture without the dark background layer, 288 dp across, in the middle of the screen).
      */
     private var under: View? = null
-    private fun splashUnder(): View {
+    private fun splashUnder(icon: Boolean): View {
         val f = FrameLayout(this)
         f.setBackgroundColor(BAR)
         val s = Math.round(288 * resources.displayMetrics.density)
-        try {
+        if (icon) try {
             f.addView(android.widget.ImageView(this).apply { scaleType = android.widget.ImageView.ScaleType.FIT_XY; setImageResource(R.mipmap.ic_launcher_foreground) },
                 FrameLayout.LayoutParams(s, s, android.view.Gravity.CENTER))
         } catch (e: Exception) { }
@@ -509,6 +590,7 @@ class MainActivity : Activity() {
     }
 
     override fun onPause() {
+        inFront = false
         if (rec?.on == true) recEnd(true, "left") // a voice note being recorded is kept as it is when Journal leaves the screen
         Clips.journalShown = false
         clips?.removePrimaryClipChangedListener(clipWatch)
@@ -529,6 +611,8 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        inFront = true
+        kbBack()
         if (webOn) {
             web.onResume()
             web.evaluateJavascript("window.jShown&&jShown()", null)
@@ -543,6 +627,7 @@ class MainActivity : Activity() {
         if (hasFocus) Clips.takeNow(this, null)
         if (hasFocus) clipTell()
         if (hasFocus && kbWanted) showKeyboard()
+        if (hasFocus) kbBack()
         if (hasFocus) quick?.let { q -> if (q.active) quickKeyboard(q) }
         if (hasFocus && quick != null) quickWeb(false)
     }
@@ -649,6 +734,7 @@ class MainActivity : Activity() {
         quick = null
         q.active = false
         perf("handover")
+        unveil()
         if (!keep) quickHanded = android.os.SystemClock.uptimeMillis()
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         if (webOn) showKeyboard()
@@ -1312,6 +1398,8 @@ class MainActivity : Activity() {
 
         // 1.16.0: the keyboard down with the cursor kept where it is (the bar's keyboard button, the cursor pad)
         @JavascriptInterface fun fullHeight(): Int = try { this@MainActivity.fullHeight() } catch (e: Exception) { 0 }
+        /** 1.22.1: how much of the page's bottom the keyboard covers, CSS px (-1: the page is made shorter for it instead). */
+        @JavascriptInterface fun kbNow(): Double = if (Build.VERSION.SDK_INT >= 30) kbSaid else -1.0
         @JavascriptInterface fun keyboardHide() = runOnUiThread { if (quick == null) hideKeyboard() }
 
         // 1.16.0: the cursor pad's Copy, Cut and Paste, as plain text

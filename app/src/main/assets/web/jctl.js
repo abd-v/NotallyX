@@ -49,11 +49,51 @@ const JCTL = window.JCTL = (() => {
   const isOff = k => TB && Array.isArray(TB.off) ? TB.off.includes(k) : !BAR4.has(k);
   const offNow = () => order().filter(isOff);
 
-  /* ---------- the keyboard: up when the page is shorter than it is without it (the app resizes for it) ---------- */
+  /* ---------- the keyboard ---------- */
+  // 1.22.1 (user, 2027-01-01: "There are cursor issues and the opening is still off"): the keyboard slides over the page. Until
+  // now the app made the page shorter at the start of each slide, so for that time there was half a page with black under it, the
+  // bar in the middle of the screen; the pictures (sized by the page's height) shrank and the writing moved; and the page was
+  // moved to the cursor four times over. Now the page keeps its height and the app says how much of it the keyboard covers
+  // (jKb, and kbNow for a page that starts with it up): what stands at the bottom goes up and down with the keyboard, in the
+  // same time and the same way, and if the cursor's line would be under it the page moves up with it, once.
+  // (Android 10 and older still make the page shorter: everything asks kbUp, kbLow and seenH, whichever way it is)
+  let KBL = 0;                                                     // px at the page's bottom under the keyboard
+  const kbLow = () => PAD.on ? 0 : KBL, seenH = () => innerHeight - kbLow();
+  const zoomed = () => parseFloat(B.style.zoom) || 1;
+  const kbLay = h => { KBL = h; if (h) B.style.setProperty('--kbh', Math.round(h / zoomed() * 100) / 100 + 'px'); else B.style.removeProperty('--kbh') };
+  let RIDE = [];
+  // what stands at the page's bottom, from where it was to where it is now, as the keyboard moves (ms, its curve, begun [late] ms ago)
+  function ride(d, ms, ease, late) {
+    for (const a of RIDE) try { a.cancel() } catch (x) { } RIDE = [];
+    if (!(ms > 0) || Math.abs(d) < 1) return;
+    for (const id of ['kb', 'jgo', 'toast', 'jmrec']) {
+      const e = document.getElementById(id); if (!e || !e.animate || !e.offsetHeight) continue;
+      try { const a = e.animate([{ translate: '0 ' + d / zoomed() + 'px' }, { translate: '0 0' }], { duration: ms, easing: ease || 'cubic-bezier(.2,0,0,1)' }); if (late > 0) a.currentTime = Math.min(late, ms); RIDE.push(a) } catch (x) { }
+    }
+  }
+  window.jKb = (h, ms, ease, at) => {
+    h = Math.max(0, +h || 0); if (Math.abs(h - KBL) < .5) return;
+    const was = kbLow(), up = h > KBL; kbLay(h); const d = kbLow() - was;
+    LOG.push('kb ' + Math.round(h));
+    ride(d, ms, ease, at ? Math.max(0, Date.now() - at) : 0);
+    onResize();
+    if (up && d > 0) kbMakeRoom(ms);
+    dispatchEvent(new Event('jkb'));
+  };
+  // the cursor's line, if it would be under the keyboard or the bar: the page goes up with the keyboard, once
+  function kbMakeRoom(ms) {
+    const v = view(); if (!v || !v.hasFocus) return;
+    try {
+      const c = v.coordsAtPos(v.state.selection.main.head), sc = topHost || v.scrollDOM; if (!c) return keepCursor(v);
+      const over = c.bottom + 12 - (seenH() - barRoom0()); if (over > 0) sc.scrollBy({ top: over, behavior: ms > 0 ? 'smooth' : 'auto' });
+    } catch (x) { keepCursor(v) }
+    clearTimeout(kbMakeRoom.t); kbMakeRoom.t = setTimeout(() => { const w = view(); if (w && w.hasFocus && kbUp() && now() - LASTKEY > 200) keepCursor(w) }, (ms || 0) + 260);
+  }
+  let LASTKEY = -1e9; document.addEventListener('beforeinput', () => { LASTKEY = now() }, { passive: true, capture: true });
   // 1.21.0: how tall that is, the app says (fullHeight); without it, the tallest the page has been. Opened with the keyboard
   // already up, the page had never been taller, so a swipe down on the bar did not put the keyboard away
   let maxH = 0, maxW = 0, kbH = 0, wasUp = false;   // measured at the first frame (1.17.0: reading them while the page loaded made it lay itself out early)
-  const kbUp = () => innerHeight < maxH - 120;
+  const kbUp = () => KBL > 120 || innerHeight < maxH - 120;
   // the keyboard down with the cursor kept (the phone hides it; the writing keeps its focus and cursor).
   let KBOFF = false;
   function kbHide() {
@@ -70,18 +110,18 @@ const JCTL = window.JCTL = (() => {
     const first = !maxW, h = H(), full = h.fullHeight ? h.fullHeight() : 0;
     if (Math.abs(innerWidth - maxW) > 40) { maxW = innerWidth; maxH = innerHeight }   // turned: measured anew
     if (full > 0) maxH = Math.max(full, innerHeight); else if (innerHeight > maxH) maxH = innerHeight;
-    const up = kbUp(); if (up) kbH = maxH - innerHeight;
+    const up = kbUp(); if (up) kbH = KBL || maxH - innerHeight;
     if (first && up) { wasUp = true; B.classList.add('jkb'); pinDraw(false); return }   // opened with it up: the page is where it goes already
     if (up !== wasUp) {
       wasUp = up; B.classList.toggle('jkb', up); pinDraw(false);
       if (up && PAD.on && now() - PAD.at > 450) padClose(false);                       // typing again: the pad gives way
-      if (up) { const v = view(); if (v && v.hasFocus && topHost && topHost.scrollTop < TOPH) topHost.scrollTop = TOPH; if (v && v.hasFocus) for (const t of [60, 320]) setTimeout(() => keepCursor(v), t) }
+      if (up) { const v = view(); if (v && v.hasFocus && topHost && topHost.scrollTop < TOPH) topHost.scrollTop = TOPH; if (v && v.hasFocus && !KBL) for (const t of [60, 320]) setTimeout(() => keepCursor(v), t) }
     }
   }
   // the cursor above the bar (and the pad), not under it
   function keepCursor(v) { try { v.dispatch({ effects: EditorView.scrollIntoView(v.state.selection.main.head, { y: 'nearest', yMargin: 12 }) }) } catch (x) { } }
   // 1.21.0: the bar floats over the page: what comes into view goes above it (the page's editors ask this)
-  const BARH = 52, BARGAP = 8, barRoom = () => BARH + 2 * BARGAP;
+  const BARH = 52, BARGAP = 8, barRoom0 = () => BARH + 2 * BARGAP, barRoom = () => barRoom0() + kbLow();
 
   /* ---------- the bar: one row of icons that scrolls sideways (as Obsidian's), the keyboard button pinned at the end ---------- */
   let row = null, pin = null, more = null, TOUCHED = -1e9;
@@ -668,6 +708,13 @@ const JCTL = window.JCTL = (() => {
 /* 1.22.0 (user, 2026-12-31: "Make everything dark black theme"): the page, the panels, the sheets and the bars are black (index.html's
    own colours too, tools/black_patch.py); what lies over the page is set off by a thin line, not by grey */
 body.phone{--sheet:#000;--edge:#262626;--glass:color-mix(in srgb,#0c0c0c 58%,transparent)}
+/* 1.22.1: the keyboard lies over the page (--kbh: how much of it, jKb): the body ends at the keyboard's top and holds what is fixed
+   to the page's edges (contain), so the bar, the sheets and the menus stand on the keyboard; the writing goes on under it */
+body.phone{contain:layout;height:calc(100% - var(--kbh,0px));--vvh:calc((100vh - var(--kbh,0px))/100)}body.phone.jpad{height:100%}
+body.phone:not(.jpad) #col,body.phone:not(.jpad) #notes .pane:not(.trp):not(.clip){bottom:calc(-1*var(--kbh,0px));scroll-padding-bottom:var(--kbh,0px)}
+/* ... and what lies over the whole page goes on under it too, so nothing bright shows while the keyboard slides */
+body.phone .jsheet::before{bottom:calc(-1*var(--kbh,0px))}body.phone .jsheet .jshb{box-shadow:0 var(--kbh,0px) 0 0 var(--sheet)}
+body.phone .modal,body.phone #jcmd{box-shadow:0 var(--kbh,0px) 0 0 #0008}body.phone #jtbm,body.phone #jmcapm,body.phone #scrim{box-shadow:0 var(--kbh,0px) 0 0 #0009}body.phone #jview{box-shadow:0 var(--kbh,0px) 0 0 #000}
 /* the bar: floating, see-through, the writing behind it */
 body.phone.k-journal #kb.kb3,body.phone.k-note #kb.kb3{display:flex;flex-direction:row;align-items:stretch;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));height:52px;padding:0;overflow:hidden;gap:0;border:0;border-radius:26px;background:var(--glass);-webkit-backdrop-filter:blur(9px) saturate(1.3);backdrop-filter:blur(9px) saturate(1.3);box-shadow:inset 0 0 0 1px #ffffff1f}
 body.phone #kb.kb3 .kbrow{flex:1;min-width:0;display:flex;align-items:center;gap:2px;padding:0 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
@@ -730,7 +777,7 @@ body.phone .ed .jmbad,body.phone #jview .jvn{background:#0d0d0d}body.phone .ed .
 body.phone #qs .qf{display:none}body.phone #toast{border-radius:22px;padding-left:18px;box-shadow:0 0 0 1px var(--edge);width:max-content;max-width:calc(100vw - 32px)}body.phone #toast button{border-radius:14px}
 body.phone #jmrec{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));border:0;border-radius:26px;background:#000c;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);box-shadow:inset 0 0 0 1px #ffffff1f}
 /* the panels at the sides and Settings, as calm as the page: no boxes in boxes, no lines */
-body.phone #nav,body.phone #side{border:0;background:#000;box-shadow:0 0 0 1px var(--edge)}
+body.phone #nav,body.phone #side{border:0;background:#000;box-shadow:0 0 0 1px var(--edge),0 var(--kbh,0px) 0 0 #000}
 body.phone #nav{border-radius:0 22px 22px 0}body.phone #side{border-radius:22px 0 0 22px;overflow:hidden}
 body.phone #nav .nh{border:0;height:56px;justify-content:space-between;padding:0 10px}body.phone #nav .nh button{width:46px;height:46px;border-radius:14px;color:var(--muted)}body.phone #nav .nh button svg{width:20px;height:20px}
 body.phone #nav .nf{border:0;padding:6px 10px calc(8px + env(safe-area-inset-bottom))}body.phone #nav .nf button{width:46px;height:44px;border-radius:14px;color:var(--muted)}body.phone #nav .nf button svg{width:20px;height:20px}
@@ -740,7 +787,7 @@ body.phone #side .sj .sq+.scols{border:0;padding-top:4px}body.phone #side .scols
 body.phone #side .cal{border:0}body.phone #side .shd{border:0;height:48px}body.phone #side .sf{border:0;padding:6px 10px calc(8px + env(safe-area-inset-bottom))}body.phone #side .sf button{min-width:42px;height:42px;border-radius:14px;display:grid;place-items:center}
 body.phone #side .sh:has(+.sbls:empty){display:none}
 body.phone #side .se{border-radius:12px}
-body.phone #set{align-items:flex-end}body.phone #set .box{width:100vw;max-height:88vh;padding:2px 20px calc(18px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--sheet);box-shadow:0 0 0 1px var(--edge);outline:0;animation:jmenu .24s cubic-bezier(.32,.72,0,1)}
+body.phone #set{align-items:flex-end}body.phone #set .box{width:100vw;max-height:calc(88*var(--vvh,1vh));padding:2px 20px calc(18px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--sheet);box-shadow:0 0 0 1px var(--edge),0 var(--kbh,0px) 0 0 var(--sheet);outline:0;animation:jmenu .24s cubic-bezier(.32,.72,0,1)}
 body.phone #set .sth{background:var(--sheet);padding:14px 0 6px}body.phone #set .sth button{width:44px;height:44px;margin-right:-10px}
 body.phone #set input.ft,body.phone #set select.ft{border:0;border-radius:12px;background:#ffffff0f;min-height:44px}body.phone #set button.b{min-width:46px;height:42px;border:0;border-radius:12px;background:#ffffff12;font-size:14px}
 body.phone #set .drop{border:0;border-radius:12px;background:#ffffff0a}body.phone #set .row{border:0}
@@ -787,6 +834,7 @@ body.phone.jpad.k-journal #jpad,body.phone.jpad.k-note #jpad{display:grid}
     if (!(typeof PHONE !== 'undefined' && PHONE) || init.done) return; init.done = true;
     const st = document.createElement('style'); st.id = 'jctl-css'; st.textContent = CSS; document.head.append(st);
     barBuild();
+    { const h = H(); if (h.kbNow) { const k = h.kbNow(); if (k > 0) kbLay(k); const again = () => { const k = h.kbNow(); if (k >= 0) window.jKb(k, 0) }; requestAnimationFrame(again); setTimeout(again, 1500); document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(again, 900) }) } }   // opened with the keyboard up
     const tl = document.querySelector('#tabs .tl'), tc = document.querySelector('#tabs .tr');   // (not `tr`: that is the gestures' log, called below)
     if (tl) tl.innerHTML = ico('panel-left'); if (tc) tc.innerHTML = ico('calendar');
     addEventListener('resize', onResize); if (window.visualViewport) visualViewport.addEventListener('resize', onResize); requestAnimationFrame(onResize);   // 1.17.0: measured with the first frame, not during the opening
@@ -805,5 +853,5 @@ body.phone.jpad.k-journal #jpad,body.phone.jpad.k-note #jpad{display:grid}
     // leaving the journal or a note for a page with no writing: the pad closes
     new MutationObserver(() => { if (PAD.on && !writing()) padClose(false) }).observe(B, { attributes: true, attributeFilter: ['class'] });
   }
-  return { init, LOG, TR, sideFresh, kbUp, handleOff, hold, barRoom, sheetDrag, topAway, topPlace, moreOpen, moreClose, tabStep, cmdOpen, cmdClose, padOpen, padClose, tbmOpen, runTool, commands, get pad() { return PAD.on }, clip: '' };
+  return { init, LOG, TR, sideFresh, kbUp, kbLow, seenH, handleOff, hold, barRoom, sheetDrag, topAway, topPlace, moreOpen, moreClose, tabStep, cmdOpen, cmdClose, padOpen, padClose, tbmOpen, runTool, commands, get pad() { return PAD.on }, clip: '' };
 })();

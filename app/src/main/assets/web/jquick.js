@@ -165,9 +165,9 @@
         if (cp && cp.top - c0.top > 2 && Math.abs((cp.top + cp.bottom) / 2 - (c.top + c.bottom) / 2) < 2) { from = p; y += cp.top - c0.top; w = r.right - pr - cp.left; x = cp.left }
       }
     }
-    return { doc: D, head, from, text: D.sliceString(from, L.to), cur: head - from, date, sec, x: r1(x), y: r1(y), w: r1(w), cy: r1((c.top + c.bottom) / 2), W: innerWidth, st: Math.round(scrollerOf(v).scrollTop), iso: dayOf(new Date()), set: setAs(v) };
+    return { doc: D, head, from, text: D.sliceString(from, L.to), cur: head - from, date, sec, x: r1(x), y: r1(y), w: r1(w), cy: r1((c.top + c.bottom) / 2), W: innerWidth, st: Math.round(scrollerOf(v).scrollTop), iso: dayOf(new Date()), set: setAs(v), kb: window.JCTL && JCTL.kbLow ? JCTL.kbLow() : 0 };
   }
-  const picSame = (a, b) => a && b && a.doc === b.doc && a.head === b.head && a.W === b.W && a.st === b.st && a.set === b.set && Math.abs(a.cy - b.cy) < 0.6 && Math.abs(a.y - b.y) < 0.6 && Math.abs(a.x - b.x) < 0.6 && Math.abs(a.w - b.w) < 0.6;
+  const picSame = (a, b) => a && b && a.doc === b.doc && a.head === b.head && a.W === b.W && a.st === b.st && a.set === b.set && a.kb === b.kb && Math.abs(a.cy - b.cy) < 0.6 && Math.abs(a.y - b.y) < 0.6 && Math.abs(a.x - b.x) < 0.6 && Math.abs(a.w - b.w) < 0.6;
   // the picture kept, if the next opening still looks like it: the same journal, day, width and look, and the cursor put at the
   // same place. 1.21.0: where the page is scrolled to as Journal is left, or the keyboard down, does not matter, since it
   // opens where you go on writing, not there (left after reading, it opened through the splash)
@@ -308,7 +308,7 @@
         const head = Q.from + s1;
         // 1.18.1: where the phone's box has its cursor (cy), there (the page under it then shows the same lines in the same
         // places, and nothing moves when the box goes); without it, a quarter of the way down as before
-        const ym = cy > 0 ? Math.max(0, Math.round(cy - topOf(v) - lineH() / 2)) : Math.round(innerHeight * .26);
+        const ym = cy > 0 ? Math.max(0, Math.round(cy - topOf(v) - lineH() / 2)) : Math.round((window.JCTL && JCTL.seenH ? JCTL.seenH() : innerHeight) * .26);
         v.dispatch({ changes: ch || [], selection: { anchor: Q.from + s0, head }, effects: EditorView.scrollIntoView(head, { y: 'start', yMargin: ym }), userEvent: 'input.type' });
         if (Q.only != null && want && !told && !Q.quiet) { told = true; toast('The journal changed while it opened: what you typed is where you left off') }
       }

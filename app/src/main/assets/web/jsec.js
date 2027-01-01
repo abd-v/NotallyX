@@ -591,7 +591,7 @@ const JSEC = window.JSEC = (() => {
     el.addEventListener('mousedown', e => { e.preventDefault(); if (e.target === el) pickClose(true) });   // the writing keeps the focus (and the keyboard)
     el.addEventListener('click', e => {
       const b = e.target.closest('button'), P = S.pick; if (!b || !P || !P.sheet) return;
-      if (b.classList.contains('jcin')) { const s = P.sec; pickClose(false); if (s) kindMenu(s, 0, innerHeight); return }
+      if (b.classList.contains('jcin')) { const s = P.sec; pickClose(false); if (s) kindMenu(s, 0, seenH()); return }
       const c = b.dataset.c, k = b.dataset.k; pickClose(!P.sec0 && !!P.on);
       if (P.on) { P.on(c || ''); return }
       const kinds = kindList(view().state.doc);
@@ -676,10 +676,10 @@ const JSEC = window.JSEC = (() => {
     // on a PC beside the cursor; on the phone a sheet over the keyboard bar
     const box = el.querySelector('.jspbox');
     if (!PHONE) {
-      let x = innerWidth / 2 - 170, y = innerHeight / 3;
+      let x = innerWidth / 2 - 170, y = seenH() / 3;
       if (S.pick.mode === 'pick') { const c = v.coordsAtPos(v.state.selection.main.head); if (c) { x = c.left - 20; y = c.bottom + 8 } }
       box.style.left = Math.max(8, Math.min(x, innerWidth - 356)) + 'px'; box.style.top = '0px';
-      const h = box.offsetHeight; box.style.top = Math.max(8, y + h > innerHeight - 8 ? Math.max(8, y - h - 30) : y) + 'px';
+      const h = box.offsetHeight; box.style.top = Math.max(8, y + h > seenH() - 8 ? Math.max(8, y - h - 30) : y) + 'px';
     }
     if (!PHONE || S.pick.mode === 'name' || !kinds.length || o.fresh) setTimeout(() => S.pick && S.pick.inp.focus(), 0);
     return true;
@@ -851,8 +851,8 @@ const JSEC = window.JSEC = (() => {
   // the cursor's line in sight on the phone: under the top bar, and above the keyboard (or in the top half while it is down)
   function inSight(v, p) {
     const c = v.coordsAtPos(p); if (!c) return false;
-    const col = $('#col'), top = col ? col.getBoundingClientRect().top : 0, kb = innerHeight < screen.height * .8;
-    return c.top >= top + 24 && c.bottom <= (kb ? innerHeight - 78 : innerHeight * .5);
+    const col = $('#col'), top = col ? col.getBoundingClientRect().top : 0, H = seenH(), kb = H < screen.height * .8;
+    return c.top >= top + 24 && c.bottom <= (kb ? H - 78 : H * .5);
   }
   // opening: the journal, the cursor where you go on, ready to type
   function front(why) {
@@ -874,7 +874,7 @@ const JSEC = window.JSEC = (() => {
       }
     }
     // on the phone the line goes about a quarter of the way down (1.13.0), so the keyboard coming up does not move the page
-    const col = $('#col'), top0 = col ? col.scrollTop : 0, at = PHONE ? { y: 'start', ym: Math.round(innerHeight * .26) } : { y: 'center' };
+    const col = $('#col'), top0 = col ? col.scrollTop : 0, at = PHONE ? { y: 'start', ym: Math.round(seenH() * .26) } : { y: 'center' };
     // the folds worked out above are drawn in the same step as the move (1.15.0: one drawing of the journal, not two)
     const fx = [REDRAW.of(null)];
     if (sp.add) land(0, { insert: { from: sp.pos, insert: '\n' }, ...at, flash: false, fx });
@@ -912,6 +912,7 @@ const JSEC = window.JSEC = (() => {
     tell(`Where you wrote on ${b.dev === 'Phone' ? 'the phone' : 'the PC'}`);
   }
   const quiet = () => Date.now() < S.quietTill;
+  const seenH = () => window.JCTL && JCTL.seenH ? JCTL.seenH() : innerHeight;   // 1.22.1: the page's height above the keyboard (it lies over the page)
 
   /* ---------- the phone: back to where you write, from anywhere in the journal ---------- */
   function jumpEl() {
@@ -936,7 +937,7 @@ const JSEC = window.JSEC = (() => {
       if (p != null) {
         const col = $('#col').getBoundingClientRect(), c = v.coordsAtPos(p);
         if (!c) { const blk = v.lineBlockAt(p), top = v.documentTop + blk.top; show = true; up = top < col.top }
-        else { show = c.bottom < col.top + 10 || c.top > col.bottom - 10; up = c.bottom < col.top + 10 }
+        else { show = c.bottom < col.top + 10 || c.top > Math.min(col.bottom, seenH()) - 10; up = c.bottom < col.top + 10 }
       }
       b.classList.toggle('on', show); b.classList.toggle('up', up);
     });
@@ -1056,7 +1057,7 @@ body.phone .ed .jtidy .jtidyi{align-items:center;gap:12px;padding:6px 0;backgrou
 body.phone .ed .jtidy .jtidyi b{flex:1;height:1px;background:color-mix(in srgb,var(--sc,#888) 26%,transparent)}
 body.phone .ed .jsoth{padding:2px 0 8px;text-align:center;font:16px/1 var(--font);letter-spacing:.15em}
 body.phone #jsp{background:#0007}
-body.phone #jsp .jspbox{left:0;right:0;bottom:0;width:auto;max-height:70vh;border:0;border-radius:24px 24px 0 0;background:var(--sheet,#2b2b2b);box-shadow:none;padding:4px 0 calc(10px + env(safe-area-inset-bottom))}
+body.phone #jsp .jspbox{left:0;right:0;bottom:0;width:auto;max-height:calc(70*var(--vvh,1vh));border:0;border-radius:24px 24px 0 0;background:var(--sheet,#2b2b2b);box-shadow:none;padding:4px 0 calc(10px + env(safe-area-inset-bottom))}
 body.phone #jsp .jsph{padding:16px 20px 6px;font-size:16px}body.phone #jsp .jsph span{display:none}
 body.phone #jsp .jspl{display:none}
 body.phone #jsp .jspn{gap:16px;padding:8px 18px 12px;border-top:0}body.phone #jsp .jspn input{height:50px;padding:0 16px;border:0;border-radius:14px;background:#ffffff10;font-size:16px}
@@ -1104,6 +1105,7 @@ body.phone #side .sse{padding:7px 8px;font-size:13.5px}
     if (PHONE) {
       $('#col').addEventListener('scroll', jumpCheck, { passive: true });
       // the keyboard coming up (the page made shorter): where you write stays in view
+      addEventListener('jkb', jumpCheck);   // (1.22.1: on Android 11 and later the keyboard lies over the page instead, jctl.js jKb)
       let h = innerHeight; addEventListener('resize', () => { const v = view(); const was = h; h = innerHeight; if (v && v.hasFocus && innerHeight < was) requestAnimationFrame(() => v.dispatch({ effects: EditorView.scrollIntoView(v.state.selection.main.head, { y: 'nearest', yMargin: 60 }) })); jumpCheck() });
     }
     // Esc (anywhere but a box being written in): everything shown again
