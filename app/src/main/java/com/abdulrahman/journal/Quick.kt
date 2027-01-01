@@ -86,7 +86,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
     private val look = snap.optJSONObject("look") ?: JSONObject()
     private val dp = act.resources.displayMetrics.density
     private val ink = col(look.optString("ink"), Color.rgb(0xda, 0xda, 0xda))
-    private val faint = col(look.optString("faint"), Color.rgb(0x7c, 0x7c, 0x7c))
+    private val faint = col(look.optString("faint"), Color.rgb(0x66, 0x66, 0x66))
     private val muted = col(look.optString("muted"), Color.rgb(0xa3, 0xa3, 0xa3))
     private val accent = col(look.optString("accent"), Color.rgb(0xa8, 0x82, 0xff))
     private val mine = ArrayList<Any>() // the spans this box put on its text (the keyboard's own are left alone)

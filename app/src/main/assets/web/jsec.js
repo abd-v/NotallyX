@@ -1063,9 +1063,6 @@ body.phone .jsboxes .jsbox.jw{background:#ffffff}
 .ed .cm-line.jsw .jsec-h{--sc:#1d1d1f!important}
 /* the phone (1.21.0): only the colour behind the writing; no line round it, no name, no dot; the text on the empty page */
 body.phone .jsboxes .jsbox{border-radius:18px;box-shadow:none;background:color-mix(in srgb,var(--sc) 15%,var(--bg))}
-/* phone 1.23.1: the same colours cleaner (the mix above made them greyish) and further apart from each other: a third of the colour's
-   strength, the brightness close to one for all; a WebView older than 120 keeps the mix */
-@supports (color:oklab(from red calc(l*.2) calc(a*min(.33,.062/hypot(a,b))) b)){body.phone .jsboxes .jsbox:not(.jw){background:oklab(from var(--sc) calc(.173 + l*.2) calc(a*min(.33,.062/hypot(a,b))) calc(b*min(.33,.062/hypot(a,b))))}}
 body.phone #ed .cm-line.jsh{padding:0!important;height:23px;font-size:0;line-height:0;overflow:hidden}
 body.phone .ed .jsec-h{margin:0;vertical-align:top}
 body.phone #ed .cm-line.jsh.jshf{height:52px;padding:15px 0 0!important;font-size:16px;line-height:24px}
