@@ -29,6 +29,10 @@ film() { # film <name> <seconds> <command to open>
   eval "$3"; sleep $(( $2 - 1 ))
   wait $REC; adb pull /sdcard/f.mp4 $OUT/$L-$1.mp4 > /dev/null 2>&1
   adb logcat -d -v time -s JournalPerf:I JournalQuick:I > $OUT/$L-$1-log.txt
+  # 2027-01-01: why an opening ended at the home screen (1.24.0's first build: T, E and P2): Android's crash buffer and the errors
+  adb logcat -d -v time -b crash > $OUT/$L-$1-crash.txt 2>&1; [ -s $OUT/$L-$1-crash.txt ] || rm -f $OUT/$L-$1-crash.txt
+  adb logcat -d -v time '*:E' | grep -v -E 'JournalPerf|JournalQuick' | tail -150 > $OUT/$L-$1-err.txt 2>&1
+  adb logcat -d -v time -s ActivityManager:I ActivityTaskManager:I WindowManager:W chromium:I cr_AwContents:I | tail -120 > $OUT/$L-$1-am.txt 2>&1
 }
 # opened as a finger does: the app drawer up before the film, then a tap on Journal's icon in it ("am start" has another
 # animation); where the icon is, is read off the screen once. Not found: am start
