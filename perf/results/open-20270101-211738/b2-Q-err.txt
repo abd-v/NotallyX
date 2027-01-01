@@ -1,0 +1,150 @@
+01-01 21:12:06.122 E/system_server(  671): No package ID 7f found for resource ID 0x7f15129c.
+01-01 21:12:06.143 E/RoleControllerServiceImpl(  671): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 21:12:06.168 E/SettingsToPropertiesMapper(  671): key=persist.device_config.storage_native_boot.transcode_compat_manifest value=com.yelp.android,0,com.yy.biu,0,com.groupme.android,0,air.tv.douyu.android,0,com.baidu.mbaby,0,com.vlocker.locker,0,com.znxh.hyhuo,0,com.yixia.xiaokaxiu,0 exceeds system property max length.
+01-01 21:12:06.174 E/RoleControllerServiceImpl(  671): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 21:12:06.206 E/SmsApplication( 1271): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 21:12:06.326 E/ashmem  ( 2198): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 21:12:06.328 E/SatelliteController( 1271): registerForSatelliteCommunicationAccessStateChanged: SatelliteManager is null
+01-01 21:12:06.352 E/SmsApplication( 1271): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 21:12:07.091 E/acjl    ( 1976): Attempt to overwrite completionTime
+01-01 21:12:07.093 E/acjl    ( 1976): Attempt to overwrite workProxyEndState
+01-01 21:12:07.097 E/acjl    ( 1976): Attempt to overwrite delegationTime
+01-01 21:12:07.497 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=232: unexpected standardMetadataType=21
+01-01 21:12:07.540 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=216: unexpected standardMetadataType=21
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): Cannot write token, exception in Context lookup [CONTEXT service_id=130 ]
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): java.io.FileNotFoundException: /data/user/0/com.google.android.gsf/files/security_token: open failed: EACCES (Permission denied)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:259)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at android.app.ContextImpl.openFileOutput(ContextImpl.java:794)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at atym.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1738)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at atzw.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):834)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at com.google.android.gms.checkin.CheckinIntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):30)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at aumo.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at vzd.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):64)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at vzc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):132)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): Caused by: android.system.ErrnoException: open failed: EACCES (Permission denied)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at libcore.io.Linux.open(Native Method)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8953)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+01-01 21:12:07.756 E/GoogleSettingsUtils( 1588): 	... 13 more
+01-01 21:12:07.833 E/agtu    ( 1873): Error locating SCO method
+01-01 21:12:07.833 E/agtu    ( 1873): java.lang.NoSuchMethodException: android.bluetooth.BluetoothHeadset.startScoUsingVirtualVoiceCall [class android.bluetooth.BluetoothDevice]
+01-01 21:12:07.833 E/agtu    ( 1873): 	at java.lang.Class.getMethod(Class.java:2940)
+01-01 21:12:07.833 E/agtu    ( 1873): 	at java.lang.Class.getMethod(Class.java:2440)
+01-01 21:12:07.833 E/agtu    ( 1873): 	at agtq.<clinit>(PG:13)
+01-01 21:12:07.833 E/agtu    ( 1873): 	at agtn.onServiceConnected(PG:1)
+01-01 21:12:07.833 E/agtu    ( 1873): 	at android.bluetooth.BluetoothAdapter$ProfileConnection.lambda$connect$0(BluetoothAdapter.java:916)
+01-01 21:12:07.833 E/agtu    ( 1873): 	at android.bluetooth.BluetoothAdapter$ProfileConnection.$r8$lambda$hMSj6DHUqt7YX73SazN4nT4TGpw(Unknown Source:0)
+01-01 21:12:07.833 E/agtu    ( 1873): 	at android.bluetooth.BluetoothAdapter$ProfileConnection$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-01 21:12:07.833 E/agtu    ( 1873): 	at android.bluetooth.BluetoothUtils.lambda$executeFromBinder$0(BluetoothUtils.java:343)
+01-01 21:12:07.833 E/agtu    ( 1873): 	at android.bluetooth.BluetoothUtils$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+01-01 21:12:07.833 E/agtu    ( 1873): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-01 21:12:07.833 E/agtu    ( 1873): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-01 21:12:07.833 E/agtu    ( 1873): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 21:12:07.833 E/agtu    ( 1873): 	at android.os.Looper.loop(Looper.java:338)
+01-01 21:12:07.833 E/agtu    ( 1873): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-01 21:12:07.833 E/agtu    ( 1873): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 21:12:07.833 E/agtu    ( 1873): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-01 21:12:07.833 E/agtu    ( 1873): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-01 21:12:08.060 E/SpeechMicro( 1976): Hotword model is single-channel neuralnet.
+01-01 21:12:08.205 E/SpeechMicro( 1976): Hotword model is single-channel neuralnet.
+01-01 21:12:08.289 E/akww    ( 1976): Soda silent enrollment failed.
+01-01 21:12:08.289 E/akww    ( 1976): java.lang.IllegalStateException: No account found.
+01-01 21:12:08.289 E/akww    ( 1976): 	at sjh.apply(PG:31)
+01-01 21:12:08.289 E/akww    ( 1976): 	at fcqt.apply(PG:13)
+01-01 21:12:08.289 E/akww    ( 1976): 	at fmnz.e(PG:3)
+01-01 21:12:08.289 E/akww    ( 1976): 	at fmob.run(PG:38)
+01-01 21:12:08.289 E/akww    ( 1976): 	at djui.run(PG:5)
+01-01 21:12:08.289 E/akww    ( 1976): 	at fler.run(PG:44)
+01-01 21:12:08.289 E/akww    ( 1976): 	at djtz.run(PG:42)
+01-01 21:12:08.289 E/akww    ( 1976): 	at java.lang.Thread.run(Thread.java:1119)
+01-01 21:12:08.289 E/akww    ( 1976): 	at djvl.run(PG:62)
+01-01 21:12:08.799 E/SettingsToPropertiesMapper(  671): key=persist.device_config.storage_native_boot.transcode_compat_manifest value=com.yelp.android,0,com.yy.biu,0,com.groupme.android,0,air.tv.douyu.android,0,com.baidu.mbaby,0,com.vlocker.locker,0,com.znxh.hyhuo,0,com.yixia.xiaokaxiu,0 exceeds system property max length.
+01-01 21:12:08.871 E/SmsApplication( 1271): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 21:12:08.876 E/RoleControllerServiceImpl(  671): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 21:12:08.897 E/SmsApplication( 1271): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-01 21:12:08.940 E/RoleControllerServiceImpl(  671): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-01 21:12:09.295 E/SingleDataFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.296 E/PhFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.296 E/PhFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.296 E/PhFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.296 E/PhFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.296 E/PhFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.296 E/PhFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.297 E/PhFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.297 E/PhFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.325 E/SingleDataFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.589 E/SingleDataFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.589 E/PhFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.589 E/PhFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.590 E/PhFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.590 E/PhFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.590 E/PhFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.590 E/PhFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.590 E/PhFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.590 E/PhFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.590 E/SingleDataFileGroupPop( 1976): Failed to add file group 
+01-01 21:12:09.966 E/fcpw$a  ( 1976): Duplicate trace
+01-01 21:12:09.966 E/fcpw$a  ( 1976): fcll: Starting new trace ProcessWebDataPrefillerWorker#startWork when already associated with a trace. For more help, see http://go/tiktok-tracing#fixing-duplicate-trace-issues
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at fcqb.g(PG:51)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at fcqb.a(PG:7)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at fcpj.e(PG:13)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at enip.b(PG:5)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at fbhc.a(PG:13)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at fcqs.a(PG:13)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at fcqs.a(PG:13)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at fmry.a(PG:3)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at fmrb.run(PG:19)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at fmsa.run(PG:5)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at fmpq.execute(PG:1)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at fmsc.u(PG:6)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at fckl.a(PG:77)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at fbhw.e(PG:50)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at fbhd.b(PG:17)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at com.google.apps.tiktok.contrib.work.TikTokListenableWorker.d(PG:72)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at kwf.b(PG:96)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at gcdz.s(PG:12)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at gcnf.run(PG:110)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at android.os.Looper.loop(Looper.java:338)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 	Suppressed: fcrl: 
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 		at tk_trace.NoAccountWorkerFactory startWork()(Unknown Source:0)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 		at tk_trace.com.google.android.libraries.search.integrations.web.migration.ProcessWebDataPrefillerWorker startWork()(Unknown Source:0)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 		at tk_trace.com.google.android.libraries.search.integrations.web.migration.ProcessWebDataPrefillerWorker startWork()(Unknown Source:0)
+01-01 21:12:09.966 E/fcpw$a  ( 1976): 		at tk_trace.WorkManager:TikTokListenableWorker startWork(Unknown Source:0)
+01-01 21:12:10.057 E/chbox:googleapp( 5183): Not starting debugger since process cannot load the jdwp agent.
+01-01 21:12:10.641 E/ocessService0:0( 5229): Not starting debugger since process cannot load the jdwp agent.
+01-01 21:12:10.687 E/ashmem  ( 5183): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-01 21:12:10.726 E/adservices( 4739): Measurement API is disabled
+01-01 21:12:10.727 E/adservices( 4739): Measurement API is disabled
+01-01 21:12:10.730 E/adservices( 5183): Failed to bind to measurement service: com.android.adservices.shared.common.exception.ServiceUnavailableException: Service is not available.
+01-01 21:12:10.800 E/MESA    ( 5183): Failed to open rendernode: No such file or directory
+01-01 21:12:11.346 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=233: unexpected standardMetadataType=21
+01-01 21:12:11.455 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=234: unexpected standardMetadataType=21
+01-01 21:12:11.599 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=235: unexpected standardMetadataType=21
+01-01 21:12:11.724 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=236: unexpected standardMetadataType=21
+01-01 21:12:11.924 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=237: unexpected standardMetadataType=21
+01-01 21:12:11.961 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=238: unexpected standardMetadataType=21
+01-01 21:12:12.098 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=239: unexpected standardMetadataType=21
+01-01 21:12:12.159 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=227: unexpected standardMetadataType=21
+01-01 21:12:12.246 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=240: unexpected standardMetadataType=21
+01-01 21:12:12.470 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=242: unexpected standardMetadataType=21
+01-01 21:12:12.544 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=228: unexpected standardMetadataType=21
+01-01 21:12:12.824 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=243: unexpected standardMetadataType=21
+01-01 21:12:12.888 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=244: unexpected standardMetadataType=21
+01-01 21:12:13.033 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=232: unexpected standardMetadataType=21
+01-01 21:12:13.183 E/mapper.ranchu( 4800): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=216: unexpected standardMetadataType=21
