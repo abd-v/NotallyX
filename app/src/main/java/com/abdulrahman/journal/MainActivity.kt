@@ -407,15 +407,19 @@ class MainActivity : Activity() {
             }
         } catch (e: Exception) { }
         if (Build.VERSION.SDK_INT < 33) return
-        val want = Themes.name(this) + "@" + BuildConfigVersion.NAME
+        val want = Themes.key(this) + "@" + BuildConfigVersion.NAME   // (1.26.0: at its darkness, a splash style for each step)
         val p = getSharedPreferences("theme", MODE_PRIVATE)
         if (p.getString("splash", null) == want) return
-        try { splashScreen.setSplashScreenTheme(Themes.of(this).style); p.edit().putString("splash", want).apply() } catch (e: Exception) { }
+        try { splashScreen.setSplashScreenTheme(Themes.of(this).splash); p.edit().putString("splash", want).apply() } catch (e: Exception) { }
     }
 
     /** 1.25.0: a theme picked in Settings: the window, the bars and the WebView take its colour at once (the page has taken it already). */
-    private fun themeTo(n: String) {
-        if (!Themes.keep(this, n)) return
+    private fun themeTo(n: String) { if (Themes.keep(this, n)) lookTo() }
+
+    /** 1.26.0: the darkness picked in Settings (-2..2), the same way. */
+    private fun darkTo(k: Int) { if (Themes.keepDark(this, k)) lookTo() }
+
+    private fun lookTo() {
         BAR = Themes.of(this).bg
         window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(BAR))
         fitRoot?.setBackgroundColor(BAR)
@@ -1351,6 +1355,8 @@ class MainActivity : Activity() {
         /** 1.25.0: the theme picked (the page asks before it is drawn), and a new pick (Settings › Theme). Plain words, not JSON. */
         @JavascriptInterface fun theme(): String = Themes.name(this@MainActivity)
         @JavascriptInterface fun setTheme(n: String) { runOnUiThread { themeTo(n) } }
+        @JavascriptInterface fun dark(): Int = Themes.dark(this@MainActivity)
+        @JavascriptInterface fun setDark(k: Int) { runOnUiThread { darkTo(k) } }
 
         @JavascriptInterface fun save(text: String): String {
             if (SAVE_NEXT.getAndSet(text) == null) SAVER.execute { saveLatest() }

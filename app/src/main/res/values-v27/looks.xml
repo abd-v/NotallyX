@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/looks_patch.py (Journal 1.26.0): edit the tool, not this file -->
+<resources>
+    <style name="Theme.Journal.Mist" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFF4FAFE</item>
+        <item name="android:colorBackground">#FFF4FAFE</item>
+        <item name="android:colorPrimary">#FFF4FAFE</item>
+        <item name="android:colorPrimaryDark">#FFF4FAFE</item>
+        <item name="android:colorAccent">#FF1F6F8A</item>
+        <item name="android:statusBarColor">#FFF4FAFE</item>
+        <item name="android:navigationBarColor">#FFF4FAFE</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <style name="Theme.Journal.Sage" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFF5FBF5</item>
+        <item name="android:colorBackground">#FFF5FBF5</item>
+        <item name="android:colorPrimary">#FFF5FBF5</item>
+        <item name="android:colorPrimaryDark">#FFF5FBF5</item>
+        <item name="android:colorAccent">#FF367C54</item>
+        <item name="android:statusBarColor">#FFF5FBF5</item>
+        <item name="android:navigationBarColor">#FFF5FBF5</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <style name="Theme.Journal.Night" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF161E2C</item>
+        <item name="android:colorBackground">#FF161E2C</item>
+        <item name="android:colorPrimary">#FF161E2C</item>
+        <item name="android:colorPrimaryDark">#FF161E2C</item>
+        <item name="android:colorAccent">#FF80A4FF</item>
+        <item name="android:statusBarColor">#FF161E2C</item>
+        <item name="android:navigationBarColor">#FF161E2C</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+    <style name="Theme.Journal.Forest" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF132219</item>
+        <item name="android:colorBackground">#FF132219</item>
+        <item name="android:colorPrimary">#FF132219</item>
+        <item name="android:colorPrimaryDark">#FF132219</item>
+        <item name="android:colorAccent">#FF78C994</item>
+        <item name="android:statusBarColor">#FF132219</item>
+        <item name="android:navigationBarColor">#FF132219</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

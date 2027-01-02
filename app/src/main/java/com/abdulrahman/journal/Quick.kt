@@ -529,7 +529,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
             val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             p.edit().remove("pic").commit()
             if (tmp.renameTo(File(d, "pic.png"))) {
-                p.edit().putString("pic", JSONObject().put("id", id).put("sw", screenW).put("pw", bm.width).put("ph", bm.height).put("app", BuildConfigVersion.NAME).put("theme", Themes.name(ctx)).toString()).commit()
+                p.edit().putString("pic", JSONObject().put("id", id).put("sw", screenW).put("pw", bm.width).put("ph", bm.height).put("app", BuildConfigVersion.NAME).put("theme", Themes.key(ctx)).toString()).commit()
                 true
             } else { tmp.delete(); false }
         } catch (e: Throwable) { false } finally { bm.recycle() }
@@ -541,7 +541,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
                 val m = JSONObject(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("pic", null) ?: return false)
                 val sw = ctx.resources.displayMetrics.widthPixels
                 m.optLong("id", -1L) == p.optLong("id", -2L) && m.optInt("sw") == sw && m.optInt("pw") == sw && m.optString("app") == BuildConfigVersion.NAME &&
-                    m.optString("theme", "paper") == Themes.name(ctx) && File(File(ctx.filesDir, "quick"), "pic.png").isFile
+                    m.optString("theme", "paper") == Themes.key(ctx) && File(File(ctx.filesDir, "quick"), "pic.png").isFile
             } catch (e: Throwable) { false }
         }
 

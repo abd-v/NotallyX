@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Journal</title>
-<script>/* 1.25.0: the theme picked in Settings, on the page before it is drawn (jtheme.js) */
-(function(){var t='';try{t=(window.JournalAndroid&&JournalAndroid.theme&&JournalAndroid.theme())||localStorage.getItem('journal.theme')||''}catch(e){}
-var c={paper:'paper',sepia:'paper sepia',dark:'',black:'black'};if(!(t in c))t='paper';var h=document.documentElement;h.className=c[t];h.setAttribute('data-theme',t)})()</script>
+<script>/* 1.25.0: the theme picked in Settings, on the page before it is drawn (jtheme.js); 1.26.0: four more, and the darkness (-2..2) */
+(function(){var t='',k=0;try{var A=window.JournalAndroid;t=(A&&A.theme&&A.theme())||localStorage.getItem('journal.theme')||'';k=+(A&&A.dark?A.dark():localStorage.getItem('journal.dark'))||0}catch(e){}
+var c={paper:'paper',sepia:'paper sepia',mist:'paper mist',sage:'paper sage',dark:'',black:'black',night:'night',forest:'forest'};if(!(t in c))t='paper';var h=document.documentElement;h.className=c[t];h.setAttribute('data-theme',t);if(k&&k>=-2&&k<=2)h.setAttribute('data-dk',k)})()</script>
 <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -518,7 +518,7 @@ body.phone .trp .trw{width:auto;margin:0 10px}
 #nav .nr.audio .nx{border:0;padding:0;text-transform:none;letter-spacing:0;font-size:12px;font-weight:400;font-variant-numeric:tabular-nums}
 </style>
 <link rel="stylesheet" href="jpaper.css">
-<link rel="stylesheet" href="jthemes.css">
+<link rel="stylesheet" href="jthemes.css"><link rel="stylesheet" href="jlooks.css">
 </head>
 <body>
 <div id="app">

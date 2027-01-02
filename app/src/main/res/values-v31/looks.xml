@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/looks_patch.py (Journal 1.26.0): edit the tool, not this file -->
+<resources>
+    <style name="Theme.Journal.Mist" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFF4FAFE</item>
+        <item name="android:colorBackground">#FFF4FAFE</item>
+        <item name="android:colorPrimary">#FFF4FAFE</item>
+        <item name="android:colorPrimaryDark">#FFF4FAFE</item>
+        <item name="android:colorAccent">#FF1F6F8A</item>
+        <item name="android:statusBarColor">#FFF4FAFE</item>
+        <item name="android:navigationBarColor">#FFF4FAFE</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFF4FAFE</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Sage" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFF5FBF5</item>
+        <item name="android:colorBackground">#FFF5FBF5</item>
+        <item name="android:colorPrimary">#FFF5FBF5</item>
+        <item name="android:colorPrimaryDark">#FFF5FBF5</item>
+        <item name="android:colorAccent">#FF367C54</item>
+        <item name="android:statusBarColor">#FFF5FBF5</item>
+        <item name="android:navigationBarColor">#FFF5FBF5</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFF5FBF5</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Night" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF161E2C</item>
+        <item name="android:colorBackground">#FF161E2C</item>
+        <item name="android:colorPrimary">#FF161E2C</item>
+        <item name="android:colorPrimaryDark">#FF161E2C</item>
+        <item name="android:colorAccent">#FF80A4FF</item>
+        <item name="android:statusBarColor">#FF161E2C</item>
+        <item name="android:navigationBarColor">#FF161E2C</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF161E2C</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Forest" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF132219</item>
+        <item name="android:colorBackground">#FF132219</item>
+        <item name="android:colorPrimary">#FF132219</item>
+        <item name="android:colorPrimaryDark">#FF132219</item>
+        <item name="android:colorAccent">#FF78C994</item>
+        <item name="android:statusBarColor">#FF132219</item>
+        <item name="android:navigationBarColor">#FF132219</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF132219</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <!-- the splash at each step of darkness (MainActivity gives Android the one for the pick: setSplashScreenTheme) -->
+    <style name="Theme.Journal.Dm2" parent="Theme.Journal">
+        <item name="android:windowBackground">#FFFEFEFD</item>
+        <item name="android:colorBackground">#FFFEFEFD</item>
+        <item name="android:colorPrimary">#FFFEFEFD</item>
+        <item name="android:colorPrimaryDark">#FFFEFEFD</item>
+        <item name="android:colorAccent">#FF3150C9</item>
+        <item name="android:statusBarColor">#FFFEFEFD</item>
+        <item name="android:navigationBarColor">#FFFEFEFD</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFFEFEFD</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Dm1" parent="Theme.Journal">
+        <item name="android:windowBackground">#FFFCFBF9</item>
+        <item name="android:colorBackground">#FFFCFBF9</item>
+        <item name="android:colorPrimary">#FFFCFBF9</item>
+        <item name="android:colorPrimaryDark">#FFFCFBF9</item>
+        <item name="android:colorAccent">#FF3150C9</item>
+        <item name="android:statusBarColor">#FFFCFBF9</item>
+        <item name="android:navigationBarColor">#FFFCFBF9</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFFCFBF9</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Dp1" parent="Theme.Journal">
+        <item name="android:windowBackground">#FFEDECE8</item>
+        <item name="android:colorBackground">#FFEDECE8</item>
+        <item name="android:colorPrimary">#FFEDECE8</item>
+        <item name="android:colorPrimaryDark">#FFEDECE8</item>
+        <item name="android:colorAccent">#FF3150C9</item>
+        <item name="android:statusBarColor">#FFEDECE8</item>
+        <item name="android:navigationBarColor">#FFEDECE8</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFEDECE8</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Dp2" parent="Theme.Journal">
+        <item name="android:windowBackground">#FFE0DFDB</item>
+        <item name="android:colorBackground">#FFE0DFDB</item>
+        <item name="android:colorPrimary">#FFE0DFDB</item>
+        <item name="android:colorPrimaryDark">#FFE0DFDB</item>
+        <item name="android:colorAccent">#FF3150C9</item>
+        <item name="android:statusBarColor">#FFE0DFDB</item>
+        <item name="android:navigationBarColor">#FFE0DFDB</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFE0DFDB</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Sepia.Dm2" parent="Theme.Journal.Sepia">
+        <item name="android:windowBackground">#FFFDFBF7</item>
+        <item name="android:colorBackground">#FFFDFBF7</item>
+        <item name="android:colorPrimary">#FFFDFBF7</item>
+        <item name="android:colorPrimaryDark">#FFFDFBF7</item>
+        <item name="android:colorAccent">#FFA8532A</item>
+        <item name="android:statusBarColor">#FFFDFBF7</item>
+        <item name="android:navigationBarColor">#FFFDFBF7</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFFDFBF7</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Sepia.Dm1" parent="Theme.Journal.Sepia">
+        <item name="android:windowBackground">#FFF8F4E8</item>
+        <item name="android:colorBackground">#FFF8F4E8</item>
+        <item name="android:colorPrimary">#FFF8F4E8</item>
+        <item name="android:colorPrimaryDark">#FFF8F4E8</item>
+        <item name="android:colorAccent">#FFA8532A</item>
+        <item name="android:statusBarColor">#FFF8F4E8</item>
+        <item name="android:navigationBarColor">#FFF8F4E8</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFF8F4E8</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Sepia.Dp1" parent="Theme.Journal.Sepia">
+        <item name="android:windowBackground">#FFE9E1CD</item>
+        <item name="android:colorBackground">#FFE9E1CD</item>
+        <item name="android:colorPrimary">#FFE9E1CD</item>
+        <item name="android:colorPrimaryDark">#FFE9E1CD</item>
+        <item name="android:colorAccent">#FFA8532A</item>
+        <item name="android:statusBarColor">#FFE9E1CD</item>
+        <item name="android:navigationBarColor">#FFE9E1CD</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFE9E1CD</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Sepia.Dp2" parent="Theme.Journal.Sepia">
+        <item name="android:windowBackground">#FFDED5C2</item>
+        <item name="android:colorBackground">#FFDED5C2</item>
+        <item name="android:colorPrimary">#FFDED5C2</item>
+        <item name="android:colorPrimaryDark">#FFDED5C2</item>
+        <item name="android:colorAccent">#FFA8532A</item>
+        <item name="android:statusBarColor">#FFDED5C2</item>
+        <item name="android:navigationBarColor">#FFDED5C2</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFDED5C2</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Mist.Dm2" parent="Theme.Journal.Mist">
+        <item name="android:windowBackground">#FFFDFEFF</item>
+        <item name="android:colorBackground">#FFFDFEFF</item>
+        <item name="android:colorPrimary">#FFFDFEFF</item>
+        <item name="android:colorPrimaryDark">#FFFDFEFF</item>
+        <item name="android:colorAccent">#FF1F6F8A</item>
+        <item name="android:statusBarColor">#FFFDFEFF</item>
+        <item name="android:navigationBarColor">#FFFDFEFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFFDFEFF</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Mist.Dm1" parent="Theme.Journal.Mist">
+        <item name="android:windowBackground">#FFF8FCFE</item>
+        <item name="android:colorBackground">#FFF8FCFE</item>
+        <item name="android:colorPrimary">#FFF8FCFE</item>
+        <item name="android:colorPrimaryDark">#FFF8FCFE</item>
+        <item name="android:colorAccent">#FF1F6F8A</item>
+        <item name="android:statusBarColor">#FFF8FCFE</item>
+        <item name="android:navigationBarColor">#FFF8FCFE</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFF8FCFE</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Mist.Dp1" parent="Theme.Journal.Mist">
+        <item name="android:windowBackground">#FFE7EDF1</item>
+        <item name="android:colorBackground">#FFE7EDF1</item>
+        <item name="android:colorPrimary">#FFE7EDF1</item>
+        <item name="android:colorPrimaryDark">#FFE7EDF1</item>
+        <item name="android:colorAccent">#FF1F6F8A</item>
+        <item name="android:statusBarColor">#FFE7EDF1</item>
+        <item name="android:navigationBarColor">#FFE7EDF1</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFE7EDF1</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Mist.Dp2" parent="Theme.Journal.Mist">
+        <item name="android:windowBackground">#FFD9E0E5</item>
+        <item name="android:colorBackground">#FFD9E0E5</item>
+        <item name="android:colorPrimary">#FFD9E0E5</item>
+        <item name="android:colorPrimaryDark">#FFD9E0E5</item>
+        <item name="android:colorAccent">#FF1F6F8A</item>
+        <item name="android:statusBarColor">#FFD9E0E5</item>
+        <item name="android:navigationBarColor">#FFD9E0E5</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFD9E0E5</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Sage.Dm2" parent="Theme.Journal.Sage">
+        <item name="android:windowBackground">#FFFDFEFD</item>
+        <item name="android:colorBackground">#FFFDFEFD</item>
+        <item name="android:colorPrimary">#FFFDFEFD</item>
+        <item name="android:colorPrimaryDark">#FFFDFEFD</item>
+        <item name="android:colorAccent">#FF367C54</item>
+        <item name="android:statusBarColor">#FFFDFEFD</item>
+        <item name="android:navigationBarColor">#FFFDFEFD</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFFDFEFD</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Sage.Dm1" parent="Theme.Journal.Sage">
+        <item name="android:windowBackground">#FFF9FDF9</item>
+        <item name="android:colorBackground">#FFF9FDF9</item>
+        <item name="android:colorPrimary">#FFF9FDF9</item>
+        <item name="android:colorPrimaryDark">#FFF9FDF9</item>
+        <item name="android:colorAccent">#FF367C54</item>
+        <item name="android:statusBarColor">#FFF9FDF9</item>
+        <item name="android:navigationBarColor">#FFF9FDF9</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFF9FDF9</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Sage.Dp1" parent="Theme.Journal.Sage">
+        <item name="android:windowBackground">#FFE8EEE8</item>
+        <item name="android:colorBackground">#FFE8EEE8</item>
+        <item name="android:colorPrimary">#FFE8EEE8</item>
+        <item name="android:colorPrimaryDark">#FFE8EEE8</item>
+        <item name="android:colorAccent">#FF367C54</item>
+        <item name="android:statusBarColor">#FFE8EEE8</item>
+        <item name="android:navigationBarColor">#FFE8EEE8</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFE8EEE8</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Sage.Dp2" parent="Theme.Journal.Sage">
+        <item name="android:windowBackground">#FFDBE1DB</item>
+        <item name="android:colorBackground">#FFDBE1DB</item>
+        <item name="android:colorPrimary">#FFDBE1DB</item>
+        <item name="android:colorPrimaryDark">#FFDBE1DB</item>
+        <item name="android:colorAccent">#FF367C54</item>
+        <item name="android:statusBarColor">#FFDBE1DB</item>
+        <item name="android:navigationBarColor">#FFDBE1DB</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#FFDBE1DB</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Dark.Dm2" parent="Theme.Journal.Dark">
+        <item name="android:windowBackground">#FF323232</item>
+        <item name="android:colorBackground">#FF323232</item>
+        <item name="android:colorPrimary">#FF323232</item>
+        <item name="android:colorPrimaryDark">#FF323232</item>
+        <item name="android:colorAccent">#FFA882FF</item>
+        <item name="android:statusBarColor">#FF323232</item>
+        <item name="android:navigationBarColor">#FF323232</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF323232</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Dark.Dm1" parent="Theme.Journal.Dark">
+        <item name="android:windowBackground">#FF282828</item>
+        <item name="android:colorBackground">#FF282828</item>
+        <item name="android:colorPrimary">#FF282828</item>
+        <item name="android:colorPrimaryDark">#FF282828</item>
+        <item name="android:colorAccent">#FFA882FF</item>
+        <item name="android:statusBarColor">#FF282828</item>
+        <item name="android:navigationBarColor">#FF282828</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF282828</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Dark.Dp1" parent="Theme.Journal.Dark">
+        <item name="android:windowBackground">#FF101010</item>
+        <item name="android:colorBackground">#FF101010</item>
+        <item name="android:colorPrimary">#FF101010</item>
+        <item name="android:colorPrimaryDark">#FF101010</item>
+        <item name="android:colorAccent">#FFA882FF</item>
+        <item name="android:statusBarColor">#FF101010</item>
+        <item name="android:navigationBarColor">#FF101010</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF101010</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Dark.Dp2" parent="Theme.Journal.Dark">
+        <item name="android:windowBackground">#FF020202</item>
+        <item name="android:colorBackground">#FF020202</item>
+        <item name="android:colorPrimary">#FF020202</item>
+        <item name="android:colorPrimaryDark">#FF020202</item>
+        <item name="android:colorAccent">#FFA882FF</item>
+        <item name="android:statusBarColor">#FF020202</item>
+        <item name="android:navigationBarColor">#FF020202</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF020202</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Black.Dm2" parent="Theme.Journal.Black">
+        <item name="android:windowBackground">#FF141414</item>
+        <item name="android:colorBackground">#FF141414</item>
+        <item name="android:colorPrimary">#FF141414</item>
+        <item name="android:colorPrimaryDark">#FF141414</item>
+        <item name="android:colorAccent">#FFA882FF</item>
+        <item name="android:statusBarColor">#FF141414</item>
+        <item name="android:navigationBarColor">#FF141414</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF141414</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Black.Dm1" parent="Theme.Journal.Black">
+        <item name="android:windowBackground">#FF0A0A0A</item>
+        <item name="android:colorBackground">#FF0A0A0A</item>
+        <item name="android:colorPrimary">#FF0A0A0A</item>
+        <item name="android:colorPrimaryDark">#FF0A0A0A</item>
+        <item name="android:colorAccent">#FFA882FF</item>
+        <item name="android:statusBarColor">#FF0A0A0A</item>
+        <item name="android:navigationBarColor">#FF0A0A0A</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF0A0A0A</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Black.Dp1" parent="Theme.Journal.Black">
+        <item name="android:windowBackground">#FF000000</item>
+        <item name="android:colorBackground">#FF000000</item>
+        <item name="android:colorPrimary">#FF000000</item>
+        <item name="android:colorPrimaryDark">#FF000000</item>
+        <item name="android:colorAccent">#FFA882FF</item>
+        <item name="android:statusBarColor">#FF000000</item>
+        <item name="android:navigationBarColor">#FF000000</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF000000</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Black.Dp2" parent="Theme.Journal.Black">
+        <item name="android:windowBackground">#FF000000</item>
+        <item name="android:colorBackground">#FF000000</item>
+        <item name="android:colorPrimary">#FF000000</item>
+        <item name="android:colorPrimaryDark">#FF000000</item>
+        <item name="android:colorAccent">#FFA882FF</item>
+        <item name="android:statusBarColor">#FF000000</item>
+        <item name="android:navigationBarColor">#FF000000</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF000000</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Night.Dm2" parent="Theme.Journal.Night">
+        <item name="android:windowBackground">#FF2A3240</item>
+        <item name="android:colorBackground">#FF2A3240</item>
+        <item name="android:colorPrimary">#FF2A3240</item>
+        <item name="android:colorPrimaryDark">#FF2A3240</item>
+        <item name="android:colorAccent">#FF80A4FF</item>
+        <item name="android:statusBarColor">#FF2A3240</item>
+        <item name="android:navigationBarColor">#FF2A3240</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF2A3240</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Night.Dm1" parent="Theme.Journal.Night">
+        <item name="android:windowBackground">#FF202836</item>
+        <item name="android:colorBackground">#FF202836</item>
+        <item name="android:colorPrimary">#FF202836</item>
+        <item name="android:colorPrimaryDark">#FF202836</item>
+        <item name="android:colorAccent">#FF80A4FF</item>
+        <item name="android:statusBarColor">#FF202836</item>
+        <item name="android:navigationBarColor">#FF202836</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF202836</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Night.Dp1" parent="Theme.Journal.Night">
+        <item name="android:windowBackground">#FF08101E</item>
+        <item name="android:colorBackground">#FF08101E</item>
+        <item name="android:colorPrimary">#FF08101E</item>
+        <item name="android:colorPrimaryDark">#FF08101E</item>
+        <item name="android:colorAccent">#FF80A4FF</item>
+        <item name="android:statusBarColor">#FF08101E</item>
+        <item name="android:navigationBarColor">#FF08101E</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF08101E</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Night.Dp2" parent="Theme.Journal.Night">
+        <item name="android:windowBackground">#FF000210</item>
+        <item name="android:colorBackground">#FF000210</item>
+        <item name="android:colorPrimary">#FF000210</item>
+        <item name="android:colorPrimaryDark">#FF000210</item>
+        <item name="android:colorAccent">#FF80A4FF</item>
+        <item name="android:statusBarColor">#FF000210</item>
+        <item name="android:navigationBarColor">#FF000210</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF000210</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Forest.Dm2" parent="Theme.Journal.Forest">
+        <item name="android:windowBackground">#FF27362D</item>
+        <item name="android:colorBackground">#FF27362D</item>
+        <item name="android:colorPrimary">#FF27362D</item>
+        <item name="android:colorPrimaryDark">#FF27362D</item>
+        <item name="android:colorAccent">#FF78C994</item>
+        <item name="android:statusBarColor">#FF27362D</item>
+        <item name="android:navigationBarColor">#FF27362D</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF27362D</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Forest.Dm1" parent="Theme.Journal.Forest">
+        <item name="android:windowBackground">#FF1D2C23</item>
+        <item name="android:colorBackground">#FF1D2C23</item>
+        <item name="android:colorPrimary">#FF1D2C23</item>
+        <item name="android:colorPrimaryDark">#FF1D2C23</item>
+        <item name="android:colorAccent">#FF78C994</item>
+        <item name="android:statusBarColor">#FF1D2C23</item>
+        <item name="android:navigationBarColor">#FF1D2C23</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF1D2C23</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Forest.Dp1" parent="Theme.Journal.Forest">
+        <item name="android:windowBackground">#FF05140B</item>
+        <item name="android:colorBackground">#FF05140B</item>
+        <item name="android:colorPrimary">#FF05140B</item>
+        <item name="android:colorPrimaryDark">#FF05140B</item>
+        <item name="android:colorAccent">#FF78C994</item>
+        <item name="android:statusBarColor">#FF05140B</item>
+        <item name="android:navigationBarColor">#FF05140B</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF05140B</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="Theme.Journal.Forest.Dp2" parent="Theme.Journal.Forest">
+        <item name="android:windowBackground">#FF000600</item>
+        <item name="android:colorBackground">#FF000600</item>
+        <item name="android:colorPrimary">#FF000600</item>
+        <item name="android:colorPrimaryDark">#FF000600</item>
+        <item name="android:colorAccent">#FF78C994</item>
+        <item name="android:statusBarColor">#FF000600</item>
+        <item name="android:navigationBarColor">#FF000600</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#FF000600</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+</resources>
