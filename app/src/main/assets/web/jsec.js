@@ -68,7 +68,7 @@ const JSEC = window.JSEC = (() => {
       if (!e || at <= e.hto || at > e.to) continue;
       const c = COL[m[1]] ? m[1] : '', raw = (m[2] || '').trim(), name = raw || (c ? COL[c] : 'Section'), L = D.lineAt(at);
       if (!found.has(e.from)) found.set(e.from, []);
-      found.get(e.from).push({ e, line: L.number, from: L.from, hto: L.to, c, raw, name, key: keyOf(name), pre: m[2] ? m[0].indexOf(m[2]) : L.length });
+      found.get(e.from).push({ e, line: L.number, from: L.from, hto: L.to, c, raw, name, key: keyOf(name), pre: m[2] ? m[0].indexOf(m[2]) : L.length, tl: raw.charCodeAt(0) === 0x25F7 && !!(window.JTL && JTL.isLog(raw)) });
     }
     for (const e of E) {
       const list = found.get(e.from) || [];
@@ -212,7 +212,7 @@ const JSEC = window.JSEC = (() => {
   // only, so that typing stays as quick in a long journal as before
   const lineDeco = new Map();
   const lineOf = (cls, sc) => { const k = cls + sc; let d = lineDeco.get(k); if (!d) { d = Decoration.line({ class: cls, attributes: { style: sc } }); lineDeco.set(k, d) } return d };
-  const MK = Decoration.mark({ class: 'we-mk' });
+  const MK = Decoration.mark({ class: 'we-mk' }), TT = Decoration.mark({ class: 'jtt' }), TTW = Decoration.mark({ class: 'jtt jttw' });   // (phone 1.27.0: a timeline section's times, jtl.js)
   function look(v) {
     const st = v.state, D = st.doc; if (!st.facet(MAINF)) return Decoration.none;
     const P = parse(D), A = P.all, E = P.E || [];
@@ -230,14 +230,21 @@ const JSEC = window.JSEC = (() => {
       let lo = 0, hi = A.length; while (lo < hi) { const m = (lo + hi) >> 1; if (A[m].to < from) lo = m + 1; else hi = m }
       for (let i = lo; i < A.length && A[i].from <= to; i++) {
         const s = A[i], sc = `--sc:${s.c ? cvar(s.c) : 'var(--muted)'}`, hl = D.lineAt(s.e.hto).number, w = s.c === 'w' && !PHONE ? ' jsw' : '';   // (phone 1.26.0: its writing the theme's own, see the look)
-        if (s.from >= from && s.from <= to) {
+        if (s.from >= from && s.from <= to && s.tl) {
+          // phone 1.27.0: a timeline section's line is drawn as its timeline, a dot for each of its times (jtl.js)
+          out.push(lineOf('jsh jsht' + w + (s.idx === 0 && s.line === hl + 1 ? ' jsh1' : ''), sc).range(s.from));
+          if (s.hto > s.from) out.push(Decoration.replace({ widget: JTL.logHead(D, s) }).range(s.from, s.hto));
+        } else if (s.from >= from && s.from <= to) {
           // 1.19.0 (user: "The obsidian ## behavior and stuff like that is unnecessary and annoying"): the section's line is
           // a part of the journal, never its text: its dot and name are drawn in its place, and the cursor goes round it
           out.push(lineOf('jsh' + w + (s.idx === 0 && s.line === hl + 1 ? ' jsh1' : '') + (PHONE && isFoldedAt(st, s.hto) ? ' jshf' : ''), sc).range(s.from));
           if (s.hto > s.from) out.push(Decoration.replace({ widget: new Head({ c: s.c, name: s.name, raw: false, f: isFoldedAt(st, s.hto) }) }).range(s.from, s.hto));
         }
         const a = Math.max(s.line + 1, D.lineAt(Math.max(from, s.from)).number), b = Math.min(s.lastT, D.lineAt(Math.min(to, D.length)).number);
-        for (let n = a; n <= b; n++) out.push(lineOf('jsb' + w + (n === s.lastT ? ' jsbe' : ''), sc).range(D.line(n).from));
+        for (let n = a; n <= b; n++) {
+          const Ln = D.line(n); out.push(lineOf('jsb' + w + (n === s.lastT ? ' jsbe' : ''), sc).range(Ln.from));
+          if (s.tl) { const m = JTL.stampOf(Ln.text); if (m) out.push((s.c === 'w' ? TTW : TT).range(Ln.from, Ln.from + m.len)) }
+        }
       }
     }
     try { return Decoration.set(out, true) } catch (x) { console.warn('sections look', x); return Decoration.none }
@@ -685,7 +692,7 @@ const JSEC = window.JSEC = (() => {
     const v = view(); if (!v) return true;
     const el = sheetEl(), D = v.state.doc, sec = o.on ? null : sectionAt(D, v.state.selection.main.head), cur = o.on ? o.cur : sec && sec.c;
     if (S.pick) pickClose(false);
-    const named = o.on ? [] : kindList(D).filter(k => k.key !== keyOf(COL[k.c] || 'Section')).sort((a, b) => b.last.localeCompare(a.last) || b.n - a.n);
+    const named = o.on ? [] : kindList(D).filter(k => k.key !== keyOf(COL[k.c] || 'Section') && !(window.JTL && JTL.isLog(k.name))).sort((a, b) => b.last.localeCompare(a.last) || b.n - a.n);
     el.querySelector('.jcnm').innerHTML = named.map(k => `<button type="button" data-k="${esc(k.key)}" class="${sec && sec.key === k.key ? 'on' : ''}" style="--sc:${cvar(k.c || 'a')}"><i></i>${esc(k.name)}</button>`).join('');
     el.querySelector('.jcgr').innerHTML = CKO.map(c => `<button type="button" data-c="${c}" class="${c === cur ? 'on' : ''}" style="--sc:${cvar(c)}" aria-label="${COL[c]}"><i></i></button>`).join('')
       + (o.none ? `<button type="button" data-c="" class="jcno${cur ? '' : ' on'}" aria-label="No colour"><i></i></button>` : '');

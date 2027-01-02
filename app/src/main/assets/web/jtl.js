@@ -15,6 +15,18 @@
 // now, and Stop ends it). A day's timelines are drawn as one block under the date, a row each, on one axis; a tap on a row
 // opens it (the times, Now, Start/Stop, Delete with Undo). In Journal.md they are plain lines, so they sync and read well in
 // any app; an older Journal shows them as text.
+//
+// Phone 1.27.0 (user, 2027-01-02: "improve the timeline ability, make it like a colour section of its own, when you type it shows
+// the hour in which you types and loggs it in the timeline", then "Its fully editable, you don't have to record and such, you can
+// edit the time yourself, its purpose is to log at which tim[e]"): a timeline section, a colour section whose name begins with the
+// clock, that you write in:
+//   ### {b} ◷ Day log
+//   09:40 Coffee with Sam
+//   11:15 Started the report
+// A line begun in it gets the time it was begun at its front, as plain text (put there once the word being typed is done, so the
+// keyboard is never interrupted); change or take it out as any text, or from the section's timeline. The section's own line is
+// drawn as its timeline: a dot at each time. An older Journal (and the PC until it has this file) shows it as a colour section
+// named "◷ Day log" with its lines as they are.
 'use strict';
 const JTL = window.JTL = (() => {
   const { Decoration, WidgetType, EditorView } = CM;
@@ -109,7 +121,7 @@ const JTL = window.JTL = (() => {
     bed: '<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>',
     gantt: '<path d="M10 6h8"/><path d="M12 16h6"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 11h7"/>',
     play: '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>', stop: '<rect width="18" height="18" x="3" y="3" rx="2"/>',
-    plus: '<path d="M5 12h14"/><path d="M12 5v14"/>', x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    plus: '<path d="M5 12h14"/><path d="M12 5v14"/>', clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>', pen: '<path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>', x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     trash: '<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>' };
   const svg = (k, s, w) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w || 2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
   // one row: its name (and how long), its bars and marks on the axis, the times under them. W: the axis's width in px, to
@@ -130,6 +142,10 @@ const JTL = window.JTL = (() => {
       L.push({ t: x.a, s: hhmm(x.a), p: 2 });
       if (x.b != null && !x.run) L.push({ t: x.b, s: hhmm(x.b), p: 1, one: true });
     }
+    return `<div class="jtlh"><b>${esc(r.name)}</b>${r.tot ? `<span>${dur(r.tot)}</span>` : ''}</div><div class="jtlt">${tr}</div>` + lanesHtml(L, P, W);
+  }
+  // the times under an axis, in at most two lines, never one over another (one that fits nowhere is left out)
+  function lanesHtml(L, P, W) {
     const lanes = [[], []], out = [[], []];
     for (const l of L.map((l, o) => ({ ...l, o })).sort((a, b) => b.p - a.p || a.o - b.o)) {
       const lw = (l.i && ICO[l.i] ? 15 : 0) + l.s.length * 6.8 + 6, px = P(l.t) / 100 * W;
@@ -139,8 +155,7 @@ const JTL = window.JTL = (() => {
       const pos = an === 'l' ? 'left:0' : an === 'r' ? 'right:0' : `left:${P(l.t).toFixed(2)}%;transform:translateX(-50%)`;
       out[k].push(`<span style="${pos}">${l.i && ICO[l.i] ? svg(l.i, 11) : ''}${l.s}</span>`);
     }
-    return `<div class="jtlh"><b>${esc(r.name)}</b>${r.tot ? `<span>${dur(r.tot)}</span>` : ''}</div><div class="jtlt">${tr}</div>`
-      + out.filter((x, k) => x.length || k === 0).map(x => `<div class="jtll">${x.join('')}</div>`).join('');
+    return out.filter((x, k) => x.length || k === 0).map(x => `<div class="jtll">${x.join('')}</div>`).join('');
   }
   class TLW extends WidgetType {
     constructor(M) { super(); this.M = M; this.s = JSON.stringify(M) }
@@ -177,6 +192,107 @@ const JTL = window.JTL = (() => {
     read() { const c = this.v.contentDOM, cs = getComputedStyle(c); return c.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) }
     write(w) { if (!this.v.state.facet(MAINF) || !(w > 60)) return; if (Math.abs(w - S.w) > 6) { S.w = Math.round(w); setTimeout(() => { if (typeof redraw === 'function') redraw() }, 0) } }
   });
+
+  /* ---------- phone 1.27.0: timeline sections, written in, each line with its time ---------- */
+  const LOGN = /^\u25F7(?:[ \t]+|$)/, STAMP = /^(\d{1,2}):([0-5]\d)(?=[ \t]|$)/;
+  const isLog = raw => LOGN.test(raw || '');
+  const logName = raw => String(raw || '').replace(LOGN, '').trim() || 'Timeline';
+  // the time a line begins with (09:40, or 9:40), as minutes
+  function stampOf(t) { const m = STAMP.exec(t || ''); if (!m || +m[1] > 23) return null; return { t: +m[1] * 60 + +m[2], len: m[0].length } }
+  // a section's lines that begin with a time (s: a section as jsec.js reads it)
+  function logEntries(D, s) {
+    const out = [], z = Math.min(D.lines, Math.max(s.line, s.lastT || s.last || s.line));
+    for (let n = s.line + 1; n <= z; n++) { const L = D.line(n), m = stampOf(L.text); if (m) out.push({ n, from: L.from, t: m.t, len: m.len, text: L.text.slice(m.len).trim() }) }
+    return out;
+  }
+  // its axis: from the hour before its first time to the hour after its last (now too, today), six hours at the least
+  function logModel(D, s) {
+    const today = dayOf(new Date()), now = s.e && s.e.date === today ? nowM() : null, E = logEntries(D, s);
+    const v = E.map(x => x.t); if (now != null) v.push(now);
+    let lo, hi;
+    if (!v.length) { lo = 9 * 60; hi = 15 * 60 }
+    else { lo = Math.floor((Math.min(...v) - 10) / 60) * 60; hi = Math.ceil((Math.max(...v) + 10) / 60) * 60 }
+    if (hi - lo < 360) { const x = 360 - (hi - lo); lo -= Math.floor(x / 120) * 60; hi = lo + 360 }
+    if (lo < 0) { hi -= lo; lo = 0 } if (hi > DAYM) { lo = Math.max(0, lo - (hi - DAYM)); hi = DAYM }
+    return { k: 'log', date: s.e ? s.e.date : '', key: s.key, name: logName(s.raw), c: s.c || 'a', lo, hi, now, pts: E.map(x => ({ t: x.t, n: x.n })) };
+  }
+  function logHtml(M, W) {
+    const span = M.hi - M.lo, P = t => Math.max(0, Math.min(100, (t - M.lo) / span * 100)), L = [];
+    let tr = '';
+    if (M.pts.length > 1) { const a = Math.min(...M.pts.map(x => x.t)), b = Math.max(...M.pts.map(x => x.t)); tr += `<i class="jtlaw jtlla" style="left:${P(a).toFixed(2)}%;width:${(P(b) - P(a)).toFixed(2)}%"></i>` }
+    if (M.now != null) tr += `<i class="jtlnow" style="left:${P(M.now).toFixed(2)}%"></i>`;
+    for (const x of M.pts) { tr += `<i class="jtlpt jtllg" style="left:${P(x.t).toFixed(2)}%"></i>`; L.push({ t: x.t, s: hhmm(x.t), p: 2 }) }
+    return `<div class="jtlh"><b>${esc(M.name)}</b></div><div class="jtlt">${tr}</div>` + lanesHtml(L, P, W);
+  }
+  // the section's own line, drawn as its timeline (a tap opens its times)
+  class LogW extends WidgetType {
+    constructor(M) { super(); this.M = M; this.s = JSON.stringify(M) }
+    eq(x) { return x.s === this.s }
+    toDOM() {
+      const M = this.M, e = document.createElement('span'); e.className = 'jtls'; e.setAttribute('role', 'button'); e.setAttribute('aria-label', `${M.name}: its times`);
+      e.style.setProperty('--tc', M.c === 'w' && PHONE ? 'var(--ink)' : cvar(M.c)); e.innerHTML = logHtml(M, M.w || 320);   // (white: the theme's writing colour, as its dotted line)
+      e.addEventListener('mousedown', ev => ev.preventDefault());
+      e.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); edit(M.date, M.key, e, { log: true }) });
+      return e;
+    }
+    ignoreEvent() { return true }
+  }
+  function logHead(D, s) { const M = logModel(D, s); M.w = Math.max(160, (S.w || 320) - (PHONE ? 4 : 0)); return new LogW(M) }
+  const logSec = (D, date, key) => { try { return ((JSEC.parse(D).byDate.get(date)) || []).find(s => s.key === key && s.tl) || null } catch (x) { return null } };
+  // the section a place is in, if it is a timeline section and the place is under its line
+  const logAt = (D, pos) => { const s = window.JSEC && JSEC.sectionAt(D, pos); return s && s.tl && D.lineAt(pos).number > s.line ? s : null };
+  // a line begun in a timeline section (empty before, written in by a key) waits for its time until the word being typed is done:
+  // the time goes in at the line's front when the keyboard is not in the middle of a word (or the line is left), the time the
+  // line was begun
+  const PEND = []; let pendT = 0;
+  function watch(u) {
+    if (!u.state.facet(MAINF)) return;
+    if (u.docChanged) for (const tr of u.transactions) {
+      if (!tr.docChanged) continue;
+      for (const p of PEND) p.pos = tr.changes.mapPos(p.pos, -1);
+      const typed = tr.isUserEvent('input') && !tr.isUserEvent('input.paste') && !tr.isUserEvent('input.drop');
+      if (!typed) continue;
+      const D0 = tr.startState.doc, D1 = tr.state.doc;
+      tr.changes.iterChangedRanges((fa, ta, fb) => {
+        const L0 = D0.lineAt(fa); if (ta > L0.to || L0.text.trim()) return;
+        const L1 = D1.lineAt(fb); if (!L1.text.trim() || stampOf(L1.text) || !logAt(D1, L1.from)) return;
+        if (!PEND.some(p => p.pos === L1.from)) PEND.push({ pos: L1.from, t: nowM() });
+      });
+    }
+    if (!PEND.length) return;
+    const h = u.state.doc.lineAt(u.state.selection.main.head).from;
+    soon(u.view, PEND.some(p => p.pos === h) ? 450 : 0);
+  }
+  function soon(v, ms) { clearTimeout(pendT); pendT = setTimeout(() => stamp(v), ms) }
+  function stamp(v) {
+    pendT = 0; if (!PEND.length || !v.state.facet(MAINF)) return;
+    if (v.composing) return;                                                   // the word is still being typed: at its end
+    const D = v.state.doc, ch = [], seen = new Set();
+    for (const p of PEND.splice(0)) {
+      if (p.pos > D.length) continue; const L = D.lineAt(p.pos); if (L.from !== p.pos || seen.has(L.from)) continue; seen.add(L.from);
+      if (!L.text.trim() || stampOf(L.text) || !logAt(D, L.from)) continue;
+      ch.push({ from: L.from, insert: hhmm(p.t) + ' ' });
+    }
+    if (ch.length) v.dispatch({ changes: ch, userEvent: 'timeline.stamp' });
+  }
+  // a line's time changed (or taken out: null) from the section's timeline
+  function setStamp(n, t) {
+    const v = view(); if (!v) return; const D = v.state.doc; if (n < 1 || n > D.lines) return;
+    const L = D.line(n), m = stampOf(L.text); if (!m) return;
+    const to = t == null ? L.from + m.len + (/^[ \t]/.test(L.text.slice(m.len)) ? 1 : 0) : L.from + m.len;
+    v.dispatch({ changes: { from: L.from, to, insert: t == null ? '' : hhmm(t) }, userEvent: 'timeline' });
+  }
+  // a new line in the section, with the time now, ready to write on
+  function logNow(date, key) {
+    const v = view(); if (!v) return; let D = v.state.doc; const s = logSec(D, date, key); if (!s) return;
+    const z = Math.max(s.line, s.lastT || s.line), Lz = D.line(z), t = hhmm(nowM()) + ' ';
+    const blank = z > s.line && !Lz.text.trim();
+    const ins = blank ? { from: Lz.from, to: Lz.to, insert: t } : { from: Lz.to, insert: '\n' + t };
+    v.dispatch({ changes: ins, selection: { anchor: ins.from + ins.insert.length }, effects: EditorView.scrollIntoView(ins.from, { y: 'center' }), userEvent: 'timeline' });
+    v.focus(); if (PHONE && J.host && J.host.keyboard) { try { J.host.keyboard() } catch (x) { } }
+  }
+  // the journal's timeline sections, the latest used first
+  function logKinds(D) { try { return [...JSEC.parse(D).kinds.values()].filter(k => isLog(k.name)).sort((a, b) => b.last.localeCompare(a.last) || b.n - a.n) } catch (x) { return [] } }
 
   /* ---------- making, changing, deleting ---------- */
   const view = () => J.view;
@@ -239,11 +355,18 @@ const JTL = window.JTL = (() => {
   }
   // the phone's sheet of colours: a row of the kinds at its top (jsec.js colSheet), each a tap away
   function chips(D) {
-    const has = new Set((byDate(D).get(dayOf(new Date())) || []).map(r => r.key));
-    return `<span class="jtlci" aria-hidden="true">${svg('gantt', 18)}</span>` + kinds(D).map(k => `<button type="button" data-tl="${esc(k.key)}" class="${has.has(k.key) ? 'on' : ''}" style="--tc:${cvar(k.c)}">${k.sleep ? svg('moon', 15) : '<i></i>'}${esc(k.name)}</button>`).join('')
+    const today = dayOf(new Date()), has = new Set((byDate(D).get(today) || []).map(r => r.key));
+    let hasL = new Set(); try { hasL = new Set(((JSEC.parse(D).byDate.get(today)) || []).filter(s => s.tl).map(s => s.key)) } catch (x) { }
+    return `<span class="jtlci" aria-hidden="true">${svg('gantt', 18)}</span>`
+      + logKinds(D).map(k => `<button type="button" data-tl="log:${esc(k.key)}" class="jtlcl${hasL.has(k.key) ? ' on' : ''}" style="--tc:${cvar(k.c || 'a')}">${svg('clock', 15)}${esc(logName(k.name))}</button>`).join('')
+      + kinds(D).map(k => `<button type="button" data-tl="${esc(k.key)}" class="${has.has(k.key) ? 'on' : ''}" style="--tc:${cvar(k.c)}">${k.sleep ? svg('moon', 15) : '<i></i>'}${esc(k.name)}</button>`).join('')
       + `<button type="button" data-tl="" class="jtlcn" aria-label="New timeline">${svg('plus', 17)}</button>`;
   }
-  function chip(key) { const v = view(); if (!v) return; if (!key) { edit(null, null, null, { fresh: true }); return } const k = kinds(v.state.doc).find(x => x.key === key); if (k) go(k) }
+  function chip(key) {
+    const v = view(); if (!v) return; if (!key) { edit(null, null, null, { fresh: true }); return }
+    if (key.startsWith('log:')) { const k = logKinds(v.state.doc).find(x => x.key === key.slice(4)); if (k && window.JSEC) JSEC.start(k); return }
+    const k = kinds(v.state.doc).find(x => x.key === key); if (k) go(k);
+  }
 
   /* ---------- a timeline opened: the phone's sheet, the PC's box by the row ---------- */
   function edEl() {
@@ -261,7 +384,7 @@ const JTL = window.JTL = (() => {
   function edit(date, key, anchor, o) {
     const v = view(); if (!v) return; o = o || {};
     const el = edEl(), back = S.ed ? S.ed.back : document.activeElement;
-    S.ed = { date, key, el, fresh: !!o.fresh, c: o.c || nextC(v.state.doc), sig: '', back };
+    S.ed = { date, key, el, fresh: !!o.fresh, log: !!o.log, kd: 'log', c: o.c || nextC(v.state.doc), sig: '', back };
     draw(true); el.classList.add('on');
     if (PHONE && window.JCTL && JCTL.handleOff) JCTL.handleOff();   // the cursor's handle is not drawn over the sheet
     // the phone: Android moves the page to the cursor at a tap while the writing has the focus; it stays where it was
@@ -286,11 +409,13 @@ const JTL = window.JTL = (() => {
     const E = S.ed; if (!E) return; const v = view(), D = v.state.doc, box = E.el.querySelector('.jtein');
     if (E.fresh) {
       if (!full) return;
-      box.innerHTML = `<div class="jteh"><b>New timeline</b></div><input type="text" class="jtenm" maxlength="60" spellcheck="false" autocomplete="off" enterkeyhint="done" placeholder="Name" aria-label="Its name">`
+      box.innerHTML = `<div class="jteh"><b>New timeline</b></div><div class="jtekd" role="radiogroup"><button type="button" data-kd="log" class="${E.kd === 'log' ? 'on' : ''}" role="radio" aria-checked="${E.kd === 'log'}">${svg('pen', 17)}Written, with times</button><button type="button" data-kd="span" class="${E.kd === 'span' ? 'on' : ''}" role="radio" aria-checked="${E.kd === 'span'}">${svg('play', 15)}Start and stop</button></div>`
+        + `<input type="text" class="jtenm" maxlength="60" spellcheck="false" autocomplete="off" enterkeyhint="done" placeholder="Name" aria-label="Its name">`
         + `<div class="jtecs">${CKO.map(c => `<button type="button" data-c="${c}" class="${c === E.c ? 'on' : ''}" style="--tc:${cvar(c)}" aria-label="${COL[c]}"><i></i></button>`).join('')}</div>`
         + `<div class="jtef"><button type="button" data-a="make" class="jtego">${svg('plus', 18)}Add it to today</button></div>`;
       return;
     }
+    if (E.log) { drawLog(E, D, box, full); return }
     const r = rowOf(D, E.date, E.key); if (!r) { close(false); return }
     const today = dayOf(new Date()), nm = nowM(), M = model(D, E.date, [r], E.date === today ? nm : E.date === addDay(today, -1) ? nm + DAYM : null), R = M.rows[0];
     const W = Math.max(200, (PHONE ? innerWidth - 64 : 300)), prev = rowHtml(M, R, W);
@@ -320,9 +445,21 @@ const JTL = window.JTL = (() => {
     }
     box.innerHTML = h;
   }
+  // a timeline section: its times (each a tap away from Android's clock), and a new line now
+  function drawLog(E, D, box, full) {
+    const s = logSec(D, E.date, E.key); if (!s) { close(false); return }
+    const M = logModel(D, s), W = Math.max(200, (PHONE ? innerWidth - 64 : 300)), L = logEntries(D, s);
+    const act = document.activeElement, typing = act && act.tagName === 'INPUT' && box.contains(act), sig = 'log' + L.map(x => x.n).join(',');
+    if (!full && typing && sig === E.sig) { box.querySelector('.jtepv').innerHTML = logHtml(M, W); return }
+    E.sig = sig; box.style.setProperty('--tc', cvar(M.c));
+    box.innerHTML = `<div class="jteh"><i></i><b>${esc(M.name)}</b><small>${dayName(E.date)}</small></div><div class="jtepv">${logHtml(M, W)}</div>`
+      + `<div class="jtes jtelg">${L.map(x => `<div class="jter"><input type="time" data-l="${x.n}" value="${hhmm(x.t)}" aria-label="Its time" required><span class="jtel">${esc(x.text)}</span></div>`).join('')}</div>`
+      + `<div class="jtef"><button type="button" data-a="lognow" class="jtego">${svg('plus', 18)}Write one now</button></div>`;
+  }
   const valOf = (r, i) => { if (i.dataset.f) return r[i.dataset.f] != null ? hhmm(r[i.dataset.f]) : ''; const x = r.spans[+i.dataset.s]; if (!x) return ''; const t = x[i.dataset.e]; return t != null ? hhmm(t) : '' };
   function onChange(e) {
     const E = S.ed, i = e.target; if (!E || E.fresh || i.type !== 'time') return; const val = i.value ? tm(i.value.slice(0, 5)) : null;
+    if (E.log) { if (i.dataset.l && val != null) setStamp(+i.dataset.l, val); draw(false); return }
     if (i.dataset.f) change(E.date, E.key, o => { o[i.dataset.f] = val });
     else if (i.dataset.s != null) change(E.date, E.key, o => { const x = o.spans[+i.dataset.s]; if (!x) return false; if (i.dataset.e === 'a') { if (val == null) o.spans.splice(+i.dataset.s, 1); else x.a = val } else x.b = val });
     draw(false);
@@ -330,10 +467,12 @@ const JTL = window.JTL = (() => {
   function onClick(e) {
     const E = S.ed, b = e.target.closest('button'); if (!E || !b) return; e.preventDefault();
     if (E.fresh) {
+      if (b.dataset.kd) { E.kd = b.dataset.kd; for (const x of E.el.querySelectorAll('.jtekd button')) { x.classList.toggle('on', x.dataset.kd === E.kd); x.setAttribute('aria-checked', x.dataset.kd === E.kd) } return }
       if (b.dataset.c) { E.c = b.dataset.c; for (const x of E.el.querySelectorAll('.jtecs button')) x.classList.toggle('on', x.dataset.c === E.c); return }
       if (b.dataset.a === 'make') make();
       return;
     }
+    if (E.log) { if (b.dataset.a === 'lognow') { const { date, key } = E; S.ed = null; E.el.classList.remove('on'); logNow(date, key) } return }
     const nm = nowM();
     if (b.dataset.a === 'del') { del(E.date, E.key); return }
     if (b.dataset.now) change(E.date, E.key, o => { o[b.dataset.now] = nm });
@@ -345,13 +484,17 @@ const JTL = window.JTL = (() => {
   }
   function make() {
     const E = S.ed; if (!E || !E.fresh) return; const i = E.el.querySelector('.jtenm'), n = clean(i && i.value); if (!n) { if (i) i.focus(); return }
-    const v = view(), had = kinds(v.state.doc).find(k => k.key === keyOf(n));
-    const back = E.back; S.ed = null; E.el.classList.remove('on');
+    const v = view(), back = E.back;
+    // written, with times: a timeline section today (the day's, if it has one of that name), the cursor in it
+    if (E.kd === 'log') { S.ed = null; E.el.classList.remove('on'); const had = logKinds(v.state.doc).find(k => keyOf(logName(k.name)) === keyOf(n)); if (window.JSEC) JSEC.start(had || { name: MK + ' ' + n, c: E.c }); return }
+    const had = kinds(v.state.doc).find(k => k.key === keyOf(n));
+    S.ed = null; E.el.classList.remove('on');
     go(had || { key: keyOf(n), name: n, c: E.c }); if (S.ed) S.ed.back = back;
   }
 
   function ext() {
-    return [widthPlugin, EditorView.updateListener.of(u => { if (S.ed && u.docChanged && u.state.facet(MAINF)) draw(false) }),
+    return [widthPlugin, EditorView.updateListener.of(u => { if (S.ed && u.docChanged && u.state.facet(MAINF)) draw(false); if (u.docChanged || (PEND.length && u.selectionSet)) watch(u) }),
+      EditorView.domEventHandlers({ compositionend: (e, v) => { if (PEND.length) soon(v, 30) }, blur: (e, v) => { if (PEND.length) soon(v, 0) } }),
       ...(PHONE ? [] : [CM.Prec.highest(CM.keymap.of([{ key: 'Alt-t', run: () => choose() }]))])];
   }
   function init() {
@@ -383,6 +526,16 @@ body.phone .ed .jtlb{--bgb:var(--bg3);margin:0 -14px;padding:13px 14px 9px;borde
 .jtll+.jtll{margin-top:1px}
 .jtll span{position:absolute;top:0;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
 .jtll svg{flex:none;opacity:.85}
+/* phone 1.27.0: a timeline section's line, drawn as its timeline (in the section's dotted line); its times in its colour */
+.ed .jtls{display:block;padding:2px 0 4px;user-select:none;-webkit-user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;--bgb:var(--bg)}
+.ed .jtls .jtlh b{font-weight:600}
+.jtlla{background:color-mix(in srgb,var(--tc) 38%,transparent)}
+.jtlnow{position:absolute;top:1px;width:2px;height:14px;margin-left:-1px;border-radius:1px;background:var(--faint)}
+.jtllg{width:9px;height:9px;top:3.5px;margin-left:-4.5px}
+.ed .cm-line .jtt{color:var(--sc);font-weight:600;font-variant-numeric:tabular-nums}
+body.phone .ed .cm-line .jtt.jttw{color:var(--ink)}
+body.phone #ed .cm-line.jsh.jsht{height:auto;padding:9px 0 0!important;font-size:16px;line-height:normal;overflow:visible}
+.ed .cm-line.jsh.jsht{padding-bottom:2px!important}
 /* opened: the phone's sheet (jctl.js draws .jsheet), the PC's box */
 #jtle .jtein{padding:0 18px 4px}
 #jtle .jteh{display:flex;align-items:center;gap:9px;padding:0 0 12px;min-width:0}
@@ -414,6 +567,11 @@ body.phone #jtle input[type=time]::-webkit-calendar-picker-indicator{display:non
 #jtle .jtego{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--tc) 26%,transparent);font-size:16px}
 #jtle .jteadd{flex:none;display:grid;place-items:center;width:60px;height:52px;border-radius:16px;background:var(--pp14,#ffffff10)}
 #jtle .jtenm{width:100%;height:50px;padding:0 16px;border:0;border-radius:14px;background:var(--pp14,#ffffff10);color:var(--ink);font:16px var(--font);outline:0}
+#jtle .jtekd{display:flex;gap:8px;padding:0 0 12px}
+#jtle .jtekd button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:14px;background:var(--pp14,#ffffff10);color:var(--muted);font-size:15px}
+#jtle .jtekd button.on{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--tc,var(--accent))}
+#jtle .jtelg{max-height:calc(38*var(--vvh,1vh));overflow-y:auto}
+#jtle .jtelg .jter{gap:14px}
 #jtle .jtecs{display:grid;grid-template-columns:repeat(7,1fr);gap:10px 0;justify-items:center;padding:16px 0 6px}
 #jtle .jtecs button{width:38px;height:38px;padding:0;display:grid;place-items:center}
 #jtle .jtecs button i{width:30px;height:30px;border-radius:50%;background:var(--tc)}
@@ -437,8 +595,10 @@ body.phone #jtle input[type=time]::-webkit-calendar-picker-indicator{display:non
 #jcol .jtlc button{flex:none;display:flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 13px;border:0;border-radius:21px;background:var(--pp52,#ffffff0d);color:var(--ink);font:500 15px var(--font)}
 #jcol .jtlc button i{width:14px;height:5px;border-radius:3px;background:var(--tc)}
 #jcol .jtlc button svg{color:var(--tc)}
+#jcol .jtlc .jtlcl{font-weight:600}
 #jcol .jtlc button.on{box-shadow:inset 0 0 0 1.5px var(--tc)}
 #jcol .jtlc .jtlcn{width:42px;padding:0;justify-content:center;color:var(--muted)}
 `;
-  return { parse, fmt, rowsOf, isRow, after, byDate, rowOf, model, rowHtml, deco, ext, init, go, add, change, del, choose, chips, chip, edit, close, kinds, S, tm, hhmm };
+  return { parse, fmt, rowsOf, isRow, after, byDate, rowOf, model, rowHtml, deco, ext, init, go, add, change, del, choose, chips, chip, edit, close, kinds, S, tm, hhmm,
+    isLog, logName, stampOf, logEntries, logModel, logHead, logKinds, logNow, setStamp, stamp: () => { const v = view(); if (v) stamp(v) } };
 })();
