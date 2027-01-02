@@ -1,0 +1,150 @@
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at elsk.a(PG:13)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at esfd.a(PG:3)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at eseb.run(PG:19)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at esff.run(PG:5)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at dubu.run(PG:7)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at dubb.run(PG:6)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at ducv.run(PG:61)
+01-02 12:06:23.994 E/BugleRcs( 4190): RcsEngineLifecycleManagerV2: RcsServiceConnectionException was raised while waiting to connect to RcsEngineLifecycleServiceV2
+01-02 12:06:23.994 E/BugleRcs( 4190): cumf: RcsServiceConnectionException:com.google.android.rcs.client.lifecycle.RcsEngineLifecycleServiceV2:UNKNOWN
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at culm.a(PG:54)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at kho.a(PG:19)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at culn.a(PG:14)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at elsk.a(PG:13)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at esfd.a(PG:3)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at eseb.run(PG:19)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at esff.run(PG:5)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at dubu.run(PG:7)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at dubb.run(PG:6)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:06:23.994 E/BugleRcs( 4190): 	at ducv.run(PG:61)
+01-02 12:06:24.050 E/BugleRcs( 4190): RcsEngineLifecycleManagerV2: RcsServiceConnectionException was raised while waiting to connect to RcsEngineLifecycleServiceV2
+01-02 12:06:24.050 E/BugleRcs( 4190): cumf: RcsServiceConnectionException:com.google.android.rcs.client.lifecycle.RcsEngineLifecycleServiceV2:UNKNOWN
+01-02 12:06:24.050 E/BugleRcs( 4190): 	at culm.a(PG:54)
+01-02 12:06:24.050 E/BugleRcs( 4190): 	at kho.a(PG:19)
+01-02 12:06:24.050 E/BugleRcs( 4190): 	at culn.a(PG:14)
+01-02 12:06:24.050 E/BugleRcs( 4190): 	at elsk.a(PG:13)
+01-02 12:06:24.050 E/BugleRcs( 4190): 	at esfd.a(PG:3)
+01-02 12:06:24.050 E/BugleRcs( 4190): 	at eseb.run(PG:19)
+01-02 12:06:24.050 E/BugleRcs( 4190): 	at esff.run(PG:5)
+01-02 12:06:24.050 E/BugleRcs( 4190): 	at dubu.run(PG:7)
+01-02 12:06:24.050 E/BugleRcs( 4190): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 12:06:24.050 E/BugleRcs( 4190): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 12:06:24.050 E/BugleRcs( 4190): 	at dubb.run(PG:6)
+01-02 12:06:24.050 E/BugleRcs( 4190): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:06:24.050 E/BugleRcs( 4190): 	at ducv.run(PG:61)
+01-02 12:06:24.055 E/BugleRcs( 4190): RcsEngineLifecycleManagerV2: RcsServiceConnectionException was raised while waiting to connect to RcsEngineLifecycleServiceV2
+01-02 12:06:24.055 E/BugleRcs( 4190): cumf: RcsServiceConnectionException:com.google.android.rcs.client.lifecycle.RcsEngineLifecycleServiceV2:UNKNOWN
+01-02 12:06:24.055 E/BugleRcs( 4190): 	at culm.a(PG:54)
+01-02 12:06:24.055 E/BugleRcs( 4190): 	at kho.a(PG:19)
+01-02 12:06:24.055 E/BugleRcs( 4190): 	at culn.a(PG:14)
+01-02 12:06:24.055 E/BugleRcs( 4190): 	at elsk.a(PG:13)
+01-02 12:06:24.055 E/BugleRcs( 4190): 	at esfd.a(PG:3)
+01-02 12:06:24.055 E/BugleRcs( 4190): 	at eseb.run(PG:19)
+01-02 12:06:24.055 E/BugleRcs( 4190): 	at esff.run(PG:5)
+01-02 12:06:24.055 E/BugleRcs( 4190): 	at dubu.run(PG:7)
+01-02 12:06:24.055 E/BugleRcs( 4190): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 12:06:24.055 E/BugleRcs( 4190): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 12:06:24.055 E/BugleRcs( 4190): 	at dubb.run(PG:6)
+01-02 12:06:24.055 E/BugleRcs( 4190): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:06:24.055 E/BugleRcs( 4190): 	at ducv.run(PG:61)
+01-02 12:06:24.079 E/BugleRcs( 4190): RcsEngineLifecycleManagerV2: RcsServiceConnectionException was raised while waiting to connect to RcsEngineLifecycleServiceV2
+01-02 12:06:24.079 E/BugleRcs( 4190): cumf: RcsServiceConnectionException:com.google.android.rcs.client.lifecycle.RcsEngineLifecycleServiceV2:UNKNOWN
+01-02 12:06:24.079 E/BugleRcs( 4190): 	at culm.a(PG:54)
+01-02 12:06:24.079 E/BugleRcs( 4190): 	at kho.a(PG:19)
+01-02 12:06:24.079 E/BugleRcs( 4190): 	at culn.a(PG:14)
+01-02 12:06:24.079 E/BugleRcs( 4190): 	at elsk.a(PG:13)
+01-02 12:06:24.079 E/BugleRcs( 4190): 	at esfd.a(PG:3)
+01-02 12:06:24.079 E/BugleRcs( 4190): 	at eseb.run(PG:19)
+01-02 12:06:24.079 E/BugleRcs( 4190): 	at esff.run(PG:5)
+01-02 12:06:24.079 E/BugleRcs( 4190): 	at dubu.run(PG:7)
+01-02 12:06:24.079 E/BugleRcs( 4190): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 12:06:24.079 E/BugleRcs( 4190): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 12:06:24.079 E/BugleRcs( 4190): 	at dubb.run(PG:6)
+01-02 12:06:24.079 E/BugleRcs( 4190): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:06:24.079 E/BugleRcs( 4190): 	at ducv.run(PG:61)
+01-02 12:06:24.082 E/BugleRcs( 4190): RcsEngineLifecycleManagerV2: RcsServiceConnectionException was raised while waiting to connect to RcsEngineLifecycleServiceV2
+01-02 12:06:24.082 E/BugleRcs( 4190): cumf: RcsServiceConnectionException:com.google.android.rcs.client.lifecycle.RcsEngineLifecycleServiceV2:UNKNOWN
+01-02 12:06:24.082 E/BugleRcs( 4190): 	at culm.a(PG:54)
+01-02 12:06:24.082 E/BugleRcs( 4190): 	at kho.a(PG:19)
+01-02 12:06:24.082 E/BugleRcs( 4190): 	at culn.a(PG:14)
+01-02 12:06:24.082 E/BugleRcs( 4190): 	at elsk.a(PG:13)
+01-02 12:06:24.082 E/BugleRcs( 4190): 	at esfd.a(PG:3)
+01-02 12:06:24.082 E/BugleRcs( 4190): 	at eseb.run(PG:19)
+01-02 12:06:24.082 E/BugleRcs( 4190): 	at esff.run(PG:5)
+01-02 12:06:24.082 E/BugleRcs( 4190): 	at dubu.run(PG:7)
+01-02 12:06:24.082 E/BugleRcs( 4190): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 12:06:24.082 E/BugleRcs( 4190): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 12:06:24.082 E/BugleRcs( 4190): 	at dubb.run(PG:6)
+01-02 12:06:24.082 E/BugleRcs( 4190): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:06:24.082 E/BugleRcs( 4190): 	at ducv.run(PG:61)
+01-02 12:06:24.332 E/BugleRcsEngine( 4190): Could not create DroidGuard token creation event [CONTEXT log_prefix="DroidGuardLogger" thread_id=128 ]
+01-02 12:06:24.486 E/mapper.ranchu( 5662): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=313: unexpected standardMetadataType=21
+01-02 12:06:24.978 E/mapper.ranchu( 5662): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=314: unexpected standardMetadataType=21
+01-02 12:06:25.129 E/feyh    ( 1580): DataFileGroupValidator Group name missing in added group
+01-02 12:06:25.130 E/feyh    ( 1580): DataFileGroupValidator Group name missing in added group
+01-02 12:06:25.130 E/feyh    ( 1580): DataFileGroupValidator Group name missing in added group
+01-02 12:06:25.130 E/feyh    ( 1580): DataFileGroupValidator Group name missing in added group
+01-02 12:06:25.130 E/feyh    ( 1580): DataFileGroupValidator Group name missing in added group
+01-02 12:06:25.130 E/feyh    ( 1580): DataFileGroupValidator Group name missing in added group
+01-02 12:06:25.131 E/feyh    ( 1580): DataFileGroupValidator Group name missing in added group
+01-02 12:06:25.131 E/feyh    ( 1580): DataFileGroupValidator Group name missing in added group
+01-02 12:06:25.131 E/feyh    ( 1580): DataFileGroupValidator Group name missing in added group
+01-02 12:06:25.131 E/feyh    ( 1580): DataFileGroupValidator Group name missing in added group
+01-02 12:06:25.132 E/feyh    ( 1580): DataFileGroupValidator Group name missing in added group
+01-02 12:06:25.132 E/feyh    ( 1580): DataFileGroupValidator Group name missing in added group
+01-02 12:06:25.134 E/feyh    ( 1580): DataFileGroupValidator Group name missing in added group
+01-02 12:06:25.134 E/feyh    ( 1580): DataFileGroupValidator Group name missing in added group
+01-02 12:06:25.135 E/feyh    ( 1580): FileGroupManager: Trying to add expired group enpromo-state-config.
+01-02 12:06:25.140 E/feyh    ( 1580): DataFileGroupValidator Group name missing in added group
+01-02 12:06:25.140 E/feyh    ( 1580): DataFileGroupValidator Group name missing in added group
+01-02 12:06:25.381 E/rdv     ( 1902): onError
+01-02 12:06:25.381 E/rdv     ( 1902): afvv: errorCode: 65561, engine: 2
+01-02 12:06:25.381 E/rdv     ( 1902): 	at auki.a(PG:23)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at abhl.hv(PG:13)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at fyqd.e(PG:9)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at ahbi.d(PG:154)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at ahbi.iW(PG:26)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at abhm.c(PG:102)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at abhn.run(PG:1)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at aggv.run(PG:20)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at aght.run(PG:3)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at aght.run(PG:3)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at aggj.run(PG:42)
+01-02 12:06:25.381 E/rdv     ( 1902): Caused by: afvx: errorCode: 65586, engine: 2
+01-02 12:06:25.381 E/rdv     ( 1902): 	at abhl.hv(PG:6)
+01-02 12:06:25.381 E/rdv     ( 1902): 	... 14 more
+01-02 12:06:25.381 E/rdv     ( 1902): Caused by: afvt: errorCode: 401, engine: 2
+01-02 12:06:25.381 E/rdv     ( 1902): 	at rds.b(PG:30)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at abii.hJ(PG:11)
+01-02 12:06:25.381 E/rdv     ( 1902): 	at ahbi.d(PG:129)
+01-02 12:06:25.381 E/rdv     ( 1902): 	... 12 more
+01-02 12:06:25.440 E/mapper.ranchu( 5662): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=316: unexpected standardMetadataType=21
+01-02 12:06:25.516 E/DialerRestVvmCarrierService( 2365): com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVvmCarrierService.getMsisdn:420 Retrieved phone number in an unexpected format: +15551234567 [CONTEXT disable_client_error_logging=true ]
+01-02 12:06:25.516 E/DialerRestVvmCarrierService( 2365): zxo: MEDIUM
+01-02 12:06:25.516 E/DialerRestVvmCarrierService( 2365): 	at a.cN(PG:15)
+01-02 12:06:25.516 E/DialerRestVvmCarrierService( 2365): 	at pxq.apply(PG:489)
+01-02 12:06:25.516 E/DialerRestVvmCarrierService( 2365): 	at zcp.apply(PG:13)
+01-02 12:06:25.516 E/DialerRestVvmCarrierService( 2365): 	at aaka.d(PG:3)
+01-02 12:06:25.516 E/DialerRestVvmCarrierService( 2365): 	at aakb.run(PG:38)
+01-02 12:06:25.516 E/DialerRestVvmCarrierService( 2365): 	at umz.run(PG:7)
+01-02 12:06:25.516 E/DialerRestVvmCarrierService( 2365): 	at aadu.run(PG:44)
+01-02 12:06:25.516 E/DialerRestVvmCarrierService( 2365): 	at tdt.run(PG:78)
+01-02 12:06:25.516 E/DialerRestVvmCarrierService( 2365): 	at cp.run(PG:143)
+01-02 12:06:25.516 E/DialerRestVvmCarrierService( 2365): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:06:25.516 E/DialerRestVvmCarrierService( 2365): 	at uoe.run(PG:61)
+01-02 12:06:25.733 E/RoleControllerServiceImpl(  668): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-02 12:06:25.755 E/SmsApplication( 1273): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:06:25.781 E/RoleControllerServiceImpl(  668): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-02 12:06:25.799 E/SmsApplication( 1273): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:06:25.960 E/mapper.ranchu( 5662): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=312: unexpected standardMetadataType=21

@@ -1,0 +1,58 @@
+--------- beginning of system
+01-02 12:05:49.403 W/ActivityManager(  668): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.apps.stargate/.endpointservice.GrpcEndpointService } U=0: not found
+01-02 12:05:49.406 W/ActivityManager(  668): Unbind failed: could not find connection for android.os.BinderProxy@87d4f33
+01-02 12:05:50.645 W/ActivityTaskManager(  668): callingPackage for (uid=2000, pid=4517) has no WPC
+01-02 12:05:50.693 I/ActivityTaskManager(  668): START u0 {flg=0x10000000 xflg=0x5 cmp=com.abdulrahman.journal/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 12:05:50.884 W/ActivityManager(  668): Slow operation: 79ms so far, now at startProcess: returned from zygote!
+01-02 12:05:50.927 W/ActivityManager(  668): Slow operation: 122ms so far, now at startProcess: done updating battery stats
+01-02 12:05:50.927 W/ActivityManager(  668): Slow operation: 122ms so far, now at startProcess: building log message
+01-02 12:05:50.927 I/ActivityManager(  668): Start proc 4541:com.abdulrahman.journal/u0a216 for next-top-activity {com.abdulrahman.journal/com.abdulrahman.journal.MainActivity}
+01-02 12:05:50.927 W/ActivityManager(  668): Slow operation: 122ms so far, now at startProcess: starting to update pids map
+01-02 12:05:50.927 I/ActivityManager(  668): ProcessObserver broadcast disabled
+01-02 12:05:50.927 W/ActivityManager(  668): Slow operation: 122ms so far, now at startProcess: done updating pids map
+01-02 12:05:51.159 W/ActivityManager(  668): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.apps.stargate/.endpointservice.GrpcEndpointService } U=0: not found
+01-02 12:05:51.310 W/ActivityManager(  668): Unbind failed: could not find connection for android.os.BinderProxy@258a109
+01-02 12:05:51.602 W/ActivityManager(  668): Slow operation: 53ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+01-02 12:05:51.647 W/ActivityTaskManager(  668): takeTaskSnapshot: taskId=7 not found or not visible
+01-02 12:05:52.147 W/ActivityManager(  668): Slow operation: 73ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+01-02 12:05:52.147 W/ActivityManager(  668): Slow operation: 83ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+--------- beginning of main
+01-02 12:05:52.866 E/chromium( 4541): [0102/120552.866555:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+01-02 12:05:52.867 I/chromium( 4541): [0102/120552.867681:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-02 12:05:53.192 I/ActivityManager(  668): Waited long enough for: ServiceRecord{408cd6c u0 com.android.settings/.SettingsDumpService c:com.android.settings}
+01-02 12:05:53.214 I/ActivityManager(  668): Start proc 4619:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.abdulrahman.journal/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 12:05:53.217 I/ActivityManager(  668): ProcessObserver broadcast disabled
+01-02 12:05:53.230 W/chromium( 4541): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-02 12:05:53.299 W/ActivityManager(  668): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.apps.stargate/.endpointservice.GrpcEndpointService } U=0: not found
+01-02 12:05:53.314 W/ActivityManager(  668): Unbind failed: could not find connection for android.os.BinderProxy@2edec37
+01-02 12:05:53.384 E/chromium( 4541): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.abdulrahman.journal/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 12:05:53.384 E/chromium( 4541): [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+01-02 12:05:53.770 W/ActivityManager(  668): Receiver with filter android.content.IntentFilter@ab392ae already registered for pid 4401, callerPackage is com.google.android.apps.messaging
+01-02 12:05:54.198 W/ActivityManager(  668): Slow operation: 217ms so far, now at startProcess: done creating new process record
+01-02 12:05:54.198 W/ActivityManager(  668): Slow operation: 217ms so far, now at startProcess: stepping in to startProcess
+01-02 12:05:54.199 W/ActivityManager(  668): Slow operation: 218ms so far, now at startProcess: done starting proc!
+01-02 12:05:54.222 W/ActivityManager(  668): Receiver with filter android.content.IntentFilter@1a8d93a already registered for pid 4401, callerPackage is com.google.android.apps.messaging
+01-02 12:05:54.245 I/ActivityManager(  668): Start proc 4691:com.google.android.ext.services/u0a212 for service {com.google.android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl}
+01-02 12:05:54.245 I/ActivityManager(  668): ProcessObserver broadcast disabled
+01-02 12:05:54.306 I/ActivityTaskManager(  668): Displayed com.abdulrahman.journal/.MainActivity for user 0: +3s555ms
+01-02 12:05:54.446 W/ActivityManager(  668): Foreground service started from background can not have location/camera/microphone access: service com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService
+01-02 12:05:54.454 I/ActivityManager(  668): Background started FGS: Allowed [callingPackage: com.google.android.apps.messaging; callingUid: 10146; uidState: FGS ; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService }; code:PROC_STATE_FGS; tempAllowListReason:<null>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:1; bindFromPackage:null: isBindService:false] (Called on SHORT_SERVICE)
+01-02 12:05:54.700 W/chromium( 4541): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-02 12:05:54.751 W/chromium( 4619): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-02 12:05:54.751 W/chromium( 4619): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-02 12:05:54.751 W/chromium( 4619): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-02 12:05:54.983 W/ActivityManager(  668): Slow operation: 72ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+01-02 12:05:54.983 W/ActivityManager(  668): Slow operation: 72ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+01-02 12:05:56.558 W/ActivityManager(  668): Foreground service started from background can not have location/camera/microphone access: service com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService
+01-02 12:05:56.802 W/ActivityManager(  668): pid 4067 com.google.android.settings.intelligence sent binder code 6 with flags 2 to frozen apps and got error -74
+01-02 12:05:57.538 W/ActivityManager(  668): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.apps.stargate/.endpointservice.GrpcEndpointService } U=0: not found
+01-02 12:05:57.540 W/ActivityManager(  668): Unbind failed: could not find connection for android.os.BinderProxy@c82b670
+01-02 12:05:59.101 I/ActivityTaskManager(  668): Fully drawn com.abdulrahman.journal/.MainActivity: +8s455ms
+01-02 12:06:00.551 W/ActivityManager(  668): pid 1580 com.google.android.gms sent binder code 1 with flags 2 to frozen apps and got error -2147483646
+01-02 12:06:02.930 I/ActivityManager(  668): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-02 12:06:02.932 I/ActivityManager(  668): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-02 12:06:02.936 I/ActivityManager(  668): Broadcast completed: result=0
+01-02 12:06:02.974 W/ActivityManager(  668): Unable to start service Intent { act=com.google.android.finsky.BIND_PLAY_MODULE_SERVICE xflg=0x4 pkg=com.android.vending } U=0: not found
+01-02 12:06:03.001 W/ActivityManager(  668): Unable to start service Intent { act=com.google.android.finsky.BIND_PLAY_MODULE_SERVICE xflg=0x4 pkg=com.android.vending } U=0: not found
+01-02 12:06:03.190 W/ActivityManager(  668): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.apps.stargate/.endpointservice.GrpcEndpointService } U=0: not found
+01-02 12:06:03.190 W/ActivityManager(  668): Unbind failed: could not find connection for android.os.BinderProxy@d35fb14

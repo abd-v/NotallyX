@@ -1,0 +1,11 @@
+--------- beginning of system
+01-02 12:06:36.415 W/ActivityTaskManager(  668): callingPackage for (uid=2000, pid=5903) has no WPC
+01-02 12:06:36.424 I/ActivityTaskManager(  668): START u0 {flg=0x10000000 xflg=0x5 cmp=com.abdulrahman.journal/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+01-02 12:06:36.896 W/ActivityTaskManager(  668): takeTaskSnapshot: taskId=7 not found or not visible
+01-02 12:06:40.028 W/ActivityManager(  668): pid 5062 com.google.android.googlequicksearchbox:googleapp sent binder code 2 with flags 1 to frozen apps and got error -32
+01-02 12:06:40.028 W/ActivityManager(  668): pid 1861 com.google.android.googlequicksearchbox:interactor sent binder code 2 with flags 1 to frozen apps and got error -32
+01-02 12:06:40.031 I/ActivityManager(  668): Process com.google.android.googlequicksearchbox:search (pid 1902) has died: cch+5 CEM 
+--------- beginning of main
+01-02 12:06:44.256 I/ActivityManager(  668): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-02 12:06:44.256 I/ActivityManager(  668): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-02 12:06:44.267 I/ActivityManager(  668): Broadcast completed: result=0

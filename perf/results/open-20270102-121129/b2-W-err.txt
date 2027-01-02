@@ -1,0 +1,68 @@
+--------- beginning of main
+01-02 12:06:35.030 E/MediaCodec( 5863): Media Quality Service not found.
+--------- beginning of kernel
+01-02 12:06:35.276 E/servicemanager(    0): VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: media_quality
+01-02 12:06:35.035 E/screenrecord( 5863): Failed to query component interface for required system resources: 6
+01-02 12:06:35.113 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=325: unexpected standardMetadataType=21
+01-02 12:06:35.478 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=325: unexpected standardMetadataType=21
+01-02 12:06:35.546 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=325: unexpected standardMetadataType=21
+01-02 12:06:35.628 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=326: unexpected standardMetadataType=21
+01-02 12:06:35.652 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=327: unexpected standardMetadataType=21
+01-02 12:06:35.799 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=328: unexpected standardMetadataType=21
+01-02 12:06:35.859 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=325: unexpected standardMetadataType=21
+01-02 12:06:35.925 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=329: unexpected standardMetadataType=21
+01-02 12:06:36.003 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=330: unexpected standardMetadataType=21
+01-02 12:06:36.049 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=326: unexpected standardMetadataType=21
+01-02 12:06:36.146 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=331: unexpected standardMetadataType=21
+01-02 12:06:36.186 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=332: unexpected standardMetadataType=21
+01-02 12:06:36.322 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=333: unexpected standardMetadataType=21
+01-02 12:06:36.347 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=334: unexpected standardMetadataType=21
+01-02 12:06:36.452 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=327: unexpected standardMetadataType=21
+01-02 12:06:36.496 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=328: unexpected standardMetadataType=21
+01-02 12:06:36.560 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=338: unexpected standardMetadataType=21
+01-02 12:06:36.583 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=339: unexpected standardMetadataType=21
+01-02 12:06:36.644 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=340: unexpected standardMetadataType=21
+01-02 12:06:36.700 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=343: unexpected standardMetadataType=21
+01-02 12:06:36.927 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=345: unexpected standardMetadataType=21
+01-02 12:06:36.988 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=325: unexpected standardMetadataType=21
+01-02 12:06:37.017 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=329: unexpected standardMetadataType=21
+01-02 12:06:37.095 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=346: unexpected standardMetadataType=21
+01-02 12:06:37.322 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=330: unexpected standardMetadataType=21
+01-02 12:06:37.372 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=326: unexpected standardMetadataType=21
+01-02 12:06:37.431 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=331: unexpected standardMetadataType=21
+01-02 12:06:37.478 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=332: unexpected standardMetadataType=21
+01-02 12:06:37.547 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=347: unexpected standardMetadataType=21
+01-02 12:06:37.826 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=348: unexpected standardMetadataType=21
+01-02 12:06:37.880 E/ImeBackDispatcher( 4541): Ime callback not found. Ignoring unregisterReceivedCallback. callbackId: 205920643
+01-02 12:06:37.886 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=334: unexpected standardMetadataType=21
+01-02 12:06:38.026 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=333: unexpected standardMetadataType=21
+01-02 12:06:38.140 E/MDDSuperpacks( 1677): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 12:06:38.276 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=328: unexpected standardMetadataType=21
+01-02 12:06:38.394 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=327: unexpected standardMetadataType=21
+01-02 12:06:38.615 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=339: unexpected standardMetadataType=21
+01-02 12:06:38.844 E/MDDSuperpacks( 1677): MDDSuperpacks.constructPackSet():578 cannot find metadata for delight_overrides
+01-02 12:06:38.846 E/MDDSuperpacks( 1677): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 12:06:38.975 E/MDDSuperpacks( 1677): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 12:06:38.975 E/MDDSuperpacks( 1677): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 12:06:38.980 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=340: unexpected standardMetadataType=21
+01-02 12:06:39.121 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=338: unexpected standardMetadataType=21
+01-02 12:06:39.212 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=343: unexpected standardMetadataType=21
+01-02 12:06:39.302 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=345: unexpected standardMetadataType=21
+01-02 12:06:39.396 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=325: unexpected standardMetadataType=21
+--------- beginning of system
+01-02 12:06:39.450 E/TaskPersister(  668): File error accessing recents directory (directory doesn't exist?).
+01-02 12:06:39.506 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=329: unexpected standardMetadataType=21
+01-02 12:06:39.620 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=346: unexpected standardMetadataType=21
+01-02 12:06:39.710 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=330: unexpected standardMetadataType=21
+01-02 12:06:39.791 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=331: unexpected standardMetadataType=21
+01-02 12:06:39.839 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=326: unexpected standardMetadataType=21
+01-02 12:06:39.966 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=332: unexpected standardMetadataType=21
+01-02 12:06:40.026 E/AppOps  (  668): Bad call made by uid 1000. Package "com.google.android.googlequicksearchbox" does not belong to uid 1000.
+01-02 12:06:40.430 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=347: unexpected standardMetadataType=21
+01-02 12:06:40.939 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=348: unexpected standardMetadataType=21
+01-02 12:06:41.440 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=334: unexpected standardMetadataType=21
+01-02 12:06:41.939 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=333: unexpected standardMetadataType=21
+01-02 12:06:42.433 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=328: unexpected standardMetadataType=21
+01-02 12:06:42.942 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=327: unexpected standardMetadataType=21
+01-02 12:06:43.441 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=339: unexpected standardMetadataType=21
+01-02 12:06:43.935 E/mapper.ranchu( 5863): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=340: unexpected standardMetadataType=21

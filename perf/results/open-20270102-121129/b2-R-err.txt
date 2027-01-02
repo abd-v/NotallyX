@@ -1,0 +1,150 @@
+01-02 12:09:34.499 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+01-02 12:09:34.499 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 12:09:34.499 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 12:09:34.499 E/SettingsToPropertiesMapper(  668): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): failed to connect to aconfigd_system socket
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): java.io.IOException: No such file or directory
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): 	at android.net.LocalSocketImpl.connectLocal(Native Method)
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): 	at android.net.LocalSocketImpl.connect(LocalSocketImpl.java:259)
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): 	at android.net.LocalSocket.connect(LocalSocket.java:162)
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:436)
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:410)
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.stageFlagsInNewStorage(SettingsToPropertiesMapper.java:725)
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.$r8$lambda$xaooDt4T3agG1Hk5_pT9j0XnxEM(SettingsToPropertiesMapper.java:387)
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper$$ExternalSyntheticLambda1.onPropertiesChanged(R8$$SyntheticClass:0)
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): 	at android.provider.DeviceConfig.lambda$handleChange$1(DeviceConfig.java:1796)
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): 	at android.provider.DeviceConfig$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 12:09:34.504 E/SettingsToPropertiesMapper(  668): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): failed to connect to aconfigd_system socket
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): java.io.IOException: No such file or directory
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at android.net.LocalSocketImpl.connectLocal(Native Method)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at android.net.LocalSocketImpl.connect(LocalSocketImpl.java:259)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at android.net.LocalSocket.connect(LocalSocket.java:162)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:436)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:410)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.stageFlagsInNewStorage(SettingsToPropertiesMapper.java:725)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.$r8$lambda$xaooDt4T3agG1Hk5_pT9j0XnxEM(SettingsToPropertiesMapper.java:387)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper$$ExternalSyntheticLambda1.onPropertiesChanged(R8$$SyntheticClass:0)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at android.provider.DeviceConfig.lambda$handleChange$1(DeviceConfig.java:1796)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at android.provider.DeviceConfig$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): failed to connect to aconfigd_system socket
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): java.io.IOException: No such file or directory
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at android.net.LocalSocketImpl.connectLocal(Native Method)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at android.net.LocalSocketImpl.connect(LocalSocketImpl.java:259)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at android.net.LocalSocket.connect(LocalSocket.java:162)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:436)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:410)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.stageFlagsInNewStorage(SettingsToPropertiesMapper.java:725)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.$r8$lambda$xaooDt4T3agG1Hk5_pT9j0XnxEM(SettingsToPropertiesMapper.java:387)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper$$ExternalSyntheticLambda1.onPropertiesChanged(R8$$SyntheticClass:0)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at android.provider.DeviceConfig.lambda$handleChange$1(DeviceConfig.java:1796)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at android.provider.DeviceConfig$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): failed to connect to aconfigd_system socket
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): java.io.IOException: No such file or directory
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at android.net.LocalSocketImpl.connectLocal(Native Method)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at android.net.LocalSocketImpl.connect(LocalSocketImpl.java:259)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at android.net.LocalSocket.connect(LocalSocket.java:162)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:436)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.sendAconfigdRequests(SettingsToPropertiesMapper.java:410)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.stageFlagsInNewStorage(SettingsToPropertiesMapper.java:725)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper.$r8$lambda$xaooDt4T3agG1Hk5_pT9j0XnxEM(SettingsToPropertiesMapper.java:387)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at com.android.server.am.SettingsToPropertiesMapper$$ExternalSyntheticLambda1.onPropertiesChanged(R8$$SyntheticClass:0)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at android.provider.DeviceConfig.lambda$handleChange$1(DeviceConfig.java:1796)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at android.provider.DeviceConfig$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:09:34.505 E/SettingsToPropertiesMapper(  668): invalid flag name: connection_failure_count_min
+01-02 12:09:34.506 E/SettingsToPropertiesMapper(  668): invalid flag name: connection_failure_disconnection_count_min
+01-02 12:09:34.506 E/SettingsToPropertiesMapper(  668): invalid flag name: connection_failure_disconnection_high_thr_percent
+01-02 12:09:34.506 E/SettingsToPropertiesMapper(  668): invalid flag name: connection_failure_high_thr_percent
+01-02 12:09:34.506 E/SettingsToPropertiesMapper(  668): invalid flag name: disconnection_nonlocal_count_min
+01-02 12:09:34.621 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=555: unexpected standardMetadataType=21
+01-02 12:09:34.622 E/SettingsToPropertiesMapper(  668): invalid flag name: disconnection_nonlocal_high_thr_percent
+01-02 12:09:34.627 E/SettingsToPropertiesMapper(  668): invalid flag name: dry_run_scorer_pkg_name
+01-02 12:09:34.627 E/SettingsToPropertiesMapper(  668): invalid flag name: health_monitor_fw_alert_valid_time_ms
+01-02 12:09:34.627 E/SettingsToPropertiesMapper(  668): invalid flag name: health_monitor_min_num_connection_attempt
+01-02 12:09:34.627 E/SettingsToPropertiesMapper(  668): invalid flag name: health_monitor_min_rssi_thr_dbm
+01-02 12:09:34.627 E/SettingsToPropertiesMapper(  668): invalid flag name: health_monitor_ratio_thr_numerator
+01-02 12:09:34.628 E/SettingsToPropertiesMapper(  668): invalid flag name: health_monitor_rssi_poll_valid_time_ms
+01-02 12:09:34.628 E/SettingsToPropertiesMapper(  668): invalid flag name: health_monitor_short_connection_duration_thr_ms
+01-02 12:09:34.628 E/SettingsToPropertiesMapper(  668): invalid flag name: high_perf_lock_deprecated
+01-02 12:09:34.628 E/SettingsToPropertiesMapper(  668): invalid flag name: include_passpoint_ssids_in_pno_scans
+01-02 12:09:34.628 E/SettingsToPropertiesMapper(  668): invalid flag name: interface_failure_bugreport_enabled
+01-02 12:09:34.628 E/SettingsToPropertiesMapper(  668): invalid flag name: nonstationary_scan_rssi_valid_time_ms
+01-02 12:09:34.628 E/SettingsToPropertiesMapper(  668): invalid flag name: oob_pseudonym_enabled
+01-02 12:09:34.628 E/SettingsToPropertiesMapper(  668): invalid flag name: p2p_failure_bugreport_enabled
+01-02 12:09:34.628 E/SettingsToPropertiesMapper(  668): invalid flag name: report_bug_report_threshold_extra_ratio
+01-02 12:09:34.642 E/SettingsToPropertiesMapper(  668): invalid flag name: short_connection_nonlocal_count_min
+01-02 12:09:34.643 E/SettingsToPropertiesMapper(  668): invalid flag name: short_connection_nonlocal_high_thr_percent
+01-02 12:09:34.643 E/SettingsToPropertiesMapper(  668): invalid flag name: software_pno_enabled
+01-02 12:09:34.643 E/SettingsToPropertiesMapper(  668): invalid flag name: stationary_scan_rssi_valid_time_ms
+01-02 12:09:35.354 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=536: unexpected standardMetadataType=21
+01-02 12:09:35.573 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=540: unexpected standardMetadataType=21
+01-02 12:09:35.599 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=539: unexpected standardMetadataType=21
+01-02 12:09:35.656 E/DeviceConfig(  668): Parsing int failed for location_mode
+01-02 12:09:37.037 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=541: unexpected standardMetadataType=21
+01-02 12:09:37.080 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=542: unexpected standardMetadataType=21
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): InputConnectionWrapper.waitForInputConnectionFutureInternal():1688 Failed to get the input connection call's result.
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): java.util.concurrent.TimeoutException: Waited 100 milliseconds (plus 2 milliseconds, 482989 nanoseconds delay) for qfs@95924ea[status=PENDING, info=[task=[running=[RUNNING ON ICWrapper-1], euq@b3033db]]]
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at qcq.get(PG:52)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at kcs.e(PG:10)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at kcs.d(PG:20)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at kcs.s(PG:56)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at kfo.g(PG:15)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at kgn.onFinishInput(PG:64)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at android.inputmethodservice.InputMethodService.doFinishInput(InputMethodService.java:3492)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3509)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.startInput(InputMethodService.java:879)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:908)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at android.os.Looper.loop(Looper.java:338)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 12:09:37.239 E/InputConnectionWrapper( 1677): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 12:09:37.325 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=537: unexpected standardMetadataType=21
+01-02 12:09:37.365 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=543: unexpected standardMetadataType=21
+01-02 12:09:37.529 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=535: unexpected standardMetadataType=21
+01-02 12:09:37.610 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=544: unexpected standardMetadataType=21
+01-02 12:09:37.751 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=546: unexpected standardMetadataType=21
+01-02 12:09:37.801 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=547: unexpected standardMetadataType=21
+01-02 12:09:37.938 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=550: unexpected standardMetadataType=21
+01-02 12:09:38.109 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=551: unexpected standardMetadataType=21
+01-02 12:09:38.147 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=538: unexpected standardMetadataType=21
+01-02 12:09:38.243 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=552: unexpected standardMetadataType=21
+01-02 12:09:38.338 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=553: unexpected standardMetadataType=21
+01-02 12:09:38.753 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=554: unexpected standardMetadataType=21
+01-02 12:09:39.237 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=555: unexpected standardMetadataType=21
+01-02 12:09:39.727 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=536: unexpected standardMetadataType=21
+01-02 12:09:40.236 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=540: unexpected standardMetadataType=21
+01-02 12:09:40.458 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=539: unexpected standardMetadataType=21
+01-02 12:09:40.641 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=541: unexpected standardMetadataType=21
+01-02 12:09:40.755 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=542: unexpected standardMetadataType=21
+01-02 12:09:41.231 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=537: unexpected standardMetadataType=21
+01-02 12:09:41.725 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=543: unexpected standardMetadataType=21
+01-02 12:09:42.242 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=535: unexpected standardMetadataType=21
+01-02 12:09:42.734 E/mapper.ranchu( 8898): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=544: unexpected standardMetadataType=21

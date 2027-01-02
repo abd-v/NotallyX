@@ -1,0 +1,150 @@
+01-02 12:05:30.582 E/GoogleSettingsUtils( 1580): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-02 12:05:30.582 E/GoogleSettingsUtils( 1580): 	at aumo.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-02 12:05:30.582 E/GoogleSettingsUtils( 1580): 	at vzd.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):64)
+01-02 12:05:30.582 E/GoogleSettingsUtils( 1580): 	at vzc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):132)
+01-02 12:05:30.582 E/GoogleSettingsUtils( 1580): 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-02 12:05:30.582 E/GoogleSettingsUtils( 1580): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 12:05:30.582 E/GoogleSettingsUtils( 1580): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 12:05:30.582 E/GoogleSettingsUtils( 1580): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:05:30.582 E/GoogleSettingsUtils( 1580): Caused by: android.system.ErrnoException: open failed: EACCES (Permission denied)
+01-02 12:05:30.582 E/GoogleSettingsUtils( 1580): 	at libcore.io.Linux.open(Native Method)
+01-02 12:05:30.582 E/GoogleSettingsUtils( 1580): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-02 12:05:30.582 E/GoogleSettingsUtils( 1580): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+01-02 12:05:30.582 E/GoogleSettingsUtils( 1580): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-02 12:05:30.582 E/GoogleSettingsUtils( 1580): 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8953)
+01-02 12:05:30.582 E/GoogleSettingsUtils( 1580): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+01-02 12:05:30.582 E/GoogleSettingsUtils( 1580): 	... 13 more
+01-02 12:05:30.645 E/SmsApplication( 1273): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:05:30.672 E/SmsApplication( 1358): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:05:30.682 E/SharedPreferencesImpl( 1580): Couldn't create directory for SharedPreferences file /data/user/0/com.google.android.gsf/shared_prefs/CheckinService.xml
+01-02 12:05:30.686 E/SmsApplication( 1358): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:05:30.746 E/SurfaceSyncGroup( 1677): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[InputMethod]#0) as ready
+01-02 12:05:30.746 E/SurfaceSyncGroup( 1677): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[InputMethod]#1) as ready
+01-02 12:05:30.834 E/MDDSuperpacks( 1677): MDDSuperpacks.parseManifest():476 cannot find metadata for bundled_delight
+01-02 12:05:30.876 E/RoleControllerServiceImpl(  668): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-02 12:05:30.896 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=72: unexpected standardMetadataType=21
+01-02 12:05:30.989 E/ashmem  ( 1718): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-02 12:05:31.033 E/native  ( 1677): E0000 00:00:1798891531.033737    1967 android-decoder-jni.cc:482] Failed to load dynamic LM from /data/user/0/com.google.android.inputmethod.latin/files/personal/blacklist.en_us.list
+01-02 12:05:31.040 E/MDDSuperpacks( 1677): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 12:05:31.045 E/droid.dynsystem( 3770): Not starting debugger since process cannot load the jdwp agent.
+01-02 12:05:31.130 E/SmsApplication( 1273): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:05:31.167 E/SmsApplication( 1273): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:05:31.380 E/ystem:dynsystem( 3790): Not starting debugger since process cannot load the jdwp agent.
+01-02 12:05:31.383 E/com.android.nfc( 3791): Not starting debugger since process cannot load the jdwp agent.
+01-02 12:05:31.485 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=76: unexpected standardMetadataType=21
+01-02 12:05:31.510 E/native  ( 1580): E0000 00:00:1798891531.310987    2977 score-accumulator.cc:255] No scoring data for corpus [0]
+01-02 12:05:31.560 E/RoleControllerServiceImpl(  668): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-02 12:05:31.581 E/MDDSuperpacks( 1677): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 12:05:31.585 E/RoleControllerServiceImpl(  668): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-02 12:05:31.889 E/SmsApplication( 1273): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:05:31.930 E/SmsApplication( 1273): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:05:31.963 E/m.android.shell( 3834): Not starting debugger since process cannot load the jdwp agent.
+01-02 12:05:32.026 E/MDDSuperpacks( 1677): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 12:05:32.237 E/HandwritingSlicingStrategy( 1677): HandwritingSlicingStrategy.getSlices():85 getSlices(): packMapping unavailable for en-US
+01-02 12:05:32.237 E/HandwritingSlicingStrategy( 1677): HandwritingSlicingStrategy.getSlices():85 getSlices(): packMapping unavailable for en-US-x-gesture
+01-02 12:05:32.317 E/d.configupdater( 3850): Not starting debugger since process cannot load the jdwp agent.
+01-02 12:05:32.390 E/ctxmgr  ( 1423): [ShushGestureSensor] Context hub handle not found [CONTEXT service_id=47 ]
+01-02 12:05:32.422 E/WorkSourceUtil( 1423): Could not find package: com.google.android.gms.westworld
+01-02 12:05:32.540 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=77: unexpected standardMetadataType=21
+01-02 12:05:32.569 E/RoleControllerServiceImpl(  668): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-02 12:05:32.641 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=81: unexpected standardMetadataType=21
+01-02 12:05:32.726 E/ConfigUpdater( 3850): ignoring update request
+01-02 12:05:32.762 E/ConfigUpdater( 3850): ignoring update request
+01-02 12:05:32.792 E/ConfigUpdater( 3850): ignoring update request
+01-02 12:05:32.882 E/ConfigUpdater( 3850): ignoring update request
+01-02 12:05:32.902 E/ConfigUpdater( 3850): ignoring update request
+01-02 12:05:32.939 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=73: unexpected standardMetadataType=21
+01-02 12:05:32.939 E/ConfigUpdater( 3850): ignoring update request
+01-02 12:05:32.978 E/ConfigUpdater( 3850): ignoring update request
+01-02 12:05:33.012 E/ConfigUpdater( 3850): ignoring update request
+01-02 12:05:33.038 E/ConfigUpdater( 3850): ignoring update request
+01-02 12:05:33.044 E/ConfigUpdater( 3850): ignoring update request
+01-02 12:05:33.050 E/ConfigUpdater( 3850): ignoring update request
+01-02 12:05:33.058 E/ConfigUpdater( 3850): ignoring update request
+01-02 12:05:33.071 E/ederatedcompute( 3882): Not starting debugger since process cannot load the jdwp agent.
+01-02 12:05:33.133 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=74: unexpected standardMetadataType=21
+01-02 12:05:33.212 E/RoleControllerServiceImpl(  668): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-02 12:05:33.232 E/nect.controller( 3909): Not starting debugger since process cannot load the jdwp agent.
+01-02 12:05:33.286 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=82: unexpected standardMetadataType=21
+01-02 12:05:33.572 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=83: unexpected standardMetadataType=21
+01-02 12:05:33.619 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=84: unexpected standardMetadataType=21
+01-02 12:05:33.673 E/tkr     ( 1861): Calling getConfiguration() before NgaConfigurationManager is initialized.
+01-02 12:05:33.673 E/tkr     ( 1861): fkpr: MEDIUM
+01-02 12:05:33.673 E/tkr     ( 1861): 	at tkr.c(PG:29)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at vaw.hb(PG:3)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at uue.a(PG:4)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at uue.R(PG:1)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at uuk.V(PG:11)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at uuk.hd(PG:21)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at wkx.a(PG:9)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at yng.hl(PG:5)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at yni.a(PG:27)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at dnqq.call(PG:34)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at fmrp.run(PG:3)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at fmrq.run(PG:68)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at djui.run(PG:5)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at fler.run(PG:44)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at djtz.run(PG:42)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:05:33.673 E/tkr     ( 1861): 	at djvl.run(PG:62)
+01-02 12:05:33.940 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=85: unexpected standardMetadataType=21
+01-02 12:05:33.988 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=86: unexpected standardMetadataType=21
+01-02 12:05:34.112 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=87: unexpected standardMetadataType=21
+01-02 12:05:34.208 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=88: unexpected standardMetadataType=21
+01-02 12:05:34.228 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=75: unexpected standardMetadataType=21
+01-02 12:05:34.313 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=90: unexpected standardMetadataType=21
+01-02 12:05:34.392 E/tkr     ( 1861): Calling getConfiguration() before NgaConfigurationManager is initialized.
+01-02 12:05:34.392 E/tkr     ( 1861): fkpr: MEDIUM
+01-02 12:05:34.392 E/tkr     ( 1861): 	at tkr.c(PG:29)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at uuh.hb(PG:3)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at uue.a(PG:4)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at uue.R(PG:1)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at uuk.V(PG:11)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at uuk.hd(PG:21)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at wkx.a(PG:9)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at yng.hl(PG:5)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at yni.a(PG:27)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at dnqq.call(PG:34)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at fmrp.run(PG:3)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at fmrq.run(PG:68)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at djui.run(PG:5)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at fler.run(PG:44)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at djtz.run(PG:42)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:05:34.392 E/tkr     ( 1861): 	at djvl.run(PG:62)
+01-02 12:05:34.415 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=89: unexpected standardMetadataType=21
+01-02 12:05:34.490 E/mapper.ranchu( 3033): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=66: unexpected standardMetadataType=21
+01-02 12:05:34.826 E/fbby    ( 1902): (REDACTED) Failed to recover geofences for LBT Routines using Geller data
+01-02 12:05:34.826 E/fbby    ( 1902): com.google.android.libraries.geller.portable.GellerException: Code: INVALID_ARGUMENT, Message: Account name is null.
+01-02 12:05:34.826 E/fbby    ( 1902): 	at emtm.a(PG:21)
+01-02 12:05:34.826 E/fbby    ( 1902): 	at emtv.a(PG:9)
+01-02 12:05:34.826 E/fbby    ( 1902): 	at fcqs.a(PG:13)
+01-02 12:05:34.826 E/fbby    ( 1902): 	at fmpm.a(PG:3)
+01-02 12:05:34.826 E/fbby    ( 1902): 	at fmrb.run(PG:19)
+01-02 12:05:34.826 E/fbby    ( 1902): 	at djui.run(PG:5)
+01-02 12:05:34.826 E/fbby    ( 1902): 	at fler.run(PG:44)
+01-02 12:05:34.826 E/fbby    ( 1902): 	at djtz.run(PG:42)
+01-02 12:05:34.826 E/fbby    ( 1902): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:05:34.826 E/fbby    ( 1902): 	at djvl.run(PG:62)
+01-02 12:05:35.120 E/agtu    ( 1861): Error locating SCO method
+01-02 12:05:35.120 E/agtu    ( 1861): java.lang.NoSuchMethodException: android.bluetooth.BluetoothHeadset.startScoUsingVirtualVoiceCall [class android.bluetooth.BluetoothDevice]
+01-02 12:05:35.120 E/agtu    ( 1861): 	at java.lang.Class.getMethod(Class.java:2940)
+01-02 12:05:35.120 E/agtu    ( 1861): 	at java.lang.Class.getMethod(Class.java:2440)
+01-02 12:05:35.120 E/agtu    ( 1861): 	at agtq.<clinit>(PG:13)
+01-02 12:05:35.120 E/agtu    ( 1861): 	at agtn.onServiceConnected(PG:1)
+01-02 12:05:35.120 E/agtu    ( 1861): 	at android.bluetooth.BluetoothAdapter$ProfileConnection.lambda$connect$0(BluetoothAdapter.java:916)
+01-02 12:05:35.120 E/agtu    ( 1861): 	at android.bluetooth.BluetoothAdapter$ProfileConnection.$r8$lambda$hMSj6DHUqt7YX73SazN4nT4TGpw(Unknown Source:0)
+01-02 12:05:35.120 E/agtu    ( 1861): 	at android.bluetooth.BluetoothAdapter$ProfileConnection$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-02 12:05:35.120 E/agtu    ( 1861): 	at android.bluetooth.BluetoothUtils.lambda$executeFromBinder$0(BluetoothUtils.java:343)
+01-02 12:05:35.120 E/agtu    ( 1861): 	at android.bluetooth.BluetoothUtils$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+01-02 12:05:35.120 E/agtu    ( 1861): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-02 12:05:35.120 E/agtu    ( 1861): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-02 12:05:35.120 E/agtu    ( 1861): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 12:05:35.120 E/agtu    ( 1861): 	at android.os.Looper.loop(Looper.java:338)
+01-02 12:05:35.120 E/agtu    ( 1861): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 12:05:35.120 E/agtu    ( 1861): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 12:05:35.120 E/agtu    ( 1861): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 12:05:35.120 E/agtu    ( 1861): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 12:05:35.164 E/gle.android.nfc( 3959): Not starting debugger since process cannot load the jdwp agent.

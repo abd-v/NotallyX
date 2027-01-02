@@ -1,0 +1,5 @@
+api 36 size 1264x2780 density 480
+Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 133.0.6943.137)
+theme: night 2
+icon at: 
