@@ -569,6 +569,26 @@ live line from the cursor's drawn line), `Quick.kt` (`plan`, `picReady`, `NO_DRA
 `test/sections/heights.mjs`, a long-paragraph case in `test/quick/pic.mjs`; the controls, media, sections and speed tests
 follow the new look and bar.
 
+## More themes, Darkness, an invisible bottom bar (1.26.0, PC unchanged)
+
+The user's words (2027-01-02): "Add other themes, allow for changing of the darkness", and "Instead of the bottom bar being clear, its
+fully invisible with the icons showing".
+
+- **Themes:** Settings › Theme has eight: Paper, Sepia, Mist, Sage (light), Dark, Black, Night, Forest (dark). Mist and Sage are the
+  paper look with its greys turned cool blue and soft green, Night and Forest the dark look with its greys turned deep blue and deep
+  green (same lightness, the theme's hue), each with its own accent; the sections' colours stay. `tools/looks_patch.py` writes them
+  (`assets/web/jlooks.css`), from the same table of colours and roles as `themes_patch.py` (which it runs again on a copy of the
+  original files), so a colour of the page is never written twice by hand.
+- **Darkness:** five stops under the themes, the theme as it is in the middle (the page's `data-dk`, -2..2; one for every theme). Only
+  grounds, sheets and lines change, the writing stays: darker takes a dark theme's grounds towards black (less for Black) and a light
+  theme's towards its ink; lighter the other way. The app has the same colours (`Looks.kt`, written by the same tool) and, for
+  Android 13+, a splash style for every theme at every step (`res/values-v31/looks.xml`), so the opening is one colour; the page's
+  picture for the quick opening is kept with its theme and darkness and shown only in the same.
+- **The bottom bar:** no glass, blur, edge or shadow, in every theme; only its icons over the page, each with a soft halo in the page's
+  own colour so it can be read over writing (`jctl.js`).
+- **Tests:** `test/theme/ui.mjs` checks all eight themes and every step of each against the app's table (the page's ground and the
+  app's must be the same colour); `test/ctl/ui.mjs` the invisible bar.
+
 ## Colour sections as a dotted line (1.26.0, PC unchanged)
 
 The user's words (2027-01-02): "Instead of a coloured background for the colored section, make a dotted coloured outline with an
