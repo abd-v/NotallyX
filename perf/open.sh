@@ -43,8 +43,9 @@ START='if [ -n "$ICON" ]; then adb shell input tap $ICON; else adb shell am star
 seed() { adb shell "run-as $PKG sh -c 'mkdir -p files/Journal/attachments && cp /data/local/tmp/journal/Journal.md files/Journal/ && cp /data/local/tmp/journal/attachments/* files/Journal/attachments/'"; }
 typed() { adb shell input text "made%sup%swords"; }
 # phone 1.25.0's themes: perf/open-theme.txt names one (dark, sepia, black) to film the openings in; kept as the app keeps a pick
-TH=$(tr -d ' \n' < $P/open-theme.txt 2>/dev/null); echo "theme: ${TH:-paper}" | tee -a $OUT/device.txt
-setth() { [ -z "$TH" ] && return; printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n    <string name="name">%s</string>\n</map>\n' "$TH" > theme.xml
+# (1.26.0: a second word is the darkness, -2..2: "night 2")
+TH=$(awk 'NR==1{print $1}' $P/open-theme.txt 2>/dev/null); DK=$(awk 'NR==1{print $2}' $P/open-theme.txt 2>/dev/null); echo "theme: ${TH:-paper} ${DK:-0}" | tee -a $OUT/device.txt
+setth() { [ -z "$TH" ] && return; printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n    <string name="name">%s</string>\n%b</map>\n' "$TH" "${DK:+    <int name=\"dark\" value=\"$DK\" />\n}" > theme.xml
   adb push theme.xml /data/local/tmp/theme.xml > /dev/null; adb shell chmod 644 /data/local/tmp/theme.xml
   adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/theme.xml shared_prefs/theme.xml'"; }
 for a in b*.apk; do
