@@ -1,0 +1,150 @@
+01-02 13:54:31.933 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=271: unexpected standardMetadataType=21
+01-02 13:54:32.092 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=282: unexpected standardMetadataType=21
+01-02 13:54:32.231 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=283: unexpected standardMetadataType=21
+01-02 13:54:32.552 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=284: unexpected standardMetadataType=21
+01-02 13:54:32.614 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=285: unexpected standardMetadataType=21
+01-02 13:54:32.650 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=286: unexpected standardMetadataType=21
+01-02 13:54:32.939 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=272: unexpected standardMetadataType=21
+01-02 13:54:32.961 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=273: unexpected standardMetadataType=21
+01-02 13:54:33.209 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=277: unexpected standardMetadataType=21
+01-02 13:54:33.225 E/SmsApplication( 1273): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 13:54:33.410 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=278: unexpected standardMetadataType=21
+01-02 13:54:33.429 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-02 13:54:33.444 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=271: unexpected standardMetadataType=21
+01-02 13:54:33.472 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=282: unexpected standardMetadataType=21
+01-02 13:54:33.488 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-02 13:54:33.556 E/SmsApplication( 1273): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 13:54:33.741 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=283: unexpected standardMetadataType=21
+01-02 13:54:33.793 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=284: unexpected standardMetadataType=21
+01-02 13:54:33.832 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=285: unexpected standardMetadataType=21
+01-02 13:54:33.881 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=286: unexpected standardMetadataType=21
+01-02 13:54:34.028 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:34.083 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:34.084 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:34.084 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:34.084 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:34.084 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:34.085 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:34.085 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:34.085 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:34.085 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:34.086 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:34.090 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:34.090 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:34.090 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:34.090 E/feyh    ( 1707): FileGroupManager: Trying to add expired group enpromo-state-config.
+01-02 13:54:34.091 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:34.109 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:34.178 E/DialerRestVvmCarrierService( 3004): com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVvmCarrierService.getMsisdn:420 Retrieved phone number in an unexpected format: +15551234567 [CONTEXT disable_client_error_logging=true ]
+01-02 13:54:34.178 E/DialerRestVvmCarrierService( 3004): zxo: MEDIUM
+01-02 13:54:34.178 E/DialerRestVvmCarrierService( 3004): 	at a.cN(PG:15)
+01-02 13:54:34.178 E/DialerRestVvmCarrierService( 3004): 	at pxq.apply(PG:489)
+01-02 13:54:34.178 E/DialerRestVvmCarrierService( 3004): 	at zcp.apply(PG:13)
+01-02 13:54:34.178 E/DialerRestVvmCarrierService( 3004): 	at aaka.d(PG:3)
+01-02 13:54:34.178 E/DialerRestVvmCarrierService( 3004): 	at aakb.run(PG:38)
+01-02 13:54:34.178 E/DialerRestVvmCarrierService( 3004): 	at umz.run(PG:7)
+01-02 13:54:34.178 E/DialerRestVvmCarrierService( 3004): 	at aadu.run(PG:44)
+01-02 13:54:34.178 E/DialerRestVvmCarrierService( 3004): 	at tdt.run(PG:78)
+01-02 13:54:34.178 E/DialerRestVvmCarrierService( 3004): 	at cp.run(PG:143)
+01-02 13:54:34.178 E/DialerRestVvmCarrierService( 3004): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 13:54:34.178 E/DialerRestVvmCarrierService( 3004): 	at uoe.run(PG:61)
+01-02 13:54:34.280 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=272: unexpected standardMetadataType=21
+01-02 13:54:34.780 E/mapper.ranchu( 5564): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=273: unexpected standardMetadataType=21
+01-02 13:54:35.868 E/HwcComposer(  543): getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 13:54:35.868 E/HWComposer(  543): getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+01-02 13:54:35.917 E/SP.Service.AiAi( 1712): captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+01-02 13:54:36.177 E/ctxmgr  ( 1461): [WorkManager] Ongoing task not found: HandleSystemStateOnReceive [CONTEXT service_id=47 ]
+01-02 13:54:36.590 E/MediaCodec( 5762): Media Quality Service not found.
+01-02 13:54:36.718 E/servicemanager(    0): VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: media_quality
+01-02 13:54:36.599 E/screenrecord( 5762): Failed to query component interface for required system resources: 6
+01-02 13:54:36.785 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=288: unexpected standardMetadataType=21
+01-02 13:54:36.836 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=289: unexpected standardMetadataType=21
+01-02 13:54:36.931 E/PickerDbFacade( 1700): Could not get first date taken millis for media id: 16
+01-02 13:54:37.265 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=288: unexpected standardMetadataType=21
+01-02 13:54:37.865 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=289: unexpected standardMetadataType=21
+01-02 13:54:37.898 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=288: unexpected standardMetadataType=21
+01-02 13:54:38.085 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=289: unexpected standardMetadataType=21
+01-02 13:54:38.280 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=288: unexpected standardMetadataType=21
+01-02 13:54:38.412 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=289: unexpected standardMetadataType=21
+01-02 13:54:38.509 E/native  ( 1584): E0000 00:00:1798898078.509260    1584 key-correction-manager.cc:344] User feature cache is not ready for key correction!
+01-02 13:54:38.518 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=288: unexpected standardMetadataType=21
+01-02 13:54:38.612 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=290: unexpected standardMetadataType=21
+01-02 13:54:38.631 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=291: unexpected standardMetadataType=21
+01-02 13:54:38.889 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=292: unexpected standardMetadataType=21
+01-02 13:54:38.914 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=289: unexpected standardMetadataType=21
+01-02 13:54:39.143 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=288: unexpected standardMetadataType=21
+01-02 13:54:39.172 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=290: unexpected standardMetadataType=21
+01-02 13:54:39.298 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=291: unexpected standardMetadataType=21
+01-02 13:54:39.339 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=292: unexpected standardMetadataType=21
+01-02 13:54:39.671 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:39.674 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:39.682 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:39.684 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:39.695 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:39.700 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:39.700 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:39.700 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:39.700 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:39.701 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:39.701 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:39.706 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:39.706 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:39.706 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:39.707 E/feyh    ( 1707): FileGroupManager: Trying to add expired group enpromo-state-config.
+01-02 13:54:39.707 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:39.707 E/feyh    ( 1707): DataFileGroupValidator Group name missing in added group
+01-02 13:54:39.761 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=289: unexpected standardMetadataType=21
+01-02 13:54:40.261 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=288: unexpected standardMetadataType=21
+01-02 13:54:40.607 E/MDDSuperpacks( 1584): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 13:54:40.742 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=290: unexpected standardMetadataType=21
+01-02 13:54:40.828 E/MDDSuperpacks( 1584): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 13:54:40.832 E/MDDSuperpacks( 1584): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 13:54:40.833 E/MDDSuperpacks( 1584): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 13:54:40.843 E/MDDSuperpacks( 1584): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 13:54:40.844 E/MDDSuperpacks( 1584): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 13:54:40.856 E/MDD     ( 1584): LogUtil.e():151 DownloadListener: onFailure
+01-02 13:54:40.856 E/MDD     ( 1584): java.util.concurrent.CancellationException: Task was cancelled.
+01-02 13:54:40.856 E/MDD     ( 1584): 	at qcq.r(PG:33)
+01-02 13:54:40.856 E/MDD     ( 1584): 	at qcq.get(PG:3)
+01-02 13:54:40.856 E/MDD     ( 1584): 	at qeg.get(PG:1)
+01-02 13:54:40.856 E/MDD     ( 1584): 	at a.k(PG:2)
+01-02 13:54:40.856 E/MDD     ( 1584): 	at pqu.E(PG:10)
+01-02 13:54:40.856 E/MDD     ( 1584): 	at qek.run(PG:88)
+01-02 13:54:40.856 E/MDD     ( 1584): 	at qfj.run(PG:74)
+01-02 13:54:40.856 E/MDD     ( 1584): 	at jab.run(PG:51)
+01-02 13:54:40.856 E/MDD     ( 1584): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 13:54:40.856 E/MDD     ( 1584): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 13:54:40.856 E/MDD     ( 1584): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 13:54:40.856 E/MDD     ( 1584): 	at izq.run(PG:8)
+01-02 13:54:40.862 E/MDDSuperpacks( 1584): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 13:54:40.867 E/MDDSuperpacks( 1584): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 13:54:40.944 E/MDD     ( 1584): LogUtil.e():151 DownloadListener: onFailure
+01-02 13:54:40.944 E/MDD     ( 1584): java.util.concurrent.CancellationException: Task was cancelled.
+01-02 13:54:40.944 E/MDD     ( 1584): 	at qcq.r(PG:33)
+01-02 13:54:40.944 E/MDD     ( 1584): 	at qcq.get(PG:3)
+01-02 13:54:40.944 E/MDD     ( 1584): 	at qeg.get(PG:1)
+01-02 13:54:40.944 E/MDD     ( 1584): 	at a.k(PG:2)
+01-02 13:54:40.944 E/MDD     ( 1584): 	at pqu.E(PG:10)
+01-02 13:54:40.944 E/MDD     ( 1584): 	at qek.run(PG:88)
+01-02 13:54:40.944 E/MDD     ( 1584): 	at qfj.run(PG:74)
+01-02 13:54:40.944 E/MDD     ( 1584): 	at jab.run(PG:51)
+01-02 13:54:40.944 E/MDD     ( 1584): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 13:54:40.944 E/MDD     ( 1584): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 13:54:40.944 E/MDD     ( 1584): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 13:54:40.944 E/MDD     ( 1584): 	at izq.run(PG:8)
+01-02 13:54:40.961 E/MDD     ( 1584): LogUtil.e():151 DownloadListener: onFailure
+01-02 13:54:40.961 E/MDD     ( 1584): java.util.concurrent.CancellationException: Task was cancelled.
+01-02 13:54:40.961 E/MDD     ( 1584): 	at qcq.r(PG:33)
+01-02 13:54:40.961 E/MDD     ( 1584): 	at qcq.get(PG:3)
+01-02 13:54:40.961 E/MDD     ( 1584): 	at qeg.get(PG:1)
+01-02 13:54:40.961 E/MDD     ( 1584): 	at a.k(PG:2)
+01-02 13:54:40.961 E/MDD     ( 1584): 	at pqu.E(PG:10)
+01-02 13:54:40.961 E/MDD     ( 1584): 	at qek.run(PG:88)
+01-02 13:54:40.961 E/MDD     ( 1584): 	at qfj.run(PG:74)
+01-02 13:54:40.961 E/MDD     ( 1584): 	at jab.run(PG:51)
+01-02 13:54:40.961 E/MDD     ( 1584): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 13:54:40.961 E/MDD     ( 1584): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 13:54:40.961 E/MDD     ( 1584): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 13:54:40.961 E/MDD     ( 1584): 	at izq.run(PG:8)
+01-02 13:54:41.221 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=291: unexpected standardMetadataType=21
+01-02 13:54:41.717 E/mapper.ranchu( 5762): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=292: unexpected standardMetadataType=21

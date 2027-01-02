@@ -1,0 +1,150 @@
+01-02 13:54:16.040 E/fbby    ( 1790): java.util.concurrent.ExecutionException: java.io.IOException: file:///data/user/0/com.google.android.googlequicksearchbox/files/accounts/1/phenotype/com.google.android.libraries.search.user%23com.google.android.googlequicksearchbox.tmp could not be renamed to file:///data/user/0/com.google.android.googlequicksearchbox/files/accounts/1/phenotype/com.google.android.libraries.search.user%23com.google.android.googlequicksearchbox
+01-02 13:54:16.040 E/fbby    ( 1790): 	at fmnu.j(PG:21)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at fmnv.t(PG:23)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at fmnu.get(PG:1)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at e.bI(PG:2)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at fmsc.y(PG:10)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at djvx.c(PG:710)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at djvq.call(PG:5)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at fcqu.call(PG:13)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at fmrz.a(PG:3)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at fmrb.run(PG:19)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at fmsa.run(PG:5)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at djui.run(PG:5)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at djts.run(PG:27)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at djvl.run(PG:62)
+01-02 13:54:16.040 E/fbby    ( 1790): Caused by: java.io.IOException: file:///data/user/0/com.google.android.googlequicksearchbox/files/accounts/1/phenotype/com.google.android.libraries.search.user%23com.google.android.googlequicksearchbox.tmp could not be renamed to file:///data/user/0/com.google.android.googlequicksearchbox/files/accounts/1/phenotype/com.google.android.libraries.search.user%23com.google.android.googlequicksearchbox
+01-02 13:54:16.040 E/fbby    ( 1790): 	at ewhm.m(PG:36)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at ewjy.m(PG:13)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at ewgs.g(PG:19)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at ewne.c(PG:75)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at ewmd.apply(PG:21)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at fcqt.apply(PG:13)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at fmnz.e(PG:3)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at fmob.run(PG:38)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at fmrp.run(PG:3)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at fmrq.run(PG:68)
+01-02 13:54:16.040 E/fbby    ( 1790): 	at djvx.c(PG:195)
+01-02 13:54:16.040 E/fbby    ( 1790): 	... 11 more
+01-02 13:54:16.092 E/ckxp    ( 1790): fetch grpc failed
+01-02 13:54:16.092 E/ckxp    ( 1790): java.util.NoSuchElementException: No value present
+01-02 13:54:16.092 E/ckxp    ( 1790): 	at j$.util.Optional.orElseThrow(SourceFile:2)
+01-02 13:54:16.092 E/ckxp    ( 1790): 	at ckxp.a(PG:196)
+01-02 13:54:16.092 E/ckxp    ( 1790): 	at ckxr.a(PG:80)
+01-02 13:54:16.092 E/ckxp    ( 1790): 	at ckxt.b(PG:70)
+01-02 13:54:16.092 E/ckxp    ( 1790): 	at gcdz.s(PG:12)
+01-02 13:54:16.092 E/ckxp    ( 1790): 	at gcnf.run(PG:110)
+01-02 13:54:16.092 E/ckxp    ( 1790): 	at fbin.run(PG:3)
+01-02 13:54:16.092 E/ckxp    ( 1790): 	at djui.run(PG:5)
+01-02 13:54:16.092 E/ckxp    ( 1790): 	at fler.run(PG:44)
+01-02 13:54:16.092 E/ckxp    ( 1790): 	at djtz.run(PG:42)
+01-02 13:54:16.092 E/ckxp    ( 1790): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 13:54:16.092 E/ckxp    ( 1790): 	at djvl.run(PG:62)
+01-02 13:54:16.168 E/ConfigUpdater( 3590): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-02 13:54:16.355 E/dimh    ( 1790): [SRM] [Hotword] MDD get/download file group returned empty.
+01-02 13:54:16.355 E/dimh    ( 1790): [SRM] [Hotword] MDD get/download file group returned empty.
+01-02 13:54:16.355 E/dimh    ( 1790): [SRM] [Hotword] Model not present. Returning empty HotwordInfo.
+01-02 13:54:16.376 E/esut    ( 1790): [SRM] [Hotword] Returning null hotword model.
+01-02 13:54:16.431 E/mapper.ranchu( 4712): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=227: unexpected standardMetadataType=21
+01-02 13:54:16.528 E/mapper.ranchu( 4712): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=228: unexpected standardMetadataType=21
+01-02 13:54:16.653 E/ConfigUpdater( 3590): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-02 13:54:16.655 E/ConfigUpdater( 3590): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-02 13:54:16.657 E/ConfigUpdater( 3590): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-02 13:54:16.718 E/mapper.ranchu( 4712): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=229: unexpected standardMetadataType=21
+01-02 13:54:16.744 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-02 13:54:16.802 E/SmsApplication( 1273): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 13:54:16.836 E/system_server(  670): No package ID 7f found for resource ID 0x7f080489.
+01-02 13:54:16.837 E/system_server(  670): No package ID 7f found for resource ID 0x7f15129d.
+01-02 13:54:16.837 E/system_server(  670): No package ID 7f found for resource ID 0x7f15129d.
+01-02 13:54:16.837 E/system_server(  670): No package ID 7f found for resource ID 0x7f15129c.
+01-02 13:54:16.838 E/SatelliteController( 1273): registerForSatelliteCommunicationAccessStateChanged: SatelliteManager is null
+01-02 13:54:16.932 E/mapper.ranchu( 4712): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=210: unexpected standardMetadataType=21
+01-02 13:54:17.045 E/SmsApplication( 1273): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): InputConnectionWrapper.waitForInputConnectionFutureInternal():1688 Failed to get the input connection call's result.
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): java.util.concurrent.TimeoutException: Waited 100 milliseconds (plus 512020 nanoseconds delay) for qfs@387a84[status=PENDING, info=[task=[running=[RUNNING ON ICWrapper-1], euq@378926d]]]
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at qcq.get(PG:52)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at kcs.e(PG:10)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at kcs.d(PG:20)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at kcs.s(PG:56)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at kfo.g(PG:15)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at kgn.onFinishInput(PG:64)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at android.inputmethodservice.InputMethodService.doFinishInput(InputMethodService.java:3492)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3509)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.startInput(InputMethodService.java:879)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:908)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at android.os.Looper.loop(Looper.java:338)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 13:54:17.096 E/InputConnectionWrapper( 1584): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 13:54:17.096 E/mapper.ranchu( 4712): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=230: unexpected standardMetadataType=21
+01-02 13:54:17.240 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): InputConnectionWrapper.waitForInputConnectionFutureInternal():1688 Failed to get the input connection call's result.
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): java.util.concurrent.TimeoutException: Waited 100 milliseconds (plus 2 milliseconds, 923446 nanoseconds delay) for qfs@f3ecf49[status=PENDING, info=[task=[running=[NOT STARTED YET], euq@c5cb04e]]]
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at qcq.get(PG:52)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at kcs.e(PG:10)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at kcs.d(PG:20)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at kcs.s(PG:56)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at kfo.k(PG:7)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at kfo.j(PG:40)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at kfo.f(PG:37)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at dbj.v(PG:90)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at kgn.onStartInput(PG:206)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3521)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.startInput(InputMethodService.java:879)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:908)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at android.os.Looper.loop(Looper.java:338)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 13:54:17.271 E/InputConnectionWrapper( 1584): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 13:54:17.287 E/mapper.ranchu( 4712): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=231: unexpected standardMetadataType=21
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): KeyboardDefManager.handleKeyboardDefResult():254 Error when loading keyboard def
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): java.util.concurrent.CancellationException: Task was cancelled.
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at qcq.r(PG:33)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at qcq.get(PG:3)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at a.k(PG:2)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at pqu.E(PG:10)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at qek.run(PG:88)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at jaf.execute(PG:12)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at qcq.h(PG:1)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at qcq.k(PG:101)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at qcq.p(PG:28)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at qem.run(PG:5)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at qds.execute(PG:1)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at qcq.h(PG:1)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at qcq.k(PG:101)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at qcq.p(PG:28)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at qcu.run(PG:85)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at qds.execute(PG:1)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at qcq.h(PG:1)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at qcq.k(PG:101)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at qcq.cancel(PG:53)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at iuk.d(PG:36)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at kzj.b(PG:5)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at kgn.aa(PG:44)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at kgn.onStartInput(PG:288)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3521)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.startInput(InputMethodService.java:879)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:908)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at android.os.Looper.loop(Looper.java:338)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 13:54:17.315 E/KeyboardDefManager( 1584): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 13:54:17.824 E/MDDSuperpacks( 1584): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides

@@ -1,0 +1,150 @@
+01-02 13:55:18.236 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.236 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.237 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.238 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.238 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.238 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.238 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.238 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.238 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.238 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.238 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.238 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.239 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.239 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.239 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.240 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.240 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.240 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.240 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.240 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.240 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.240 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.240 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.240 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.240 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.240 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.240 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.240 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.241 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.241 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.241 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.241 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.241 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.241 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.241 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.241 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.241 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.242 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.242 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.242 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.242 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.242 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.242 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.242 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.243 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.243 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.243 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.243 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.244 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.244 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.244 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.244 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.244 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.244 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.244 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.244 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.245 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.245 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.245 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.245 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.245 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.245 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.245 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.245 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.245 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.245 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.245 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.245 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.246 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.246 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.246 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.246 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.246 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.246 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.246 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.247 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.247 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.247 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.247 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.247 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.247 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.247 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.247 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.248 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.248 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.248 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.248 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.248 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.248 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.248 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.248 E/gs.intelligence( 6387): No package ID ff found for resource ID 0xffffffff.
+01-02 13:55:18.608 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=351: unexpected standardMetadataType=21
+01-02 13:55:18.630 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=353: unexpected standardMetadataType=21
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): InputConnectionWrapper.waitForInputConnectionFutureInternal():1688 Failed to get the input connection call's result.
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): java.util.concurrent.TimeoutException: Waited 100 milliseconds (plus 132806 nanoseconds delay) for qfs@a679546[status=PENDING, info=[task=[running=[RUNNING ON ICWrapper-1], euq@7ba1307]]]
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at qcq.get(PG:52)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at kcs.e(PG:10)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at kcs.d(PG:20)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at kcs.s(PG:56)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at kfo.g(PG:15)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at kgn.onFinishInput(PG:64)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at android.inputmethodservice.InputMethodService.doFinishInput(InputMethodService.java:3492)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3509)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.startInput(InputMethodService.java:879)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:908)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at android.os.Looper.loop(Looper.java:338)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 13:55:18.766 E/InputConnectionWrapper( 1584): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 13:55:18.847 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=335: unexpected standardMetadataType=21
+01-02 13:55:18.920 E/WifiScanner( 1386): listener does not exist
+01-02 13:55:18.983 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=338: unexpected standardMetadataType=21
+01-02 13:55:19.040 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=336: unexpected standardMetadataType=21
+01-02 13:55:19.247 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=331: unexpected standardMetadataType=21
+01-02 13:55:19.292 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=339: unexpected standardMetadataType=21
+01-02 13:55:19.632 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=340: unexpected standardMetadataType=21
+01-02 13:55:19.745 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=341: unexpected standardMetadataType=21
+01-02 13:55:19.832 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=337: unexpected standardMetadataType=21
+01-02 13:55:19.989 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=355: unexpected standardMetadataType=21
+01-02 13:55:20.015 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=342: unexpected standardMetadataType=21
+01-02 13:55:20.159 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=343: unexpected standardMetadataType=21
+01-02 13:55:20.397 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=348: unexpected standardMetadataType=21
+01-02 13:55:20.456 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=349: unexpected standardMetadataType=21
+01-02 13:55:20.787 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=344: unexpected standardMetadataType=21
+01-02 13:55:21.281 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=351: unexpected standardMetadataType=21
+01-02 13:55:21.826 E/mapper.ranchu( 6123): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=353: unexpected standardMetadataType=21
