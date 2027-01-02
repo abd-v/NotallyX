@@ -17,7 +17,7 @@ for (let i = 0; i < 40 && (await ev("return typeof J!=='undefined'&&!!(J.booted&
 await sleep(2500);
 const dpr = await ev('return devicePixelRatio'), [SW, SH] = adb('shell wm size').match(/Override size: (\d+)x(\d+)/)?.slice(1).map(Number) || [1080, 2400], den = +(adb('shell wm density').match(/Override density: (\d+)/) || [0, 420])[1] / 160;
 await ev(`window.__tt=[];document.addEventListener('touchstart',e=>{const t=e.touches[0];__tt.push([t.clientX,t.clientY])},{capture:true,passive:true});window.__er=[];addEventListener('error',e=>__er.push(e.message));window.__ed=[];
-  {const L=(k,e)=>{if(__ed.length>260)__ed.shift();__ed.push(Math.round(performance.now())+' '+k+' '+(e||''))};const el=J.view.contentDOM;for(const k of ['beforeinput','input','compositionstart','compositionend','focus','blur'])el.addEventListener(k,e=>L(k,(e.inputType||'')+' '+JSON.stringify(e.data||'')),true);
+  {const L=(k,e)=>{if(__ed.length>3000)__ed.shift();__ed.push(Math.round(performance.now())+' '+k+' '+(e||''))};const el=J.view.contentDOM;for(const k of ['beforeinput','input','compositionstart','compositionend','focus','blur'])el.addEventListener(k,e=>L(k,(e.inputType||'')+' '+JSON.stringify(e.data||'')),true);
    const ec=el.editContext;if(ec)for(const k of ['textupdate','compositionstart','compositionend'])ec.addEventListener(k,e=>L('ec '+k,k==='textupdate'?JSON.stringify(e.text)+' '+e.updateRangeStart+'-'+e.updateRangeEnd+' sel '+e.selectionStart+'-'+e.selectionEnd:''));
    document.addEventListener('selectionchange',()=>{const s=getSelection();L('sel',J.view.state.selection.main.head+' dom '+(s.focusNode?J.view.contentDOM.contains(s.focusNode)?J.view.posAtDOM(s.focusNode,s.focusOffset):'out':'none'))})}return 1`);
 // what the page, and the keyboard, hold as the cursor
@@ -47,9 +47,9 @@ const btn = async q => { const r = await ev(`const e=document.querySelector(${JS
 const line = () => ev(`const v=J.view,D=v.state.doc,L=D.lineAt(v.state.selection.main.head);return{t:L.text,atEnd:v.state.selection.main.head===L.to,head:v.state.selection.main.head,sec:(()=>{const s=JSEC.sectionAt(D,L.from);return s?s.raw:null})()}`);
 // where the page is moved, and by whom: the page's scroll (more than 20 px at once), each transaction that asks to scroll, the keyboard's
 // height as the page has it, and the controls' own log (kb, page back)
-await ev(`const col=document.getElementById('col'),L=m=>{if(__ed.length>400)__ed.shift();__ed.push(Math.round(performance.now())+' '+m)};let last=col.scrollTop;
-  col.addEventListener('scroll',()=>{const t=col.scrollTop;if(Math.abs(t-last)>20)L('SCROLL '+Math.round(last)+'->'+Math.round(t)+' kbLow '+(window.JCTL&&JCTL.kbLow?Math.round(JCTL.kbLow()):'?'));last=t},{passive:true});
-  const v=J.view,d0=v.dispatch.bind(v);v.dispatch=(...a)=>{try{for(const x of a){if(!x)continue;const si=x.scrollIntoView,fx=x.effects?[].concat(x.effects):[];if(si||fx.some(e=>e&&e.value&&e.value.range))L('DISPATCH scroll si='+!!si+' fx='+fx.length+' doc='+!!x.docChanged)}}catch(e){}return d0(...a)};
+await ev(`const col=document.getElementById('col'),L=m=>{if(__ed.length>3000)__ed.shift();__ed.push(Math.round(performance.now())+' '+m)};let last=col.scrollTop;
+  col.addEventListener('scroll',()=>{const t=col.scrollTop;if(Math.abs(t-last)>=1)L('SCROLL '+Math.round(last)+'->'+Math.round(t));last=t},{passive:true});
+  const v=J.view,d0=v.dispatch.bind(v);v.dispatch=(...a)=>{try{for(const x of a){if(!x)continue;const si=x.scrollIntoView,fx=x.effects?[].concat(x.effects):[];if(si||fx.some(e=>e&&e.value&&e.value.range))L('DISPATCH scroll si='+!!si+' fx='+fx.length+' doc='+!!x.docChanged)}}catch(e){}const r=d0(...a);requestAnimationFrame(()=>{try{const c=v.coordsAtPos(v.state.selection.main.head);L('caret '+(c?Math.round(c.top):'-')+' top '+Math.round(col.scrollTop)+' h '+Math.round(v.contentDOM.offsetHeight))}catch(e){}});return r};
   if(window.JCTL&&JCTL.LOG){const p0=JCTL.LOG.push.bind(JCTL.LOG);JCTL.LOG.push=(...m)=>{L('JCTL '+m.join(' ').slice(0,80));return p0(...m)}}return 1`);
 const hasLog = await ev('return !!(window.JTL&&JTL.stampOf)'); log({ check: 'build has timeline sections', hasLog });
 const lstep = hasLog ? step : async () => {};
@@ -77,8 +77,11 @@ await lstep('other section', async () => { const p = await place('Made-up squats
 // the whole section as written
 log({ check: 'section', text: await ev(`const t=J.view.state.doc.toString(),i=t.indexOf('\\u25F7 Day log');return t.slice(i,t.indexOf('### {g}',i))`) });
 // 7. quick typing in a new line
-// 7a. the same quick typing, the same words, in a plain colour section (every build)
-await step('quick plain', async () => { const p = await place('Made-up squats.', 15); await tap(p.x + 4, p.y, 1500); await keys('\n'); await keys('hello the quick brown fox jumps over the lazy dog', 0); await sleep(2000); const s = await S(); ok(s.at && s.at[1] > 60, 'quick plain: the writing did not jump to the top (cursor at ' + (s.at && s.at[1]) + ')', { at: s.at, top: s.top }); await seen('quick plain'); shot('quick-plain') });
+// 7a. the same quick typing with a few words in front, so that in one of them the last word wraps onto a new row: in a plain
+// colour section (every build) and in a timeline section
+const quickAt = async (k, find, add, pre) => { const p = await place(find, add); await tap(p.x + 4, p.y, 1500); const a = await S(); await keys('\n'); await keys(pre + 'the quick brown fox jumps over the lazy dog', 0); await sleep(2500); const s = await S(), L = await line(); ok(s.at && s.at[1] > 60, k + ': the writing did not jump to the top (cursor ' + (a.at && a.at[1]) + ' -> ' + (s.at && s.at[1]) + ', page ' + a.top + ' -> ' + s.top + ')', { at: s.at, top: s.top, t: L.t }); await edlog(k) };
+for (const pre of ['hello you ', 'hello youu ', 'hello youuu ']) await step('quick plain ' + pre.length, async () => { await quickAt('quick plain ' + pre.length, 'Made-up squats.', 15, pre) });
+for (const pre of ['', 'a ', 'ab ']) await lstep('quick log ' + pre.length, async () => { await quickAt('quick log ' + pre.length, '09:40 Made-up coffee', 20, pre) });
 await lstep('quick', async () => { const p = await place('09:40 Made-up coffee', 20); await tap(p.x + 4, p.y, 1500); const now = await pageNow(); await keys('\n'); await keys('the quick brown fox jumps over the lazy dog', 0); await sleep(2000); const s = await line(); ok(stamped(s.t, now) && /the quick brown fox jumps over the lazy dog$/i.test(s.t), 'typed quickly on a new line: the time, then every letter', { ...s, now }); ok(s.atEnd, 'the cursor after the last letter', s); { const z = await S(); ok(z.at && z.at[1] > 60, 'log quick: the writing did not jump to the top (cursor at ' + (z.at && z.at[1]) + ')', { at: z.at, top: z.top }) } await seen('log quick'); shot('log-quick') });
 // 8. a long line typed word by word until it wraps onto a second and third row: the writing must not jump (the cursor moves down
 // a row at each wrap, never up), in a plain colour section and, where the build has them, in a timeline section
