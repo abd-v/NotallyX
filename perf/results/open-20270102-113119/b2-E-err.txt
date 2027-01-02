@@ -1,0 +1,150 @@
+01-02 11:28:25.469 E/chromium( 7990): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.abdulrahman.journal/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+01-02 11:28:25.469 E/chromium( 7990): [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+01-02 11:28:25.672 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=497: unexpected standardMetadataType=21
+01-02 11:28:25.752 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=495: unexpected standardMetadataType=21
+01-02 11:28:25.789 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=503: unexpected standardMetadataType=21
+01-02 11:28:25.800 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=496: unexpected standardMetadataType=21
+01-02 11:28:26.063 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=498: unexpected standardMetadataType=21
+01-02 11:28:26.089 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=499: unexpected standardMetadataType=21
+01-02 11:28:26.226 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=500: unexpected standardMetadataType=21
+01-02 11:28:26.268 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=501: unexpected standardMetadataType=21
+01-02 11:28:26.294 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=502: unexpected standardMetadataType=21
+01-02 11:28:26.355 E/MESA    ( 7990): Failed to open rendernode: No such file or directory
+01-02 11:28:26.581 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=507: unexpected standardMetadataType=21
+01-02 11:28:26.611 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=508: unexpected standardMetadataType=21
+01-02 11:28:26.631 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=509: unexpected standardMetadataType=21
+01-02 11:28:26.731 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=510: unexpected standardMetadataType=21
+01-02 11:28:26.749 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=511: unexpected standardMetadataType=21
+01-02 11:28:26.767 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=497: unexpected standardMetadataType=21
+01-02 11:28:26.848 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=495: unexpected standardMetadataType=21
+01-02 11:28:26.866 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=503: unexpected standardMetadataType=21
+01-02 11:28:26.883 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=496: unexpected standardMetadataType=21
+01-02 11:28:26.927 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=498: unexpected standardMetadataType=21
+01-02 11:28:26.958 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=499: unexpected standardMetadataType=21
+01-02 11:28:27.188 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=500: unexpected standardMetadataType=21
+01-02 11:28:27.217 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=501: unexpected standardMetadataType=21
+01-02 11:28:27.585 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=502: unexpected standardMetadataType=21
+01-02 11:28:27.632 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=507: unexpected standardMetadataType=21
+01-02 11:28:28.403 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=508: unexpected standardMetadataType=21
+01-02 11:28:28.422 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=509: unexpected standardMetadataType=21
+--------- beginning of system
+01-02 11:28:28.563 E/TaskPersister(  670): File error accessing recents directory (directory doesn't exist?).
+01-02 11:28:29.348 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=510: unexpected standardMetadataType=21
+01-02 11:28:29.417 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=511: unexpected standardMetadataType=21
+01-02 11:28:31.304 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=497: unexpected standardMetadataType=21
+01-02 11:28:31.334 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=495: unexpected standardMetadataType=21
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): InputConnectionWrapper.waitForInputConnectionFutureInternal():1688 Failed to get the input connection call's result.
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): java.util.concurrent.TimeoutException: Waited 100 milliseconds (plus 179663 nanoseconds delay) for qfs@aa806e0[status=PENDING, info=[task=[running=[RUNNING ON ICWrapper-1], euq@ce35d99]]]
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at qcq.get(PG:52)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at kcs.e(PG:10)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at kcs.d(PG:20)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at kcs.s(PG:56)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at kfo.g(PG:15)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at kgn.onFinishInput(PG:64)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.InputMethodService.doFinishInput(InputMethodService.java:3492)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3509)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.startInput(InputMethodService.java:879)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:908)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at android.os.Looper.loop(Looper.java:338)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 11:28:31.503 E/InputConnectionWrapper( 1721): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): InputConnectionWrapper.waitForInputConnectionFutureInternal():1688 Failed to get the input connection call's result.
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): java.util.concurrent.TimeoutException: Waited 100 milliseconds (plus 138381 nanoseconds delay) for qfs@3d843f[status=PENDING, info=[task=[running=[NOT STARTED YET], euq@36b10c]]]
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at qcq.get(PG:52)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at kcs.e(PG:10)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at kcs.d(PG:20)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at kcs.s(PG:56)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at kfo.k(PG:7)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at kfo.j(PG:40)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at kfo.f(PG:37)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at dbj.v(PG:90)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at kgn.onStartInput(PG:206)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3521)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.startInput(InputMethodService.java:879)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:908)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at android.os.Looper.loop(Looper.java:338)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 11:28:31.609 E/InputConnectionWrapper( 1721): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 11:28:31.616 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=503: unexpected standardMetadataType=21
+01-02 11:28:31.699 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=496: unexpected standardMetadataType=21
+01-02 11:28:31.891 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=498: unexpected standardMetadataType=21
+01-02 11:28:31.986 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=499: unexpected standardMetadataType=21
+01-02 11:28:32.021 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=500: unexpected standardMetadataType=21
+01-02 11:28:32.156 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=501: unexpected standardMetadataType=21
+01-02 11:28:32.325 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=502: unexpected standardMetadataType=21
+01-02 11:28:32.339 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=507: unexpected standardMetadataType=21
+01-02 11:28:32.522 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=508: unexpected standardMetadataType=21
+01-02 11:28:32.859 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=509: unexpected standardMetadataType=21
+01-02 11:28:32.974 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=510: unexpected standardMetadataType=21
+01-02 11:28:33.000 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=511: unexpected standardMetadataType=21
+01-02 11:28:33.167 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=497: unexpected standardMetadataType=21
+01-02 11:28:33.523 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=495: unexpected standardMetadataType=21
+01-02 11:28:34.026 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=503: unexpected standardMetadataType=21
+01-02 11:28:34.184 E/DialerRestVvmCarrierService( 1937): com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVvmCarrierService.getMsisdn:420 Retrieved phone number in an unexpected format: +15551234567 [CONTEXT disable_client_error_logging=true ]
+01-02 11:28:34.184 E/DialerRestVvmCarrierService( 1937): zxo: MEDIUM
+01-02 11:28:34.184 E/DialerRestVvmCarrierService( 1937): 	at a.cN(PG:15)
+01-02 11:28:34.184 E/DialerRestVvmCarrierService( 1937): 	at pxq.apply(PG:489)
+01-02 11:28:34.184 E/DialerRestVvmCarrierService( 1937): 	at zcp.apply(PG:13)
+01-02 11:28:34.184 E/DialerRestVvmCarrierService( 1937): 	at aaka.d(PG:3)
+01-02 11:28:34.184 E/DialerRestVvmCarrierService( 1937): 	at aakb.run(PG:38)
+01-02 11:28:34.184 E/DialerRestVvmCarrierService( 1937): 	at umz.run(PG:7)
+01-02 11:28:34.184 E/DialerRestVvmCarrierService( 1937): 	at aadu.run(PG:44)
+01-02 11:28:34.184 E/DialerRestVvmCarrierService( 1937): 	at tdt.run(PG:78)
+01-02 11:28:34.184 E/DialerRestVvmCarrierService( 1937): 	at cp.run(PG:143)
+01-02 11:28:34.184 E/DialerRestVvmCarrierService( 1937): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:28:34.184 E/DialerRestVvmCarrierService( 1937): 	at uoe.run(PG:61)
+01-02 11:28:34.252 E/DialerVvmExecutorImpl( 1937): com.android.dialer.voicemail.service.impl.scheduler.VvmExecutorImpl.executeWorkOnCarrierService:406 Exception during vvm work for ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} [CONTEXT enable_persistent_logger=true disable_client_error_logging=true ]
+01-02 11:28:34.252 E/DialerVvmExecutorImpl( 1937): pul: VVM failure reason: 2
+01-02 11:28:34.252 E/DialerVvmExecutorImpl( 1937): 	at qca.onAuthenticationFailure(PG:93)
+01-02 11:28:34.252 E/DialerVvmExecutorImpl( 1937): 	at android.telephony.TelephonyManager$18.lambda$onAuthenticationFailure$1(TelephonyManager.java:18343)
+01-02 11:28:34.252 E/DialerVvmExecutorImpl( 1937): 	at android.telephony.TelephonyManager$18$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-02 11:28:34.252 E/DialerVvmExecutorImpl( 1937): 	at umz.run(PG:7)
+01-02 11:28:34.252 E/DialerVvmExecutorImpl( 1937): 	at aadu.run(PG:44)
+01-02 11:28:34.252 E/DialerVvmExecutorImpl( 1937): 	at tdt.run(PG:78)
+01-02 11:28:34.252 E/DialerVvmExecutorImpl( 1937): 	at cp.run(PG:143)
+01-02 11:28:34.252 E/DialerVvmExecutorImpl( 1937): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:28:34.252 E/DialerVvmExecutorImpl( 1937): 	at uoe.run(PG:61)
+01-02 11:28:34.333 E/DialerRestVvmCarrierService( 1937): com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVvmCarrierService.getMsisdn:420 Retrieved phone number in an unexpected format: +15551234567 [CONTEXT disable_client_error_logging=true ]
+01-02 11:28:34.333 E/DialerRestVvmCarrierService( 1937): zxo: MEDIUM
+01-02 11:28:34.333 E/DialerRestVvmCarrierService( 1937): 	at a.cN(PG:15)
+01-02 11:28:34.333 E/DialerRestVvmCarrierService( 1937): 	at pxq.apply(PG:489)
+01-02 11:28:34.333 E/DialerRestVvmCarrierService( 1937): 	at zcp.apply(PG:13)
+01-02 11:28:34.333 E/DialerRestVvmCarrierService( 1937): 	at aaka.d(PG:3)
+01-02 11:28:34.333 E/DialerRestVvmCarrierService( 1937): 	at aakb.run(PG:38)
+01-02 11:28:34.333 E/DialerRestVvmCarrierService( 1937): 	at umz.run(PG:7)
+01-02 11:28:34.333 E/DialerRestVvmCarrierService( 1937): 	at aadu.run(PG:44)
+01-02 11:28:34.333 E/DialerRestVvmCarrierService( 1937): 	at tdt.run(PG:78)
+01-02 11:28:34.333 E/DialerRestVvmCarrierService( 1937): 	at cp.run(PG:143)
+01-02 11:28:34.333 E/DialerRestVvmCarrierService( 1937): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:28:34.333 E/DialerRestVvmCarrierService( 1937): 	at uoe.run(PG:61)
+01-02 11:28:34.366 E/DialerRestVvmCarrierService( 1937): com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVvmCarrierService.getMsisdn:420 Retrieved phone number in an unexpected format: +15551234567 [CONTEXT disable_client_error_logging=true ]
+01-02 11:28:34.366 E/DialerRestVvmCarrierService( 1937): zxo: MEDIUM
+01-02 11:28:34.366 E/DialerRestVvmCarrierService( 1937): 	at a.cN(PG:15)
+01-02 11:28:34.366 E/DialerRestVvmCarrierService( 1937): 	at pxq.apply(PG:489)
+01-02 11:28:34.366 E/DialerRestVvmCarrierService( 1937): 	at zcp.apply(PG:13)
+01-02 11:28:34.366 E/DialerRestVvmCarrierService( 1937): 	at aaka.d(PG:3)
+01-02 11:28:34.366 E/DialerRestVvmCarrierService( 1937): 	at aakb.run(PG:38)
+01-02 11:28:34.366 E/DialerRestVvmCarrierService( 1937): 	at umz.run(PG:7)
+01-02 11:28:34.366 E/DialerRestVvmCarrierService( 1937): 	at aadu.run(PG:44)
+01-02 11:28:34.366 E/DialerRestVvmCarrierService( 1937): 	at tdt.run(PG:78)
+01-02 11:28:34.366 E/DialerRestVvmCarrierService( 1937): 	at cp.run(PG:143)
+01-02 11:28:34.366 E/DialerRestVvmCarrierService( 1937): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:28:34.366 E/DialerRestVvmCarrierService( 1937): 	at uoe.run(PG:61)
+01-02 11:28:34.642 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=496: unexpected standardMetadataType=21
+01-02 11:28:34.662 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=498: unexpected standardMetadataType=21
+01-02 11:28:34.837 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=499: unexpected standardMetadataType=21
+01-02 11:28:35.029 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=500: unexpected standardMetadataType=21
+01-02 11:28:35.521 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=501: unexpected standardMetadataType=21
+01-02 11:28:36.011 E/mapper.ranchu( 7940): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=502: unexpected standardMetadataType=21

@@ -1,0 +1,20 @@
+--------- beginning of system
+01-02 11:29:17.257 W/ActivityTaskManager(  670): callingPackage for (uid=2000, pid=8837) has no WPC
+01-02 11:29:17.269 I/ActivityTaskManager(  670): START u0 {flg=0x10000000 xflg=0x5 cmp=com.abdulrahman.journal/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+01-02 11:29:17.303 I/ActivityManager(  670): Start proc 8840:com.abdulrahman.journal/u0a216 for next-top-activity {com.abdulrahman.journal/com.abdulrahman.journal.MainActivity}
+01-02 11:29:17.303 I/ActivityManager(  670): ProcessObserver broadcast disabled
+--------- beginning of main
+01-02 11:29:18.151 E/chromium( 8840): [0102/112918.150991:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+01-02 11:29:18.151 I/chromium( 8840): [0102/112918.151256:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-02 11:29:18.190 W/chromium( 8840): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-02 11:29:18.208 I/ActivityManager(  670): Start proc 8912:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i8 for  {com.abdulrahman.journal/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 11:29:18.208 I/ActivityManager(  670): ProcessObserver broadcast disabled
+01-02 11:29:18.611 I/ActivityTaskManager(  670): Displayed com.abdulrahman.journal/.MainActivity for user 0: +1s327ms
+01-02 11:29:19.086 W/chromium( 8912): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-02 11:29:19.092 W/chromium( 8912): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-02 11:29:19.092 W/chromium( 8912): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-02 11:29:19.196 W/chromium( 8840): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-02 11:29:24.337 I/ActivityTaskManager(  670): Fully drawn com.abdulrahman.journal/.MainActivity: +7s69ms
+01-02 11:29:30.274 I/ActivityManager(  670): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-02 11:29:30.275 I/ActivityManager(  670): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-02 11:29:30.280 I/ActivityManager(  670): Broadcast completed: result=0

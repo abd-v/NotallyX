@@ -1,0 +1,150 @@
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnu.cancel(PG:52)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnu.n(PG:17)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnt.fJ(PG:3)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnu.m(PG:30)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnu.cancel(PG:52)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmqf.cancel(PG:5)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnu.cancel(PG:85)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at akxq.run(PG:18)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmpq.execute(PG:1)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnu.f(PG:1)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnu.m(PG:95)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnu.cancel(PG:52)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnu.n(PG:17)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmob.fJ(PG:3)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnu.m(PG:30)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnu.cancel(PG:52)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at ageq.fJ(PG:13)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnu.m(PG:30)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnu.cancel(PG:52)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnu.n(PG:17)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnt.fJ(PG:3)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnu.m(PG:30)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fmnu.cancel(PG:52)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at abhm.a(PG:9)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at abhp.a(PG:7)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at aukg.e(PG:7)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at aukg.c(PG:35)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at auki.a(PG:37)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at abhl.hv(PG:13)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at fyqd.e(PG:9)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at ahbi.d(PG:154)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at ahbi.iW(PG:26)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at abhm.c(PG:102)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at abhn.run(PG:1)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at aggv.run(PG:20)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at aght.run(PG:3)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at aght.run(PG:3)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:29:18.061 E/cn_CronetUrlRequestContext( 6404): 	at aggj.run(PG:42)
+01-02 11:29:18.151 E/chromium( 8840): [0102/112918.150991:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+01-02 11:29:18.205 E/ocessService0:0( 8912): Not starting debugger since process cannot load the jdwp agent.
+01-02 11:29:18.348 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=557: unexpected standardMetadataType=21
+01-02 11:29:18.367 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=560: unexpected standardMetadataType=21
+01-02 11:29:18.382 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=562: unexpected standardMetadataType=21
+01-02 11:29:18.411 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=563: unexpected standardMetadataType=21
+01-02 11:29:18.588 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=564: unexpected standardMetadataType=21
+01-02 11:29:18.616 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=565: unexpected standardMetadataType=21
+01-02 11:29:18.641 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=557: unexpected standardMetadataType=21
+01-02 11:29:18.725 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=560: unexpected standardMetadataType=21
+01-02 11:29:18.787 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=562: unexpected standardMetadataType=21
+01-02 11:29:18.897 E/MESA    ( 8840): Failed to open rendernode: No such file or directory
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): InputConnectionWrapper.waitForInputConnectionFutureInternal():1688 Failed to get the input connection call's result.
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): java.util.concurrent.TimeoutException: Waited 100 milliseconds (plus 751382 nanoseconds delay) for qfs@a09ad31[status=PENDING, info=[task=[running=[RUNNING ON ICWrapper-1], euq@dc9dc16]]]
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at qcq.get(PG:52)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at kcs.e(PG:10)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at kcs.d(PG:20)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at kcs.s(PG:56)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at kfo.k(PG:7)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at kfo.j(PG:40)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at kfo.f(PG:37)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at dbj.v(PG:90)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at kgn.onStartInput(PG:206)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3521)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.startInput(InputMethodService.java:879)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:908)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at android.os.Looper.loop(Looper.java:338)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 11:29:18.909 E/InputConnectionWrapper( 1721): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 11:29:18.930 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=563: unexpected standardMetadataType=21
+01-02 11:29:18.949 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=564: unexpected standardMetadataType=21
+01-02 11:29:19.014 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=565: unexpected standardMetadataType=21
+01-02 11:29:19.038 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=557: unexpected standardMetadataType=21
+01-02 11:29:19.048 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=560: unexpected standardMetadataType=21
+01-02 11:29:19.112 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=562: unexpected standardMetadataType=21
+01-02 11:29:19.143 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=572: unexpected standardMetadataType=21
+01-02 11:29:19.246 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=573: unexpected standardMetadataType=21
+01-02 11:29:19.300 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=574: unexpected standardMetadataType=21
+01-02 11:29:19.359 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=575: unexpected standardMetadataType=21
+01-02 11:29:19.500 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=563: unexpected standardMetadataType=21
+01-02 11:29:19.741 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=564: unexpected standardMetadataType=21
+01-02 11:29:19.901 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=565: unexpected standardMetadataType=21
+01-02 11:29:19.924 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=557: unexpected standardMetadataType=21
+01-02 11:29:20.018 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=560: unexpected standardMetadataType=21
+--------- beginning of system
+01-02 11:29:20.267 E/TaskPersister(  670): File error accessing recents directory (directory doesn't exist?).
+01-02 11:29:20.880 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=562: unexpected standardMetadataType=21
+01-02 11:29:21.073 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=572: unexpected standardMetadataType=21
+01-02 11:29:21.091 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=573: unexpected standardMetadataType=21
+01-02 11:29:21.694 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=574: unexpected standardMetadataType=21
+01-02 11:29:21.935 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=575: unexpected standardMetadataType=21
+01-02 11:29:22.040 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=563: unexpected standardMetadataType=21
+01-02 11:29:23.949 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=564: unexpected standardMetadataType=21
+01-02 11:29:24.030 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=565: unexpected standardMetadataType=21
+01-02 11:29:24.184 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=557: unexpected standardMetadataType=21
+01-02 11:29:24.417 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=560: unexpected standardMetadataType=21
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): InputConnectionWrapper.waitForInputConnectionFutureInternal():1688 Failed to get the input connection call's result.
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): java.util.concurrent.TimeoutException: Waited 100 milliseconds (plus 867645 nanoseconds delay) for qfs@b84183c[status=PENDING, info=[task=[running=[RUNNING ON ICWrapper-1], euq@108c9c5]]]
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at qcq.get(PG:52)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at kcs.e(PG:10)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at kcs.d(PG:20)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at kcs.s(PG:56)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at kfo.g(PG:15)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at kgn.onFinishInput(PG:64)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.InputMethodService.doFinishInput(InputMethodService.java:3492)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3509)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.startInput(InputMethodService.java:879)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:908)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at android.os.Looper.loop(Looper.java:338)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 11:29:24.440 E/InputConnectionWrapper( 1721): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 11:29:24.552 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=562: unexpected standardMetadataType=21
+01-02 11:29:24.723 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=572: unexpected standardMetadataType=21
+01-02 11:29:24.761 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=573: unexpected standardMetadataType=21
+01-02 11:29:24.913 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=574: unexpected standardMetadataType=21
+01-02 11:29:24.995 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=575: unexpected standardMetadataType=21
+01-02 11:29:25.011 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=563: unexpected standardMetadataType=21
+01-02 11:29:25.158 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=564: unexpected standardMetadataType=21
+01-02 11:29:25.382 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=565: unexpected standardMetadataType=21
+01-02 11:29:25.503 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=557: unexpected standardMetadataType=21
+01-02 11:29:25.639 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=560: unexpected standardMetadataType=21
+01-02 11:29:25.683 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=562: unexpected standardMetadataType=21
+01-02 11:29:25.866 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=572: unexpected standardMetadataType=21
+01-02 11:29:26.052 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=573: unexpected standardMetadataType=21
+01-02 11:29:26.184 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=574: unexpected standardMetadataType=21
+01-02 11:29:26.468 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=575: unexpected standardMetadataType=21
+01-02 11:29:26.507 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=563: unexpected standardMetadataType=21
+01-02 11:29:26.944 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=564: unexpected standardMetadataType=21
+01-02 11:29:27.455 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=565: unexpected standardMetadataType=21
+01-02 11:29:27.950 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=557: unexpected standardMetadataType=21
+01-02 11:29:28.440 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=560: unexpected standardMetadataType=21
+01-02 11:29:28.960 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=562: unexpected standardMetadataType=21
+01-02 11:29:28.993 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=572: unexpected standardMetadataType=21
+01-02 11:29:29.448 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=573: unexpected standardMetadataType=21
+01-02 11:29:29.956 E/mapper.ranchu( 8810): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=574: unexpected standardMetadataType=21

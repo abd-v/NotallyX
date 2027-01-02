@@ -1,0 +1,150 @@
+01-02 11:25:46.872 E/CertificateTransparencyDownloader(  670): 	at com.android.server.net.ct.CertificateTransparencyDownloader.handlePublicKeyDownloadCompleted(CertificateTransparencyDownloader.java:155)
+01-02 11:25:46.872 E/CertificateTransparencyDownloader(  670): 	at com.android.server.net.ct.CertificateTransparencyDownloader.onReceive(CertificateTransparencyDownloader.java:122)
+01-02 11:25:46.872 E/CertificateTransparencyDownloader(  670): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1839)
+01-02 11:25:46.872 E/CertificateTransparencyDownloader(  670): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$mcNAAl1SQ4MyJPyDg8TJ2x2h0Rk(Unknown Source:0)
+01-02 11:25:46.872 E/CertificateTransparencyDownloader(  670): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-02 11:25:46.872 E/CertificateTransparencyDownloader(  670): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-02 11:25:46.872 E/CertificateTransparencyDownloader(  670): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-02 11:25:46.872 E/CertificateTransparencyDownloader(  670): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 11:25:46.872 E/CertificateTransparencyDownloader(  670): 	at android.os.Looper.loop(Looper.java:338)
+01-02 11:25:46.872 E/CertificateTransparencyDownloader(  670): 	at com.android.server.SystemServer.run(SystemServer.java:1036)
+01-02 11:25:46.872 E/CertificateTransparencyDownloader(  670): 	at com.android.server.SystemServer.main(SystemServer.java:689)
+01-02 11:25:46.872 E/CertificateTransparencyDownloader(  670): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 11:25:46.872 E/CertificateTransparencyDownloader(  670): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 11:25:46.872 E/CertificateTransparencyDownloader(  670): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:910)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): Cannot write token, exception in Context lookup [CONTEXT service_id=130 ]
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): java.io.FileNotFoundException: /data/user/0/com.google.android.gsf/files/security_token: open failed: EACCES (Permission denied)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:259)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at android.app.ContextImpl.openFileOutput(ContextImpl.java:794)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at atym.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1738)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at atzw.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):834)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at com.google.android.gms.checkin.CheckinIntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):30)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at aumo.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at vzd.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):64)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at vzc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):132)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): Caused by: android.system.ErrnoException: open failed: EACCES (Permission denied)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at libcore.io.Linux.open(Native Method)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8953)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+01-02 11:25:46.978 E/GoogleSettingsUtils( 1589): 	... 13 more
+01-02 11:25:46.996 E/ashmem  ( 3863): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-02 11:25:47.134 E/ConfigUpdater( 3863): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-02 11:25:47.248 E/ConfigUpdater( 3863): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-02 11:25:47.249 E/ConfigUpdater( 3863): Content URL or Metadata URL from flag is empty, ignoring flag change.
+01-02 11:25:47.328 E/SP.Service.AiAi( 1857): captions_i18n_v0_en-US is opened by other clients. It will stay open until all clients close it.
+01-02 11:25:47.583 E/mapper.ranchu( 4563): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=206: unexpected standardMetadataType=21
+01-02 11:25:47.629 E/mapper.ranchu( 4563): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=208: unexpected standardMetadataType=21
+01-02 11:25:47.669 E/mapper.ranchu( 4563): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=233: unexpected standardMetadataType=21
+01-02 11:25:47.847 E/Binder  (  670): Outgoing transactions from this process must be FLAG_ONEWAY
+01-02 11:25:47.847 E/Binder  (  670): java.lang.Throwable
+01-02 11:25:47.847 E/Binder  (  670): 	at android.os.BinderProxy.transact(BinderProxy.java:549)
+01-02 11:25:47.847 E/Binder  (  670): 	at android.content.ContentProviderProxy.openTypedAssetFile(ContentProviderNative.java:812)
+01-02 11:25:47.847 E/Binder  (  670): 	at android.content.ContentResolver.openTypedAssetFileDescriptor(ContentResolver.java:2045)
+01-02 11:25:47.847 E/Binder  (  670): 	at android.content.ContentResolver.openAssetFileDescriptor(ContentResolver.java:1860)
+01-02 11:25:47.847 E/Binder  (  670): 	at android.content.ContentResolver.openInputStream(ContentResolver.java:1530)
+01-02 11:25:47.847 E/Binder  (  670): 	at com.android.providers.settings.SettingsProvider.openRingtone(SettingsProvider.java:880)
+01-02 11:25:47.847 E/Binder  (  670): 	at com.android.providers.settings.SettingsProvider.lambda$mutateSystemSetting$1(SettingsProvider.java:2083)
+01-02 11:25:47.847 E/Binder  (  670): 	at com.android.providers.settings.SettingsProvider.$r8$lambda$GoSUyNcBSpTkjjY_Ryr8POnmkTA(SettingsProvider.java:0)
+01-02 11:25:47.847 E/Binder  (  670): 	at com.android.providers.settings.SettingsProvider$$ExternalSyntheticLambda0.runOrThrow(R8$$SyntheticClass:0)
+01-02 11:25:47.847 E/Binder  (  670): 	at android.os.Binder.withCleanCallingIdentity(Binder.java:475)
+01-02 11:25:47.847 E/Binder  (  670): 	at com.android.providers.settings.SettingsProvider.mutateSystemSetting(SettingsProvider.java:2082)
+01-02 11:25:47.847 E/Binder  (  670): 	at com.android.providers.settings.SettingsProvider.insertSystemSetting(SettingsProvider.java:1955)
+01-02 11:25:47.847 E/Binder  (  670): 	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:488)
+01-02 11:25:47.847 E/Binder  (  670): 	at android.content.ContentProvider.call(ContentProvider.java:2709)
+01-02 11:25:47.847 E/Binder  (  670): 	at android.content.ContentProvider$Transport.call(ContentProvider.java:638)
+01-02 11:25:47.847 E/Binder  (  670): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:307)
+01-02 11:25:47.847 E/Binder  (  670): 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+01-02 11:25:47.847 E/Binder  (  670): 	at android.os.Binder.execTransact(Binder.java:1365)
+01-02 11:25:48.093 E/StorageManager( 1870): Failed to set extended attributes for /storage/emulated/0/Android to set project id.: Operation not permitted
+01-02 11:25:48.161 E/StorageManager( 1870): Failed to set extended attributes for /storage/emulated/0/Android/media to set project id.: Operation not permitted
+01-02 11:25:48.251 E/SmsApplication( 1268): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 11:25:48.314 E/SmsApplication( 1268): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 11:25:48.420 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-02 11:25:48.555 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-02 11:25:48.731 E/acjl    ( 1942): Attempt to overwrite completionTime
+01-02 11:25:48.731 E/acjl    ( 1942): Attempt to overwrite workProxyEndState
+01-02 11:25:48.732 E/acjl    ( 1942): Attempt to overwrite delegationTime
+01-02 11:25:49.067 E/fcpw$a  ( 1942): Duplicate trace
+01-02 11:25:49.067 E/fcpw$a  ( 1942): fcll: Starting new trace ProcessWebDataPrefillerWorker#startWork when already associated with a trace. For more help, see http://go/tiktok-tracing#fixing-duplicate-trace-issues
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at fcqb.g(PG:51)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at fcqb.a(PG:7)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at fcpj.e(PG:13)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at enip.b(PG:5)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at fbhc.a(PG:13)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at fcqs.a(PG:13)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at fcqs.a(PG:13)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at fmry.a(PG:3)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at fmrb.run(PG:19)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at fmsa.run(PG:5)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at fmpq.execute(PG:1)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at fmsc.u(PG:6)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at fckl.a(PG:77)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at fbhw.e(PG:50)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at fbhd.b(PG:17)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at com.google.apps.tiktok.contrib.work.TikTokListenableWorker.d(PG:72)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at kwf.b(PG:96)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at gcdz.s(PG:12)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at gcnf.run(PG:110)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at android.os.Looper.loop(Looper.java:338)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 	Suppressed: fcrl: 
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 		at tk_trace.NoAccountWorkerFactory startWork()(Unknown Source:0)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 		at tk_trace.com.google.android.libraries.search.integrations.web.migration.ProcessWebDataPrefillerWorker startWork()(Unknown Source:0)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 		at tk_trace.com.google.android.libraries.search.integrations.web.migration.ProcessWebDataPrefillerWorker startWork()(Unknown Source:0)
+01-02 11:25:49.067 E/fcpw$a  ( 1942): 		at tk_trace.WorkManager:TikTokListenableWorker startWork(Unknown Source:0)
+01-02 11:25:49.118 E/mapper.ranchu( 4563): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=210: unexpected standardMetadataType=21
+01-02 11:25:49.151 E/chbox:googleapp( 5053): Not starting debugger since process cannot load the jdwp agent.
+01-02 11:25:49.272 E/SpeechMicro( 1942): Hotword model is single-channel neuralnet.
+01-02 11:25:49.311 E/SpeechMicro( 1942): Hotword model is single-channel neuralnet.
+01-02 11:25:49.315 E/akww    ( 1942): Soda silent enrollment failed.
+01-02 11:25:49.315 E/akww    ( 1942): java.lang.IllegalStateException: No account found.
+01-02 11:25:49.315 E/akww    ( 1942): 	at sjh.apply(PG:31)
+01-02 11:25:49.315 E/akww    ( 1942): 	at fcqt.apply(PG:13)
+01-02 11:25:49.315 E/akww    ( 1942): 	at fmnz.e(PG:3)
+01-02 11:25:49.315 E/akww    ( 1942): 	at fmob.run(PG:38)
+01-02 11:25:49.315 E/akww    ( 1942): 	at djui.run(PG:5)
+01-02 11:25:49.315 E/akww    ( 1942): 	at fler.run(PG:44)
+01-02 11:25:49.315 E/akww    ( 1942): 	at djtz.run(PG:42)
+01-02 11:25:49.315 E/akww    ( 1942): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:25:49.315 E/akww    ( 1942): 	at djvl.run(PG:62)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): Cannot write token, exception in Context lookup [CONTEXT service_id=130 ]
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): java.io.FileNotFoundException: /data/user/0/com.google.android.gsf/files/security_token: open failed: EACCES (Permission denied)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:259)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at android.app.ContextImpl.openFileOutput(ContextImpl.java:794)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at atym.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1738)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at atzw.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):834)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at com.google.android.gms.checkin.CheckinIntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):30)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at aumo.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at vzd.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):64)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at vzc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):132)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): Caused by: android.system.ErrnoException: open failed: EACCES (Permission denied)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at libcore.io.Linux.open(Native Method)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8953)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+01-02 11:25:49.421 E/GoogleSettingsUtils( 1589): 	... 13 more
+01-02 11:25:49.423 E/mapper.ranchu( 4563): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=211: unexpected standardMetadataType=21
+01-02 11:25:49.492 E/mapper.ranchu( 4563): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=234: unexpected standardMetadataType=21
