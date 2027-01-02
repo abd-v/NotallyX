@@ -41,4 +41,44 @@
         <item name="android:navigationBarColor">#FF132219</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
+    <style name="Theme.Journal.Book" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFFAF1E0</item>
+        <item name="android:colorBackground">#FFFAF1E0</item>
+        <item name="android:colorPrimary">#FFFAF1E0</item>
+        <item name="android:colorPrimaryDark">#FFFAF1E0</item>
+        <item name="android:colorAccent">#FF8B3A2B</item>
+        <item name="android:statusBarColor">#FFFAF1E0</item>
+        <item name="android:navigationBarColor">#FFFAF1E0</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.Journal.Typewriter" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFF9F6EF</item>
+        <item name="android:colorBackground">#FFF9F6EF</item>
+        <item name="android:colorPrimary">#FFF9F6EF</item>
+        <item name="android:colorPrimaryDark">#FFF9F6EF</item>
+        <item name="android:colorAccent">#FFB6342C</item>
+        <item name="android:statusBarColor">#FFF9F6EF</item>
+        <item name="android:navigationBarColor">#FFF9F6EF</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.Journal.Notebook" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFFBFDFF</item>
+        <item name="android:colorBackground">#FFFBFDFF</item>
+        <item name="android:colorPrimary">#FFFBFDFF</item>
+        <item name="android:colorPrimaryDark">#FFFBFDFF</item>
+        <item name="android:colorAccent">#FF265CBE</item>
+        <item name="android:statusBarColor">#FFFBFDFF</item>
+        <item name="android:navigationBarColor">#FFFBFDFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.Journal.Newsprint" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFEDECE5</item>
+        <item name="android:colorBackground">#FFEDECE5</item>
+        <item name="android:colorPrimary">#FFEDECE5</item>
+        <item name="android:colorPrimaryDark">#FFEDECE5</item>
+        <item name="android:colorAccent">#FF28486E</item>
+        <item name="android:statusBarColor">#FFEDECE5</item>
+        <item name="android:navigationBarColor">#FFEDECE5</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
 </resources>

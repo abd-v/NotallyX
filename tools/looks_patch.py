@@ -9,6 +9,10 @@
 # greys turned deep blue and deep green); each accent its own, the sections' colours kept. The darkness: five steps, the theme as it
 # is in the middle; only the page's grounds, sheets and lines change (the writing stays as it is): darker takes a dark theme's
 # grounds towards black and a light theme's towards its ink, lighter the other way.
+# After 1.26.0 (user, 2027-01-02: "Add other more paper like themes, with different fonta"): Book, Typewriter, Notebook and Newsprint,
+# the paper look in four more papers (cream, typing paper, bright notebook white, grey newsprint; dl: the grounds a little lighter or
+# darker), each with its own writing font (jthemes.css; free fonts under the SIL Open Font License, in assets/web/fonts, their licences
+# in assets/licenses) and, for the app's quick opening, the nearest of Android's own faces (face).
 #   python3 tools/looks_patch.py           (from the repository's top; run again after a change here)
 import sys, os, io, re, math, contextlib, subprocess, tempfile, pathlib
 
@@ -55,12 +59,18 @@ NEW = {
     'sage':   dict(light=True,  name='Sage',   hue=145, cb=0.010, ct=0.022, acc=(54, 124, 84)),    # soft green-grey paper, a deep green
     'night':  dict(light=False, name='Night',  hue=262, cb=0.030, ct=0.014, acc=(128, 164, 255)),  # deep blue, a soft blue
     'forest': dict(light=False, name='Forest', hue=158, cb=0.026, ct=0.012, acc=(120, 201, 148)),  # deep green, a soft green
+    'book':       dict(light=True, name='Book',       hue=82,  cb=0.024, ct=0.018, dl=-0.022, acc=(139, 58, 43)),   # a book's cream page, brick red
+    'typewriter': dict(light=True, name='Typewriter', hue=92,  cb=0.010, ct=0.004, dl=-0.008, acc=(182, 52, 44)),   # typing paper, ribbon red
+    'notebook':   dict(light=True, name='Notebook',   hue=250, cb=0.005, ct=0.070, dl=0.012,  acc=(38, 92, 190)),   # bright notebook white, blue ink
+    'newsprint':  dict(light=True, name='Newsprint',  hue=98,  cb=0.009, ct=0.003, dl=-0.040, acc=(40, 72, 110)),   # grey newsprint, slate blue
 }
-ORDER = ['paper', 'sepia', 'mist', 'sage', 'dark', 'black', 'night', 'forest']
-CLASS = {'paper': 'paper', 'sepia': 'paper sepia', 'mist': 'paper mist', 'sage': 'paper sage', 'dark': '', 'black': 'black', 'night': 'night', 'forest': 'forest'}
-LIGHT = {t: t in ('paper', 'sepia', 'mist', 'sage') for t in ORDER}
-STYLE = {'paper': 'Theme.Journal', 'sepia': 'Theme.Journal.Sepia', 'mist': 'Theme.Journal.Mist', 'sage': 'Theme.Journal.Sage', 'dark': 'Theme.Journal.Dark',
-         'black': 'Theme.Journal.Black', 'night': 'Theme.Journal.Night', 'forest': 'Theme.Journal.Forest'}
+ORDER = ['paper', 'sepia', 'mist', 'sage', 'book', 'typewriter', 'notebook', 'newsprint', 'dark', 'black', 'night', 'forest']
+CLASS = {'paper': 'paper', 'sepia': 'paper sepia', 'mist': 'paper mist', 'sage': 'paper sage', 'book': 'paper book', 'typewriter': 'paper typewriter',
+         'notebook': 'paper notebook', 'newsprint': 'paper newsprint', 'dark': '', 'black': 'black', 'night': 'night', 'forest': 'forest'}
+LIGHT = {t: t in ('paper', 'sepia', 'mist', 'sage', 'book', 'typewriter', 'notebook', 'newsprint') for t in ORDER}
+STYLE = {t: 'Theme.Journal' + ('' if t == 'paper' else '.' + t.title()) for t in ORDER}
+# the writing's font (jthemes.css has the faces), and the nearest of Android's own for the app's quick opening
+FACE = {'book': 'serif', 'typewriter': 'monospace', 'notebook': 'casual', 'newsprint': 'serif'}
 
 def tinted(val, th):
     """A grey of the theme's family turned to its hue (same lightness); its accent turned to the theme's accent."""
@@ -78,6 +88,7 @@ def tinted(val, th):
         if key == (201, 160, 255): return fmt(val, *lch(min(0.92, AL + 0.08), AC * 0.8, AH), a)
     if sat > 0.12: return val
     Lo = oklab(r, g, b)[0]
+    if th.get('dl') and Lo > 0.8: Lo = max(0.0, min(0.998, Lo + th['dl']))   # (the grounds of a paper a little lighter or darker)
     if th['light']: k = max(0.0, min(1.0, (Lo - 0.45) / 0.4)); C = th['ct'] + (th['cb'] - th['ct']) * k   # grounds (light) cb, writing ct
     else: k = max(0.0, min(1.0, (Lo - 0.35) / 0.45)); C = th['cb'] + (th['ct'] - th['cb']) * k          # grounds (dark) cb, writing ct
     if Lo > 0.995 or Lo < 0.005: C = 0 if Lo < 0.005 else C * 0.6
@@ -143,9 +154,11 @@ def hexrgb(v): c = parse(v); return tuple(int(x + 0.5) for x in c[:3])
 def main():
     line = lambda sel, d: sel + '{' + ';'.join('%s:%s' % x for x in d) + '}\n'
     css = ['/* Journal for Android 1.26.0: Mist, Sage, Night and Forest, and each theme at each step of darkness (Settings › Theme, Darkness;\n'
-           '   user, 2027-01-02: "Add other themes, allow for changing of the darkness"). Written by tools/looks_patch.py: edit the tool, not this file.\n'
+           '   user, 2027-01-02: "Add other themes, allow for changing of the darkness"); after it Book, Typewriter, Notebook and Newsprint (user,\n'
+           '   2027-01-02: "Add other more paper like themes, with different fonta"; their fonts in jthemes.css).\n'
+           '   Written by tools/looks_patch.py: edit the tool, not this file.\n'
            '   A theme is html.<its class> (jtheme.js); the darkness html[data-dk="-2".."2"], set only when not 0. */\n']
-    base = {'mist': palette('paper'), 'sage': palette('paper'), 'night': palette('dark'), 'forest': palette('dark')}
+    base = {t: palette('paper' if NEW[t]['light'] else 'dark') for t in NEW}
     for t in NEW:
         p = palette(t); css.append(line('html.' + t, [(n, v) for n, v in p.items() if v != base[t].get(n)]))
     for t in ORDER:
@@ -160,15 +173,15 @@ def main():
           '// Written by tools/looks_patch.py (Journal 1.26.0): edit the tool, not this file. The themes\' colours as the page has them (jthemes.css,\n',
           '// jlooks.css), so the window, the bars and the splash are the page\'s own colour before it is drawn.\n',
           'object Looks {\n',
-          '    class L(val style: Int, val light: Boolean, val ink: Int, val faint: Int, val muted: Int, val accent: Int, val bg: IntArray, val bar: IntArray, val line: IntArray, val splash: IntArray)\n',
+          '    class L(val style: Int, val light: Boolean, val ink: Int, val faint: Int, val muted: Int, val accent: Int, val bg: IntArray, val bar: IntArray, val line: IntArray, val splash: IntArray, val face: String)\n',
           '    val ALL: Map<String, L> = linkedMapOf(\n']
     rn = lambda s: 'R.style.' + s.replace('.', '_')
     for t in ORDER:
         p = palette(t); col = lambda v: '0x%02X%02X%02X.toInt() or -0x1000000' % hexrgb(v)
         per = {f: ', '.join(col(resolved(t, k)[v]) for k in (-2, -1, 0, 1, 2)) for f, v in (('bg', '--bg'), ('bar', '--bg2'), ('line', '--line'))}
         sp = ', '.join(rn(STYLE[t] + ('' if k == 0 else '.D' + ('m' if k < 0 else 'p') + str(abs(k)))) for k in (-2, -1, 0, 1, 2))
-        kt.append('        "%s" to L(%s, %s, %s, %s, %s, %s,\n            intArrayOf(%s),\n            intArrayOf(%s),\n            intArrayOf(%s),\n            intArrayOf(%s)),\n'
-                  % (t, rn(STYLE[t]), 'true' if LIGHT[t] else 'false', col(p['--ink']), col(p['--faint']), col(p['--muted']), col(p['--accent']), per['bg'], per['bar'], per['line'], sp))
+        kt.append('        "%s" to L(%s, %s, %s, %s, %s, %s,\n            intArrayOf(%s),\n            intArrayOf(%s),\n            intArrayOf(%s),\n            intArrayOf(%s), "%s"),\n'
+                  % (t, rn(STYLE[t]), 'true' if LIGHT[t] else 'false', col(p['--ink']), col(p['--faint']), col(p['--muted']), col(p['--accent']), per['bg'], per['bar'], per['line'], sp, FACE.get(t, 'sans-serif')))
     kt.append('    )\n}\n')
     (TOP / 'app/src/main/java/com/abdulrahman/journal/Looks.kt').write_text(''.join(kt), encoding='utf-8')
 

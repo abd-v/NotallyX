@@ -215,6 +215,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
             setHintTextColor(faint)
             hint = "Start writing…"
             setTextSize(TypedValue.COMPLEX_UNIT_DIP, fs)
+            if (th.face != "sans-serif") typeface = Typeface.create(th.face, Typeface.NORMAL)   // (a paper theme's font: the nearest of Android's)
             includeFontPadding = false
             if (Build.VERSION.SDK_INT >= 28) { setLineHeight(Math.round(lh * dp)); isFallbackLineSpacing = false }
             else setLineSpacing(0f, (lh / (fs * 1.17f)).coerceIn(1f, 2f))
@@ -261,8 +262,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
         bottomBar = ImageView(act).apply { scaleType = ImageView.ScaleType.FIT_XY }
         if (picSize == null) {
             view.addView(topPlain, FrameLayout.LayoutParams(W, px(tabsH), Gravity.TOP))
-            // (1.26.0: the page's bottom bar has no ground of its own any more, only its icons over the page: the page's ground here)
-            view.addView(View(act).apply { setBackgroundColor(bg); low = this }, FrameLayout.LayoutParams(W, px(kbH), Gravity.BOTTOM))
+            view.addView(View(act).apply { setBackgroundColor(bar); low = this }, FrameLayout.LayoutParams(W, px(kbH), Gravity.BOTTOM))
             view.addView(topBar, FrameLayout.LayoutParams(W, px(tabsH), Gravity.TOP))
             view.addView(bottomBar, FrameLayout.LayoutParams(W, px(kbH), Gravity.BOTTOM))
             // a tap on the bars does nothing until the page has them (the pictures are only pictures)
@@ -572,7 +572,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
             val d = File(act.filesDir, "quick")
             Thread {
                 fun read(n: String): Bitmap? = try { val f = File(d, "$n.png"); if (f.exists()) BitmapFactory.decodeFile(f.path) else null } catch (e: Throwable) { null }
-                val t = read("top"); val b: Bitmap? = null   // (1.26.0: the bottom bar is only icons over the writing: no picture of it)
+                val t = read("top"); val b = read("bottom")
                 if (t != null || b != null) act.runOnUiThread { done(t, b) }
             }.start()
         }

@@ -718,11 +718,8 @@ body.phone .jsheet::before{bottom:calc(-1*var(--kbh,0px))}body.phone .jsheet .js
 body.phone .modal,body.phone #jcmd{box-shadow:0 var(--kbh,0px) 0 0 var(--pp34,#0008)}body.phone #jtbm,body.phone #jmcapm,body.phone #scrim{box-shadow:0 var(--kbh,0px) 0 0 var(--pp46,#0009)}body.phone #jview{box-shadow:0 var(--kbh,0px) 0 0 #000}
 /* the bar: floating, see-through, the writing behind it */
 body.phone.k-journal #kb.kb3,body.phone.k-note #kb.kb3{display:flex;flex-direction:row;align-items:stretch;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));height:52px;padding:0;overflow:hidden;gap:0;border:0;border-radius:26px;background:var(--glass);-webkit-backdrop-filter:blur(9px) saturate(1.3);backdrop-filter:blur(9px) saturate(1.3);box-shadow:inset 0 0 0 1px var(--pp49,#ffffff12),0 2px 14px var(--pp67,#0005)}
-/* 1.26.0 (user, 2027-01-02: "Instead of the bottom bar being clear, its fully invisible with the icons showing"): no glass, no blur,
-   no edge, no shadow, in every theme (!important: over the themes' own bar); only the icons over the page, each with a soft halo in
-   the page's own colour so that it can still be read over writing. A tap still shows where it went (button.on, :active) */
-body.phone.k-journal #kb.kb3,body.phone.k-note #kb.kb3{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
-body.phone #kb.kb3 button svg,body.phone #kb.kb3 .kbsd{filter:drop-shadow(0 0 1.5px var(--bg)) drop-shadow(0 0 4px var(--bg))}
+/* (1.26.0 had the bar fully invisible, only its icons; after it the bar is back as 1.25.0 had it: user, 2027-01-02, "Bring back the
+   bottombar") */
 body.phone #kb.kb3 .kbrow{flex:1;min-width:0;display:flex;align-items:center;gap:2px;padding:0 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
 body.phone #kb.kb3 .kbrow::-webkit-scrollbar{display:none}
 body.phone #kb.kb3 button{flex:none;width:50px;min-width:0;height:46px;padding:0;margin:0;border-radius:23px;display:grid;place-items:center;color:var(--ink);background:transparent;-webkit-tap-highlight-color:transparent}
@@ -855,5 +852,5 @@ body.phone.jpad.k-journal #jpad,body.phone.jpad.k-note #jpad{display:grid}
     // leaving the journal or a note for a page with no writing: the pad closes
     new MutationObserver(() => { if (PAD.on && !writing()) padClose(false) }).observe(B, { attributes: true, attributeFilter: ['class'] });
   }
-  return { init, LOG, TR, sideFresh, kbUp, kbLow, seenH, handleOff, hold, barRoom, sheetDrag, topAway, topPlace, moreOpen, moreClose, tabStep, cmdOpen, cmdClose, padOpen, padClose, tbmOpen, runTool, commands, get pad() { return PAD.on }, clip: '' };
+  return { init, LOG, TR, sideFresh, kbUp, kbHide, kbLow, seenH, handleOff, hold, barRoom, sheetDrag, topAway, topPlace, moreOpen, moreClose, tabStep, cmdOpen, cmdClose, padOpen, padClose, tbmOpen, runTool, commands, get pad() { return PAD.on }, clip: '' };
 })();

@@ -9,11 +9,13 @@ import android.content.Context
  * 1.26.0 (user, 2027-01-02: "Add other themes, allow for changing of the darkness"): Mist, Sage, Night and Forest, and the darkness,
  * five steps (-2 lighter .. 2 darker, 0 the theme as it is), one for every theme. The colours at each step are the page's own
  * (tools/looks_patch.py writes them into Looks.kt, jlooks.css and the splash styles in res/values-v31/looks.xml).
+ * After 1.26.0 (user, 2027-01-02: "Add other more paper like themes, with different fonta"): Book, Typewriter, Notebook, Newsprint;
+ * [face] is the nearest of Android's own faces to the theme's writing font, for the quick opening's line before the page takes over.
  */
 object Themes {
     private const val PREFS = "theme"
     /** [style]: the window's; [splash]: Android's splash at this darkness (Android 13+). */
-    class T(val style: Int, val splash: Int, val bg: Int, val bar: Int, val ink: Int, val faint: Int, val muted: Int, val accent: Int, val line: Int, val light: Boolean)
+    class T(val style: Int, val splash: Int, val bg: Int, val bar: Int, val ink: Int, val faint: Int, val muted: Int, val accent: Int, val line: Int, val light: Boolean, val face: String)
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -30,7 +32,7 @@ object Themes {
 
     fun of(ctx: Context): T {
         val l = Looks.ALL.getValue(name(ctx)); val i = dark(ctx) + 2
-        return T(l.style, l.splash[i], l.bg[i], l.bar[i], l.ink, l.faint, l.muted, l.accent, l.line[i], l.light)
+        return T(l.style, l.splash[i], l.bg[i], l.bar[i], l.ink, l.faint, l.muted, l.accent, l.line[i], l.light, l.face)
     }
 
     /** Keeps a new pick: false if it is not a theme or already the one. */
