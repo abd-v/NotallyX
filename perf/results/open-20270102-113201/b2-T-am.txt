@@ -1,0 +1,29 @@
+--------- beginning of system
+01-02 11:28:09.698 W/ActivityTaskManager(  673): callingPackage for (uid=2000, pid=7176) has no WPC
+01-02 11:28:09.803 I/ActivityTaskManager(  673): START u0 {flg=0x10000000 xflg=0x5 cmp=com.abdulrahman.journal/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 11:28:09.995 W/ActivityManager(  673): Slow operation: 91ms so far, now at startProcess: returned from zygote!
+01-02 11:28:10.007 W/ActivityManager(  673): Slow operation: 103ms so far, now at startProcess: done updating battery stats
+01-02 11:28:10.178 W/ActivityManager(  673): Slow operation: 274ms so far, now at startProcess: building log message
+01-02 11:28:10.178 I/ActivityManager(  673): Start proc 7186:com.abdulrahman.journal/u0a216 for next-top-activity {com.abdulrahman.journal/com.abdulrahman.journal.MainActivity}
+01-02 11:28:10.178 W/ActivityManager(  673): Slow operation: 274ms so far, now at startProcess: starting to update pids map
+01-02 11:28:10.178 I/ActivityManager(  673): ProcessObserver broadcast disabled
+01-02 11:28:10.178 W/ActivityManager(  673): Slow operation: 275ms so far, now at startProcess: done updating pids map
+--------- beginning of main
+01-02 11:28:11.147 E/chromium( 7186): [ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+01-02 11:28:11.148 I/chromium( 7186): [INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-02 11:28:11.201 I/ActivityManager(  673): Start proc 7258:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.abdulrahman.journal/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 11:28:11.201 I/ActivityManager(  673): ProcessObserver broadcast disabled
+01-02 11:28:11.212 W/chromium( 7186): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-02 11:28:11.283 E/chromium( 7186): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.abdulrahman.journal/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 11:28:11.284 E/chromium( 7186): [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+01-02 11:28:12.020 I/ActivityTaskManager(  673): Displayed com.abdulrahman.journal/.MainActivity for user 0: +2s317ms
+01-02 11:28:12.458 W/chromium( 7258): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-02 11:28:12.459 W/chromium( 7258): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-02 11:28:12.459 W/chromium( 7258): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-02 11:28:12.520 W/chromium( 7186): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-02 11:28:13.457 W/chromium( 6857): [0102/112813.457510:WARNING:url_request_context_config.cc(715)] Unrecognized Cronet experimental option "enable_telemetry" with params "true
+01-02 11:28:13.457 W/chromium( 6857): 
+01-02 11:28:20.324 I/ActivityTaskManager(  673): Fully drawn com.abdulrahman.journal/.MainActivity: +10s627ms
+01-02 11:28:21.870 I/ActivityManager(  673): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-02 11:28:21.871 I/ActivityManager(  673): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-02 11:28:21.899 I/ActivityManager(  673): Broadcast completed: result=0

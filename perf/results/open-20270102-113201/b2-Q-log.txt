@@ -1,0 +1,16 @@
+--------- beginning of main
+01-02 11:26:13.294 I/JournalPerf( 4422): create 534
+01-02 11:26:14.371 I/JournalQuick( 4422): box: the page's picture
+01-02 11:26:14.371 I/JournalPerf( 4422): pic 1611
+01-02 11:26:15.567 I/JournalPerf( 4422): quick 2807
+01-02 11:26:15.579 I/JournalQuick( 4422): picture in: true
+01-02 11:26:16.775 I/JournalPerf( 4422): web 4015
+01-02 11:26:17.210 I/JournalPerf( 4422): shown 4450
+01-02 11:26:17.215 I/JournalQuick( 4422): splash icon ImageView at 344,1102 576x576; own at 0,0 nullxnull
+01-02 11:26:18.384 I/JournalPerf( 4422): keyboard-up 5624
+01-02 11:26:18.394 I/JournalQuick( 4422): keyboard covers 312.0, 285 ms
+01-02 11:26:19.829 I/JournalPerf( 4422): load-asked 7069
+01-02 11:26:19.829 I/JournalPerf( 4422): load-done 7069
+01-02 11:26:20.548 I/JournalQuick( 4422): take 1
+01-02 11:26:21.178 I/JournalQuick( 4422): ack 1/1 true at=2413
+01-02 11:26:21.295 I/JournalQuick( 4422): take 2

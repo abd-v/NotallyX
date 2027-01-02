@@ -1,0 +1,150 @@
+01-02 11:26:45.664 E/mapper.ranchu( 5509): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=319: unexpected standardMetadataType=21
+01-02 11:26:45.790 E/MendelPackageState( 4315): Failed to fetch after encountering old config
+01-02 11:26:45.790 E/MendelPackageState( 4315): esfb: Timed out (timeout delayed by 84 ms after scheduled time): esdm@a185bd3[status=PENDING, info=[delegate=[esah@8b9310[status=PENDING, info=[inputFuture=[duxi@9cae09[status=PENDING, info=[didd@3b3080e]]], exceptionType=[class dgdi], fallback=[edmp@882e22f]]]]]]
+01-02 11:26:45.790 E/MendelPackageState( 4315): 	at tk_trace.<missing root>:PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-02 11:26:45.790 E/MendelPackageState( 4315): 	at tk_trace.<missing root>:Fetching experiments for device(Unknown Source:0)
+01-02 11:26:45.790 E/MendelPackageState( 4315): 	at tk_trace.<missing root>(Unknown Source:0)
+01-02 11:26:45.790 E/MendelPackageState( 4315): 	at tk_trace.Missing root trace(Unknown Source:0)
+01-02 11:26:45.791 E/MendelPackageState( 4315): Failed to fetch after encountering old config
+01-02 11:26:45.791 E/MendelPackageState( 4315): esfb: Timed out (timeout delayed by 99 ms after scheduled time): esdm@3f42917[status=PENDING, info=[delegate=[esah@244b104[status=PENDING, info=[inputFuture=[duxi@246c6ed[status=PENDING, info=[didd@10d1922]]], exceptionType=[class dgdi], fallback=[edmp@2883fb3]]]]]]
+01-02 11:26:45.791 E/MendelPackageState( 4315): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-02 11:26:45.791 E/MendelPackageState( 4315): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+01-02 11:26:45.791 E/MendelPackageState( 4315): 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+01-02 11:26:45.791 E/MendelPackageState( 4315): 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+01-02 11:26:45.791 E/MendelPackageState( 4315): 	at tk_trace.Startup Listeners(Unknown Source:0)
+01-02 11:26:45.791 E/MendelPackageState( 4315): 	at tk_trace.Application.onCreate(Unknown Source:0)
+01-02 11:26:45.791 E/MendelPackageState( 4315): 	at tk_trace.Application creation(Unknown Source:0)
+01-02 11:26:45.791 E/MendelPackageState( 4315): 	at tk_trace.BuglePhoneApplicationBaseattatchBaseContext(Unknown Source:0)
+01-02 11:26:45.791 E/MendelPackageState( 4315): 	Suppressed: eltf: 
+01-02 11:26:45.791 E/MendelPackageState( 4315): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): Got more than one input Future failure. Logging failures after the first
+01-02 11:26:45.791 E/esav    ( 4315): esfb: Timed out (timeout delayed by 81 ms after scheduled time): esdm@c7fdfc3[status=PENDING, info=[delegate=[esah@c71e040[status=PENDING, info=[inputFuture=[duxi@502b79[status=PENDING, info=[didd@7f790be]]], exceptionType=[class dgdi], fallback=[edmp@376b51f]]]]]]
+01-02 11:26:45.791 E/esav    ( 4315): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): 	at tk_trace.Startup Listeners(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): 	at tk_trace.Application.onCreate(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): 	at tk_trace.Application creation(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): 	at tk_trace.BuglePhoneApplicationBaseattatchBaseContext(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): 	Suppressed: eltf: 
+01-02 11:26:45.791 E/esav    ( 4315): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): Got more than one input Future failure. Logging failures after the first
+01-02 11:26:45.791 E/esav    ( 4315): esfb: Timed out (timeout delayed by 99 ms after scheduled time): esdm@717faca[status=PENDING, info=[delegate=[esah@5db843b[status=PENDING, info=[inputFuture=[duxi@1637758[status=PENDING, info=[didd@bc6d0b1]]], exceptionType=[class dgdi], fallback=[edmp@122f996]]]]]]
+01-02 11:26:45.791 E/esav    ( 4315): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): 	at tk_trace.Startup Listeners(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): 	at tk_trace.Application.onCreate(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): 	at tk_trace.Application creation(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): 	at tk_trace.BuglePhoneApplicationBaseattatchBaseContext(Unknown Source:0)
+01-02 11:26:45.791 E/esav    ( 4315): 	Suppressed: eltf: 
+01-02 11:26:45.791 E/esav    ( 4315): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+01-02 11:26:45.792 E/AndroidFutures( 4315): Failed to obtain initial snapshot
+01-02 11:26:45.792 E/AndroidFutures( 4315): esfb: Timed out (timeout delayed by 78 ms after scheduled time): esdm@14c0ae6[status=PENDING, info=[delegate=[esah@c96e827[status=PENDING, info=[inputFuture=[duxi@c26ead4[status=PENDING, info=[didd@c16c47d]]], exceptionType=[class dgdi], fallback=[edmp@b3def72]]]]]]
+01-02 11:26:45.792 E/AndroidFutures( 4315): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-02 11:26:45.792 E/AndroidFutures( 4315): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+01-02 11:26:45.792 E/AndroidFutures( 4315): 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+01-02 11:26:45.792 E/AndroidFutures( 4315): 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+01-02 11:26:45.792 E/AndroidFutures( 4315): 	at tk_trace.Startup Listeners(Unknown Source:0)
+01-02 11:26:45.792 E/AndroidFutures( 4315): 	at tk_trace.Application.onCreate(Unknown Source:0)
+01-02 11:26:45.792 E/AndroidFutures( 4315): 	at tk_trace.Application creation(Unknown Source:0)
+01-02 11:26:45.792 E/AndroidFutures( 4315): 	at tk_trace.BuglePhoneApplicationBaseattatchBaseContext(Unknown Source:0)
+01-02 11:26:45.792 E/AndroidFutures( 4315): 	Suppressed: eltf: 
+01-02 11:26:45.792 E/AndroidFutures( 4315): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+01-02 11:26:45.794 E/AndroidFutures( 4315): Failed to register for tiktok.device#com.google.android.apps.messaging
+01-02 11:26:45.794 E/AndroidFutures( 4315): esfb: Timed out (timeout delayed by 57 ms after scheduled time): esdm@eddd970[status=PENDING, info=[delegate=[esah@955e4e9[status=PENDING, info=[inputFuture=[duxi@a87a56e[status=PENDING, info=[didd@13d240f]]], exceptionType=[class dgdi], fallback=[edmp@a9f1c9c]]]]]]
+01-02 11:26:45.794 E/AndroidFutures( 4315): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-02 11:26:45.794 E/AndroidFutures( 4315): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+01-02 11:26:45.794 E/AndroidFutures( 4315): 	at tk_trace.Registering packages with phenotype(Unknown Source:0)
+01-02 11:26:45.794 E/AndroidFutures( 4315): 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+01-02 11:26:45.794 E/AndroidFutures( 4315): 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+01-02 11:26:45.794 E/AndroidFutures( 4315): 	at tk_trace.Startup Listeners(Unknown Source:0)
+01-02 11:26:45.794 E/AndroidFutures( 4315): 	at tk_trace.Application.onCreate(Unknown Source:0)
+01-02 11:26:45.794 E/AndroidFutures( 4315): 	at tk_trace.Application creation(Unknown Source:0)
+01-02 11:26:45.794 E/AndroidFutures( 4315): 	at tk_trace.BuglePhoneApplicationBaseattatchBaseContext(Unknown Source:0)
+01-02 11:26:45.794 E/AndroidFutures( 4315): 	Suppressed: eltf: 
+01-02 11:26:45.794 E/AndroidFutures( 4315): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+01-02 11:26:45.795 E/AndroidFutures( 4315): Failed to register for tiktok.directboot#com.google.android.apps.messaging
+01-02 11:26:45.795 E/AndroidFutures( 4315): esfb: Timed out (timeout delayed by 24 ms after scheduled time): esdm@90caa7a[status=PENDING, info=[delegate=[esah@ab1f22b[status=PENDING, info=[inputFuture=[duxi@dcf6688[status=PENDING, info=[didd@7bc4821]]], exceptionType=[class dgdi], fallback=[edmp@3aaf446]]]]]]
+01-02 11:26:45.795 E/AndroidFutures( 4315): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+01-02 11:26:45.795 E/AndroidFutures( 4315): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+01-02 11:26:45.795 E/AndroidFutures( 4315): 	at tk_trace.Registering packages with phenotype(Unknown Source:0)
+01-02 11:26:45.795 E/AndroidFutures( 4315): 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+01-02 11:26:45.795 E/AndroidFutures( 4315): 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+01-02 11:26:45.795 E/AndroidFutures( 4315): 	at tk_trace.Startup Listeners(Unknown Source:0)
+01-02 11:26:45.795 E/AndroidFutures( 4315): 	at tk_trace.Application.onCreate(Unknown Source:0)
+01-02 11:26:45.795 E/AndroidFutures( 4315): 	at tk_trace.Application creation(Unknown Source:0)
+01-02 11:26:45.795 E/AndroidFutures( 4315): 	at tk_trace.BuglePhoneApplicationBaseattatchBaseContext(Unknown Source:0)
+01-02 11:26:45.795 E/AndroidFutures( 4315): 	Suppressed: eltf: 
+01-02 11:26:45.795 E/AndroidFutures( 4315): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+01-02 11:26:46.163 E/mapper.ranchu( 5509): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=311: unexpected standardMetadataType=21
+01-02 11:26:46.631 E/mapper.ranchu( 5509): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=312: unexpected standardMetadataType=21
+01-02 11:26:47.038 E/.gms.persistent( 1434): hiddenapi: Accessing hidden method Landroid/net/ConnectivityManager;->isNetworkSupported(I)Z (runtime_flags=0, domain=platform, api=max-target-p) from Laztk; (domain=app) using reflection: denied
+01-02 11:26:47.045 E/agtu    ( 1804): Error locating SCO method
+01-02 11:26:47.045 E/agtu    ( 1804): java.lang.NoSuchMethodException: android.bluetooth.BluetoothHeadset.startScoUsingVirtualVoiceCall [class android.bluetooth.BluetoothDevice]
+01-02 11:26:47.045 E/agtu    ( 1804): 	at java.lang.Class.getMethod(Class.java:2940)
+01-02 11:26:47.045 E/agtu    ( 1804): 	at java.lang.Class.getMethod(Class.java:2440)
+01-02 11:26:47.045 E/agtu    ( 1804): 	at agtq.<clinit>(PG:13)
+01-02 11:26:47.045 E/agtu    ( 1804): 	at agtn.onServiceConnected(PG:1)
+01-02 11:26:47.045 E/agtu    ( 1804): 	at android.bluetooth.BluetoothAdapter$ProfileConnection.lambda$connect$0(BluetoothAdapter.java:916)
+01-02 11:26:47.045 E/agtu    ( 1804): 	at android.bluetooth.BluetoothAdapter$ProfileConnection.$r8$lambda$hMSj6DHUqt7YX73SazN4nT4TGpw(Unknown Source:0)
+01-02 11:26:47.045 E/agtu    ( 1804): 	at android.bluetooth.BluetoothAdapter$ProfileConnection$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-02 11:26:47.045 E/agtu    ( 1804): 	at android.bluetooth.BluetoothUtils.lambda$executeFromBinder$0(BluetoothUtils.java:343)
+01-02 11:26:47.045 E/agtu    ( 1804): 	at android.bluetooth.BluetoothUtils$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+01-02 11:26:47.045 E/agtu    ( 1804): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-02 11:26:47.045 E/agtu    ( 1804): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-02 11:26:47.045 E/agtu    ( 1804): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 11:26:47.045 E/agtu    ( 1804): 	at android.os.Looper.loop(Looper.java:338)
+01-02 11:26:47.045 E/agtu    ( 1804): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 11:26:47.045 E/agtu    ( 1804): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 11:26:47.045 E/agtu    ( 1804): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 11:26:47.045 E/agtu    ( 1804): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 11:26:47.179 E/mapper.ranchu( 5509): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=320: unexpected standardMetadataType=21
+01-02 11:26:47.305 E/humv    ( 1636): *~*~*~ Previous channel {0} was garbage collected without being shut down! ~*~*~*
+01-02 11:26:47.305 E/humv    ( 1636):     Make sure to call shutdown()/shutdownNow()
+01-02 11:26:47.305 E/humv    ( 1636): java.lang.RuntimeException: ManagedChannel allocation site
+01-02 11:26:47.305 E/humv    ( 1636): 	at humu.<init>(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-02 11:26:47.305 E/humv    ( 1636): 	at humv.<init>(:com.google.android.gms@252635038@25.26.35 (260800-783060121):10)
+01-02 11:26:47.305 E/humv    ( 1636): 	at humt.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):250)
+01-02 11:26:47.305 E/humv    ( 1636): 	at htxu.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+01-02 11:26:47.305 E/humv    ( 1636): 	at cjvj.h(:com.google.android.gms@252635038@25.26.35 (260800-783060121):81)
+01-02 11:26:47.305 E/humv    ( 1636): 	at gjoq.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):182)
+01-02 11:26:47.305 E/humv    ( 1636): 	at fxzx.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):13)
+01-02 11:26:47.305 E/humv    ( 1636): 	at ggfj.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):3)
+01-02 11:26:47.305 E/humv    ( 1636): 	at ggek.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):19)
+01-02 11:26:47.305 E/humv    ( 1636): 	at ggfl.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+01-02 11:26:47.305 E/humv    ( 1636): 	at azpj.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):50)
+01-02 11:26:47.305 E/humv    ( 1636): 	at azpj.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):70)
+01-02 11:26:47.305 E/humv    ( 1636): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:26:47.305 E/humv    ( 1636): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:26:47.305 E/humv    ( 1636): 	at azva.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-02 11:26:47.305 E/humv    ( 1636): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:26:47.401 E/RoleControllerServiceImpl(  673): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-02 11:26:47.487 E/RoleControllerServiceImpl(  673): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-02 11:26:47.643 E/mapper.ranchu( 5509): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=318: unexpected standardMetadataType=21
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): Cannot write token, exception in Context lookup [CONTEXT service_id=130 ]
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): java.io.FileNotFoundException: /data/user/0/com.google.android.gsf/files/security_token: open failed: EACCES (Permission denied)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:259)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at android.app.ContextImpl.openFileOutput(ContextImpl.java:794)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at atym.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1738)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at atzw.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):834)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at com.google.android.gms.checkin.CheckinIntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):30)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at aumo.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at vzd.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):64)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at vzc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):132)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): Caused by: android.system.ErrnoException: open failed: EACCES (Permission denied)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at libcore.io.Linux.open(Native Method)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8953)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+01-02 11:26:47.716 E/GoogleSettingsUtils( 1636): 	... 13 more

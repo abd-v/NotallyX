@@ -1,0 +1,95 @@
+--------- beginning of system
+01-02 11:26:08.512 W/ActivityManager(  673): Slow operation: 134ms so far, now at startProcess: returned from zygote!
+01-02 11:26:08.512 W/ActivityManager(  673): Slow operation: 134ms so far, now at startProcess: done updating battery stats
+01-02 11:26:08.512 W/ActivityManager(  673): Slow operation: 134ms so far, now at startProcess: building log message
+01-02 11:26:08.512 I/ActivityManager(  673): Start proc 4314:com.google.android.apps.safetyhub/u0a138 for content provider {com.google.android.apps.safetyhub/com.google.android.apps.safetyhub.platformsettings.search.EmergencySearchIndexablesProvider}
+01-02 11:26:08.512 W/ActivityManager(  673): Slow operation: 134ms so far, now at startProcess: starting to update pids map
+01-02 11:26:08.512 I/ActivityManager(  673): ProcessObserver broadcast disabled
+01-02 11:26:08.512 W/ActivityManager(  673): Slow operation: 135ms so far, now at startProcess: done updating pids map
+01-02 11:26:08.513 W/ActivityManager(  673): Slow operation: 84ms so far, now at startProcess: asking zygote to start proc
+01-02 11:26:08.568 W/ActivityManager(  673): Slow operation: 122ms so far, now at startProcess: returned from zygote!
+01-02 11:26:08.575 W/ActivityManager(  673): Slow operation: 146ms so far, now at startProcess: done updating battery stats
+01-02 11:26:08.575 W/ActivityManager(  673): Slow operation: 146ms so far, now at startProcess: building log message
+01-02 11:26:08.575 I/ActivityManager(  673): Start proc 4315:com.google.android.apps.messaging/u0a144 for content provider {com.google.android.apps.messaging/com.google.android.apps.messaging.settings.search.MessagesSearchIndexablesProvider}
+01-02 11:26:08.575 W/ActivityManager(  673): Slow operation: 146ms so far, now at startProcess: starting to update pids map
+01-02 11:26:08.575 I/ActivityManager(  673): ProcessObserver broadcast disabled
+01-02 11:26:08.575 W/ActivityManager(  673): Slow operation: 146ms so far, now at startProcess: done updating pids map
+01-02 11:26:08.632 W/ActivityManager(  673): Slow operation: 107ms so far, now at startProcess: returned from zygote!
+01-02 11:26:08.801 W/ActivityManager(  673): Slow operation: 277ms so far, now at startProcess: done updating battery stats
+01-02 11:26:08.801 W/ActivityManager(  673): Slow operation: 277ms so far, now at startProcess: building log message
+01-02 11:26:08.801 I/ActivityManager(  673): Start proc 4319:com.google.android.healthconnect.controller/u0a195 for content provider {com.google.android.healthconnect.controller/com.android.healthconnect.controller.searchindexables.HealthConnectSearchIndexablesProvider}
+01-02 11:26:08.802 W/ActivityManager(  673): Slow operation: 277ms so far, now at startProcess: starting to update pids map
+01-02 11:26:08.802 I/ActivityManager(  673): ProcessObserver broadcast disabled
+01-02 11:26:08.802 W/ActivityManager(  673): Slow operation: 277ms so far, now at startProcess: done updating pids map
+01-02 11:26:08.802 W/ActivityManager(  673): Slow operation: 233ms so far, now at startProcess: asking zygote to start proc
+01-02 11:26:08.888 W/ActivityManager(  673): Slow operation: 319ms so far, now at startProcess: returned from zygote!
+01-02 11:26:08.925 W/ActivityManager(  673): Slow operation: 92ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+01-02 11:26:09.152 W/ActivityManager(  673): Slow operation: 584ms so far, now at startProcess: done updating battery stats
+01-02 11:26:09.153 W/ActivityManager(  673): Slow operation: 584ms so far, now at startProcess: building log message
+01-02 11:26:09.153 I/ActivityManager(  673): Start proc 4349:com.google.android.marvin.talkback/u0a164 for content provider {com.google.android.marvin.talkback/com.google.android.accessibility.talkback.preference.search.TalkBackSearchIndexablesProvider}
+01-02 11:26:09.153 W/ActivityManager(  673): Slow operation: 584ms so far, now at startProcess: starting to update pids map
+01-02 11:26:09.156 I/ActivityManager(  673): ProcessObserver broadcast disabled
+01-02 11:26:09.156 W/ActivityManager(  673): Slow operation: 587ms so far, now at startProcess: done updating pids map
+01-02 11:26:09.232 W/ActivityManager(  673): Slow operation: 81ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+01-02 11:26:09.912 W/ActivityManager(  673): Slow operation: 151ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+01-02 11:26:10.167 W/ActivityManager(  673): Slow operation: 59ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+01-02 11:26:10.191 W/ActivityTaskManager(  673): callingPackage for (uid=2000, pid=4399) has no WPC
+01-02 11:26:10.272 I/ActivityTaskManager(  673): START u0 {flg=0x10000000 xflg=0x5 cmp=com.abdulrahman.journal/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 11:26:10.583 W/ActivityManager(  673): Slow operation: 60ms so far, now at startProcess: asking zygote to start proc
+01-02 11:26:10.633 W/ActivityManager(  673): Slow operation: 110ms so far, now at startProcess: returned from zygote!
+01-02 11:26:10.704 W/ActivityManager(  673): Slow operation: 181ms so far, now at startProcess: done updating battery stats
+01-02 11:26:10.704 W/ActivityManager(  673): Slow operation: 181ms so far, now at startProcess: building log message
+01-02 11:26:10.704 I/ActivityManager(  673): Start proc 4422:com.abdulrahman.journal/u0a216 for next-top-activity {com.abdulrahman.journal/com.abdulrahman.journal.MainActivity}
+01-02 11:26:10.704 W/ActivityManager(  673): Slow operation: 181ms so far, now at startProcess: starting to update pids map
+01-02 11:26:10.705 I/ActivityManager(  673): ProcessObserver broadcast disabled
+01-02 11:26:10.705 W/ActivityManager(  673): Slow operation: 182ms so far, now at startProcess: done updating pids map
+01-02 11:26:12.744 W/ActivityManager(  673): Slow operation: 67ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+01-02 11:26:12.780 W/ActivityManager(  673): Slow operation: 99ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+01-02 11:26:12.780 W/ActivityManager(  673): Slow operation: 99ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+01-02 11:26:12.788 W/ActivityManager(  673): Slow operation: 107ms so far, now at finishAttachApplicationInner: after updateOomAdjLocked
+01-02 11:26:12.841 W/ActivityManager(  673): Slow operation: 185ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+01-02 11:26:12.841 W/ActivityManager(  673): Slow operation: 185ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+01-02 11:26:12.841 W/ActivityManager(  673): Slow operation: 186ms so far, now at finishAttachApplicationInner: after updateOomAdjLocked
+01-02 11:26:13.128 W/ActivityManager(  673): Slow operation: 162ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+01-02 11:26:13.128 W/ActivityManager(  673): Slow operation: 162ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+--------- beginning of main
+01-02 11:26:13.687 E/chromium( 4422): [0102/112613.687507:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+01-02 11:26:13.706 I/chromium( 4422): [INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-02 11:26:13.815 W/ActivityManager(  673): Slow operation: 84ms so far, now at startProcess: done starting proc!
+01-02 11:26:13.821 W/ActivityManager(  673): Slow operation: 66ms so far, now at startProcess: returned from zygote!
+01-02 11:26:13.821 W/ActivityManager(  673): Slow operation: 66ms so far, now at startProcess: done updating battery stats
+01-02 11:26:13.821 W/ActivityManager(  673): Slow operation: 66ms so far, now at startProcess: building log message
+01-02 11:26:13.821 I/ActivityManager(  673): Start proc 4570:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.abdulrahman.journal/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 11:26:13.821 W/ActivityManager(  673): Slow operation: 66ms so far, now at startProcess: starting to update pids map
+01-02 11:26:13.821 I/ActivityManager(  673): ProcessObserver broadcast disabled
+01-02 11:26:13.821 W/ActivityManager(  673): Slow operation: 66ms so far, now at startProcess: done updating pids map
+01-02 11:26:13.990 W/ActivityManager(  673): Background start not allowed: service Intent { xflg=0x4 cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=4315 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+01-02 11:26:14.013 W/chromium( 4422): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-02 11:26:14.051 W/ActivityManager(  673): Background start not allowed: service Intent { xflg=0x4 cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=4315 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+01-02 11:26:14.211 E/chromium( 4422): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.abdulrahman.journal/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+01-02 11:26:14.211 E/chromium( 4422): [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+01-02 11:26:15.410 W/ActivityManager(  673): Slow operation: 93ms so far, now at startProcess: returned from zygote!
+01-02 11:26:15.549 I/ActivityTaskManager(  673): Displayed com.abdulrahman.journal/.MainActivity for user 0: +5s408ms
+01-02 11:26:16.105 W/ActivityManager(  673): Slow operation: 788ms so far, now at startProcess: done updating battery stats
+01-02 11:26:16.105 W/ActivityManager(  673): Slow operation: 788ms so far, now at startProcess: building log message
+01-02 11:26:16.105 I/ActivityManager(  673): Start proc 4676:com.google.android.ext.services/u0a207 for service {com.google.android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl}
+01-02 11:26:16.105 W/ActivityManager(  673): Slow operation: 788ms so far, now at startProcess: starting to update pids map
+01-02 11:26:16.105 I/ActivityManager(  673): ProcessObserver broadcast disabled
+01-02 11:26:16.105 W/ActivityManager(  673): Slow operation: 788ms so far, now at startProcess: done updating pids map
+01-02 11:26:16.219 W/ActivityManager(  673): Slow operation: 62ms so far, now at attachApplicationLocked: immediately after bindApplication
+01-02 11:26:16.224 W/ActivityManager(  673): Slow operation: 67ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+01-02 11:26:16.224 W/ActivityManager(  673): Slow operation: 67ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+01-02 11:26:16.959 W/chromium( 4570): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-02 11:26:16.959 W/chromium( 4570): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-02 11:26:16.959 W/chromium( 4570): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-02 11:26:16.973 I/ActivityManager(  673): Background started FGS: Allowed [callingPackage: com.google.android.apps.messaging; callingUid: 10144; uidState: TRNB; uidBFSL: n/a; intent: Intent { xflg=0x4 cmp=com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_FGS_PERMISSION; tempAllowListReason:<null>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+01-02 11:26:16.997 W/chromium( 4422): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-02 11:26:17.002 W/ActivityManager(  673): Slow operation: 156ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+01-02 11:26:17.003 W/ActivityManager(  673): Slow operation: 162ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+01-02 11:26:17.638 W/ActivityManager(  673): Foreground service started from background can not have location/camera/microphone access: service com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService
+01-02 11:26:18.782 W/ActivityManager(  673): Foreground service started from background can not have location/camera/microphone access: service com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService
+01-02 11:26:18.782 I/ActivityManager(  673): Background started FGS: Allowed [callingPackage: com.google.android.apps.messaging; callingUid: 10144; uidState: FGS ; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService }; code:PROC_STATE_FGS; tempAllowListReason:<null>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:1; bindFromPackage:null: isBindService:false] (Called on SHORT_SERVICE)
+01-02 11:26:20.321 W/ActivityManager(  673): pid 4192 com.google.android.settings.intelligence sent binder code 6 with flags 2 to frozen apps and got error -74
+01-02 11:26:22.613 I/ActivityManager(  673): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-02 11:26:22.615 I/ActivityManager(  673): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-02 11:26:22.636 I/ActivityManager(  673): Broadcast completed: result=0

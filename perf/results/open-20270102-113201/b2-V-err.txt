@@ -1,0 +1,150 @@
+01-02 11:26:33.676 E/GoogleApiManager( 4315): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3340)
+01-02 11:26:33.676 E/GoogleApiManager( 4315): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 11:26:33.676 E/GoogleApiManager( 4315): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 11:26:33.676 E/GoogleApiManager( 4315): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 11:26:33.676 E/GoogleApiManager( 4315): 	at aywi.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):36)
+01-02 11:26:33.676 E/GoogleApiManager( 4315): 	at ayup.z(:com.google.android.gms@252635038@25.26.35 (260800-783060121):143)
+01-02 11:26:33.676 E/GoogleApiManager( 4315): 	at aybo.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):42)
+01-02 11:26:33.676 E/GoogleApiManager( 4315): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-02 11:26:33.676 E/GoogleApiManager( 4315): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-02 11:26:33.676 E/GoogleApiManager( 4315): 	at cirt.mw(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+01-02 11:26:33.676 E/GoogleApiManager( 4315): 	at cirt.dispatchMessage(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+01-02 11:26:33.676 E/GoogleApiManager( 4315): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 11:26:33.676 E/GoogleApiManager( 4315): 	at android.os.Looper.loop(Looper.java:338)
+01-02 11:26:33.676 E/GoogleApiManager( 4315): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+01-02 11:26:33.679 E/.adservices.api( 5225): Not starting debugger since process cannot load the jdwp agent.
+01-02 11:26:33.751 E/chromium( 5006): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.google.android.googlequicksearchbox/cache/webview_assistant/Profile 1/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 11:26:33.751 E/chromium( 5006): [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+01-02 11:26:33.751 E/chromium( 5006): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.google.android.googlequicksearchbox/cache/webview_assistant/Profile 1/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+01-02 11:26:33.751 E/chromium( 5006): [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+01-02 11:26:34.009 E/SmsApplication( 1279): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 11:26:34.018 E/MESA    ( 5006): Failed to open rendernode: No such file or directory
+01-02 11:26:34.047 E/system_server(  673): No package ID 7f found for resource ID 0x7f080489.
+01-02 11:26:34.047 E/system_server(  673): No package ID 7f found for resource ID 0x7f15129d.
+01-02 11:26:34.047 E/system_server(  673): No package ID 7f found for resource ID 0x7f15129d.
+01-02 11:26:34.047 E/system_server(  673): No package ID 7f found for resource ID 0x7f15129c.
+01-02 11:26:34.091 E/SmsApplication( 1279): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 11:26:34.141 E/adservices( 5225): Measurement API is disabled
+01-02 11:26:34.146 E/ashmem  ( 5225): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-02 11:26:34.149 E/adservices( 5225): Measurement API is disabled
+01-02 11:26:34.184 E/adservices( 5006): Failed to bind to measurement service: com.android.adservices.shared.common.exception.ServiceUnavailableException: Service is not available.
+01-02 11:26:34.484 E/servicemanager(    0): VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: media_quality
+01-02 11:26:34.315 E/MediaCodec( 5257): Media Quality Service not found.
+01-02 11:26:34.361 E/screenrecord( 5257): Failed to query component interface for required system resources: 6
+01-02 11:26:34.362 E/RoleControllerServiceImpl(  673): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-02 11:26:34.478 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=267: unexpected standardMetadataType=21
+01-02 11:26:34.721 E/RoleControllerServiceImpl(  673): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-02 11:26:34.844 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=267: unexpected standardMetadataType=21
+01-02 11:26:34.918 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=267: unexpected standardMetadataType=21
+01-02 11:26:35.110 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=270: unexpected standardMetadataType=21
+01-02 11:26:35.349 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=267: unexpected standardMetadataType=21
+01-02 11:26:35.499 E/RoleControllerServiceImpl(  673): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-02 11:26:35.614 E/SmsApplication( 1279): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 11:26:35.701 E/RoleControllerServiceImpl(  673): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-02 11:26:35.721 E/SmsApplication( 1279): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 11:26:35.741 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=270: unexpected standardMetadataType=21
+01-02 11:26:35.753 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=267: unexpected standardMetadataType=21
+01-02 11:26:35.890 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=274: unexpected standardMetadataType=21
+01-02 11:26:35.945 E/EsimPhSyncer( 1636): Timeout while syncing the esim transfer p/h flags [CONTEXT service_id=333 ]
+01-02 11:26:35.945 E/EsimPhSyncer( 1636): java.util.concurrent.TimeoutException: Timed out waiting for Task
+01-02 11:26:35.945 E/EsimPhSyncer( 1636): 	at eque.o(:com.google.android.gms@252635038@25.26.35 (260800-783060121):53)
+01-02 11:26:35.945 E/EsimPhSyncer( 1636): 	at bhtl.b(:com.google.android.gms@252635038@25.26.35 (260800-783060121):69)
+01-02 11:26:35.945 E/EsimPhSyncer( 1636): 	at bhtk.onAvailable(:com.google.android.gms@252635038@25.26.35 (260800-783060121):16)
+01-02 11:26:35.945 E/EsimPhSyncer( 1636): 	at android.net.ConnectivityManager$NetworkCallback.onAvailable(ConnectivityManager.java:4212)
+01-02 11:26:35.945 E/EsimPhSyncer( 1636): 	at android.net.ConnectivityManager$NetworkCallback.onAvailable(ConnectivityManager.java:4182)
+01-02 11:26:35.945 E/EsimPhSyncer( 1636): 	at android.net.ConnectivityManager$CallbackHandler.handleMessage(ConnectivityManager.java:4672)
+01-02 11:26:35.945 E/EsimPhSyncer( 1636): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-02 11:26:35.945 E/EsimPhSyncer( 1636): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 11:26:35.945 E/EsimPhSyncer( 1636): 	at android.os.Looper.loop(Looper.java:338)
+01-02 11:26:35.945 E/EsimPhSyncer( 1636): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+01-02 11:26:36.055 E/MDDSuperpacks( 1621): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 11:26:36.119 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=275: unexpected standardMetadataType=21
+01-02 11:26:36.145 E/MDDSuperpacks( 1621): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 11:26:36.188 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=270: unexpected standardMetadataType=21
+01-02 11:26:36.220 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=276: unexpected standardMetadataType=21
+01-02 11:26:36.295 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=277: unexpected standardMetadataType=21
+01-02 11:26:36.331 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=278: unexpected standardMetadataType=21
+01-02 11:26:36.419 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=282: unexpected standardMetadataType=21
+01-02 11:26:36.447 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=283: unexpected standardMetadataType=21
+01-02 11:26:36.536 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=267: unexpected standardMetadataType=21
+01-02 11:26:36.605 E/MDDSuperpacks( 1621): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 11:26:36.861 E/PickerDbFacade( 1747): Could not get first date taken millis for media id: 16
+01-02 11:26:36.916 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=274: unexpected standardMetadataType=21
+01-02 11:26:37.228 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=275: unexpected standardMetadataType=21
+01-02 11:26:37.268 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=270: unexpected standardMetadataType=21
+01-02 11:26:37.527 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=276: unexpected standardMetadataType=21
+01-02 11:26:37.657 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=277: unexpected standardMetadataType=21
+01-02 11:26:37.876 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=278: unexpected standardMetadataType=21
+01-02 11:26:37.923 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=282: unexpected standardMetadataType=21
+01-02 11:26:38.135 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=283: unexpected standardMetadataType=21
+01-02 11:26:38.180 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=267: unexpected standardMetadataType=21
+01-02 11:26:38.407 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=274: unexpected standardMetadataType=21
+01-02 11:26:38.471 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=275: unexpected standardMetadataType=21
+01-02 11:26:38.549 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=292: unexpected standardMetadataType=21
+01-02 11:26:38.586 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=293: unexpected standardMetadataType=21
+01-02 11:26:38.902 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=294: unexpected standardMetadataType=21
+01-02 11:26:38.988 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=270: unexpected standardMetadataType=21
+01-02 11:26:39.169 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=276: unexpected standardMetadataType=21
+01-02 11:26:39.170 E/IntentFilterAcledReceiv( 2544): Receiver future timed out. Cancelling and returning due to HasReceiverTimeout.
+01-02 11:26:39.170 E/IntentFilterAcledReceiv( 2544): htr: Timed out (timeout delayed by 12 ms after scheduled time): hqi@920d130[status=PENDING, info=[inputFuture=[hrb@dd5e1a9[status=PENDING, info=[inputFuture=[hrz@88c32e[status=PENDING, info=[futures=[hqi@9474ecf[status=SUCCESS, result=[null]], hra@79d05c[status=PENDING, info=[inputFuture=[hqh@481ef65[status=PENDING, info=[inputFuture=[crb@f61e43a[status=PENDING, info=[ckc@f1408eb]]], exceptionType=[class cbo], fallback=[bup@7019648]]]], function=[propagating=[dgm@b271ce1]]]]]]]], function=[propagating=[fok@17a0a06]]]]], exceptionType=[class java.lang.Exception], fallback=[propagating=[fok@6a848c7]]]]
+01-02 11:26:39.293 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=295: unexpected standardMetadataType=21
+01-02 11:26:39.486 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=277: unexpected standardMetadataType=21
+01-02 11:26:39.566 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=278: unexpected standardMetadataType=21
+01-02 11:26:39.866 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=282: unexpected standardMetadataType=21
+01-02 11:26:39.897 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=283: unexpected standardMetadataType=21
+01-02 11:26:40.172 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=267: unexpected standardMetadataType=21
+01-02 11:26:40.487 E/Bugle   ( 4315): MobileConfigurationRetriever: The mobileConfigurationDataId cannot be removed as it is not present in the configurationCache
+01-02 11:26:40.487 E/Bugle   ( 4315): MobileConfigurationRetriever: The mobileConfigurationDataId cannot be removed as it is not present in the configurationCache
+01-02 11:26:40.487 E/Bugle   ( 4315): MobileConfigurationRetriever: The mobileConfigurationDataId cannot be removed as it is not present in the configurationCache
+01-02 11:26:40.487 E/Bugle   ( 4315): MobileConfigurationRetriever: The mobileConfigurationDataId cannot be removed as it is not present in the configurationCache
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): Cannot write token, exception in Context lookup [CONTEXT service_id=130 ]
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): java.io.FileNotFoundException: /data/user/0/com.google.android.gsf/files/security_token: open failed: EACCES (Permission denied)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:259)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at android.app.ContextImpl.openFileOutput(ContextImpl.java:794)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at atym.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1738)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at atzw.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):834)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at com.google.android.gms.checkin.CheckinIntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):30)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at aumo.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at vzd.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):64)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at vzc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):132)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): Caused by: android.system.ErrnoException: open failed: EACCES (Permission denied)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at libcore.io.Linux.open(Native Method)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8953)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+01-02 11:26:40.533 E/GoogleSettingsUtils( 1636): 	... 13 more
+01-02 11:26:40.664 E/mapper.ranchu( 5257): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=274: unexpected standardMetadataType=21
+01-02 11:26:41.035 E/rdv     ( 1905): onError
+01-02 11:26:41.035 E/rdv     ( 1905): afvv: errorCode: 65561, engine: 2
+01-02 11:26:41.035 E/rdv     ( 1905): 	at auki.a(PG:23)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at abhl.hv(PG:13)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at fyqd.e(PG:9)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at ahbi.d(PG:154)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at ahbi.iW(PG:26)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at abhm.c(PG:102)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at abhn.run(PG:1)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at aggv.run(PG:20)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at aght.run(PG:3)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at aght.run(PG:3)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at aggj.run(PG:42)
+01-02 11:26:41.035 E/rdv     ( 1905): Caused by: afvx: errorCode: 65586, engine: 2
+01-02 11:26:41.035 E/rdv     ( 1905): 	at abhl.hv(PG:6)
+01-02 11:26:41.035 E/rdv     ( 1905): 	... 14 more
+01-02 11:26:41.035 E/rdv     ( 1905): Caused by: afvt: errorCode: 401, engine: 2
+01-02 11:26:41.035 E/rdv     ( 1905): 	at rds.b(PG:30)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at abii.hJ(PG:11)
+01-02 11:26:41.035 E/rdv     ( 1905): 	at ahbi.d(PG:129)
+01-02 11:26:41.035 E/rdv     ( 1905): 	... 12 more

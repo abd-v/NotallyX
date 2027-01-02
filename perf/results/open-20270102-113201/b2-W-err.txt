@@ -1,0 +1,150 @@
+01-02 11:26:59.613 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=357: unexpected standardMetadataType=21
+01-02 11:26:59.650 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=358: unexpected standardMetadataType=21
+01-02 11:26:59.791 E/ashmem  ( 4676): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-02 11:26:59.817 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=359: unexpected standardMetadataType=21
+01-02 11:27:00.285 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=343: unexpected standardMetadataType=21
+01-02 11:27:00.528 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=344: unexpected standardMetadataType=21
+01-02 11:27:00.614 E/ImeBackDispatcher( 4422): Ime callback not found. Ignoring unregisterReceivedCallback. callbackId: 63097478
+01-02 11:27:00.952 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=345: unexpected standardMetadataType=21
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): InputConnectionWrapper.waitForInputConnectionFutureInternal():1688 Failed to get the input connection call's result.
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): java.util.concurrent.TimeoutException: Waited 100 milliseconds (plus 81 milliseconds, 194109 nanoseconds delay) for qfs@a3235d4[status=PENDING, info=[task=[running=[RUNNING ON ICWrapper-1], euq@9bfb37d]]]
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at qcq.get(PG:52)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at kcs.e(PG:10)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at kcs.d(PG:20)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at kcs.s(PG:56)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at kfo.k(PG:7)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at kfo.j(PG:40)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at kfo.f(PG:37)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at dbj.v(PG:90)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at kgn.onStartInput(PG:206)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3521)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.startInput(InputMethodService.java:879)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:908)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at android.os.Looper.loop(Looper.java:338)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 11:27:01.018 E/InputConnectionWrapper( 1621): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 11:27:01.224 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=341: unexpected standardMetadataType=21
+01-02 11:27:01.293 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=360: unexpected standardMetadataType=21
+01-02 11:27:01.449 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=346: unexpected standardMetadataType=21
+--------- beginning of system
+01-02 11:27:01.474 E/TaskPersister(  673): File error accessing recents directory (directory doesn't exist?).
+01-02 11:27:01.760 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=342: unexpected standardMetadataType=21
+01-02 11:27:01.840 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=349: unexpected standardMetadataType=21
+01-02 11:27:01.972 E/HandwritingSuperpacksUtil( 1621): HandwritingSuperpacksUtil.getPackMappingPackName():40 No pack mapping pack found in []
+01-02 11:27:01.972 E/MDDSuperpacks( 1621): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 11:27:02.037 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=340: unexpected standardMetadataType=21
+01-02 11:27:02.136 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=351: unexpected standardMetadataType=21
+01-02 11:27:02.512 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=353: unexpected standardMetadataType=21
+01-02 11:27:02.652 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=352: unexpected standardMetadataType=21
+01-02 11:27:02.810 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=354: unexpected standardMetadataType=21
+01-02 11:27:02.926 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=355: unexpected standardMetadataType=21
+01-02 11:27:03.092 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=356: unexpected standardMetadataType=21
+01-02 11:27:03.219 E/MDDSuperpacks( 1621): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 11:27:03.254 E/MDDSuperpacks( 1621): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 11:27:03.307 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=357: unexpected standardMetadataType=21
+01-02 11:27:03.602 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=359: unexpected standardMetadataType=21
+01-02 11:27:03.779 E/MDD     ( 1621): LogUtil.e():151 DownloadListener: onFailure
+01-02 11:27:03.779 E/MDD     ( 1621): java.util.concurrent.CancellationException: Task was cancelled.
+01-02 11:27:03.779 E/MDD     ( 1621): 	at qcq.r(PG:33)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at qcq.get(PG:3)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at qeg.get(PG:1)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at a.k(PG:2)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at pqu.E(PG:10)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at qek.run(PG:88)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at qfj.run(PG:74)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at jab.run(PG:51)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at izq.run(PG:8)
+01-02 11:27:03.779 E/MDD     ( 1621): LogUtil.e():151 DownloadListener: onFailure
+01-02 11:27:03.779 E/MDD     ( 1621): java.util.concurrent.CancellationException: Task was cancelled.
+01-02 11:27:03.779 E/MDD     ( 1621): 	at qcq.r(PG:33)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at qcq.get(PG:3)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at qeg.get(PG:1)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at a.k(PG:2)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at pqu.E(PG:10)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at qek.run(PG:88)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at qfj.run(PG:74)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at jab.run(PG:51)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:27:03.779 E/MDD     ( 1621): 	at izq.run(PG:8)
+01-02 11:27:03.780 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=358: unexpected standardMetadataType=21
+01-02 11:27:04.052 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=343: unexpected standardMetadataType=21
+01-02 11:27:04.073 E/MDD     ( 1621): LogUtil.e():151 DownloadListener: onFailure
+01-02 11:27:04.073 E/MDD     ( 1621): java.util.concurrent.CancellationException: Task was cancelled.
+01-02 11:27:04.073 E/MDD     ( 1621): 	at qcq.r(PG:33)
+01-02 11:27:04.073 E/MDD     ( 1621): 	at qcq.get(PG:3)
+01-02 11:27:04.073 E/MDD     ( 1621): 	at qeg.get(PG:1)
+01-02 11:27:04.073 E/MDD     ( 1621): 	at a.k(PG:2)
+01-02 11:27:04.073 E/MDD     ( 1621): 	at pqu.E(PG:10)
+01-02 11:27:04.073 E/MDD     ( 1621): 	at qek.run(PG:88)
+01-02 11:27:04.073 E/MDD     ( 1621): 	at qfj.run(PG:74)
+01-02 11:27:04.073 E/MDD     ( 1621): 	at jab.run(PG:51)
+01-02 11:27:04.073 E/MDD     ( 1621): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:27:04.073 E/MDD     ( 1621): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:27:04.073 E/MDD     ( 1621): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:27:04.073 E/MDD     ( 1621): 	at izq.run(PG:8)
+01-02 11:27:04.278 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=344: unexpected standardMetadataType=21
+01-02 11:27:04.296 E/MDD     ( 1621): LogUtil.e():151 DownloadListener: onFailure
+01-02 11:27:04.296 E/MDD     ( 1621): java.util.concurrent.CancellationException: Task was cancelled.
+01-02 11:27:04.296 E/MDD     ( 1621): 	at qcq.r(PG:33)
+01-02 11:27:04.296 E/MDD     ( 1621): 	at qcq.get(PG:3)
+01-02 11:27:04.296 E/MDD     ( 1621): 	at qeg.get(PG:1)
+01-02 11:27:04.296 E/MDD     ( 1621): 	at a.k(PG:2)
+01-02 11:27:04.296 E/MDD     ( 1621): 	at pqu.E(PG:10)
+01-02 11:27:04.296 E/MDD     ( 1621): 	at qek.run(PG:88)
+01-02 11:27:04.296 E/MDD     ( 1621): 	at qfj.run(PG:74)
+01-02 11:27:04.296 E/MDD     ( 1621): 	at jab.run(PG:51)
+01-02 11:27:04.296 E/MDD     ( 1621): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:27:04.296 E/MDD     ( 1621): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:27:04.296 E/MDD     ( 1621): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:27:04.296 E/MDD     ( 1621): 	at izq.run(PG:8)
+01-02 11:27:04.430 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=345: unexpected standardMetadataType=21
+01-02 11:27:04.591 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=341: unexpected standardMetadataType=21
+01-02 11:27:04.639 E/MDD     ( 1621): LogUtil.e():151 DownloadListener: onFailure
+01-02 11:27:04.639 E/MDD     ( 1621): java.util.concurrent.CancellationException: Task was cancelled.
+01-02 11:27:04.639 E/MDD     ( 1621): 	at qcq.r(PG:33)
+01-02 11:27:04.639 E/MDD     ( 1621): 	at qcq.get(PG:3)
+01-02 11:27:04.639 E/MDD     ( 1621): 	at qeg.get(PG:1)
+01-02 11:27:04.639 E/MDD     ( 1621): 	at a.k(PG:2)
+01-02 11:27:04.639 E/MDD     ( 1621): 	at pqu.E(PG:10)
+01-02 11:27:04.639 E/MDD     ( 1621): 	at qek.run(PG:88)
+01-02 11:27:04.639 E/MDD     ( 1621): 	at qfj.run(PG:74)
+01-02 11:27:04.639 E/MDD     ( 1621): 	at jab.run(PG:51)
+01-02 11:27:04.639 E/MDD     ( 1621): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:27:04.639 E/MDD     ( 1621): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:27:04.639 E/MDD     ( 1621): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:27:04.639 E/MDD     ( 1621): 	at izq.run(PG:8)
+01-02 11:27:05.025 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=360: unexpected standardMetadataType=21
+01-02 11:27:05.485 E/WifiScanner( 1362): listener does not exist
+01-02 11:27:05.557 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=346: unexpected standardMetadataType=21
+01-02 11:27:05.808 E/WifiService(  673): Attempt to retrieve passpoint with invalid scanResult List
+01-02 11:27:06.013 E/PhenotypeModule( 1621): PhenotypeModule.handlePhenotypeConfigurationUpdates():440 Get empty configurations.
+01-02 11:27:06.013 E/PhenotypeModule( 1621): PhenotypeModule.commitConfigurationInternal():519 Failed to update configurations.
+01-02 11:27:06.013 E/PhenotypeModule( 1621): java.lang.IllegalStateException: Get empty configurations.
+01-02 11:27:06.013 E/PhenotypeModule( 1621): 	at lkv.a(PG:401)
+01-02 11:27:06.013 E/PhenotypeModule( 1621): 	at hjg.run(PG:114)
+01-02 11:27:06.013 E/PhenotypeModule( 1621): 	at jab.run(PG:51)
+01-02 11:27:06.013 E/PhenotypeModule( 1621): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:27:06.013 E/PhenotypeModule( 1621): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:27:06.013 E/PhenotypeModule( 1621): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:27:06.013 E/PhenotypeModule( 1621): 	at izq.run(PG:8)
+01-02 11:27:06.014 E/PhenotypeModule( 1621): PhenotypeModule.fetchAndUpdate():268 
+01-02 11:27:06.014 E/PhenotypeModule( 1621): java.lang.IllegalStateException: Get empty configurations.
+01-02 11:27:06.014 E/PhenotypeModule( 1621): 	at lkv.a(PG:401)
+01-02 11:27:06.014 E/PhenotypeModule( 1621): 	at hjg.run(PG:114)
+01-02 11:27:06.014 E/PhenotypeModule( 1621): 	at jab.run(PG:51)
+01-02 11:27:06.014 E/PhenotypeModule( 1621): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:27:06.014 E/PhenotypeModule( 1621): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:27:06.014 E/PhenotypeModule( 1621): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:27:06.014 E/PhenotypeModule( 1621): 	at izq.run(PG:8)
+01-02 11:27:06.058 E/mapper.ranchu( 5786): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=342: unexpected standardMetadataType=21
