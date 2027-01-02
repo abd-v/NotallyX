@@ -1,0 +1,92 @@
+01-02 16:09:49.948 I/JournalPerf( 3936): create 353
+01-02 16:09:50.745 D/nativeloader( 3936): Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-11 (caller=/data/app/~~G-NO7R_OZDrGciI0rEIu7w==/com.google.android.webview-xLfKzk_z-L4HKQD-20G9WA==/WebViewGoogle.apk): ok
+01-02 16:09:50.754 E/chromium( 3936): [ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+01-02 16:09:50.761 I/chromium( 3936): [INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-02 16:09:50.868 W/chromium( 3936): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-02 16:09:50.882 I/ActivityManager(  674): Start proc 4025:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.abdulrahman.journal/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 16:09:50.932 I/cr_WebViewApkApp( 4025): version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 16:09:51.128 I/JournalQuick( 3936): box: the page's picture
+01-02 16:09:51.128 I/JournalPerf( 3936): pic 1533
+01-02 16:09:51.344 I/JournalQuick( 3936): picture in: true
+01-02 16:09:51.975 I/JournalPerf( 3936): quick 2380
+01-02 16:09:52.249 I/ImeTracker( 3936): com.abdulrahman.journal:a6753112: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false
+01-02 16:09:52.255 I/ImeTracker( 3936): com.abdulrahman.journal:9411274c: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 16:09:52.255 I/ImeTracker( 3936): com.abdulrahman.journal:9411274c: onFailed at PHASE_CLIENT_VIEW_SERVED
+01-02 16:09:52.256 I/ImeTracker(  674): com.abdulrahman.journal:a6753112: onFailed at PHASE_SERVER_UPDATE_CLIENT_VISIBILITY
+01-02 16:09:52.272 I/ImeTracker(  674): com.abdulrahman.journal:15ed9b11: onRequestShow at ORIGIN_SERVER reason SHOW_STATE_ALWAYS_VISIBLE fromUser false
+01-02 16:09:52.328 I/ImeTracker(  674): system_server:d112f1a4: onRequestShow at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+01-02 16:09:52.518 I/JournalPerf( 3936): web 2923
+01-02 16:09:52.980 I/ImeTracker( 3936): com.abdulrahman.journal:15ed9b11: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+01-02 16:09:52.994 I/JournalPerf( 3936): shown 3399
+01-02 16:09:52.995 W/chromium( 3936): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-02 16:09:53.306 I/JournalQuick( 3936): splash icon ImageView at 344,1102 576x576; own at 0,0 nullxnull
+01-02 16:09:53.510 W/chromium( 4025): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-02 16:09:53.510 W/chromium( 4025): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-02 16:09:53.510 W/chromium( 4025): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-02 16:09:54.013 I/JournalPerf( 3936): keyboard-up 4418
+01-02 16:09:54.027 I/JournalQuick( 3936): keyboard covers 312.0, 285 ms
+01-02 16:09:54.498 I/ImeTracker( 3936): system_server:d112f1a4: onShown
+01-02 16:09:55.488 I/JournalPerf( 3936): load-asked 5893
+01-02 16:09:55.488 I/JournalPerf( 3936): load-done 5894
+01-02 16:09:56.180 I/JournalQuick( 3936): take 1
+01-02 16:09:57.373 I/JournalQuick( 3936): ack 1/1 true at=2413
+01-02 16:09:57.484 I/JournalQuick( 3936): take 2
+01-02 16:09:57.503 I/JournalQuick( 3936): ack 2/2 true at=2413
+01-02 16:09:57.503 I/JournalPerf( 3936): ready 7909
+01-02 16:09:57.503 I/JournalQuick( 3936): begin acks=2 changed=false quiet=92122
+01-02 16:09:57.504 I/JournalQuick( 3936): ack 2/2 true at=2413
+01-02 16:09:57.512 I/JournalQuick( 3936): drawn page 8 ms
+01-02 16:09:57.512 I/JournalPerf( 3936): handover 7917
+01-02 16:09:57.516 I/ImeTracker( 3936): com.abdulrahman.journal:234eb213: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false
+01-02 16:09:57.516 I/ImeTracker( 3936): com.abdulrahman.journal:234eb213: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 16:09:57.518 I/ImeTracker( 3936): com.abdulrahman.journal:e743af11: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 16:09:57.537 I/ImeTracker( 3936): com.abdulrahman.journal:e743af11: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 16:09:57.570 I/ImeTracker(  674): com.abdulrahman.journal:1d61ed08: onRequestShow at ORIGIN_SERVER reason ATTACH_NEW_INPUT fromUser false
+01-02 16:09:59.848 W/BugleUsageStatistics( 3880): UptimeTracker: Unable to retrieve SIM operator information for metrics!
+01-02 16:09:59.848 W/BugleUsageStatistics( 3880): UptimeTracker: Unable to retrieve SIM operator information for metrics!
+01-02 16:10:00.714 I/JournalPerf( 3936): page 11119
+01-02 16:10:00.791 I/ImeTracker( 3936): com.abdulrahman.journal:4598922a: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 16:10:00.792 I/ImeTracker( 3936): com.abdulrahman.journal:4598922a: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 16:10:00.952 W/chromium( 2060): [0102/161000.950202:WARNING:components/cronet/url_request_context_config.cc:769] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+01-02 16:10:00.952 W/chromium( 2060): 
+01-02 16:10:02.067 I/JournalQuick( 3936): pic 1798906202067 not now: busy=true ime=true alone=true box=false covered=false
+01-02 16:10:02.471 I/JournalQuick( 3936): pic 1798906198863 kept 1679 ms
+01-02 16:10:04.777 W/chromium( 2060): [0102/161004.777745:WARNING:url_request_context_config.cc(715)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+01-02 16:10:04.777 W/chromium( 2060): 
+01-02 16:10:04.789 I/ImeTracker( 3936): com.abdulrahman.journal:15665ae8: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 16:10:04.791 I/ImeTracker( 3936): com.abdulrahman.journal:15665ae8: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 16:10:06.953 I/JournalQuick( 3936): pic 1798906206062 kept 889 ms
+01-02 16:10:07.627 I/ImeTracker(  674): com.abdulrahman.journal:1d61ed08: setFinished at PHASE_CLIENT_NOTIFY_IME_VISIBILITY_CHANGED with STATUS_TIMEOUT
+01-02 16:10:08.795 I/cn_CronetUrlRequestContext( 3880): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@223e191
+01-02 16:10:09.358 I/JournalQuick( 3936): pic 1798906208612 kept 741 ms
+01-02 16:10:10.385 I/ImeTracker( 3936): com.abdulrahman.journal:edb36797: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 16:10:10.385 I/ImeTracker( 3936): com.abdulrahman.journal:edb36797: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 16:10:11.001 I/cn_CronetUrlRequestContext( 3880): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@8f5e
+01-02 16:10:13.007 I/JournalQuick( 3936): pic 1798906211607 kept 1237 ms
+01-02 16:10:24.079 D/nativeloader( 5015): Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-12 (caller=/data/app/~~G-NO7R_OZDrGciI0rEIu7w==/com.google.android.webview-xLfKzk_z-L4HKQD-20G9WA==/WebViewGoogle.apk): ok
+01-02 16:10:24.156 I/chromium( 5015): [0102/161024.156332:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-02 16:10:24.156 I/chromium( 5015): [0102/161024.156707:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-02 16:10:25.204 I/ActivityManager(  674): Start proc 5228:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 16:10:25.291 W/chbox:googleapp( 5015): Long monitor contention with owner main (5015) at void WV.tZ.run()(chromium-TrichromeWebViewGoogle6432.aab-stable-694313738:14) waiters=1 in java.lang.reflect.InvocationHandler WV.oS.getStatics() for 1.070s
+01-02 16:10:25.722 I/cr_WebViewApkApp( 5228): version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 16:10:26.009 W/chromium( 5015): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-02 16:10:26.341 W/chromium( 5228): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-02 16:10:26.341 W/chromium( 5228): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-02 16:10:26.341 W/chromium( 5228): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-02 16:10:27.042 I/JournalQuick( 3936): pic 1798906226448 kept 594 ms
+01-02 16:10:27.914 W/chbox:googleapp( 5015): Verification of void org.chromium.net.impl.CronetUrlRequestContext.onThroughputObservation(int, long, int) took 210.442ms (237.60 bytecodes/s) (0B arena alloc)
+01-02 16:10:28.011 W/chromium( 5015): [0102/161028.011136:WARNING:components/cronet/url_request_context_config.cc:769] Unrecognized Cronet experimental option "enable_telemetry" with params "true
+01-02 16:10:28.011 W/chromium( 5015): 
+01-02 16:10:28.754 I/ImeTracker(  674): system_server:4711a2fe: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-02 16:10:29.977 I/ImeTracker( 3936): com.abdulrahman.journal:204acb10: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 16:10:29.978 I/ImeTracker( 3936): com.abdulrahman.journal:204acb10: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 16:10:38.762 I/ImeTracker(  674): system_server:4711a2fe: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-02 16:10:49.987 I/JournalQuick( 3936): pic 1798906247907 kept 2061 ms
+01-02 16:11:16.227 I/ActivityManager(  674): Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 5228) has died: fg  SVC 
+01-02 16:11:22.807 I/cn_CronetUrlRequestContext( 1584): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@7752c46
+01-02 16:11:28.837 I/JournalQuick( 3936): pic 1798906287895 kept 938 ms
+01-02 16:11:33.933 I/ImeTracker(  674): system_server:844d961c: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-02 16:11:34.912 I/ImeTracker( 3936): com.abdulrahman.journal:e62eb1e8: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 16:11:34.913 I/ImeTracker( 3936): com.abdulrahman.journal:e62eb1e8: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 16:11:43.960 I/ImeTracker(  674): system_server:844d961c: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-02 16:11:56.581 I/JournalQuick( 3936): pic 1798906316318 kept 262 ms
