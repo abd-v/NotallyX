@@ -81,4 +81,11 @@ const wrapIn = async (k, find, add) => { const p = await place(find, add); await
   ok(up <= 12, k + ': the writing does not jump as the line wraps (largest move up ' + up + ' px)', { ys, t: L.t.slice(-40) }); await seen(k); shot(k.replace(/ /g, '-')) };
 await step('wrap plain', async () => { await wrapIn('wrap plain', 'Made-up squats.', 15) });
 if (hasLog) await step('wrap log', async () => { await wrapIn('wrap log', '09:40 Made-up coffee', 20) });
+// 9. a long line typed quickly (the keys sent as fast as the emulator takes them), so it wraps while keys are still coming
+const fastIn = async (k, find, add) => { const p = await place(find, add); await tap(p.x + 4, p.y, 1500); await keys('\n'); await sleep(600); const a = await S();
+  await keys('the quick brown fox jumps over the lazy dog and then some more made up words', 0); await sleep(2500); const b = await S(), L = await line();
+  const rows = Math.round(((b.at && b.at[1]) - (a.at && a.at[1])) / 24);
+  ok(b.at && a.at && b.at[1] >= a.at[1] - 12 && Math.abs(b.top - a.top) < 30, k + ': the writing stays put as a quickly typed line wraps (cursor ' + (a.at && a.at[1]) + ' -> ' + (b.at && b.at[1]) + ', page ' + a.top + ' -> ' + b.top + ')', { a: [a.at, a.top], b: [b.at, b.top], rows, t: L.t.slice(-30) }); await seen(k); shot(k.replace(/ /g, '-')) };
+await step('fast plain', async () => { await fastIn('fast plain', 'Made-up squats.', 15) });
+if (hasLog) await step('fast log', async () => { await fastIn('fast log', '09:40 Made-up coffee', 20) });
 log({ check: 'page errors', e: await ev('return __er') }); log({ check: 'total', good, bad }); ws.close(); process.exit(0);
