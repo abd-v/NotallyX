@@ -585,7 +585,9 @@ fully invisible with the icons showing".
   Android 13+, a splash style for every theme at every step (`res/values-v31/looks.xml`), so the opening is one colour; the page's
   picture for the quick opening is kept with its theme and darkness and shown only in the same.
 - **The bottom bar:** no glass, blur, edge or shadow, in every theme; only its icons over the page, each with a soft halo in the page's
-  own colour so it can be read over writing (`jctl.js`).
+  own colour so it can be read over writing (`jctl.js`). The quick opening no longer keeps a picture of the bottom bar (it would hold
+  the writing that was under the icons): the box drawn by the app has the page's ground there, and keeps the top bar's picture only
+  when it was made in the same theme and darkness.
 - **Tests:** `test/theme/ui.mjs` checks all eight themes and every step of each against the app's table (the page's ground and the
   app's must be the same colour); `test/ctl/ui.mjs` the invisible bar.
 
