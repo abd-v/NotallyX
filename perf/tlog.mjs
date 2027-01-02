@@ -52,7 +52,7 @@ await ev(`const col=document.getElementById('col'),L=m=>{if(__ed.length>3000)__e
   const v=J.view,d0=v.dispatch.bind(v);v.dispatch=(...a)=>{try{for(const x of a){if(!x)continue;const si=x.scrollIntoView,fx=x.effects?[].concat(x.effects):[];if(si||fx.some(e=>e&&e.value&&e.value.range))L('DISPATCH scroll si='+!!si+' fx='+fx.length+' doc='+!!x.docChanged)}}catch(e){}const r=d0(...a);requestAnimationFrame(()=>{try{const c=v.coordsAtPos(v.state.selection.main.head);L('caret '+(c?Math.round(c.top):'-')+' top '+Math.round(col.scrollTop)+' h '+Math.round(v.contentDOM.offsetHeight))}catch(e){}});return r};
   if(window.JCTL&&JCTL.LOG){const p0=JCTL.LOG.push.bind(JCTL.LOG);JCTL.LOG.push=(...m)=>{L('JCTL '+m.join(' ').slice(0,80));return p0(...m)}}return 1`);
 const hasLog = await ev('return !!(window.JTL&&JTL.stampOf)'); log({ check: 'build has timeline sections', hasLog });
-const lstep = hasLog ? step : async () => {};
+const lstep = step;   // every build types the same keys (on a build without timeline sections the time checks fail; what matters is the page)
 const STAMP = /^\d{2}:\d{2} /, nearNow = t => { const m = /^(\d{2}):(\d{2})/.exec(t || ''); if (!m) return false; const d = new Date(), a = d.getHours() * 60 + d.getMinutes(), b = +m[1] * 60 + +m[2]; return Math.abs(a - b) <= 3 || Math.abs(a - b) >= 1437 };
 // the clock of the emulator and of this runner can differ: the page's own now
 const pageNow = async () => ev(`const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')`);
