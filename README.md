@@ -569,6 +569,23 @@ live line from the cursor's drawn line), `Quick.kt` (`plan`, `picReady`, `NO_DRA
 `test/sections/heights.mjs`, a long-paragraph case in `test/quick/pic.mjs`; the controls, media, sections and speed tests
 follow the new look and bar.
 
+## Colour sections as a dotted line (1.26.0, PC unchanged)
+
+The user's words (2027-01-02): "Instead of a coloured background for the colored section, make a dotted coloured outline with an
+interesting animation or something like tgay". In every theme, a colour section on the phone is no longer a tint behind its writing
+but a dotted line round it in its colour, on the empty page (`jsec.js`, the section blocks' layer `.jsboxes`: each block holds an SVG
+path, a rounded rectangle with a whole number of round dots, `pathLength` = the number of dots, so the line has no seam).
+
+- **The animation** (the ask left it open; my design): the dots go on round the section as you write in it, a third of a gap for each
+  key (back for Backspace), sliding there in half a second, and rest when you stop, so nothing moves while you only read; a new
+  section, or one given a new name or colour, draws its line round itself once (a turning mask, 0.8 s); the section with the cursor
+  is at full strength, the others a shade fainter. Where Android's settings ask for less motion, nothing slides or draws itself in.
+  The dots' places are kept (`localStorage` `journal.dots`), so the page's picture at the next opening shows them where the page will.
+- **White:** its block was white with black writing; with nothing behind it black writing could not be read on Dark and Black, so the
+  white section's dotted line and writing are the theme's own writing colour (white on Dark and Black, ink on Paper and Sepia).
+- The PC keeps its filled blocks (the changes are for `PHONE` only), so this `jsec.js` can go to the PC as it is.
+- **Tests:** `test/sections/outline.mjs` in the PC source (every theme, the animation, white, less motion, the PC).
+
 ## Themes (1.25.0, PC unchanged)
 
 The user's words (2027-01-02): "How to put it in dark mode", then "Add other themes". Settings › Theme, first in Settings, shows four;

@@ -229,7 +229,7 @@ const JSEC = window.JSEC = (() => {
       // the first section that reaches into this range
       let lo = 0, hi = A.length; while (lo < hi) { const m = (lo + hi) >> 1; if (A[m].to < from) lo = m + 1; else hi = m }
       for (let i = lo; i < A.length && A[i].from <= to; i++) {
-        const s = A[i], sc = `--sc:${s.c ? cvar(s.c) : 'var(--muted)'}`, hl = D.lineAt(s.e.hto).number, w = s.c === 'w' ? ' jsw' : '';
+        const s = A[i], sc = `--sc:${s.c ? cvar(s.c) : 'var(--muted)'}`, hl = D.lineAt(s.e.hto).number, w = s.c === 'w' && !PHONE ? ' jsw' : '';   // (phone 1.26.0: its writing the theme's own, see the look)
         if (s.from >= from && s.from <= to) {
           // 1.19.0 (user: "The obsidian ## behavior and stuff like that is unnecessary and annoying"): the section's line is
           // a part of the journal, never its text: its dot and name are drawn in its place, and the cursor goes round it
@@ -324,12 +324,52 @@ const JSEC = window.JSEC = (() => {
       return l && v.contentDOM.contains(l) ? l : null;
     } catch (x) { return null }
   }
+  /* phone 1.26.0 (user, 2027-01-02: "Instead of a coloured background for the colored section, make a dotted coloured outline
+     with an interesting animation or something like tgay"): each section is a dotted line round its writing, in its colour,
+     on the empty page. The dots go on round it as you write in it (a little for each key, back for Backspace) and rest when
+     you stop; the section you are in is a shade stronger than the others; a new section (or one given a new name or colour)
+     draws its line round itself once. Nothing moves while you are not writing, so it costs nothing then. */
+  const DOT = { gap: 7.5, r: 14, step: .34, inMs: 900 };
+  const secKey = s => `${s.e.date}|${s.key}|${s.c}`;
+  function dotPath(w, h) {
+    const i = 1.5, r = Math.max(0, Math.min(DOT.r, h / 2 - i, w / 2 - i)), W = w - i, H = h - i;
+    const d = `M${i + r},${i}H${W - r}A${r},${r} 0 0 1 ${W},${i + r}V${H - r}A${r},${r} 0 0 1 ${W - r},${H}H${i + r}A${r},${r} 0 0 1 ${i},${H - r}V${i + r}A${r},${r} 0 0 1 ${i + r},${i}Z`;
+    const len = 2 * Math.max(0, w - 2 * i - 2 * r) + 2 * Math.max(0, h - 2 * i - 2 * r) + 2 * Math.PI * r;
+    return { d, n: Math.max(8, Math.round(len / DOT.gap)) };   // a whole number of dots round it, so the line has no seam
+  }
   const boxPlugin = CM.ViewPlugin.fromClass(class {
-    constructor(v) { this.v = v; this.dom = document.createElement('div'); this.dom.className = 'jsboxes'; this.dom.setAttribute('aria-hidden', 'true'); v.scrollDOM.insertBefore(this.dom, v.contentDOM); this.m = { key: this, read: () => this.read(), write: r => this.write(r) }; v.requestMeasure(this.m) }
-    update(u) { u.view.requestMeasure(this.m) }
+    constructor(v) {
+      this.v = v; this.dom = document.createElement('div'); this.dom.className = 'jsboxes'; this.dom.setAttribute('aria-hidden', 'true'); v.scrollDOM.insertBefore(this.dom, v.contentDOM); this.m = { key: this, read: () => this.read(), write: r => this.write(r) };
+      // the dots' places are kept (localStorage journal.dots), so the page's picture at the next opening has them where the page will
+      if (PHONE) { this.flow = new Map(); try { for (const [k, o] of JSON.parse(localStorage.getItem('journal.dots') || '[]')) this.flow.set(k, o) } catch (x) { } this.pend = 0; this.fresh = new Map(); this.seen = null; this.seeAll(v.state, false);
+        document.addEventListener('visibilitychange', () => { if (document.hidden && this.tk) this.keep(true) }) }
+      v.requestMeasure(this.m);
+    }
+    // every section's key; one not seen before (made, renamed, given a new colour) draws its line in
+    seeAll(st, tell) {
+      if (!st.facet(MAINF)) return; const A = parse(st.doc).all, now = Date.now();
+      if (!this.seen) { this.seen = new Set(A.map(secKey)); this.nA = A.length; return }
+      for (const s of A) { const k = secKey(s); if (!this.seen.has(k)) { this.seen.add(k); if (tell) this.fresh.set(k, now + DOT.inMs) } }
+      this.nA = A.length;
+    }
+    update(u) {
+      if (PHONE && u.docChanged) {
+        for (const tr of u.transactions) { if (tr.isUserEvent('delete')) this.pend--; else if (tr.isUserEvent('input')) this.pend++ }
+        // typed letters never make a section: the keys of every section are looked at only for other changes
+        if (!u.transactions.every(tr => tr.isUserEvent('input.type') || tr.isUserEvent('delete')) || parse(u.state.doc).all.length !== this.nA) this.seeAll(u.state, true);
+      }
+      u.view.requestMeasure(this.m);
+    }
+    keep(now) {
+      clearTimeout(this.tk); this.tk = 0; const save = () => {
+        const f = this.flow; while (f.size > 80) f.delete(f.keys().next().value);
+        try { localStorage.setItem('journal.dots', JSON.stringify([...f].map(([k, o]) => [k, Math.round((o % 1) * 1000) / 1000]))) } catch (x) { }
+      };
+      if (now) save(); else this.tk = setTimeout(() => { this.tk = 0; save() }, 1200);
+    }
     read() {
       const v = this.v, st = v.state; if (!st.facet(MAINF)) return [];
-      const D = st.doc, P = parse(D), A = P.all, E = P.E || [];
+      const D = st.doc, P = parse(D), A = P.all, E = P.E || [], hd = st.selection.main.head;
       const vp = v.viewport, sr = v.scrollDOM.getBoundingClientRect(), cr = v.contentDOM.getBoundingClientRect(), cs = getComputedStyle(v.contentDOM);
       const top = v.documentTop - sr.top + v.scrollDOM.scrollTop, pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
       const x = cr.left - sr.left + v.scrollDOM.scrollLeft + pl - OUTL(), w = cr.width - pl - pr + OUTL() + OUTR(), out = [];
@@ -340,8 +380,11 @@ const JSEC = window.JSEC = (() => {
         // the lines as drawn (pictures above may have changed their heights since CodeMirror last measured), else as measured
         const ea = lineEl(v, s.from), ez = lineEl(v, zp);
         const y0 = ea ? ea.getBoundingClientRect().top - sr.top + v.scrollDOM.scrollTop : top + a.top, y1 = ez ? ez.getBoundingClientRect().bottom - sr.top + v.scrollDOM.scrollTop : top + z.bottom;
-        out.push({ y: Math.round(y0 + GAP), h: Math.max(0, Math.round(y1 - y0 - GAP)), x: Math.round(x), w: Math.round(w), c: s.c });
+        const o = { y: Math.round(y0 + GAP), h: Math.max(0, Math.round(y1 - y0 - GAP)), x: Math.round(x), w: Math.round(w), c: s.c };
+        if (PHONE) { o.k = secKey(s); o.on = hd >= s.from && hd <= s.to; if (o.on && this.pend) { this.flow.set(o.k, (this.flow.get(o.k) || 0) + this.pend * DOT.step); this.pend = 0; this.keep() } }
+        out.push(o);
       }
+      if (PHONE) this.pend = 0;   // (written where no section is drawn)
       // the writing in no section, each entry's (not with one kind shown: the rest stands in a thin line then)
       if (!S.filter && !PHONE) for (let i = firstE(E, vp.from); i < E.length && E[i].from <= vp.to; i++) {
         const e = E[i], L = leadOf(D, e); if (!L) continue;
@@ -356,7 +399,21 @@ const JSEC = window.JSEC = (() => {
     write(R) {
       const d = this.dom, days = d.parentNode && d.parentNode.querySelector('.jboxes'); if (days && days.nextSibling !== d) days.after(d);   // above the day boxes
       while (d.children.length > R.length) d.lastChild.remove(); while (d.children.length < R.length) d.append(document.createElement('div'));
-      R.forEach((r, i) => { const e = d.children[i]; e.className = r.n ? 'jsbox jn' : r.c === 'w' ? 'jsbox jw' : 'jsbox'; e.style.cssText = `top:${r.y}px;left:${r.x}px;width:${r.w}px;height:${r.h}px;--sc:${r.c ? cvar(r.c) : r.n ? '#9a9a9a' : 'var(--muted)'}` });
+      const now = Date.now();
+      R.forEach((r, i) => {
+        const e = d.children[i], base = r.n ? 'jsbox jn' : r.c === 'w' ? 'jsbox jw' : 'jsbox';
+        e.style.cssText = `top:${r.y}px;left:${r.x}px;width:${r.w}px;height:${r.h}px;--sc:${r.c ? cvar(r.c) : r.n ? '#9a9a9a' : 'var(--muted)'}`;
+        if (!PHONE || r.n) { e.className = base; return }
+        // the dotted line: drawn again only when the block's size changes; a block shown for another section than before
+        // takes that section's place on its line at once (jsnap), not by sliding there
+        let p = e.firstChild && e.firstChild.firstChild; if (!p) { e.innerHTML = '<svg><path/></svg>'; p = e.firstChild.firstChild }
+        const g = r.w + 'x' + r.h; if (p._g !== g) { const q = dotPath(r.w, r.h); p.setAttribute('d', q.d); p.setAttribute('pathLength', q.n); p._g = g }
+        const snap = e._k !== r.k; e._k = r.k;
+        const fin = this.fresh.get(r.k); if (fin && fin < now) this.fresh.delete(r.k);
+        e.className = base + (r.on ? ' on' : '') + (snap ? ' jsnap' : '') + (fin && fin >= now ? ' jsin' : '');
+        p.style.strokeDashoffset = -(this.flow.get(r.k) || 0);
+      });
+      if (PHONE) clearTimeout(this.tin), this.fresh.size && (this.tin = setTimeout(() => this.v.requestMeasure(this.m), DOT.inMs + 50));
     }
     destroy() { this.dom.remove() }
   });
@@ -1063,6 +1120,18 @@ body.phone .jsboxes .jsbox.jw{background:#ffffff}
 .ed .cm-line.jsw .jsec-h{--sc:#1d1d1f!important}
 /* the phone (1.21.0): only the colour behind the writing; no line round it, no name, no dot; the text on the empty page */
 body.phone .jsboxes .jsbox{border-radius:18px;box-shadow:none;background:color-mix(in srgb,var(--sc) 15%,var(--bg))}
+/* 1.26.0: not a colour behind the writing, a dotted line round it in the section's colour (see DOT in the code), in every theme
+   (!important: over the themes' own blocks). White is the theme's writing colour (white on Dark and Black), as its writing is */
+body.phone .jsboxes .jsbox{background:none!important;box-shadow:none!important;border-radius:0}
+body.phone .jsboxes .jsbox.jw{--sc:var(--ink)!important}
+body.phone .jsboxes .jsbox svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;will-change:transform}
+body.phone .jsboxes .jsbox path{fill:none;stroke:var(--sc);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:0 1;opacity:.74;transition:stroke-dashoffset .5s cubic-bezier(.2,.7,.3,1),opacity .35s}
+body.phone .jsboxes .jsbox.on path{opacity:1}
+body.phone .jsboxes .jsbox.jsnap path{transition:none}
+@property --jsa{syntax:'<angle>';inherits:false;initial-value:360deg}
+body.phone .jsboxes .jsbox.jsin svg{-webkit-mask-image:conic-gradient(from 270deg,#000 var(--jsa),transparent 0);mask-image:conic-gradient(from 270deg,#000 var(--jsa),transparent 0);animation:jsin .8s cubic-bezier(.3,.6,.3,1) both}
+@keyframes jsin{from{--jsa:0deg}to{--jsa:360deg}}
+@media (prefers-reduced-motion:reduce){body.phone .jsboxes .jsbox path{transition:opacity .35s}body.phone .jsboxes .jsbox.jsin svg{animation:none;-webkit-mask-image:none;mask-image:none}}
 body.phone #ed .cm-line.jsh{padding:0!important;height:23px;font-size:0;line-height:0;overflow:hidden}
 body.phone .ed .jsec-h{margin:0;vertical-align:top}
 body.phone #ed .cm-line.jsh.jshf{height:52px;padding:15px 0 0!important;font-size:16px;line-height:24px}
