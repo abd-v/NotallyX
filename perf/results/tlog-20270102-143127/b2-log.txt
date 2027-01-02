@@ -1,0 +1,114 @@
+01-02 14:26:02.013 I/JournalPerf( 8582): create 759
+01-02 14:26:02.194 D/nativeloader( 8582): Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-11 (caller=/data/app/~~-IX5k6Z13M-wMy0Z5KKxOA==/com.google.android.webview-SNQiMdpDNbUTElykbyvyyA==/WebViewGoogle.apk): ok
+01-02 14:26:02.329 W/chromium( 8582): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-02 14:26:02.396 I/ActivityManager(  671): Start proc 8658:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.abdulrahman.journal/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 14:26:02.482 E/chromium( 8582): [ERROR:simple_version_upgrade.cc(151)] Failed to write a new fake index.
+01-02 14:26:02.592 I/JournalQuick( 8582): box: the page's picture
+01-02 14:26:02.592 I/JournalPerf( 8582): pic 1338
+01-02 14:26:02.831 I/cr_WebViewApkApp( 8658): version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 14:26:03.570 I/JournalPerf( 8582): quick 2315
+01-02 14:26:03.571 I/JournalQuick( 8582): picture in: true
+01-02 14:26:03.885 I/ImeTracker( 8582): com.abdulrahman.journal:adadcf20: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false
+01-02 14:26:03.911 I/ImeTracker(  671): com.abdulrahman.journal:adadcf20: onFailed at PHASE_SERVER_UPDATE_CLIENT_VISIBILITY
+01-02 14:26:03.927 I/ImeTracker( 8582): com.abdulrahman.journal:ff898a50: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 14:26:03.927 I/ImeTracker( 8582): com.abdulrahman.journal:ff898a50: onFailed at PHASE_CLIENT_VIEW_SERVED
+01-02 14:26:03.950 I/ImeTracker(  671): com.abdulrahman.journal:38578f51: onRequestShow at ORIGIN_SERVER reason SHOW_STATE_ALWAYS_VISIBLE fromUser false
+01-02 14:26:04.170 I/ImeTracker(  671): system_server:5f20f813: onRequestShow at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+01-02 14:26:04.411 I/JournalPerf( 8582): web 3157
+01-02 14:26:04.558 W/chromium( 8658): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-02 14:26:04.569 W/chromium( 8658): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-02 14:26:04.569 W/chromium( 8658): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-02 14:26:04.795 W/chromium( 8582): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-02 14:26:04.867 I/ImeTracker( 8582): com.abdulrahman.journal:38578f51: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+01-02 14:26:04.884 I/JournalPerf( 8582): shown 3629
+01-02 14:26:05.209 I/JournalQuick( 8582): splash icon ImageView at 344,1102 576x576; own at 0,0 nullxnull
+01-02 14:26:05.421 I/JournalPerf( 8582): keyboard-up 4167
+01-02 14:26:05.498 I/JournalQuick( 8582): keyboard covers 315.0, 285 ms
+01-02 14:26:06.040 I/ImeTracker( 8582): system_server:5f20f813: onShown
+01-02 14:26:06.779 I/JournalPerf( 8582): load-asked 5525
+01-02 14:26:06.780 I/JournalPerf( 8582): load-done 5526
+01-02 14:26:07.573 I/JournalQuick( 8582): take 1
+01-02 14:26:08.426 I/JournalQuick( 8582): ack 1/1 true at=2413
+01-02 14:26:08.717 I/JournalQuick( 8582): take 2
+01-02 14:26:08.790 I/JournalQuick( 8582): ack 2/2 true at=2413
+01-02 14:26:08.792 I/JournalPerf( 8582): ready 7538
+01-02 14:26:08.792 I/JournalQuick( 8582): begin acks=2 changed=false quiet=280496
+01-02 14:26:08.792 I/JournalQuick( 8582): ack 2/2 true at=2413
+01-02 14:26:12.620 I/JournalQuick( 8582): drawn cap 3827 ms
+01-02 14:26:12.620 I/JournalPerf( 8582): handover 11366
+01-02 14:26:12.675 I/ImeTracker( 8582): com.abdulrahman.journal:6133e9ff: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false
+01-02 14:26:12.675 I/ImeTracker( 8582): com.abdulrahman.journal:6133e9ff: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 14:26:12.691 I/ImeTracker( 8582): com.abdulrahman.journal:1340d83d: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 14:26:12.716 I/ImeTracker(  671): com.abdulrahman.journal:66eca533: onRequestShow at ORIGIN_SERVER reason ATTACH_NEW_INPUT fromUser false
+01-02 14:26:12.725 I/ImeTracker( 8582): com.abdulrahman.journal:1340d83d: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 14:26:12.727 I/JournalQuick( 8582): pic 1798899970503 not now: busy=false ime=true alone=false box=false covered=false
+01-02 14:26:12.733 I/JournalPerf( 8582): page 11479
+01-02 14:26:13.372 I/ImeTracker( 8582): com.abdulrahman.journal:e4cbb8ff: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 14:26:13.372 I/ImeTracker( 8582): com.abdulrahman.journal:e4cbb8ff: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 14:26:16.616 I/JournalQuick( 8582): pic 1798899975760 kept 855 ms
+01-02 14:26:17.712 I/ImeTracker( 8582): com.abdulrahman.journal:a0238f6f: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 14:26:17.713 I/ImeTracker( 8582): com.abdulrahman.journal:a0238f6f: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 14:26:21.555 I/JournalQuick( 8582): pic 1798899978921 kept 2438 ms
+01-02 14:26:22.822 I/ImeTracker(  671): com.abdulrahman.journal:66eca533: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-02 14:26:23.599 I/ImeTracker( 8582): com.abdulrahman.journal:3abcb4a9: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 14:26:23.599 I/ImeTracker( 8582): com.abdulrahman.journal:3abcb4a9: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 14:26:25.526 I/JournalQuick( 8582): pic 1798899983281 not kept 2009 ms
+01-02 14:26:27.054 I/ImeTracker(  671): system_server:d1e85ab4: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-02 14:26:33.853 I/cn_CronetUrlRequestContext( 1610): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@768edf
+01-02 14:26:35.971 I/JournalQuick( 8582): pic 1798899994987 kept 982 ms
+01-02 14:26:37.056 I/ImeTracker(  671): system_server:d1e85ab4: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-02 14:26:38.724 I/ImeTracker(  671): system_server:53b3a1d3: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-02 14:26:47.237 I/JournalQuick( 8582): pic 1798900005698 kept 1536 ms
+01-02 14:26:48.557 I/ImeTracker(  671): system_server:96e19ec4: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-02 14:26:48.729 I/ImeTracker(  671): system_server:53b3a1d3: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-02 14:26:58.564 I/ImeTracker(  671): system_server:96e19ec4: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-02 14:26:58.829 I/JournalQuick( 8582): pic 1798900017703 kept 1101 ms
+01-02 14:27:00.552 I/ImeTracker(  671): system_server:11c8ca95: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-02 14:27:05.175 I/JournalQuick( 8582): pic 1798900022447 not kept 2652 ms
+01-02 14:27:08.127 I/ImeTracker(  671): system_server:8ca7b811: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-02 14:27:10.544 I/ImeTracker(  671): system_server:11c8ca95: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-02 14:27:12.236 I/JournalQuick( 8582): pic 1798900029721 not kept 2048 ms
+01-02 14:27:15.875 I/ImeTracker(  671): system_server:6ea71bae: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-02 14:27:16.343 I/JournalQuick( 8582): pic 1798900035279 kept 1054 ms
+01-02 14:27:18.139 I/ImeTracker(  671): system_server:8ca7b811: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-02 14:27:21.523 I/ImeTracker(  671): system_server:87cba2e0: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-02 14:27:21.955 I/JournalQuick( 8582): pic 1798900040381 kept 1572 ms
+01-02 14:27:23.775 I/ImeTracker( 8582): com.abdulrahman.journal:e8d6b7cf: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 14:27:23.779 I/ImeTracker( 8582): com.abdulrahman.journal:e8d6b7cf: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 14:27:25.884 I/ImeTracker(  671): system_server:6ea71bae: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-02 14:27:25.932 I/JournalQuick( 8582): pic 1798900043311 not kept 2188 ms
+01-02 14:27:27.457 W/chromium( 9389): [0102/142727.448591:WARNING:url_request_context_config.cc(715)] Unrecognized Cronet experimental option "enable_telemetry" with params "true
+01-02 14:27:27.457 W/chromium( 9389): 
+01-02 14:27:31.424 I/ImeTracker(  671): system_server:87cba2e0: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-02 14:27:31.765 I/ImeTracker(  671): system_server:67fe7e60: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-02 14:27:32.242 I/JournalQuick( 8582): pic 1798900051100 kept 1119 ms
+01-02 14:27:33.272 I/ImeTracker( 8582): com.abdulrahman.journal:105fcf97: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 14:27:33.272 I/ImeTracker( 8582): com.abdulrahman.journal:105fcf97: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 14:27:41.776 I/ImeTracker(  671): system_server:67fe7e60: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-02 14:27:55.151 I/JournalQuick( 8582): pic 1798900074142 kept 975 ms
+01-02 14:27:56.464 I/ImeTracker(  671): system_server:8e5164fb: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-02 14:27:58.184 I/ImeTracker( 8582): com.abdulrahman.journal:eb0f03d6: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 14:27:58.185 I/ImeTracker( 8582): com.abdulrahman.journal:eb0f03d6: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 14:28:00.123 I/JournalQuick( 8582): pic 1798900077848 not kept 2122 ms
+01-02 14:28:06.489 I/ImeTracker(  671): system_server:8e5164fb: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-02 14:28:11.434 I/JournalQuick( 8582): pic 1798900088774 not kept 2561 ms
+01-02 14:28:28.428 I/JournalQuick( 8582): pic 1798900106001 not kept 2403 ms
+01-02 14:29:04.985 I/JournalQuick( 8582): pic 1798900144469 kept 515 ms
+01-02 14:29:06.573 I/ImeTracker(  671): system_server:2fa24464: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-02 14:29:08.374 I/ImeTracker( 8582): com.abdulrahman.journal:3c82ff11: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 14:29:08.375 I/ImeTracker( 8582): com.abdulrahman.journal:3c82ff11: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 14:29:10.534 I/JournalQuick( 8582): pic 1798900147933 not kept 2347 ms
+01-02 14:29:16.580 I/ImeTracker(  671): system_server:2fa24464: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-02 14:29:19.190 I/JournalQuick( 8582): pic 1798900155193 not kept 2469 ms
+01-02 14:30:11.371 I/JournalQuick( 8582): pic 1798900210771 kept 586 ms
+01-02 14:30:12.858 I/ImeTracker(  671): system_server:443fac14: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-02 14:30:14.538 I/ImeTracker( 8582): com.abdulrahman.journal:1dd1791e: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 14:30:14.539 I/ImeTracker( 8582): com.abdulrahman.journal:1dd1791e: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 14:30:16.415 I/JournalQuick( 8582): pic 1798900214329 not kept 2082 ms
+01-02 14:30:22.876 I/ImeTracker(  671): system_server:443fac14: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-02 14:30:42.890 I/ImeTracker(  671): system_server:4ff35f4c: onRequestShow at ORIGIN_SERVER reason CONTROLS_CHANGED fromUser false
+01-02 14:30:44.741 I/ImeTracker( 8582): com.abdulrahman.journal:afc52902: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 14:30:44.742 I/ImeTracker( 8582): com.abdulrahman.journal:afc52902: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 14:30:52.899 I/ImeTracker(  671): system_server:4ff35f4c: setFinished at PHASE_WM_GET_CONTROL_WITH_LEASH with STATUS_TIMEOUT
+01-02 14:31:04.948 I/JournalQuick( 8582): pic 1798900261186 not kept 3240 ms
+01-02 14:31:09.959 I/JournalQuick( 8582): pic 1798900269543 kept 415 ms
