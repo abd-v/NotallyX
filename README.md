@@ -569,6 +569,25 @@ live line from the cursor's drawn line), `Quick.kt` (`plan`, `picReady`, `NO_DRA
 `test/sections/heights.mjs`, a long-paragraph case in `test/quick/pic.mjs`; the controls, media, sections and speed tests
 follow the new look and bar.
 
+## Hide a day, paper themes with their own fonts, the bottom bar back (after 1.26.0, PC unchanged)
+
+The user's words (2027-01-02): "ASD the ability to hide date sections, add more themes", "Add other more paper like themes, with
+different fonta", and "Bring back the bottombar".
+
+- **Hiding a day:** a chevron at the end of each date's row (phone only; the PC keeps its ▾ beside the date, under the mouse). A tap
+  hides the whole day, all its entries, and leaves its date and one quiet line ("Hidden · 19 words"); a tap on the line or the
+  chevron shows it, and so does anything that puts the cursor in it (a tap on its date to go on writing there, the opening, a search).
+  Hiding the day the cursor is in puts the cursor on its date, keyboard down. Only this phone's view changes (localStorage
+  `journal.fold`, as the PC's folds), never the journal. Test: `test/days/hide.mjs` in the PC source.
+- **Paper themes:** Book (a book's cream page, brick red), Typewriter (typing paper, ribbon red), Notebook (bright white, blue ink),
+  Newsprint (grey newsprint, slate blue), written by `tools/looks_patch.py` like Mist and Sage (grounds `dl` lighter or darker). Each
+  writes in its own font, the writing and the dates (menus and Settings stay in Inter): Literata, Courier Prime, Kalam, Newsreader,
+  the Latin files from Google Fonts in `assets/web/fonts`, all under the SIL Open Font License 1.1 (`assets/licenses`);
+  `font-size-adjust` gives each Inter's x-height. A font picked in Settings › Fonts › Text still wins (`html[data-tf]`). The app's
+  quick opening types its first line in the nearest of Android's own faces (`Looks.kt` face) until the page takes over.
+- **The bottom bar** is back as 1.25.0 had it (see-through glass, blurred, an edge), and its picture is kept for the quick opening
+  again.
+
 ## More themes, Darkness, an invisible bottom bar (1.26.0, PC unchanged)
 
 The user's words (2027-01-02): "Add other themes, allow for changing of the darkness", and "Instead of the bottom bar being clear, its
