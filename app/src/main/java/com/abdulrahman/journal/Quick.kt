@@ -261,7 +261,8 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
         bottomBar = ImageView(act).apply { scaleType = ImageView.ScaleType.FIT_XY }
         if (picSize == null) {
             view.addView(topPlain, FrameLayout.LayoutParams(W, px(tabsH), Gravity.TOP))
-            view.addView(View(act).apply { setBackgroundColor(bar); low = this }, FrameLayout.LayoutParams(W, px(kbH), Gravity.BOTTOM))
+            // (1.26.0: the page's bottom bar has no ground of its own any more, only its icons over the page: the page's ground here)
+            view.addView(View(act).apply { setBackgroundColor(bg); low = this }, FrameLayout.LayoutParams(W, px(kbH), Gravity.BOTTOM))
             view.addView(topBar, FrameLayout.LayoutParams(W, px(tabsH), Gravity.TOP))
             view.addView(bottomBar, FrameLayout.LayoutParams(W, px(kbH), Gravity.BOTTOM))
             // a tap on the bars does nothing until the page has them (the pictures are only pictures)
@@ -511,7 +512,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
                 val tmp = File(d, "$name.png.tmp")
                 tmp.outputStream().use { bm.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 if (!tmp.renameTo(File(d, "$name.png"))) tmp.delete()
-                ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("barsW", screenW).apply()
+                ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("barsW", screenW).putString("barsK", Themes.key(ctx)).apply()
             } catch (e: Exception) { }
         }
 
@@ -551,7 +552,7 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
             return try {
                 val m = JSONObject(act.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("pic", null) ?: return null)
                 val sw = act.resources.displayMetrics.widthPixels
-                if (m.optLong("id", -1L) != p.optLong("id", -2L) || m.optInt("sw") != sw || m.optInt("pw") != sw || m.optString("app") != BuildConfigVersion.NAME || m.optString("theme", "paper") != Themes.name(act)) return null
+                if (m.optLong("id", -1L) != p.optLong("id", -2L) || m.optInt("sw") != sw || m.optInt("pw") != sw || m.optString("app") != BuildConfigVersion.NAME || m.optString("theme", "paper") != Themes.key(act)) return null
                 val f = File(File(act.filesDir, "quick"), "pic.png")
                 if (f.isFile && m.optInt("ph") > 0) intArrayOf(m.optInt("pw"), m.optInt("ph")) else null
             } catch (e: Throwable) { null }
@@ -565,11 +566,13 @@ class Quick(private val act: Activity, private val snap: JSONObject, private val
         /** The bars' pictures, read on a thread of their own (the box is drawn without waiting for them). */
         private fun bars(act: Activity, done: (Bitmap?, Bitmap?) -> Unit) {
             val w = act.resources.displayMetrics.widthPixels
-            if (act.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt("barsW", 0) != w) return
+            val q = act.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            // (1.26.0: only pictures made in this theme at this darkness)
+            if (q.getInt("barsW", 0) != w || q.getString("barsK", null) != Themes.key(act)) return
             val d = File(act.filesDir, "quick")
             Thread {
                 fun read(n: String): Bitmap? = try { val f = File(d, "$n.png"); if (f.exists()) BitmapFactory.decodeFile(f.path) else null } catch (e: Throwable) { null }
-                val t = read("top"); val b = read("bottom")
+                val t = read("top"); val b: Bitmap? = null   // (1.26.0: the bottom bar is only icons over the writing: no picture of it)
                 if (t != null || b != null) act.runOnUiThread { done(t, b) }
             }.start()
         }

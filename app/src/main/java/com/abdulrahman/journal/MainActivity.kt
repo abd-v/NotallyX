@@ -826,7 +826,7 @@ class MainActivity : Activity() {
                 } catch (e: Exception) { }
             }
             copy(p[0], p[1], "top")
-            copy(p[2], p[3], "bottom")
+            // (1.26.0: not the bottom bar, only icons over the writing now: its picture would hold the writing under them)
         }
     }
 
