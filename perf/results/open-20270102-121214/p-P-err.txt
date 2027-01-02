@@ -1,0 +1,150 @@
+01-02 12:11:26.759 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=599: unexpected standardMetadataType=21
+01-02 12:11:26.782 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=611: unexpected standardMetadataType=21
+01-02 12:11:26.921 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=612: unexpected standardMetadataType=21
+01-02 12:11:26.930 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=613: unexpected standardMetadataType=21
+01-02 12:11:26.946 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=614: unexpected standardMetadataType=21
+01-02 12:11:27.020 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=615: unexpected standardMetadataType=21
+01-02 12:11:27.269 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=601: unexpected standardMetadataType=21
+01-02 12:11:27.298 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=600: unexpected standardMetadataType=21
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): InputConnectionWrapper.waitForInputConnectionFutureInternal():1688 Failed to get the input connection call's result.
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): java.util.concurrent.TimeoutException: Waited 500 milliseconds (plus 137852 nanoseconds delay) for qfs@4eddca6[status=PENDING, info=[task=[running=[RUNNING ON ICWrapper-1], kcg@e5b6e7]]]
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at qcq.get(PG:52)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at kcs.e(PG:10)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at kcs.t(PG:85)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at kdb.a(PG:87)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at kde.j(PG:9)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at kde.x(PG:4)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at kcs.o(PG:27)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at kgn.aj(PG:3)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at dbj.w(PG:284)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at kgn.onStartInputView(PG:275)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3527)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.startInput(InputMethodService.java:879)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:908)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at android.os.Looper.loop(Looper.java:338)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 12:11:27.544 E/InputConnectionWrapper( 1653): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): InputConnectionWrapper.waitForInputConnectionFutureInternal():1688 Failed to get the input connection call's result.
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): java.util.concurrent.TimeoutException: Waited 100 milliseconds (plus 128964 nanoseconds delay) for qfs@f362af5[status=PENDING, info=[task=[running=[NOT STARTED YET], euq@9a5208a]]]
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at qcq.get(PG:52)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at kcs.e(PG:10)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at kcs.d(PG:20)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at kcs.s(PG:56)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at kfo.k(PG:7)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at kfo.j(PG:40)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at kfo.f(PG:37)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at dbj.v(PG:90)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at kgn.onStartInput(PG:206)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3521)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.restartInput(InputMethodService.java:891)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:906)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at android.os.Looper.loop(Looper.java:338)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 12:11:27.668 E/InputConnectionWrapper( 1653): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): InputConnectionWrapper.waitForInputConnectionFutureInternal():1688 Failed to get the input connection call's result.
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): java.util.concurrent.TimeoutException: Waited 500 milliseconds (plus 134266 nanoseconds delay) for qfs@b8171[status=PENDING, info=[task=[running=[NOT STARTED YET], kcg@4bcbb56]]]
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at qcq.get(PG:52)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at kcs.e(PG:10)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at kcs.t(PG:85)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at kdb.a(PG:87)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at kde.j(PG:9)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at kde.x(PG:4)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at kcs.o(PG:27)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at kgn.aj(PG:3)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at dbj.w(PG:284)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at kgn.onStartInputView(PG:275)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3527)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.restartInput(InputMethodService.java:891)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:906)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at android.os.Looper.loop(Looper.java:338)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 12:11:28.176 E/InputConnectionWrapper( 1653): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+--------- beginning of system
+01-02 12:11:28.466 E/TaskPersister(  670): File error accessing recents directory (directory doesn't exist?).
+01-02 12:11:28.663 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=596: unexpected standardMetadataType=21
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): InputConnectionWrapper.waitForInputConnectionFutureInternal():1688 Failed to get the input connection call's result.
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): java.util.concurrent.TimeoutException: Waited 100 milliseconds (plus 9 milliseconds, 746104 nanoseconds delay) for qfs@b3c9d4c[status=PENDING, info=[task=[running=[NOT STARTED YET], euq@5845195]]]
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at qcq.get(PG:52)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at kcs.e(PG:10)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at kcs.d(PG:20)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at kcs.s(PG:56)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at kfo.k(PG:7)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at kfo.j(PG:40)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at kfo.f(PG:37)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at dbj.v(PG:90)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at kgn.onStartInput(PG:206)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3521)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.restartInput(InputMethodService.java:891)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:906)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at android.os.Looper.loop(Looper.java:338)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 12:11:28.746 E/InputConnectionWrapper( 1653): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 12:11:28.845 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=602: unexpected standardMetadataType=21
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): InputConnectionWrapper.waitForInputConnectionFutureInternal():1688 Failed to get the input connection call's result.
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): java.util.concurrent.TimeoutException: Waited 500 milliseconds (plus 133189 nanoseconds delay) for qfs@8257211[status=PENDING, info=[task=[running=[RUNNING ON ICWrapper-1], kcg@ad8ef76]]]
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at qcq.get(PG:52)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at kcs.e(PG:10)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at kcs.t(PG:85)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at kdb.a(PG:87)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at kde.j(PG:9)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at kde.x(PG:4)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at kcs.o(PG:27)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at kgn.aj(PG:3)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at dbj.w(PG:284)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at kgn.onStartInputView(PG:275)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3527)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.restartInput(InputMethodService.java:891)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:906)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at android.os.Looper.loop(Looper.java:338)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 12:11:29.254 E/InputConnectionWrapper( 1653): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 12:11:30.482 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=603: unexpected standardMetadataType=21
+01-02 12:11:30.661 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=604: unexpected standardMetadataType=21
+01-02 12:11:30.738 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=605: unexpected standardMetadataType=21
+01-02 12:11:31.051 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=597: unexpected standardMetadataType=21
+01-02 12:11:31.066 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=598: unexpected standardMetadataType=21
+01-02 12:11:31.299 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=609: unexpected standardMetadataType=21
+01-02 12:11:31.405 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=595: unexpected standardMetadataType=21
+01-02 12:11:31.575 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=610: unexpected standardMetadataType=21
+01-02 12:11:31.671 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=599: unexpected standardMetadataType=21
+01-02 12:11:32.060 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=611: unexpected standardMetadataType=21
+01-02 12:11:32.562 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=612: unexpected standardMetadataType=21
+01-02 12:11:33.072 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=613: unexpected standardMetadataType=21
+01-02 12:11:33.572 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=614: unexpected standardMetadataType=21
+01-02 12:11:34.057 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=615: unexpected standardMetadataType=21
+01-02 12:11:34.559 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=601: unexpected standardMetadataType=21
+01-02 12:11:35.061 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=600: unexpected standardMetadataType=21
+01-02 12:11:35.572 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=596: unexpected standardMetadataType=21
+01-02 12:11:36.072 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=602: unexpected standardMetadataType=21
+01-02 12:11:36.552 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=603: unexpected standardMetadataType=21
+01-02 12:11:37.058 E/mapper.ranchu(10104): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=604: unexpected standardMetadataType=21

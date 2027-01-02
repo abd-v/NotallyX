@@ -1,0 +1,150 @@
+01-02 12:06:11.662 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=95: unexpected standardMetadataType=21
+01-02 12:06:11.671 E/ConfigUpdater( 3849): ignoring update request
+01-02 12:06:11.673 E/ConfigUpdater( 3849): ignoring update request
+01-02 12:06:11.843 E/ederatedcompute( 3926): Not starting debugger since process cannot load the jdwp agent.
+01-02 12:06:12.182 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=97: unexpected standardMetadataType=21
+01-02 12:06:12.474 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=96: unexpected standardMetadataType=21
+01-02 12:06:12.560 E/nect.controller( 3983): Not starting debugger since process cannot load the jdwp agent.
+01-02 12:06:12.618 E/chromium( 3793): [0102/120612.618249:ERROR:aw_component_update_service.cc(285)] No directory found for component llkgjffcdpffmhiakmfcdcblohccpfmo
+01-02 12:06:12.737 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=78: unexpected standardMetadataType=21
+01-02 12:06:12.916 E/WVCdm   (  539): [oemcrypto_adapter_dynamic.cpp(1352):ValidateOrInstallL1KeyboxOrCert] L1 not initialized. Falling back to L3
+01-02 12:06:12.966 E/WVCdm   (  539): [oemcrypto_adapter_dynamic.cpp(1352):ValidateOrInstallL1KeyboxOrCert] L1 not initialized. Falling back to L3
+01-02 12:06:12.998 E/SurfaceSyncGroup( 1653): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[InputMethod]#0) as ready
+01-02 12:06:12.998 E/SurfaceSyncGroup( 1653): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[InputMethod]#1) as ready
+01-02 12:06:13.032 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=98: unexpected standardMetadataType=21
+01-02 12:06:13.122 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-02 12:06:13.124 E/SmsApplication( 1274): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:06:13.152 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=99: unexpected standardMetadataType=21
+01-02 12:06:13.192 E/ashmem  ( 2456): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-02 12:06:13.228 E/SmsApplication( 1274): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:06:13.305 E/gle.android.nfc( 4025): Not starting debugger since process cannot load the jdwp agent.
+01-02 12:06:13.681 E/libprocessgroup(    0): Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_3290/cgroup.kill: No such file or directory
+01-02 12:06:13.686 E/libprocessgroup(    0): Failed to open /sys/fs/cgroup/system/uid_1000/pid_3290/cgroup.procs: No such file or directory
+01-02 12:06:13.729 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-02 12:06:13.772 E/SmsApplication( 1274): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:06:13.778 E/SmsApplication( 1274): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:06:13.783 E/SmsApplication( 1274): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:06:13.797 E/SmsApplication( 1274): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:06:13.802 E/ajwr    ( 1850): Couldn't get logged in Google account.
+01-02 12:06:13.807 E/SmsApplication( 1274): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:06:13.875 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=100: unexpected standardMetadataType=21
+01-02 12:06:13.947 E/zation.services( 4055): Not starting debugger since process cannot load the jdwp agent.
+01-02 12:06:13.988 E/SmsApplication( 1274): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:06:14.004 E/SmsApplication( 1274): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:06:14.100 E/SmsApplication( 1274): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:06:14.149 E/system_server(  670): No package ID 7f found for resource ID 0x7f080351.
+01-02 12:06:14.149 E/system_server(  670): No package ID 7f found for resource ID 0x7f1503a8.
+01-02 12:06:14.149 E/system_server(  670): No package ID 7f found for resource ID 0x7f1503a7.
+01-02 12:06:14.308 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-02 12:06:14.717 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-02 12:06:15.002 E/ChimeraRcvrProxy( 1605): com.google.android.gms.backup.GmsBackupStatusChangeReceiver dropping broadcast com.google.gservices.intent.action.GSERVICES_CHANGED
+01-02 12:06:15.250 E/fbby    ( 1850): (REDACTED) Failed to recover geofences for LBT Routines using Geller data
+01-02 12:06:15.250 E/fbby    ( 1850): com.google.android.libraries.geller.portable.GellerException: Code: INVALID_ARGUMENT, Message: Account name is null.
+01-02 12:06:15.250 E/fbby    ( 1850): 	at emtm.a(PG:21)
+01-02 12:06:15.250 E/fbby    ( 1850): 	at emtv.a(PG:9)
+01-02 12:06:15.250 E/fbby    ( 1850): 	at fcqs.a(PG:13)
+01-02 12:06:15.250 E/fbby    ( 1850): 	at fmpm.a(PG:3)
+01-02 12:06:15.250 E/fbby    ( 1850): 	at fmrb.run(PG:19)
+01-02 12:06:15.250 E/fbby    ( 1850): 	at djui.run(PG:5)
+01-02 12:06:15.250 E/fbby    ( 1850): 	at fler.run(PG:44)
+01-02 12:06:15.250 E/fbby    ( 1850): 	at djtz.run(PG:42)
+01-02 12:06:15.250 E/fbby    ( 1850): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:06:15.250 E/fbby    ( 1850): 	at djvl.run(PG:62)
+01-02 12:06:15.254 E/gs.intelligence( 4146): Not starting debugger since process cannot load the jdwp agent.
+01-02 12:06:15.794 E/ashmem  ( 4146): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-02 12:06:16.214 E/DowngradeHelper( 1605): isModuleDowngradeRequired false
+01-02 12:06:16.389 E/ActivityManager(  670): Unable to freeze binder for 4146: -11
+01-02 12:06:16.448 E/SmsApplication( 1274): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:06:16.495 E/SmsApplication( 1274): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 12:06:16.713 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-02 12:06:16.858 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-02 12:06:16.858 E/Icing   ( 1605): Bad request indexing args: Negative sequence number
+01-02 12:06:16.912 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=108: unexpected standardMetadataType=21
+01-02 12:06:17.003 E/FrameTracker( 1108): force finish cuj, time out: J<DEFAULT_TASK_TO_TASK_ANIMATION>
+01-02 12:06:17.019 E/MDDSuperpacks( 1653): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 12:06:17.065 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=106: unexpected standardMetadataType=21
+01-02 12:06:17.154 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=101: unexpected standardMetadataType=21
+01-02 12:06:17.225 E/SpeechMicro( 1850): Hotword model is single-channel neuralnet.
+01-02 12:06:17.301 E/gs.intelligence( 4209): Not starting debugger since process cannot load the jdwp agent.
+01-02 12:06:17.452 E/native  ( 1653): E0000 00:00:1798891577.452661    1993 android-decoder-jni.cc:482] Failed to load dynamic LM from /data/user/0/com.google.android.inputmethod.latin/files/personal/blacklist.en_us.list
+01-02 12:06:17.499 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-02 12:06:17.644 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=102: unexpected standardMetadataType=21
+01-02 12:06:17.706 E/ashmem  ( 4209): Pinning is deprecated since Android Q. Please use trim or other methods.
+01-02 12:06:17.726 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=85: unexpected standardMetadataType=21
+01-02 12:06:17.742 E/MDDSuperpacks( 1653): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 12:06:17.765 E/RoleControllerServiceImpl(  670): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-02 12:06:18.050 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=77: unexpected standardMetadataType=21
+01-02 12:06:18.162 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=103: unexpected standardMetadataType=21
+01-02 12:06:18.234 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=104: unexpected standardMetadataType=21
+01-02 12:06:18.259 E/MDDSuperpacks( 1653): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 12:06:18.297 E/FeatureFlagsImplExport( 1385): android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package com.android.settingslib.widget.theme.flags cannot be found on the device
+01-02 12:06:18.314 E/DSRotLockSettingsMngr( 1385): No matching device state for posture: 0
+01-02 12:06:18.370 E/DSRotLockSettingsMngr( 1385): No matching device state for posture: 2
+01-02 12:06:18.399 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=105: unexpected standardMetadataType=21
+01-02 12:06:18.416 E/DSRotLockSettingsMngr( 1385): No matching device state for posture: 1
+01-02 12:06:18.504 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=86: unexpected standardMetadataType=21
+01-02 12:06:18.755 E/ScreenResolutionController( 1385): No support
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): Could not parse manufactured year from serial.
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): java.lang.NumberFormatException: For input string: "E"
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at java.lang.Integer.parseInt(Integer.java:781)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at java.lang.Integer.valueOf(Integer.java:1108)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at com.google.android.settings.hardwareinfo.HardwareInfoFeatureProviderGoogleImpl.getManufacturedYear(HardwareInfoFeatureProviderGoogleImpl.kt:24)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at com.android.settings.deviceinfo.hardwareinfo.ManufacturedYearPreferenceController.<init>(ManufacturedYearPreferenceController.kt:26)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at com.android.settings.core.BasePreferenceController.createInstance(BasePreferenceController.java:190)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at com.android.settings.core.PreferenceControllerListHelper.getPreferenceControllersFromXml(PreferenceControllerListHelper.java:86)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:195)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at com.android.settings.search.BaseSearchIndexProvider.getRawDataToIndex(BaseSearchIndexProvider.java:80)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at com.android.settings.search.SettingsSearchIndexablesProvider.getSearchIndexableRawFromProvider(SettingsSearchIndexablesProvider.java:357)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryRawData(SettingsSearchIndexablesProvider.java:142)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:125)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at android.content.ContentProvider.query(ContentProvider.java:1625)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at android.content.ContentProvider.query(ContentProvider.java:1721)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at android.content.ContentProvider$Transport.query(ContentProvider.java:296)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+01-02 12:06:18.773 E/HardwareInfoFeatureProviderImpl( 1385): 	at android.os.Binder.execTransact(Binder.java:1365)
+01-02 12:06:18.787 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=94: unexpected standardMetadataType=21
+01-02 12:06:18.882 E/ScreenResolutionController( 1385): No support
+01-02 12:06:19.015 E/mapper.ranchu( 3294): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=95: unexpected standardMetadataType=21
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): Could not parse manufactured year from serial.
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): java.lang.NumberFormatException: For input string: "E"
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at java.lang.Integer.parseInt(Integer.java:781)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at java.lang.Integer.valueOf(Integer.java:1108)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at com.google.android.settings.hardwareinfo.HardwareInfoFeatureProviderGoogleImpl.getManufacturedYear(HardwareInfoFeatureProviderGoogleImpl.kt:24)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at com.android.settings.deviceinfo.hardwareinfo.ManufacturedYearPreferenceController.<init>(ManufacturedYearPreferenceController.kt:26)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at com.android.settings.core.BasePreferenceController.createInstance(BasePreferenceController.java:190)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at com.android.settings.core.PreferenceControllerListHelper.getPreferenceControllersFromXml(PreferenceControllerListHelper.java:86)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at com.android.settings.search.BaseSearchIndexProvider.getPreferenceControllers(BaseSearchIndexProvider.java:195)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at com.android.settings.search.BaseSearchIndexProvider.getDynamicRawDataToIndex(BaseSearchIndexProvider.java:102)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at com.android.settings.search.SettingsSearchIndexablesProvider.getDynamicSearchIndexableRawData(SettingsSearchIndexablesProvider.java:379)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at com.android.settings.search.SettingsSearchIndexablesProvider.queryDynamicRawData(SettingsSearchIndexablesProvider.java:181)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at android.provider.SearchIndexablesProvider.query(SearchIndexablesProvider.java:133)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at android.content.ContentProvider.query(ContentProvider.java:1625)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at android.content.ContentProvider.query(ContentProvider.java:1721)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at android.content.ContentProvider$Transport.query(ContentProvider.java:296)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+01-02 12:06:19.021 E/HardwareInfoFeatureProviderImpl( 1385): 	at android.os.Binder.execTransact(Binder.java:1365)
+01-02 12:06:19.061 E/ScreenResolutionController( 1385): No support
+01-02 12:06:19.461 E/SELinux (    0): avc:  denied  { find } for pid=1385 uid=1000 name=vendor.google.wireless_charger.IWirelessCharger/default scontext=u:r:system_app:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+01-02 12:06:19.535 E/ConvertToEsimPreference( 1385): Fail to check pSIM conversion supported carrier: Attempt to invoke virtual method 'boolean android.telephony.euicc.EuiccManager.isPsimConversionSupported(int)' on a null object reference
+01-02 12:06:19.539 E/ConvertToEsimPreference( 1385): Fail to check pSIM conversion supported carrier: Attempt to invoke virtual method 'boolean android.telephony.euicc.EuiccManager.isPsimConversionSupported(int)' on a null object reference
+01-02 12:06:19.653 E/MDD     ( 1653): LogUtil.e():151 DownloadListener: onFailure
+01-02 12:06:19.653 E/MDD     ( 1653): java.util.concurrent.CancellationException: Task was cancelled.
+01-02 12:06:19.653 E/MDD     ( 1653): 	at qcq.r(PG:33)
+01-02 12:06:19.653 E/MDD     ( 1653): 	at qcq.get(PG:3)
+01-02 12:06:19.653 E/MDD     ( 1653): 	at qeg.get(PG:1)
+01-02 12:06:19.653 E/MDD     ( 1653): 	at a.k(PG:2)
+01-02 12:06:19.653 E/MDD     ( 1653): 	at pqu.E(PG:10)
+01-02 12:06:19.653 E/MDD     ( 1653): 	at qek.run(PG:88)
+01-02 12:06:19.653 E/MDD     ( 1653): 	at qfj.run(PG:74)
+01-02 12:06:19.653 E/MDD     ( 1653): 	at jab.run(PG:51)
+01-02 12:06:19.653 E/MDD     ( 1653): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 12:06:19.653 E/MDD     ( 1653): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 12:06:19.653 E/MDD     ( 1653): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 12:06:19.653 E/MDD     ( 1653): 	at izq.run(PG:8)
+01-02 12:06:19.715 E/ScreenResolutionController( 1385): No support
