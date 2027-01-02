@@ -1,0 +1,150 @@
+01-02 11:50:34.727 E/ZappPhoneskyConn( 1631): Unable to bind to Phonesky
+01-02 11:50:34.735 E/ZappPhoneskyConn( 1631): Unable to bind to Phonesky
+01-02 11:50:34.735 E/DynamicModuleDownloader( 1631): Zapp module request failed: null
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): Retrieving snapshot for com.google.lighter.android#com.google.android.gms failed
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): java.util.concurrent.TimeoutException: Timed out waiting for Task
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at eque.o(:com.google.android.gms@252635038@25.26.35 (260800-783060121):53)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at eeaf.f(:com.google.android.gms@252635038@25.26.35 (260800-783060121):11)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at eeaf.j(:com.google.android.gms@252635038@25.26.35 (260800-783060121):42)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at eeaf.h(:com.google.android.gms@252635038@25.26.35 (260800-783060121):4)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at ffwn.apply(:com.google.android.gms@252635038@25.26.35 (260800-783060121):125)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at ggbl.d(:com.google.android.gms@252635038@25.26.35 (260800-783060121):3)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at ggbm.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):38)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at ggcy.execute(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at ggaz.f(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at ggaz.m(:com.google.android.gms@252635038@25.26.35 (260800-783060121):99)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at ggaz.q(:com.google.android.gms@252635038@25.26.35 (260800-783060121):13)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at ggfk.e(:com.google.android.gms@252635038@25.26.35 (260800-783060121):3)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at ggek.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):73)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at ggfl.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at ffws.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):3)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at ffxm.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):10)
+01-02 11:50:34.921 E/PhenotypeFlagCommitter( 1631): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:50:35.142 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=164: unexpected standardMetadataType=21
+01-02 11:50:35.297 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=178: unexpected standardMetadataType=21
+01-02 11:50:35.321 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=179: unexpected standardMetadataType=21
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): Retrieving snapshot for com.google.android.gms.playlog.uploader failed
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): java.util.concurrent.TimeoutException: Timed out waiting for Task
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): 	at eque.o(:com.google.android.gms@252635038@25.26.35 (260800-783060121):53)
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): 	at eeaf.f(:com.google.android.gms@252635038@25.26.35 (260800-783060121):11)
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): 	at eeaf.j(:com.google.android.gms@252635038@25.26.35 (260800-783060121):42)
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): 	at eeaf.h(:com.google.android.gms@252635038@25.26.35 (260800-783060121):4)
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): 	at com.google.android.gms.clearcut.init.ClearcutInitChimeraIntentService.b(:com.google.android.gms@252635038@25.26.35 (260800-783060121):60)
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): 	at augs.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):58)
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): 	at com.google.android.gms.clearcut.init.DefaultPriorityClearcutInitChimeraIntentService.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):11)
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): 	at aumo.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): 	at vzd.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):64)
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): 	at vzc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):132)
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:50:35.608 E/PhenotypeFlagCommitter( 1631): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:50:35.610 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=180: unexpected standardMetadataType=21
+01-02 11:50:35.623 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=181: unexpected standardMetadataType=21
+01-02 11:50:35.687 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=183: unexpected standardMetadataType=21
+01-02 11:50:35.760 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=182: unexpected standardMetadataType=21
+01-02 11:50:35.791 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=166: unexpected standardMetadataType=21
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): Signature check failed. The calling package is not google signed. [CONTEXT service_id=39 ]
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): java.lang.SecurityException: GoogleCertificatesRslt: callingPackage not found (go/gsrlt)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at axuq.b(:com.google.android.gms@252635038@25.26.35 (260800-783060121):34)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at axuv.d(:com.google.android.gms@252635038@25.26.35 (260800-783060121):14)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at aymh.b(:com.google.android.gms@252635038@25.26.35 (260800-783060121):12)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at aymh.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):3)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at bmre.apply(:com.google.android.gms@252635038@25.26.35 (260800-783060121):36)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at fyaa.apply(:com.google.android.gms@252635038@25.26.35 (260800-783060121):13)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggbl.d(:com.google.android.gms@252635038@25.26.35 (260800-783060121):3)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggbm.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):38)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggcy.execute(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggaz.f(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggaz.m(:com.google.android.gms@252635038@25.26.35 (260800-783060121):99)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggaz.q(:com.google.android.gms@252635038@25.26.35 (260800-783060121):13)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggbl.e(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggbm.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):44)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggcy.execute(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggaz.f(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggaz.m(:com.google.android.gms@252635038@25.26.35 (260800-783060121):99)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggaz.t(:com.google.android.gms@252635038@25.26.35 (260800-783060121):26)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggdv.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggcy.execute(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggaz.f(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggaz.m(:com.google.android.gms@252635038@25.26.35 (260800-783060121):99)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggaz.t(:com.google.android.gms@252635038@25.26.35 (260800-783060121):26)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggdv.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggcy.execute(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggaz.f(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggaz.m(:com.google.android.gms@252635038@25.26.35 (260800-783060121):99)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggaz.q(:com.google.android.gms@252635038@25.26.35 (260800-783060121):13)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggcv.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):3)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggcw.e(:com.google.android.gms@252635038@25.26.35 (260800-783060121):6)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at ggek.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):73)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at azpj.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):50)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at azpj.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):70)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at azva.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): Caused by: android.content.pm.PackageManager$NameNotFoundException
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at axui.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):92)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at axuv.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):79)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at axuv.l(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at axuv.k(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	at axuv.d(:com.google.android.gms@252635038@25.26.35 (260800-783060121):10)
+01-02 11:50:35.796 E/FirstPartyBroadcaster( 1631): 	... 35 more
+01-02 11:50:36.000 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=167: unexpected standardMetadataType=21
+01-02 11:50:36.136 E/fcpw$a  ( 1846): Duplicate trace
+01-02 11:50:36.136 E/fcpw$a  ( 1846): fcll: Starting new trace ProcessWebDataPrefillerWorker#startWork when already associated with a trace. For more help, see http://go/tiktok-tracing#fixing-duplicate-trace-issues
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at fcqb.g(PG:51)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at fcqb.a(PG:7)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at fcpj.e(PG:13)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at enip.b(PG:5)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at fbhc.a(PG:13)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at fcqs.a(PG:13)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at fcqs.a(PG:13)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at fmry.a(PG:3)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at fmrb.run(PG:19)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at fmsa.run(PG:5)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at fmpq.execute(PG:1)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at fmsc.u(PG:6)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at fckl.a(PG:77)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at fbhw.e(PG:50)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at fbhd.b(PG:17)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at com.google.apps.tiktok.contrib.work.TikTokListenableWorker.d(PG:72)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at kwf.b(PG:96)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at gcdz.s(PG:12)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at gcnf.run(PG:110)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at android.os.Looper.loop(Looper.java:338)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 	Suppressed: fcrl: 
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 		at tk_trace.NoAccountWorkerFactory startWork()(Unknown Source:0)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 		at tk_trace.com.google.android.libraries.search.integrations.web.migration.ProcessWebDataPrefillerWorker startWork()(Unknown Source:0)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 		at tk_trace.com.google.android.libraries.search.integrations.web.migration.ProcessWebDataPrefillerWorker startWork()(Unknown Source:0)
+01-02 11:50:36.136 E/fcpw$a  ( 1846): 		at tk_trace.WorkManager:TikTokListenableWorker startWork(Unknown Source:0)
+01-02 11:50:36.179 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=163: unexpected standardMetadataType=21
+01-02 11:50:36.294 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=168: unexpected standardMetadataType=21
+01-02 11:50:36.313 E/chbox:googleapp( 5042): Not starting debugger since process cannot load the jdwp agent.
+01-02 11:50:36.534 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=169: unexpected standardMetadataType=21
+01-02 11:50:36.551 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=165: unexpected standardMetadataType=21
+01-02 11:50:36.664 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=170: unexpected standardMetadataType=21
+01-02 11:50:36.782 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=171: unexpected standardMetadataType=21
+01-02 11:50:36.804 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=172: unexpected standardMetadataType=21
+01-02 11:50:36.908 E/mapper.ranchu( 4624): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=174: unexpected standardMetadataType=21
+01-02 11:50:36.943 E/system_server(  667): No package ID 7f found for resource ID 0x7f080489.
+01-02 11:50:36.943 E/system_server(  667): No package ID 7f found for resource ID 0x7f15129d.
+01-02 11:50:36.943 E/system_server(  667): No package ID 7f found for resource ID 0x7f15129d.
+01-02 11:50:36.943 E/system_server(  667): No package ID 7f found for resource ID 0x7f15129c.
+01-02 11:50:37.017 E/RoleControllerServiceImpl(  667): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-02 11:50:37.031 E/SmsApplication( 1261): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 11:50:37.046 E/RoleControllerServiceImpl(  667): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+01-02 11:50:37.250 E/SatelliteController( 1261): registerForSatelliteCommunicationAccessStateChanged: SatelliteManager is null
+01-02 11:50:37.258 E/SmsApplication( 1261): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 11:50:37.297 E/SmsApplication( 1261): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+01-02 11:50:37.365 E/SmsApplication( 1261): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)

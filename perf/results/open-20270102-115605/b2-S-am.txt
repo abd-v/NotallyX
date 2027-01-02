@@ -1,0 +1,37 @@
+--------- beginning of system
+01-02 11:51:29.119 W/ActivityTaskManager(  667): callingPackage for (uid=2000, pid=6156) has no WPC
+01-02 11:51:29.159 I/ActivityTaskManager(  667): START u0 {flg=0x10000000 xflg=0x5 cmp=com.abdulrahman.journal/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+01-02 11:51:29.269 W/ActivityManager(  667): Slow operation: 101ms so far, now at startProcess: returned from zygote!
+01-02 11:51:29.270 W/ActivityManager(  667): Slow operation: 102ms so far, now at startProcess: done updating battery stats
+01-02 11:51:29.270 W/ActivityManager(  667): Slow operation: 102ms so far, now at startProcess: building log message
+01-02 11:51:29.270 I/ActivityManager(  667): Start proc 6165:com.abdulrahman.journal/u0a216 for next-top-activity {com.abdulrahman.journal/com.abdulrahman.journal.MainActivity}
+01-02 11:51:29.270 W/ActivityManager(  667): Slow operation: 102ms so far, now at startProcess: starting to update pids map
+01-02 11:51:29.270 I/ActivityManager(  667): ProcessObserver broadcast disabled
+01-02 11:51:29.270 W/ActivityManager(  667): Slow operation: 102ms so far, now at startProcess: done updating pids map
+--------- beginning of main
+01-02 11:51:30.414 E/chromium( 6165): [0102/115130.414428:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+01-02 11:51:30.414 I/chromium( 6165): [0102/115130.414737:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-02 11:51:30.464 W/chromium( 6165): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-02 11:51:30.475 I/ActivityManager(  667): Start proc 6227:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {com.abdulrahman.journal/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 11:51:30.475 I/ActivityManager(  667): ProcessObserver broadcast disabled
+01-02 11:51:30.502 E/chromium( 6165): [ERROR:simple_version_upgrade.cc(151)] Failed to write a new fake index.
+01-02 11:51:31.523 I/ActivityTaskManager(  667): Displayed com.abdulrahman.journal/.MainActivity for user 0: +2s396ms
+01-02 11:51:32.064 W/chromium( 6165): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-02 11:51:32.135 W/chromium( 6227): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-02 11:51:32.136 W/chromium( 6227): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-02 11:51:32.136 W/chromium( 6227): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-02 11:51:33.239 I/ActivityManager(  667): Process com.google.android.googlequicksearchbox:search (pid 1846) has died: cch+5 CEM 
+01-02 11:51:33.244 W/ActivityManager(  667): pid 5042 com.google.android.googlequicksearchbox:googleapp sent binder code 2 with flags 1 to frozen apps and got error -32
+01-02 11:51:33.247 W/ActivityManager(  667): pid 1781 com.google.android.googlequicksearchbox:interactor sent binder code 2 with flags 1 to frozen apps and got error -32
+01-02 11:51:36.445 I/ActivityTaskManager(  667): Fully drawn com.abdulrahman.journal/.MainActivity: +7s327ms
+01-02 11:51:40.204 W/ActivityManager(  667): Unable to start service Intent { act=com.google.android.play.core.splitinstall.BIND_SPLIT_INSTALL_SERVICE xflg=0x4 pkg=com.android.vending } U=0: not found
+01-02 11:51:40.951 I/ActivityManager(  667): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+01-02 11:51:40.951 I/ActivityManager(  667): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+01-02 11:51:40.956 I/ActivityManager(  667): Broadcast completed: result=0
+01-02 11:51:41.240 E/ActivityManager(  667): Unable to freeze binder for 3994: -11
+01-02 11:51:41.241 I/ActivityManager(  667): Killing 3994:com.google.android.settings.intelligence/u0a136 (adj 250): change com.google.android.settings.intelligence
+01-02 11:51:41.243 W/ActivityManager(  667): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService in 1000ms for connection
+01-02 11:51:41.243 W/ActivityManager(  667): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.appsearchindexing.impl.AppSearchIndexUpdateJobService in 10999ms for connection
+01-02 11:51:41.301 W/ActivityManager(  667): ProcessRecord{32cc01c 0:com.google.android.settings.intelligence/u0a136} is attached to a previous process 3994
+01-02 11:51:41.313 I/ActivityManager(  667): Start proc 6506:com.google.android.settings.intelligence/u0a136 for service {com.google.android.settings.intelligence/androidx.work.impl.background.systemjob.SystemJobService}
+01-02 11:51:41.313 I/ActivityManager(  667): ProcessObserver broadcast disabled

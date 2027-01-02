@@ -1,0 +1,21 @@
+--------- beginning of main
+01-02 11:53:11.989 I/JournalPerf( 8136): create 292
+01-02 11:53:12.252 I/JournalQuick( 8136): box: drawn (region)
+01-02 11:53:13.115 I/JournalPerf( 8136): quick 1418
+01-02 11:53:13.261 I/JournalPerf( 8136): web 1564
+01-02 11:53:14.496 I/JournalPerf( 8136): keyboard-up 2799
+01-02 11:53:14.500 I/JournalQuick( 8136): keyboard covers 312.0, 285 ms
+01-02 11:53:14.720 I/JournalPerf( 8136): load-asked 3023
+01-02 11:53:14.720 I/JournalPerf( 8136): load-done 3023
+01-02 11:53:15.001 I/JournalQuick( 8136): take 1
+01-02 11:53:16.089 I/JournalQuick( 8136): ack 1/1 true at=2487
+01-02 11:53:16.221 I/JournalQuick( 8136): take 2
+01-02 11:53:18.161 I/JournalQuick( 8136): ack 2/2 true at=2487
+01-02 11:53:18.161 I/JournalPerf( 8136): ready 6464
+01-02 11:53:18.161 I/JournalQuick( 8136): begin acks=2 changed=false quiet=268779
+01-02 11:53:18.161 I/JournalQuick( 8136): ack 2/2 true at=2487
+01-02 11:53:18.161 I/JournalPerf( 8136): page 6464
+01-02 11:53:18.302 I/JournalQuick( 8136): pic 1798890797645 not now: busy=false ime=true alone=false box=true covered=false
+01-02 11:53:18.419 I/JournalQuick( 8136): drawn page 258 ms
+01-02 11:53:18.420 I/JournalPerf( 8136): handover 6723
+01-02 11:53:21.623 I/JournalQuick( 8136): pic 1798890801316 kept 307 ms

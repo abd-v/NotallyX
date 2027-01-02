@@ -1,0 +1,148 @@
+--------- beginning of main
+01-02 11:51:10.002 E/MediaCodec( 5906): Media Quality Service not found.
+01-02 11:51:10.005 E/screenrecord( 5906): Failed to query component interface for required system resources: 6
+--------- beginning of kernel
+01-02 11:51:10.157 E/servicemanager(    0): VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: media_quality
+01-02 11:51:10.081 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=252: unexpected standardMetadataType=21
+01-02 11:51:10.600 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=252: unexpected standardMetadataType=21
+01-02 11:51:10.669 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=253: unexpected standardMetadataType=21
+01-02 11:51:10.720 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=254: unexpected standardMetadataType=21
+01-02 11:51:10.846 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=252: unexpected standardMetadataType=21
+01-02 11:51:10.868 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=255: unexpected standardMetadataType=21
+01-02 11:51:10.986 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=256: unexpected standardMetadataType=21
+01-02 11:51:11.064 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=257: unexpected standardMetadataType=21
+01-02 11:51:11.086 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=258: unexpected standardMetadataType=21
+01-02 11:51:11.208 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=259: unexpected standardMetadataType=21
+01-02 11:51:11.271 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=260: unexpected standardMetadataType=21
+01-02 11:51:11.355 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=253: unexpected standardMetadataType=21
+01-02 11:51:11.456 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=264: unexpected standardMetadataType=21
+01-02 11:51:11.535 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=265: unexpected standardMetadataType=21
+01-02 11:51:11.583 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=269: unexpected standardMetadataType=21
+01-02 11:51:11.645 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=254: unexpected standardMetadataType=21
+01-02 11:51:11.832 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=252: unexpected standardMetadataType=21
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): Exception in upload method
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): afds: Error code: 262182
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at afje.d(PG:39)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at dndc.d(PG:10)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at dndz.b(PG:39)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at dncb.a(PG:18)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at dnbx.run(PG:11)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmpq.execute(PG:1)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.f(PG:1)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.m(PG:95)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.cancel(PG:52)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.n(PG:17)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmob.fJ(PG:3)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.m(PG:30)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.cancel(PG:52)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.n(PG:17)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmob.fJ(PG:3)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.m(PG:30)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.cancel(PG:52)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.n(PG:17)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmob.fJ(PG:3)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.m(PG:30)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.cancel(PG:52)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.n(PG:17)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmob.fJ(PG:3)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.m(PG:30)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.cancel(PG:52)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.n(PG:17)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnt.fJ(PG:3)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.m(PG:30)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.cancel(PG:52)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmqf.cancel(PG:5)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.cancel(PG:85)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at akxq.run(PG:18)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmpq.execute(PG:1)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.f(PG:1)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.m(PG:95)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.cancel(PG:52)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.n(PG:17)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmob.fJ(PG:3)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.m(PG:30)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.cancel(PG:52)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at ageq.fJ(PG:13)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.m(PG:30)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.cancel(PG:52)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.n(PG:17)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnt.fJ(PG:3)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.m(PG:30)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fmnu.cancel(PG:52)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at abhm.a(PG:9)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at abhp.a(PG:7)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at aukg.e(PG:7)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at aukg.c(PG:35)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at auki.a(PG:37)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at abhl.hv(PG:13)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at fyqd.e(PG:9)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at ahbi.d(PG:154)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at ahbi.iW(PG:26)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at abhm.c(PG:102)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at abhn.run(PG:1)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at aggv.run(PG:20)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at aght.run(PG:3)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at aght.run(PG:3)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:51:11.839 E/cn_CronetUrlRequestContext( 1846): 	at aggj.run(PG:42)
+01-02 11:51:11.851 E/rdv     ( 1846): onError
+01-02 11:51:11.851 E/rdv     ( 1846): afvv: errorCode: 65561, engine: 2
+01-02 11:51:11.851 E/rdv     ( 1846): 	at auki.a(PG:23)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at abhl.hv(PG:13)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at fyqd.e(PG:9)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at ahbi.d(PG:154)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at ahbi.iW(PG:26)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at abhm.c(PG:102)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at abhn.run(PG:1)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at aggv.run(PG:20)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at aght.run(PG:3)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at aght.run(PG:3)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at java.lang.Thread.run(Thread.java:1119)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at aggj.run(PG:42)
+01-02 11:51:11.851 E/rdv     ( 1846): Caused by: afvx: errorCode: 65586, engine: 2
+01-02 11:51:11.851 E/rdv     ( 1846): 	at abhl.hv(PG:6)
+01-02 11:51:11.851 E/rdv     ( 1846): 	... 14 more
+01-02 11:51:11.851 E/rdv     ( 1846): Caused by: afvt: errorCode: 401, engine: 2
+01-02 11:51:11.851 E/rdv     ( 1846): 	at rds.b(PG:30)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at abii.hJ(PG:11)
+01-02 11:51:11.851 E/rdv     ( 1846): 	at ahbi.d(PG:129)
+01-02 11:51:11.851 E/rdv     ( 1846): 	... 12 more
+01-02 11:51:11.933 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=270: unexpected standardMetadataType=21
+01-02 11:51:12.022 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=271: unexpected standardMetadataType=21
+01-02 11:51:12.028 E/ImeBackDispatcher( 4675): Ime callback not found. Ignoring unregisterReceivedCallback. callbackId: 168788821
+01-02 11:51:12.233 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=272: unexpected standardMetadataType=21
+01-02 11:51:12.260 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=255: unexpected standardMetadataType=21
+01-02 11:51:12.303 E/MDDSuperpacks( 1601): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 11:51:12.385 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=273: unexpected standardMetadataType=21
+01-02 11:51:12.520 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=275: unexpected standardMetadataType=21
+01-02 11:51:12.665 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=256: unexpected standardMetadataType=21
+01-02 11:51:12.772 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=274: unexpected standardMetadataType=21
+01-02 11:51:12.889 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=258: unexpected standardMetadataType=21
+01-02 11:51:13.085 E/MDDSuperpacks( 1601): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 11:51:13.288 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=259: unexpected standardMetadataType=21
+01-02 11:51:13.356 E/MDDSuperpacks( 1601): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 11:51:13.428 E/MDDSuperpacks( 1601): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 11:51:13.510 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=257: unexpected standardMetadataType=21
+01-02 11:51:13.554 E/MDDSuperpacks( 1601): MDDSuperpacks.parseManifest():476 cannot find metadata for delight_overrides
+01-02 11:51:13.849 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=260: unexpected standardMetadataType=21
+01-02 11:51:14.126 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=253: unexpected standardMetadataType=21
+--------- beginning of system
+01-02 11:51:14.282 E/TaskPersister(  667): File error accessing recents directory (directory doesn't exist?).
+01-02 11:51:14.330 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=264: unexpected standardMetadataType=21
+01-02 11:51:14.795 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=265: unexpected standardMetadataType=21
+01-02 11:51:15.292 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=269: unexpected standardMetadataType=21
+01-02 11:51:15.795 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=254: unexpected standardMetadataType=21
+01-02 11:51:16.291 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=252: unexpected standardMetadataType=21
+01-02 11:51:16.794 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=270: unexpected standardMetadataType=21
+01-02 11:51:17.284 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=271: unexpected standardMetadataType=21
+01-02 11:51:17.791 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=272: unexpected standardMetadataType=21
+01-02 11:51:18.297 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=255: unexpected standardMetadataType=21
+01-02 11:51:18.784 E/mapper.ranchu( 5906): getStandardMetadataImpl:886 failure: UNSUPPORTED: id=273: unexpected standardMetadataType=21
