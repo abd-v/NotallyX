@@ -56,3 +56,7 @@ html.typewriter{--wfont:"Courier Prime","Courier New",monospace}
 html.notebook{--wfont:"Kalam",cursive}
 html.newsprint{--wfont:"Newsreader",Georgia,serif}
 html.paper:is(.book,.typewriter,.notebook,.newsprint):not([data-tf]) body .ed .cm-scroller,html.paper:is(.book,.typewriter,.notebook,.newsprint):not([data-tf]) body.phone .ed .jdate .jdd,html.paper:is(.book,.typewriter,.notebook,.newsprint):not([data-tf]) body.phone .ed .jdate .jdti,html.paper:is(.book,.typewriter,.notebook,.newsprint):not([data-tf]) body.phone #ed .jfold{font-family:var(--wfont);font-size-adjust:ex-height .546}
+/* a long date in a wide font (Courier Prime) wraps in its own place, the chevron stays at the row's end; Typewriter's date at its own
+   size (its letters are wide) */
+html.paper body.phone .ed .jdate:not(.jsub) .jdd{flex-basis:0}
+html.paper.typewriter:not([data-tf]) body.phone .ed .jdate .jdd{font-size-adjust:none;letter-spacing:-.04em}
